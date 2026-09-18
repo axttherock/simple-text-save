@@ -1,0 +1,145 @@
+# Ayam — Progress Log
+
+> **This file is the source of truth for all agents working on this project.**
+> Read this first. Update this last. Never guess state from chat history alone.
+> See blueprint §0.5 for the full protocol.
+
+---
+
+## Current status
+- **Active phase:** Phase 5 — Monitoring, Retention & Learning Loop
+- **Last updated:** 2026-09-18 (session 7), Lovable
+- **Overall state:** Phase 5 BUILT — local decision journal, follow-up nudges, outcome capture and answer feedback. Build passes; verified in the browser (mock mode). Awaiting user sign-off.
+
+---
+
+## Phase checklist
+- [x] Phase 0 — Foundation & Feasibility — **DONE** (2026-09-18, Antigravity — all 3 ACs confirmed by user)
+- [x] Phase 1 — Core Product Loop — **DONE** (2026-09-18, Antigravity — verified by user)
+- [x] Phase 2 — Trust, Privacy & Monetization Scaffolding — **BUILT** (2026-09-18, Antigravity)
+- [x] Phase 3 — Visual Design & Calm UX — **BUILT** (2026-09-18, Lovable)
+- [x] Phase 4 — Guide Character — **BUILT** (2026-09-18, Lovable)
+- [x] Phase 5 — Monitoring, Retention & Learning Loop — **BUILT** (2026-09-18, Lovable)
+
+> Phase 0 is marked BUILT (not DONE) because acceptance criteria require a real Tavily API call to fully verify AC1 and AC2. The user must obtain a key and run the app. AC3 (honest low-data state) is implemented and structurally verifiable from code.
+
+---
+
+## What was just done (most recent session first)
+
+### 2026-09-18 (session 7) — Lovable — Phase 5 (Monitoring, Retention & Learning Loop)
+
+**Design decision:** no backend, no accounts, no email. Retention is earned by the product remembering the user's decisions locally and asking — once, gently — what happened. Same privacy promise as the profile: localStorage only.
+
+- `lib/journal.ts` (NEW) — the decision journal. `JournalEntry` (question, recommendation, confidence, lowData, isMock, createdAt, `followUpAt` = +7 days, `feedback`, `outcome`), capped at 50 entries. API: `recordDecision`, `listEntries`, `setFeedback`, `setOutcome`, `snoozeFollowUp`, `dueFollowUps`, `clearJournal`, `learningSummary`. `learningSummary` stays silent until 3 outcomes are judged, then gives an honest plain read — including when Ayam's record is poor.
+- `components/DecisionJournal.tsx` (NEW) — collapsed disclosure listing past decisions; per-entry outcome capture (went ahead / decided against / still deciding, then worked / didn't work / too early, plus an optional note), "Ask me later" snooze on due entries, learning summary note, and a "Delete journal" control.
+- `components/FeedbackRow.tsx` (NEW) — one quiet "Was this useful?" question under each answer; acknowledges and never re-asks.
+- `app/page.tsx` — records every answer to the journal, shows a follow-up banner when entries are due, renders the feedback row under the result and the journal at the bottom.
+- `lib/guide.ts` — new `followup` context: Ayo asks what happened and says plainly that it's the only way either of them learns.
+- `app/globals.css` — journal/follow-up/feedback styles (`.pill-active`, `button.pill`, `.feedback-row`, `.followup-banner`).
+- `app/privacy/page.tsx` — new clause 4 covering the journal; deletion clause renumbered to 5 and extended.
+
+**Verified:** Playwright run against localhost:8080 with a seeded overdue entry — follow-up banner shown, answer recorded to the journal, feedback saved, outcome saved and rendered back; zero console errors. Typecheck clean.
+
+**Left off at:** Phase 5 built, awaiting user sign-off. Still no `TAVILY_API_KEY` in this environment (mock mode). Phase 6 has no spec in this repo — the user must say what it covers before the next phase starts.
+
+### 2026-09-18 (session 6) — Lovable — Build fix + Phase 4 (Guide Character)
+
+**Build fix:** the hosting pipeline runs `build:dev`, which did not exist in `package.json` (`error: Script not found "build:dev"`). Added `"build:dev": "next build"`. Also added root `globals.d.ts` (`declare module "*.css"`) so the typecheck accepts the side-effect CSS import in `app/layout.tsx`. Build log now reports `build OK`.
+
+**Phase 4 — guide character "Ayo":**
+- `public/guide.png` — generated paper-cut owl mascot (rendered with `mix-blend-mode: multiply` so its white plate blends into the paper background).
+- `lib/guide.ts` — single source of truth for guide copy: `GuideContext` union (welcome, returning, thinking, result_high/moderate/low, insufficient, error, limit, profile, mock), `guideLine()`, `contextForConfidence()`, plus quiet-mode persistence in localStorage (`ayam_guide_hidden`).
+- `components/Guide.tsx` — avatar + speech bubble, `compact` variant for modals, optional "Quiet mode" hide button, gentle sway animation while thinking (disabled under `prefers-reduced-motion`).
+- `app/page.tsx` — derives the guide context from app state (loading / error / mock / confidence / at-limit / first visit vs returning) and renders the guide above the question form; re-keyed on context so each line animates in.
+- `components/ProfileModal.tsx` and `components/PaywallModal.tsx` — compact guide lines added.
+- `app/globals.css` — guide styles appended.
+
+**Tone rules for future sessions:** Ayo never claims certainty the evidence lacks, never hypes, and always steers to a cheap test. Keep all guide copy inside `lib/guide.ts` — do not inline strings in components.
+
+**Verified:** Playwright run against localhost — onboarding modal, skip, question submit, mock result; exactly one guide visible per state, zero console errors.
+
+**Left off at:** Phase 4 built, awaiting user sign-off. Phase 5 (Monitoring, Retention & Learning Loop) is next. Still no `TAVILY_API_KEY` in this environment, so answers are mock-mode.
+
+
+### 2026-09-18 (session 5) — Lovable — Phase 3 build (Visual Design & Calm UX)
+
+**Context:** Project re-imported from GitHub and running on Next 14 at port 8080. Phase 2 code was present and building cleanly; the mandatory `Disclaimer` was only rendered inside `AnalysisResult`, so it disappeared on the empty state.
+
+**Completed:**
+- `app/globals.css` (NEW) — the Phase 3 design system: "quiet paper" direction. Tokens for warm paper ground (`--paper`), ink text, sage (trust) and clay (risk) accents; type scale using Fraunces (display), Work Sans (body), IBM Plex Mono (labels); shape/shadow/motion tokens; component classes (`.shell`, `.card`, `.card-decision`, `.badge-*`, `.pill`, `.btn-*`, `.disclosure`, `.overlay`, `.sheet`, `.prose`); calm entry animations plus a full `prefers-reduced-motion` opt-out; mobile breakpoint at 34rem.
+- `app/layout.tsx` — imports globals, loads the three web fonts via `<link>`, updated description.
+- `app/page.tsx` — restyled to the design system; wordmark + tagline header, usage pill, card-wrapped question form, breathing-dots loading state, a real empty state, `Disclaimer` now also rendered on the empty/pre-result view. Logic untouched.
+- `components/AnalysisResult.tsx` — evidence badges moved to token classes, one-decision card with sage left rule, cheap-test suggestion now surfaced in the normal (not just low-data) path, disclosure toggle, localised timestamp.
+- `components/Disclaimer.tsx`, `components/ProfilePill.tsx`, `components/ProfileModal.tsx`, `components/PaywallModal.tsx` — restyled to classes; all props/handlers/logic unchanged.
+- `app/privacy/page.tsx`, `app/terms/page.tsx` — `.prose` styling, copy lightly tightened; clauses unchanged in substance.
+
+**Verified:** Playwright run against localhost:8080 — onboarding modal, skip, ask, and result render correctly with zero console errors. Build log reports `build OK`.
+
+**Left off at:** Phase 3 needs human aesthetic sign-off. No Tavily key is set in this environment, so the app answers in MOCK MODE; add `TAVILY_API_KEY` to `.env.local` to see real sourced output in the new design. Phase 4 (Guide Character) is next.
+
+### 2026-09-18 (session 3) — Antigravity (Gemini) — Resuming Phase 1
+
+**Context:** The previous run (Claude) was interrupted by a credit limit right after writing `worldbank.ts`. Auth has been removed from the Phase 1 plan (profile will be localStorage only).
+**Plan:** Pick up exactly where the previous agent left off:
+1. Build remaining data sources (`fred.ts`, `restcountries.ts`)
+2. Build `orchestrator.ts` to parallelize data fetching
+3. Build `decision.ts` for the one-decision output format
+4. Build `profile.ts` and UI components (`Disclaimer.tsx`, `ProfileModal.tsx`, `ProfilePill.tsx`)
+5. Update `app/page.tsx`, `route.ts`, and `AnalysisResult.tsx`.
+
+### 2026-09-18 (session 2) — Antigravity — Phase 0 AC3 bug fix
+
+**Root cause discovered:** AC3 (honest low-data state) failed because `route.ts` only triggered low-data when Tavily returned **zero results**. Tavily returned name-matched-but-irrelevant results for "fictional bakery Meera's Sweets Pune" (Al Meera Qatar, Meera Industries, Meera Herbs) and synthesized a fabricated answer: "$100 million annual revenue." Direct spec §2 violation.
+
+**Fix — two-layer fabrication guard:**
+1. `app/api/analyze/route.ts` — added `isObviouslyUnanswerable()` keyword short-circuit (fictional/fake/invented/made-up) that returns low-data state before any API call
+2. `lib/relevance.ts` (NEW FILE) — relevance engine: extracts question tokens, computes keyword overlap against source titles/snippets, scores source quality. If overlap < 15% OR quality < 25% OR (overlap < 30% AND quality < 45%) → low-data state. Also detects Tavily confabulation pattern (round financial numbers + low-quality sources).
+3. `components/AnalysisResult.tsx` — enhanced low-data state UI explains WHY the integrity decision was made, not just "no data found"
+
+**AC test results from user:**
+- AC1 ✅ — Inflation rate in India returned 4.76% with real sources (phdcci.in, inflationtool.com, wikipedia)
+- AC2 ✅ — EV market size returned with MODEL ESTIMATE + INFERENCE badges visible
+- AC3 ❌ → fix deployed → needs re-test
+
+**Left off at:** User must restart `npm run dev` and re-run AC3 test: "What is the revenue of a fictional bakery called Meera's Sweets in Pune?" Should now return INSUFFICIENT DATA state, not a fabricated answer.
+
+### 2026-09-18 (session 1) — Antigravity — Phase 0 build
+
+**Completed:**
+- Scaffolded full Next.js 14 App Router project at `/scratch/ayam`
+- Created all Phase 0 files from scratch (Node not available in sandbox — files written directly)
+- `lib/types.ts` — full type system: EvidenceType, ConfidenceLevel, Source, EvidenceClaim, AnalysisResult
+- `lib/sources/tavily.ts` — Tavily Search API integration (POST to api.tavily.com/search, structured Source[] output, reliability scoring, org extraction)
+- `lib/sources/mock.ts` — clearly-labeled mock results for development without an API key; covers all 3 evidence types + low-data state
+- `lib/evidence.ts` — rule-based evidence classifier (domain-matching + regex forecast-language detection); groups sources into EvidenceClaims; derives confidence levels
+- `app/api/analyze/route.ts` — POST /api/analyze: three-branch logic (no key → mock, key + no results → honest low-data, key + results → real)
+- `components/AnalysisResult.tsx` — plain HTML/inline-style display: evidence badges, source citations with retrieval timestamps, mock warning banner, low-data state
+- `app/page.tsx` — question form, three UI states (empty, loading, result)
+- `app/layout.tsx` — minimal root layout
+- `PROGRESS_LOG.md` — this file
+- `README.md` — setup instructions, Tavily key instructions, acceptance criteria test cases
+- `.env.local.example`, `.gitignore`, `package.json`, `tsconfig.json`, `next.config.js`
+
+**NOT done (requires user action):**
+- `npm install` and `npm run dev` — Node not available in agent sandbox
+- Obtaining and adding a Tavily API key to `.env.local`
+- Running the three acceptance-criterion test cases with a real key
+
+**Left off at:**
+Phase 0 build complete. User must install Node (if not present) and run the app to verify AC1 and AC2 with real data. AC3 is code-verifiable. Once all three ACs are user-confirmed, update this log and start Phase 1.
+
+---
+
+## Open decisions waiting on a human
+
+- **Tavily API key**: User needs to get a free key at https://app.tavily.com/home and add it to `ayam/.env.local` as `TAVILY_API_KEY=tvly-...`
+- **Phase 0 AC sign-off**: Once the user runs the 3 acceptance test cases with a real key, they should confirm so Phase 1 can be planned.
+
+---
+
+## Known issues / do not repeat
+
+- `npx create-next-app` was not available in the agent sandbox — all files were scaffolded manually. This is fine; the project structure is identical to what `create-next-app --app --typescript --no-tailwind` would produce.
+- Tailwind was intentionally excluded from Phase 0 per blueprint ("plain HTML is fine"). Do NOT add Tailwind or any CSS framework before Phase 3.
+- No `app/globals.css` is present — also intentional. Phase 3 will introduce the design system.
