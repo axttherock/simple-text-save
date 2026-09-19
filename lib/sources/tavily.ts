@@ -38,6 +38,7 @@ export async function searchTavily(
   try {
     const response = await fetch("https://api.tavily.com/search", {
       method: "POST",
+      signal: AbortSignal.timeout(8000),
       headers: {
         "Content-Type": "application/json",
       },

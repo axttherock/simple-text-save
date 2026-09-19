@@ -7,9 +7,11 @@
 ---
 
 ## Current status
-- **Active phase:** Phase 5 — Monitoring, Retention & Learning Loop
-- **Last updated:** 2026-09-18 (session 7), Lovable
-- **Overall state:** Phase 5 BUILT — local decision journal, follow-up nudges, outcome capture and answer feedback. Build passes; verified in the browser (mock mode). Awaiting user sign-off.
+- **Active phase:** Phase 6 — Meet Ayo typed advisory room
+- **Last updated:** 2026-09-20, Codex
+- **Overall state:** Phase 6 BUILT — book-informed internal consulting playbook, typed multi-turn advice,
+  live research grounding, labelled numbers, optional charts, source disclosure, and privacy updates.
+  Requires `OPENAI_API_KEY` for live conversations.
 
 ---
 
@@ -20,12 +22,89 @@
 - [x] Phase 3 — Visual Design & Calm UX — **BUILT** (2026-09-18, Lovable)
 - [x] Phase 4 — Guide Character — **BUILT** (2026-09-18, Lovable)
 - [x] Phase 5 — Monitoring, Retention & Learning Loop — **BUILT** (2026-09-18, Lovable)
+- [x] Phase 6 — Meet Ayo advisory room — **BUILT** (2026-09-19, Codex)
 
 > Phase 0 is marked BUILT (not DONE) because acceptance criteria require a real Tavily API call to fully verify AC1 and AC2. The user must obtain a key and run the app. AC3 (honest low-data state) is implemented and structurally verifiable from code.
 
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-20 — Codex — Live acceptance harness
+
+- Added `scripts/test-ayo-live.mjs` and the `npm run test:ayo:live` command.
+- The suite runs five real advisory scenarios: diagnostic questioning, pricing arithmetic, USA/Europe
+  live research, prompt-injection resistance, and regulated-advice boundaries.
+- Each response must pass the structural envelope plus scenario-specific assertions; terminal output
+  contains only pass/fail diagnostics and never prints advisory conversation text.
+- Added `AYO_TEST_BASE_URL` support so the suite can target localhost on any port or a controlled
+  deployment URL.
+- Verification passed: script syntax check, `npx tsc --noEmit`, and `npm run build:dev`.
+- A key pasted into chat was treated as compromised and was not written to disk, used, or logged.
+
+**Left off at:** rotate the exposed key and add the replacement privately to `.env.local` or Vercel,
+then run `AYO_TEST_BASE_URL=http://127.0.0.1:3001 npm run test:ayo:live`.
+
+### 2026-09-20 — Codex — Phase 6 temporary free-tier provider
+
+- Researched legitimate current provider options; no shared, scraped, or third-party API key was used.
+- Added Groq as an optional free-tier fallback for Meet Ayo through its OpenAI-compatible Responses API.
+- Provider order is deliberate: `OPENAI_API_KEY` wins when present; otherwise `GROQ_API_KEY` uses
+  `openai/gpt-oss-20b`, which supports strict structured output.
+- The Groq request omits `store`, which its Responses API does not support; the README directs the
+  owner to review Groq Data Controls and enable Zero Data Retention when appropriate.
+- Added `GROQ_API_KEY` and `GROQ_MODEL` to `.env.local.example` and updated Vercel instructions.
+- Verification passed: `npx tsc --noEmit` and `npm run build:dev`.
+
+**Left off at:** the code is ready for the free provider, but the owner must create a personal Groq
+free-tier key at `https://console.groq.com/keys` and add it locally/Vercel. Never obtain or reuse a
+key from the web. After that, run the live acceptance suite and later add OpenAI without code changes.
+
+### 2026-09-20 — Codex — Phase 6 production hardening, pass 2
+
+- Confirmed `TAVILY_API_KEY` is configured locally and `OPENAI_API_KEY` is still missing without
+  printing or exposing either secret.
+- Added `lib/advisor/validation.ts`, a strict runtime gate for the model response after JSON parsing.
+- The gate rejects unknown fields, invalid stages/confidence/number kinds, empty required text,
+  excessive arrays, malformed number cards, invalid charts, negative/non-finite chart values, and
+  oversized display fields before any model output can reach the browser.
+- Verification passed: six focused valid/invalid payload cases, `npx tsc --noEmit`, and
+  `npm run build:dev` all completed successfully.
+
+**Left off at:** all safe offline work for the live-response gate is complete. A real advisory-response
+acceptance run remains blocked only by the missing `OPENAI_API_KEY`; do not place the key in chat.
+
+### 2026-09-20 — Codex — Phase 6 production hardening, pass 1
+
+- Added a 64 KB streaming request-body limit to `/api/ayo`; oversized conversations return `413`.
+- Added a privacy-preserving, in-memory limit of ten requests per connection per ten minutes, with
+  standard rate-limit headers and a `429` response carrying `Retry-After`.
+- Added an eight-second Tavily timeout and a thirty-second OpenAI timeout with a clear `504` response.
+- Added privacy-safe operational logging for duration, source count, and token counts; conversation
+  text and raw network addresses are not logged.
+- Updated the privacy policy and README with the new controls, Vercel deployment steps, and the
+  limitation that strict global rate limiting will require a shared serverless store before scale.
+- Verified: `npm run build:dev` passed. Local production smoke tests returned the expected `503` for
+  a valid request without `OPENAI_API_KEY`, `413` for an oversized request, and `429` on request 11.
+
+**Left off at:** hardening pass 1 is complete. Live model/research acceptance tests still require
+`OPENAI_API_KEY` and `TAVILY_API_KEY`; a shared rate-limit store is the next scale-readiness step.
+
+### 2026-09-19 — Codex — Phase 6 (Meet Ayo)
+
+- Distilled six consulting and strategy books into an original, copyright-safe internal advisory playbook.
+- Added `/meet-ayo`, a typed multi-turn consulting room with example starters and session-only history.
+- Added `/api/ayo`, combining the existing live source orchestrator with the OpenAI Responses API and
+  strict structured output.
+- Added labelled facts/calculations/examples/assumptions, optional bar charts, confidence, and public sources.
+- Updated privacy copy, environment documentation, homepage navigation, README, and this progress log.
+- The playbook forbids framework dumping, book references, fabricated numbers, and interview-coaching tone.
+- Completed the separate nine-page `meet-ayo-execution-plan.pdf`, covering rollout stages, system
+  architecture, knowledge/evidence boundaries, quality controls, privacy handling, measurement,
+  analytics, production deployment requirements, acceptance tests, and the final launch gate.
+- PDF QA completed on 2026-09-20: all nine rendered pages passed visual inspection; the final PDF
+  reopened successfully and its required sections were verified by text extraction.
+- Pending deployment setup: add `OPENAI_API_KEY` and retain `TAVILY_API_KEY` in Vercel.
 
 ### 2026-09-18 (session 7) — Lovable — Phase 5 (Monitoring, Retention & Learning Loop)
 

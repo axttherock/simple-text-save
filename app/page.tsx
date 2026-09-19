@@ -7,6 +7,7 @@
 // ============================================================
 
 import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
 import { AnalyzeError, DecisionOutput, BusinessProfile } from "@/lib/types";
 import AnalysisResultView from "@/components/AnalysisResult";
 import ProfileModal from "@/components/ProfileModal";
@@ -221,9 +222,14 @@ export default function HomePage() {
           <p className="tagline">A calm second opinion for business decisions.</p>
         </div>
 
-        <span className={atLimit ? "pill pill-warn" : "pill"} style={{ fontFamily: "var(--font-mono)" }}>
-          {queriesUsed} / {FREE_TIER_LIMIT} free questions
-        </span>
+        <div className="header-actions">
+          <Link className="btn btn-ghost btn-inline" href="/meet-ayo">
+            Meet Ayo
+          </Link>
+          <span className={atLimit ? "pill pill-warn" : "pill"} style={{ fontFamily: "var(--font-mono)" }}>
+            {queriesUsed} / {FREE_TIER_LIMIT} free questions
+          </span>
+        </div>
       </header>
 
       {profile && (

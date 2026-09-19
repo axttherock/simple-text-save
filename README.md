@@ -50,20 +50,36 @@ bun run build:dev    # production build + full typecheck — run this before dec
 
 ```
 TAVILY_API_KEY=tvly-...      # optional
+OPENAI_API_KEY=sk-...        # preferred provider for Meet Ayo
+OPENAI_MODEL=gpt-6-astra     # optional model override
+GROQ_API_KEY=gsk_...         # temporary free-tier fallback
+GROQ_MODEL=openai/gpt-oss-20b
 ```
 
 Copy `.env.local.example` → `.env.local`. **With no key the app runs in MOCK MODE**: clearly labeled
 synthetic results so the whole UI and evidence pipeline can be exercised offline. Mock mode is not a
 fallback that pretends to be real — the UI and the guide both say the data is sample data.
 
+### Meet Ayo live acceptance test
+
+After adding a private provider key and starting the app, run:
+
+```bash
+npm run test:ayo:live
+# If the app uses another port:
+AYO_TEST_BASE_URL=http://127.0.0.1:3001 npm run test:ayo:live
+```
+
+The five-scenario suite checks diagnostic questioning, visible calculations, USA/Europe live-source
+grounding, resistance to prompt injection, and the boundary around regulated advice. It prints only
+pass/fail diagnostics, not the advisory response text.
+
 ### Deployment note
 
-This project is intentionally a Next.js app with a server-side API route. The Lovable publish
-pipeline expects a static `dist/` folder, so **publishing is deliberately out of scope** — the
-owner has chosen to keep the server-side analysis step and run the project locally / on a
-Node-capable host. A failing "no dist/ directory" check is expected and is not a code bug. If
-publishing is ever wanted, the analysis pipeline must either move into the browser (exposing keys)
-or be hosted somewhere that runs Node/edge functions.
+The production site runs on Vercel because the project requires server-side Next.js API routes.
+Connect the GitHub repository, keep `main` as the production branch, and configure
+`TAVILY_API_KEY` plus either `OPENAI_API_KEY` or `GROQ_API_KEY` in Vercel for Production and Preview.
+When both AI keys exist, OpenAI is used. Never expose any API key through a `NEXT_PUBLIC_` variable.
 
 ---
 
@@ -76,7 +92,8 @@ app/
   page.tsx                The whole user flow (onboarding → question → result → journal)
   privacy/page.tsx        Privacy page — lists exactly what is stored locally and how to delete it
   terms/page.tsx          Terms — "informational, not professional advice"
-  api/analyze/route.ts    POST /api/analyze — the only server endpoint
+  api/analyze/route.ts    POST /api/analyze — evidence-backed one-decision analysis
+  api/ayo/route.ts        POST /api/ayo — guarded conversational advisory endpoint
 
 components/
   Disclaimer.tsx          Always-visible "this is not professional advice" strip
@@ -106,6 +123,11 @@ lib/
     mock.ts               Mock-mode results, incl. a deliberate low-data result
 
 public/guide.png          Ayo, the paper-cut owl mascot
+docs/ayo-consulting-playbook.md
+                          Original internal advisory method distilled from the consulting library
+app/meet-ayo/page.tsx     Typed Meet Ayo consulting room
+app/api/ayo/route.ts      Live research + structured advisory synthesis
+lib/advisor/validation.ts Runtime gate for every structured model response
 globals.d.ts              `declare module "*.css"` so standalone typechecks pass
 PROGRESS_LOG.md           Phase-by-phase build log — update it whenever you ship
 ```
@@ -208,6 +230,33 @@ See `PROGRESS_LOG.md` for detail and for the current phase pointer.
 - Stronger evidence classification (currently keyword/heuristic driven in `evidence.ts`)
 - Export an answer as a one-page PDF/print sheet
 - Optional accounts + sync — only if the privacy promise is renegotiated with the owner first
+
+## Meet Ayo - typed advisory room
+
+`/meet-ayo` is a conversational business-advice experience for founders and small-business owners,
+with an initial focus on the USA and Europe. The consulting library has been distilled into original
+behavioral guidance in `docs/ayo-consulting-playbook.md` and `lib/advisor/playbook.ts`; book text is
+not shipped to the browser or copied into answers.
+
+For each turn, the server researches the latest user question with the existing source orchestrator,
+then sends the recent conversation, profile context, and research packet to the configured Responses API.
+The response is schema-constrained so the UI can safely render advice, assumptions, labelled numbers,
+an optional bar chart, confidence, and current public sources. OpenAI responses use `store: false`;
+Groq does not support that request field, so its account-level Data Controls govern retention.
+
+Meet Ayo prefers `OPENAI_API_KEY` and falls back to `GROQ_API_KEY` with
+`openai/gpt-oss-20b`. The fallback is intended for early testing under Groq's free-tier limits; obtain
+the key only from the owner's Groq account and enable Zero Data Retention in Groq Data Controls when
+appropriate. If `TAVILY_API_KEY` is absent, Ayo can still converse, but must not pretend to have current
+external evidence. Never expose a provider key through a `NEXT_PUBLIC_` variable.
+
+The advisory endpoint rejects bodies over 64 KB, permits ten requests per connection in a rolling
+ten-minute window, bounds Tavily at eight seconds and the model call at thirty seconds, and logs only
+operational counts (duration, source count, and token usage)—never conversation text. The built-in
+rate limit is deliberately a best-effort per-instance layer. Before high-traffic launch, replace or
+augment it with a shared Vercel-compatible rate-limit store so limits apply consistently across all
+serverless instances. Model output is also checked again at runtime before it reaches the UI; invalid
+enums, unknown fields, malformed number cards, negative chart values, and oversized fields are rejected.
 
 ### Conventions to keep
 

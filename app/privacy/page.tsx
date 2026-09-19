@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
       </p>
 
       <h1>Privacy Policy</h1>
-      <p className="mono-fine">Last updated 18 September 2026</p>
+      <p className="mono-fine">Last updated 20 September 2026</p>
 
       <h2>1. Your business profile stays with you</h2>
       <p>
@@ -28,8 +28,10 @@ export default function PrivacyPolicy() {
 
       <h2>3. No AI training</h2>
       <p>
-        We do not use your questions, business profile, or generated strategies to train foundation
-        AI models. Your business strategy is your own.
+        Ayam does not use your questions, business profile, or generated strategies to build its own
+        training dataset. Meet Ayo sends the recent conversation and relevant business context to an AI
+        model provider to generate the reply. Provider handling is governed by the provider account and
+        data-control settings configured by the site operator. Your business strategy remains your own.
       </p>
 
       <h2>4. Your decision journal</h2>
@@ -39,12 +41,29 @@ export default function PrivacyPolicy() {
         this browser on this device. It is never uploaded, shared, or used to train anything.
       </p>
 
-      <h2>5. Data deletion</h2>
+      <h2>5. Meet Ayo conversations</h2>
+      <p>
+        Meet Ayo keeps the visible conversation in the current browser session so that follow-up questions
+        make sense. Ayam does not write that conversation to its own database. The recent conversation,
+        saved profile context, and live-research excerpts are transmitted to the configured AI provider for
+        each reply. Closing or refreshing the page clears the visible chat.
+      </p>
+
+      <h2>6. Data deletion</h2>
       <p>
         Because your profile and journal live entirely on your device, you have complete control over
         them. Delete your profile at any time with &ldquo;Clear&rdquo; on the context pill on the main
         page, delete your journal with &ldquo;Delete journal&rdquo; at the bottom of it, or clear your
         browser&rsquo;s local storage to remove everything.
+      </p>
+
+      <h2>7. Abuse protection and operational logs</h2>
+      <p>
+        To keep Meet Ayo available, the server temporarily keeps a one-way fingerprint derived from
+        the connection address and a request count. This lives only in server memory and expires after
+        ten minutes; Ayam does not place the address or fingerprint in its database. Operational logs
+        may record response time, source count, token counts, status codes, and provider request IDs,
+        but they do not include the conversation text.
       </p>
     </main>
   );

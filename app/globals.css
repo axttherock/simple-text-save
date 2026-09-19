@@ -854,3 +854,377 @@ button.pill {
   font-size: 0.93rem;
   color: var(--sage);
 }
+
+/* ---------- Phase 6: Meet Ayo advisory room ---------- */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--line-strong);
+  line-height: 1.2;
+}
+
+.ayo-shell {
+  max-width: 58rem;
+}
+
+.ayo-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.ayo-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.35rem;
+  align-items: center;
+  padding: 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.ayo-hero-mark {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--paper-sunk);
+}
+
+.ayo-hero-mark img,
+.ayo-message-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.ayo-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0.35rem 0 0.55rem;
+}
+
+.ayo-hero p:last-child {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.ayo-boundary {
+  margin: 1rem 0 1.5rem;
+}
+
+.ayo-room {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ayo-thread {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ayo-message {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.ayo-message-user {
+  justify-content: flex-end;
+}
+
+.ayo-message-avatar {
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--paper-sunk);
+}
+
+.ayo-message-body {
+  max-width: min(46rem, 88%);
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0 var(--r-md) var(--r-md) var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.ayo-message-user .ayo-message-body {
+  background: var(--sage-soft);
+  border-color: #c9dbcd;
+  border-radius: var(--r-md) 0 var(--r-md) var(--r-md);
+  box-shadow: none;
+}
+
+.ayo-message-body > p {
+  margin: 0;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+.ayo-message-body > p + p {
+  margin-top: 0.85rem;
+}
+
+.ayo-message-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.confidence {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.confidence-high { color: var(--sage); }
+.confidence-low,
+.confidence-insufficient { color: var(--clay); }
+
+.source-marker {
+  font-family: var(--font-mono);
+  font-size: 0.68em;
+  color: var(--sage);
+  vertical-align: super;
+}
+
+.ayo-decision {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--sage);
+  background: var(--sage-soft);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.ayo-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.ayo-number {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+}
+
+.ayo-number strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.ayo-number > span:not(.badge) {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.ayo-number p {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-faint);
+}
+
+.badge-calculation { background: var(--indigo-soft); color: var(--indigo); }
+.badge-example { background: var(--amber-soft); color: var(--amber); }
+.badge-assumption { background: var(--clay-soft); color: var(--clay); }
+
+.ayo-chart {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+}
+
+.ayo-chart figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.ayo-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ayo-bar-row {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.8fr) minmax(8rem, 2fr) auto;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: 0.76rem;
+}
+
+.ayo-bar-label {
+  color: var(--ink-soft);
+}
+
+.ayo-bar-track {
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--paper-sunk);
+  overflow: hidden;
+}
+
+.ayo-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sage);
+}
+
+.ayo-chart .fine {
+  margin-top: 0.8rem;
+}
+
+.ayo-details {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.ayo-details summary {
+  cursor: pointer;
+  color: var(--sage);
+}
+
+.ayo-details ul,
+.ayo-details ol {
+  margin: 0.6rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.ayo-thinking {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-left: 3.45rem;
+  padding: 0.75rem 0;
+}
+
+.ayo-starters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.ayo-starter {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.ayo-starter:hover {
+  border-color: var(--sage);
+  transform: translateY(-1px);
+}
+
+.ayo-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: rgba(255, 253, 250, 0.96);
+  box-shadow: var(--shadow-lift);
+  backdrop-filter: blur(8px);
+}
+
+.ayo-composer-sticky {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 5;
+}
+
+.ayo-composer textarea {
+  min-height: 5.4rem;
+}
+
+@media (max-width: 42rem) {
+  .ayo-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .ayo-hero-mark {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+
+  .ayo-nav,
+  .header-actions {
+    align-items: flex-start;
+  }
+
+  .ayo-starters {
+    grid-template-columns: 1fr;
+  }
+
+  .ayo-message-body {
+    max-width: calc(100% - 2.75rem);
+  }
+
+  .ayo-message-user .ayo-message-body {
+    max-width: 92%;
+  }
+
+  .ayo-bar-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .ayo-bar-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

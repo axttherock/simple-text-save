@@ -1,15 +1,53 @@
 {
   "pages": {
-    "/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/page.js"
+    "/_not-found/page": [
+      "static/chunks/webpack-c81f7fd28659d64f.js",
+      "static/chunks/fd9d1056-5f55067fad1d0619.js",
+      "static/chunks/117-fc73271fc24037f1.js",
+      "static/chunks/main-app-abb7ced2cdf43efb.js",
+      "static/chunks/app/_not-found/page-2c7138c911242dc1.js"
     ],
     "/layout": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/css/app/layout.css",
-      "static/chunks/app/layout.js"
+      "static/chunks/webpack-c81f7fd28659d64f.js",
+      "static/chunks/fd9d1056-5f55067fad1d0619.js",
+      "static/chunks/117-fc73271fc24037f1.js",
+      "static/chunks/main-app-abb7ced2cdf43efb.js",
+      "static/css/59cbc86aa5f2aff9.css",
+      "static/chunks/app/layout-6cc418bf131d58b3.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-c81f7fd28659d64f.js",
+      "static/chunks/fd9d1056-5f55067fad1d0619.js",
+      "static/chunks/117-fc73271fc24037f1.js",
+      "static/chunks/main-app-abb7ced2cdf43efb.js",
+      "static/chunks/972-5d9423e7010e0e88.js",
+      "static/chunks/145-922f92e97f708b3b.js",
+      "static/chunks/app/page-5bba8c77db058904.js"
+    ],
+    "/privacy/page": [
+      "static/chunks/webpack-c81f7fd28659d64f.js",
+      "static/chunks/fd9d1056-5f55067fad1d0619.js",
+      "static/chunks/117-fc73271fc24037f1.js",
+      "static/chunks/main-app-abb7ced2cdf43efb.js",
+      "static/chunks/972-5d9423e7010e0e88.js",
+      "static/chunks/app/privacy/page-41e1cd32079f28bf.js"
+    ],
+    "/terms/page": [
+      "static/chunks/webpack-c81f7fd28659d64f.js",
+      "static/chunks/fd9d1056-5f55067fad1d0619.js",
+      "static/chunks/117-fc73271fc24037f1.js",
+      "static/chunks/main-app-abb7ced2cdf43efb.js",
+      "static/chunks/972-5d9423e7010e0e88.js",
+      "static/chunks/app/terms/page-900e010c88314d40.js"
+    ],
+    "/meet-ayo/page": [
+      "static/chunks/webpack-c81f7fd28659d64f.js",
+      "static/chunks/fd9d1056-5f55067fad1d0619.js",
+      "static/chunks/117-fc73271fc24037f1.js",
+      "static/chunks/main-app-abb7ced2cdf43efb.js",
+      "static/chunks/972-5d9423e7010e0e88.js",
+      "static/chunks/145-922f92e97f708b3b.js",
+      "static/chunks/app/meet-ayo/page-1767ec6faee851a4.js"
     ]
   }
 }
