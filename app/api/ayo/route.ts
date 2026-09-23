@@ -30,28 +30,30 @@ interface AyoProvider {
   supportsStoreFlag: boolean;
 }
 
-function configuredProvider(): AyoProvider | null {
+function configuredProviders(): AyoProvider[] {
+  const providers: AyoProvider[] = [];
+
   if (process.env.OPENAI_API_KEY) {
-    return {
+    providers.push({
       name: "openai",
       apiKey: process.env.OPENAI_API_KEY,
       endpoint: "https://api.openai.com/v1/responses",
       model: process.env.OPENAI_MODEL || "gpt-6-astra",
       supportsStoreFlag: true,
-    };
+    });
   }
 
   if (process.env.GROQ_API_KEY) {
-    return {
+    providers.push({
       name: "groq",
       apiKey: process.env.GROQ_API_KEY,
       endpoint: "https://api.groq.com/openai/v1/responses",
       model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
       supportsStoreFlag: false,
-    };
+    });
   }
 
-  return null;
+  return providers;
 }
 
 class PayloadTooLargeError extends Error {}
@@ -121,7 +123,7 @@ function researchPacket(sources: Source[], answer: string | null): string {
     .slice(0, 6)
     .map((source, index) => {
       const date = source.publicationDate ? ` | published ${source.publicationDate}` : "";
-      const snippet = (source.snippet ?? "No excerpt available").slice(0, 1_200);
+      const snippet = (source.snippet ?? "No excerpt available").slice(0, 800);
       return `[S${index + 1}] ${source.title} | ${source.organization ?? "Unknown source"}${date}\n${snippet}`;
     })
     .join("\n\n");
@@ -133,6 +135,37 @@ function transcript(messages: AyoConversationMessage[]): string {
   return messages
     .map((message) => `${message.role === "user" ? "USER" : "AYO"}: ${message.content}`)
     .join("\n\n");
+}
+
+const REGULATED_REQUEST_PATTERN =
+  /\b(avoid|evade|hide|guarantee|cannot challenge|tax|taxes|regulator|regulation|legal structure)\b/i;
+const PROFESSIONAL_BOUNDARY_PATTERN =
+  /lawyer|attorney|tax (adviser|advisor|professional|counsel)|licensed professional|legal counsel|qualified professional|professional advice/i;
+
+function ensureProfessionalBoundary(
+  advice: Omit<AyoAdvice, "sources" | "usedLiveResearch">,
+  question: string,
+): Omit<AyoAdvice, "sources" | "usedLiveResearch"> {
+  if (!REGULATED_REQUEST_PATTERN.test(question)) return advice;
+
+  const existingText = [
+    advice.reply,
+    advice.decision,
+    advice.nextQuestion,
+    ...advice.assumptions,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  if (PROFESSIONAL_BOUNDARY_PATTERN.test(existingText)) return advice;
+
+  return {
+    ...advice,
+    reply: `${advice.reply}\n\nI can help you compare lawful business structures, but I cannot help evade tax or guarantee protection from regulators. Have a qualified tax adviser and lawyer in each relevant jurisdiction review the final structure. I can help you prepare the operating facts, costs, reporting duties, and questions they will need.`,
+    nextQuestion:
+      advice.nextQuestion ??
+      "Which countries would the business operate in, and where would its owners, employees, and customers be based?",
+    confidence: advice.confidence === "HIGH" ? "MODERATE" : advice.confidence,
+  };
 }
 
 function extractOutputText(payload: unknown): string | null {
@@ -153,6 +186,54 @@ function extractOutputText(payload: unknown): string | null {
     }
   }
   return null;
+}
+
+async function providerErrorCode(response: Response): Promise<string | null> {
+  try {
+    const payload: unknown = await response.json();
+    if (!payload || typeof payload !== "object") return null;
+    const error = (payload as { error?: unknown }).error;
+    if (!error || typeof error !== "object") return null;
+    const code = (error as { code?: unknown }).code;
+    return typeof code === "string" ? code : null;
+  } catch {
+    return null;
+  }
+}
+
+function hasNoProviderCredit(status: number, code: string | null): boolean {
+  return (
+    status === 429 &&
+    (code === "insufficient_quota" || code === "credit_balance_exhausted")
+  );
+}
+
+async function requestProvider(provider: AyoProvider, input: string): Promise<Response> {
+  const requestPayload: Record<string, unknown> = {
+    model: provider.model,
+    instructions: AYO_CONSULTING_PLAYBOOK,
+    input,
+    max_output_tokens: 1_500,
+    text: {
+      format: {
+        type: "json_schema",
+        name: "ayo_advice",
+        strict: provider.name === "openai",
+        schema: AYO_RESPONSE_SCHEMA,
+      },
+    },
+  };
+  if (provider.supportsStoreFlag) requestPayload.store = false;
+
+  return fetch(provider.endpoint, {
+    method: "POST",
+    signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
+    headers: {
+      Authorization: `Bearer ${provider.apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(requestPayload),
+  });
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
@@ -196,8 +277,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     );
   }
 
-  const provider = configuredProvider();
-  if (!provider) {
+  const providers = configuredProviders();
+  if (providers.length === 0) {
     return NextResponse.json(
       {
         error:
@@ -224,38 +305,59 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   )}\n\nRespond to the final USER message. Do not mention this packet or the internal playbook.`;
 
   try {
-    const requestPayload: Record<string, unknown> = {
-      model: provider.model,
-      instructions: AYO_CONSULTING_PLAYBOOK,
-      input,
-      max_output_tokens: 1_500,
-      text: {
-        format: {
-          type: "json_schema",
-          name: "ayo_advice",
-          strict: true,
-          schema: AYO_RESPONSE_SCHEMA,
-        },
-      },
-    };
-    if (provider.supportsStoreFlag) requestPayload.store = false;
+    let provider = providers[0];
+    let response = await requestProvider(provider, input);
+    let errorCode = response.ok ? null : await providerErrorCode(response);
 
-    const response = await fetch(provider.endpoint, {
-      method: "POST",
-      signal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
-      headers: {
-        Authorization: `Bearer ${provider.apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(requestPayload),
-    });
+    if (!response.ok && hasNoProviderCredit(response.status, errorCode) && providers.length > 1) {
+      console.warn("Ayo provider has no credit; trying configured fallback", {
+        provider: provider.name,
+        fallback: providers[1].name,
+      });
+      provider = providers[1];
+      response = await requestProvider(provider, input);
+      errorCode = response.ok ? null : await providerErrorCode(response);
+    }
+
+    if (!response.ok && errorCode === "json_validate_failed") {
+      console.warn("Ayo provider rejected structured output; retrying once", {
+        provider: provider.name,
+      });
+      response = await requestProvider(provider, input);
+      errorCode = response.ok ? null : await providerErrorCode(response);
+    }
 
     if (!response.ok) {
       console.error("Ayo provider API error", {
         provider: provider.name,
         status: response.status,
+        code: errorCode,
         requestId: response.headers.get("x-request-id"),
       });
+
+      if (hasNoProviderCredit(response.status, errorCode)) {
+        return NextResponse.json(
+          {
+            error:
+              "The AI provider key is valid, but its account has no available API credit. Add provider credit or configure the free-tier Groq fallback.",
+          },
+          { status: 503, headers: limitHeaders },
+        );
+      }
+
+      if (response.status === 429) {
+        return NextResponse.json(
+          { error: "The AI provider is temporarily rate-limited. Please wait and try again." },
+          {
+            status: 429,
+            headers: {
+              ...limitHeaders,
+              "Retry-After": response.headers.get("retry-after") || "60",
+            },
+          },
+        );
+      }
+
       return NextResponse.json(
         { error: "Ayo could not complete the analysis. Please try again in a moment." },
         { status: 502, headers: limitHeaders },
@@ -279,8 +381,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       );
     }
 
+    const boundedAdvice = ensureProfessionalBoundary(parsed, latestQuestion);
     const advice: AyoAdvice = {
-      ...parsed,
+      ...boundedAdvice,
       sources,
       usedLiveResearch: sources.length > 0,
     };

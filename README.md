@@ -245,7 +245,9 @@ an optional bar chart, confidence, and current public sources. OpenAI responses 
 Groq does not support that request field, so its account-level Data Controls govern retention.
 
 Meet Ayo prefers `OPENAI_API_KEY` and falls back to `GROQ_API_KEY` with
-`openai/gpt-oss-20b`. The fallback is intended for early testing under Groq's free-tier limits; obtain
+`openai/gpt-oss-20b`. If OpenAI is configured but has exhausted credit, the route automatically tries
+Groq. OpenAI uses strict constrained output; Groq uses schema-guided output followed by the same strict
+runtime validator. The fallback is intended for early testing under Groq's free-tier limits; obtain
 the key only from the owner's Groq account and enable Zero Data Retention in Groq Data Controls when
 appropriate. If `TAVILY_API_KEY` is absent, Ayo can still converse, but must not pretend to have current
 external evidence. Never expose a provider key through a `NEXT_PUBLIC_` variable.

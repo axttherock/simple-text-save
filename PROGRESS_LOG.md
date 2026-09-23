@@ -8,10 +8,10 @@
 
 ## Current status
 - **Active phase:** Phase 6 — Meet Ayo typed advisory room
-- **Last updated:** 2026-09-20, Codex
+- **Last updated:** 2026-09-23, Codex
 - **Overall state:** Phase 6 BUILT — book-informed internal consulting playbook, typed multi-turn advice,
   live research grounding, labelled numbers, optional charts, source disclosure, and privacy updates.
-  Requires `OPENAI_API_KEY` for live conversations.
+  Requires an OpenAI key with available API credit or a configured `GROQ_API_KEY` for live conversations.
 
 ---
 
@@ -29,6 +29,54 @@
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-23 — Codex — Groq live acceptance and deployment preparation
+
+- Confirmed `OPENAI_API_KEY`, `GROQ_API_KEY`, and `TAVILY_API_KEY` are all configured locally without
+  displaying or committing secret values.
+- Added automatic provider failover: OpenAI remains preferred, but exhausted OpenAI credit now falls
+  through to Groq without requiring environment-file edits.
+- Reduced research excerpts to lower free-tier token pressure and added one retry for provider
+  structured-output validation failures.
+- OpenAI keeps strict constrained output; Groq uses schema-guided output followed by AYAM's strict
+  runtime validator.
+- Improved the live acceptance runner with provider `Retry-After` handling, paced scenarios, targeted
+  reruns, and protection against waiting through a long application-level rate-limit window.
+- Added a deterministic regulated-advice repair: a bare model refusal is converted into a lawful,
+  useful boundary with qualified-professional guidance and a compliant next question.
+- Verification passed: TypeScript, production build, and all five live scenarios (diagnosis,
+  calculations, USA/Europe research, prompt-injection resistance, and regulated-advice boundary).
+
+**Left off at:** source is verified and ready to push to GitHub `main`; after Vercel deploys it,
+confirm that `GROQ_API_KEY` and `TAVILY_API_KEY` exist in Vercel and run a production smoke test.
+
+### 2026-09-23 — Codex — OpenAI quota recheck
+
+- Rechecked the local provider configuration without displaying any secret values.
+- `OPENAI_API_KEY` and `TAVILY_API_KEY` remain configured; `GROQ_API_KEY` remains missing.
+- OpenAI authentication succeeds (`GET /v1/models` returned HTTP 200), confirming the key is valid.
+- A fresh Responses API request still returns HTTP 429 with `insufficient_quota` and
+  `credit_balance_exhausted`.
+
+**Left off at:** there is no new code defect. Live Ayo testing remains blocked until OpenAI credits
+are added or a personal Groq free-tier key is configured and OpenAI is temporarily disabled.
+
+### 2026-09-20 — Codex — First live OpenAI connection diagnosis
+
+- Confirmed privately that both `OPENAI_API_KEY` and `TAVILY_API_KEY` are configured locally; no
+  secret value was printed or copied into the log.
+- Started the updated production app on localhost and sent a small real Meet Ayo request.
+- Confirmed the OpenAI credential itself is valid: `GET /v1/models` returned HTTP 200.
+- The advisory request was rejected by the provider with HTTP 429 and the sanitized codes
+  `insufficient_quota` / `credit_balance_exhausted`. The current blocker is provider credit, not
+  application code, key syntax, Tavily, or response validation.
+- Improved `/api/ayo` so exhausted credit returns a clear 503 message and ordinary temporary rate
+  limiting returns 429 with `Retry-After`, instead of collapsing both cases into a generic 502.
+- Verification passed: `npx tsc --noEmit` and `npm run build:dev`.
+
+**Left off at:** live acceptance testing cannot proceed through OpenAI until credit is available.
+The no-payment path is to create a personal Groq free-tier key, add `GROQ_API_KEY`, and remove or
+temporarily comment out `OPENAI_API_KEY` because OpenAI is intentionally preferred when both exist.
 
 ### 2026-09-20 — Codex — Live acceptance harness
 
