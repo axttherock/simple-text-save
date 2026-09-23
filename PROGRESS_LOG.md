@@ -9,9 +9,9 @@
 ## Current status
 - **Active phase:** Phase 6 — Meet Ayo typed advisory room
 - **Last updated:** 2026-09-23, Codex
-- **Overall state:** Phase 6 BUILT — book-informed internal consulting playbook, typed multi-turn advice,
+- **Overall state:** Phase 6 LIVE — book-informed internal consulting playbook, typed multi-turn advice,
   live research grounding, labelled numbers, optional charts, source disclosure, and privacy updates.
-  Requires an OpenAI key with available API credit or a configured `GROQ_API_KEY` for live conversations.
+  Production is deployed at `https://ayam-strategies.vercel.app/meet-ayo` with Groq and Tavily configured.
 
 ---
 
@@ -29,6 +29,23 @@
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-23 — Codex — Production deployment completed
+
+- Pushed the verified provider-fallback changes to GitHub `main` in commit `527a45f`.
+- Fixed the repository-local Git author identity to the GitHub verified no-reply address after Vercel
+  blocked the original commit's invalid machine-local author email; deployment trigger commit `e3bea15`
+  was accepted and built successfully.
+- Confirmed Vercel's active Git-connected project is `simple-text-save`; the obsolete
+  `ayam-strategies` project was still holding the original public domain.
+- Configured `GROQ_API_KEY` as a Vercel secret for Production and Preview. `TAVILY_API_KEY` was already
+  present for both environments. No secret value was committed to Git.
+- Redeployed and verified the Groq-backed production API, then moved `ayam-strategies.vercel.app` from
+  the obsolete project to the completed deployment.
+- Final production smoke test passed on the original URL: `/meet-ayo` returned HTTP 200 and `/api/ayo`
+  returned HTTP 200 with an advisory decision, six numeric items, and chart data.
+
+**Left off at:** Phase 6 is live and functional at the original public URL. No deployment blocker remains.
 
 ### 2026-09-23 — Codex — Groq live acceptance and deployment preparation
 
