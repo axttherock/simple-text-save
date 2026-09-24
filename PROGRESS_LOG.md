@@ -30,6 +30,28 @@
 
 ## What was just done (most recent session first)
 
+### 2026-09-24 — Codex — Ayi calculator suite Phase 1 complete
+
+- Read the complete Ayi calculator-suite specification before implementation.
+- Confirmed Phase 1 scope only: shared components and design-system integration; no formulas, pages,
+  API calls, or AI-provider wiring.
+- Added `CalculatorCard`, `OwlReaction`, `NumberInput` / `PercentInput`, `UnsureButton`,
+  `AddItemsList`, and `PickerWithDefault` under `components/ayi`, with a barrel export.
+- Added the shared numeric provenance type `user | estimated | itemized`; blank/unset is represented
+  separately as `null`, so itemized Calculator 3 fields need no later type retrofit.
+- `OwlReaction` announces live verdict changes through an atomic `aria-live="polite"` status region.
+- Extended the existing `Disclaimer` with an Ayi variant while preserving the original default copy.
+- Added responsive, reduced-motion-aware component styling under the `ayi-*` prefix, reusing AYAM's
+  quiet-paper tokens and utilities. No new styling system or dependency was introduced.
+- Verified the components in a temporary local preview: estimate provenance, picker defaults, item
+  suggestions, all three owl moods, and the Ayi disclaimer rendered and behaved correctly. The preview
+  route was removed after verification.
+- Verification passed: strict TypeScript and the production build. A scope scan confirmed there are no
+  API, AI-provider, or server-action references in the Ayi components.
+
+**Left off at:** Phase 1 is complete and ready for review. Phase 2 formulas, defaults, and tests have not
+been started and require the user's separate go-ahead.
+
 ### 2026-09-23 — Codex — Production deployment completed
 
 - Pushed the verified provider-fallback changes to GitHub `main` in commit `527a45f`.

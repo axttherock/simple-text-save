@@ -97,6 +97,14 @@ app/
 
 components/
   Disclaimer.tsx          Always-visible "this is not professional advice" strip
+  ayi/                    Phase 1 shared UI for the no-AI Ayi calculator suite
+    types.ts              Numeric provenance: user / estimated / itemized
+    CalculatorCard.tsx    Landing-grid calculator tile
+    OwlReaction.tsx       Accessible happy / thinking / worried verdict
+    NumberInput.tsx       NumberInput + PercentInput with estimate provenance
+    UnsureButton.tsx      Applies a clearly labelled typical guess
+    AddItemsList.tsx      Item-by-item entry with an itemized total
+    PickerWithDefault.tsx Common picker with an editable suggested value
   Guide.tsx               "Ayo" the guide character (avatar + speech bubble + quiet mode)
   ProfilePill.tsx         Small button showing the saved business profile
   ProfileModal.tsx        Optional business profile capture (industry, product, city, country)

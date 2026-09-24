@@ -1228,3 +1228,380 @@ a.btn {
     grid-row: 2;
   }
 }
+
+/* ---------- Ayi calculator suite: shared components ---------- */
+
+.ayi-calculator-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 15rem;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+
+.ayi-calculator-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.ayi-calculator-card-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  font-size: 1.45rem;
+}
+
+.ayi-calculator-card-copy {
+  flex: 1;
+}
+
+.ayi-calculator-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.ayi-calculator-card p {
+  margin: 0.55rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.ayi-calculator-card-link {
+  align-self: flex-start;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.ayi-reaction {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sage);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.ayi-reaction-thinking {
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.ayi-reaction-worried {
+  border-left-color: var(--clay);
+  background: var(--clay-soft);
+}
+
+.ayi-reaction-avatar {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+  overflow: visible;
+  border-radius: 50%;
+  background: var(--paper-sunk);
+}
+
+.ayi-reaction-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  transition: transform 0.25s var(--ease), filter 0.25s var(--ease);
+}
+
+.ayi-reaction-image-happy { transform: rotate(-2deg) translateY(-1px); }
+.ayi-reaction-image-thinking { filter: saturate(0.78); animation: ayi-thinking-sway 3.2s var(--ease) infinite; }
+.ayi-reaction-image-worried { filter: saturate(0.7) contrast(0.94); transform: rotate(2deg); }
+
+.ayi-reaction-mood-mark {
+  position: absolute;
+  right: -0.15rem;
+  bottom: -0.05rem;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--sage);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.ayi-reaction-thinking .ayi-reaction-mood-mark { background: var(--amber); }
+.ayi-reaction-worried .ayi-reaction-mood-mark { background: var(--clay); }
+
+.ayi-reaction-copy > p:last-child {
+  margin: 0.35rem 0 0;
+  color: var(--ink);
+}
+
+.ayi-number-field,
+.ayi-picker-with-default {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ayi-number-field-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ayi-number-field label,
+.ayi-picker-with-default > label,
+.ayi-items-list > legend {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.ayi-number-input-wrap,
+.ayi-item-value {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ayi-number-input,
+.ayi-item-value input[type="number"] {
+  width: 100%;
+  padding: 0.78rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.ayi-number-prefix + .ayi-number-input { padding-left: 2rem; }
+.ayi-number-input:has(+ .ayi-number-suffix) { padding-right: 2.4rem; }
+
+.ayi-number-affix {
+  position: absolute;
+  z-index: 1;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.ayi-number-prefix { left: 0.85rem; }
+.ayi-number-suffix { right: 0.85rem; }
+
+.ayi-number-input:focus,
+.ayi-item-value input[type="number"]:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(71, 98, 79, 0.12);
+}
+
+.ayi-number-field-estimated .ayi-number-input {
+  border-style: dashed;
+  background: var(--amber-soft);
+}
+
+.ayi-number-field-itemized .ayi-number-input {
+  border-style: dashed;
+  background: var(--sage-soft);
+}
+
+.ayi-source-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.5rem;
+  background: var(--paper-sunk);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+}
+
+.ayi-source-badge-estimated { background: var(--amber-soft); color: var(--amber); }
+.ayi-source-badge-itemized { background: var(--sage-soft); color: var(--sage); }
+
+.ayi-field-help {
+  margin: 0;
+  color: var(--ink-faint);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.ayi-unsure-button {
+  align-self: flex-start;
+  width: auto;
+  padding: 0.1rem 0;
+  border: 0;
+  border-bottom: 1px dashed rgba(138, 99, 24, 0.5);
+  background: none;
+  color: var(--amber);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.ayi-unsure-button:hover { color: var(--ink); border-color: var(--ink); }
+.ayi-unsure-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ayi-items-list {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper-sunk);
+}
+
+.ayi-item-suggestions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.ayi-item-suggestion {
+  width: auto;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.ayi-item-suggestion:hover { border-color: var(--sage); color: var(--sage); }
+.ayi-item-suggestion:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.ayi-item-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.ayi-item-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(7rem, 0.8fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ayi-item-value > span {
+  position: absolute;
+  left: 0.75rem;
+  z-index: 1;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.ayi-item-value input[type="number"] { padding-left: 1.75rem; }
+
+.ayi-item-remove {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.ayi-item-remove:hover { border-color: #eccbbd; background: var(--clay-soft); color: var(--clay); }
+
+.ayi-items-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+}
+
+.ayi-items-total {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+
+.ayi-items-total strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.ayi-picker-with-default {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ayi-picker-with-default .ayi-number-field { margin-top: 0.55rem; }
+
+.ayi-disclaimer {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper-sunk);
+}
+
+.ayi-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes ayi-thinking-sway {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-3px) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ayi-calculator-card,
+  .ayi-reaction-image { transition: none; }
+  .ayi-reaction-image-thinking { animation: none; }
+}
+
+@media (max-width: 34rem) {
+  .ayi-reaction { grid-template-columns: 1fr; }
+  .ayi-reaction-avatar { width: 4.75rem; height: 4.75rem; }
+  .ayi-item-row { grid-template-columns: 1fr minmax(6.5rem, 0.72fr) auto; }
+  .ayi-items-total { width: 100%; justify-content: space-between; }
+}

@@ -5,7 +5,27 @@
 
 import Link from "next/link";
 
-export default function Disclaimer() {
+interface DisclaimerProps {
+  variant?: "ayam" | "ayi";
+}
+
+const DISCLAIMER_COPY = {
+  ayam: (
+    <>
+      Ayam aggregates public data to support your judgement. It does not give formal legal,
+      financial, or accounting advice — talk to a qualified professional before any major decision.
+    </>
+  ),
+  ayi: (
+    <>
+      Ayi does simple, honest math — not guesses, not AI chat. Every answer shows exactly how it was
+      worked out, in plain words. Ayi supports your judgment; she does not replace legal, tax,
+      accounting, or regulated financial advice.
+    </>
+  ),
+};
+
+export default function Disclaimer({ variant = "ayam" }: DisclaimerProps) {
   return (
     <footer
       style={{
@@ -14,12 +34,10 @@ export default function Disclaimer() {
         borderTop: "1px solid var(--line)",
         textAlign: "center",
       }}
-      className="stack-xs"
+      className={`stack-xs ${variant === "ayi" ? "ayi-disclaimer" : ""}`}
     >
       <p className="fine">
-        <strong>Disclaimer:</strong> Ayam aggregates public data to support your judgement. It does
-        not give formal legal, financial, or accounting advice — talk to a qualified professional
-        before any major decision.
+        <strong>Disclaimer:</strong> {DISCLAIMER_COPY[variant]}
       </p>
       <p className="fine">
         <Link href="/privacy">Privacy</Link>
