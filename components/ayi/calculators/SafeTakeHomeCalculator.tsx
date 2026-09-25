@@ -157,6 +157,7 @@ export default function SafeTakeHomeCalculator() {
               ]
             : []
         }
+        methodology="Working Capital Buffer & Tax Reserve Hygiene (committed overhead isolation + operating reserve buffer)"
         explanation={
           calculation.output && ready
             ? `We started with ${formatMoney(cashOnHand.value)} cash, subtracted ${formatMoney(billsOwed.value)} of bills, ${formatMoney(nextMonthStock.value)} for next month's stock, and the ${formatMoney(loanPayment.value)} loan payment${isReadyNumber(newLoanMoney) ? `, then added ${formatMoney(newLoanMoney.value)} of new loan money` : ""}. That left ${formatMoney(calculation.output.result.beforeTax)} before taxes. Setting aside ${taxPercentage.value}% leaves ${formatMoney(calculation.output.result.safeTakeHome)} to take home.`

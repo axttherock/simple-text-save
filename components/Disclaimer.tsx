@@ -40,9 +40,13 @@ export default function Disclaimer({ variant = "ayam" }: DisclaimerProps) {
         <strong>Disclaimer:</strong> {DISCLAIMER_COPY[variant]}
       </p>
       <p className="fine">
+        <Link href="/about">About &amp; Methodology</Link>
+        <span style={{ color: "var(--line-strong)" }}> · </span>
         <Link href="/privacy">Privacy</Link>
         <span style={{ color: "var(--line-strong)" }}> · </span>
         <Link href="/terms">Terms</Link>
+        <span style={{ color: "var(--line-strong)" }}> · </span>
+        <a href="mailto:hello@ayamstrategies.com">Contact</a>
       </p>
     </footer>
   );

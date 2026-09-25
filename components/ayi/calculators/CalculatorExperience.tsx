@@ -37,7 +37,11 @@ export default function CalculatorExperience({ slug }: CalculatorExperienceProps
   return (
     <main className="shell ayi-calculator-shell">
       <nav className="ayi-nav">
-        <Link href="/meet-ayi">← All Ayi calculators</Link>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", flexWrap: "wrap" }}>
+          <Link href="/">← Back to Ayam</Link>
+          <span style={{ color: "var(--line-strong)" }} aria-hidden="true">·</span>
+          <Link href="/meet-ayi">All Ayi calculators</Link>
+        </div>
         <span className="mono-fine">No AI · Nothing is uploaded</span>
       </nav>
 

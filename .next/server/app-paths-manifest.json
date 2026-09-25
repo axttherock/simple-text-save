@@ -1,9 +1,0 @@
-{
-  "/_not-found/page": "app/_not-found/page.js",
-  "/api/analyze/route": "app/api/analyze/route.js",
-  "/page": "app/page.js",
-  "/privacy/page": "app/privacy/page.js",
-  "/terms/page": "app/terms/page.js",
-  "/meet-ayo/page": "app/meet-ayo/page.js",
-  "/api/ayo/route": "app/api/ayo/route.js"
-}

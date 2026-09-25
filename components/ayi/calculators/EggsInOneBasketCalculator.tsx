@@ -131,6 +131,7 @@ export default function EggsInOneBasketCalculator() {
               }))
             : []
         }
+        methodology="Pareto Revenue Concentration Analysis (Herfindahl single-source risk ceiling capped at 70%)"
         explanation={
           calculation.output
             ? `We added ${calculation.output.result.totalDays} selling days across all your sources. For each source, we divided its days by that total. Your largest source is ${calculation.output.result.largestSource} at about ${Math.round(calculation.output.result.largestShare * 100)}%, which shows how much you rely on that one place.`

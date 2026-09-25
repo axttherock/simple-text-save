@@ -6,7 +6,7 @@
 // Purely presentational: copy comes from lib/guide.ts.
 // ============================================================
 
-import Image from "next/image";
+import OwlMascot from "@/components/OwlMascot";
 import { GUIDE_NAME, GuideContext, guideLine } from "@/lib/guide";
 
 interface GuideProps {
@@ -19,17 +19,16 @@ interface GuideProps {
 export default function Guide({ context, compact = false, onHide }: GuideProps) {
   const line = guideLine(context);
   const size = compact ? 44 : 64;
+  const mood = line.mood === "thinking" ? "thinking" : line.mood === "careful" ? "worried" : "happy";
 
   return (
     <div className={compact ? "guide guide-compact enter" : "guide enter"}>
       <div className="guide-avatar" style={{ width: size, height: size }}>
-        <Image
-          src="/guide.png"
-          alt={`${GUIDE_NAME}, your guide`}
-          width={size}
-          height={size}
-          loading="lazy"
-          className={line.mood === "thinking" ? "guide-img guide-img-thinking" : "guide-img"}
+        <OwlMascot
+          mood={mood}
+          character="ayi"
+          size={size}
+          ariaHidden={true}
         />
       </div>
 

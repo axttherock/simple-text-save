@@ -75,6 +75,7 @@ export default function WhoElseDoesThisAffectCalculator() {
             value: `${calculation.output?.result.checkedCount ?? 0} of ${groups.length}`,
           },
         ]}
+        methodology="Stakeholder Impact Matrix (systemic 2nd-order risk mapping across employees, clients & suppliers)"
         explanation={
           calculation.output
             ? `You have checked ${calculation.output.result.checkedCount} of ${calculation.output.result.totalCount} groups. Ayi keeps the checked and unchecked groups separate so you can see who you have already considered and who may still be affected before you decide.`

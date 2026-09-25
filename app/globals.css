@@ -1,29 +1,49 @@
 /* ============================================================
-   AYAM — Design System (Phase 3: Visual Design & Calm UX)
-   Direction: "quiet paper" — warm off-white ground, ink text,
-   sage for trust, clay for risk. Slow, low-contrast motion.
+   AYAM — Design System (Phase 8: Visual Design & Calm UX)
+   Direction: Warm, light, trust-first palette (not neon fintech, not corporate blue)
    ============================================================ */
 
 :root {
-  /* Ground & surfaces */
-  --paper: #faf7f2;
-  --paper-sunk: #f3eee5;
-  --surface: #fffdfa;
-  --line: #e4dcd0;
-  --line-strong: #cfc3b2;
+  /* Primary — muted sage/moss green, not neon */
+  --ayam-primary: #5F7A61;
+  --ayam-primary-dark: #3F5442;
+  
+  /* Background — warm cream, not stark white */
+  --ayam-bg: #F7F3EC;
+  --ayam-bg-card: #FFFFFF;
+  
+  /* Accent — warm amber/terracotta for CTAs */
+  --ayam-accent: #C97A4A;
+  --ayam-accent-hover: #B3673A;
+  
+  /* Text */
+  --ayam-text: #2B2A26; /* not pure black */
+  --ayam-text-muted: #6B6A64;
+  
+  /* Signal colors — reserved ONLY for result states, never decoration */
+  --ayam-signal-good: #4C7A4F;
+  --ayam-signal-caution: #C97A4A;
+  --ayam-signal-risk: #B0453F;
+
+  /* Aliased ground & surfaces */
+  --paper: var(--ayam-bg);
+  --paper-sunk: #ede8df;
+  --surface: var(--ayam-bg-card);
+  --line: #e2dbce;
+  --line-strong: #cac1b0;
 
   /* Ink */
-  --ink: #1e2a24;
-  --ink-soft: #4b574f;
-  --ink-faint: #6b645d;
+  --ink: var(--ayam-text);
+  --ink-soft: var(--ayam-text-muted);
+  --ink-faint: #8a887f;
 
   /* Accents */
-  --sage: #47624f;
-  --sage-soft: #e7eee8;
-  --clay: #a6553a;
-  --clay-soft: #f7e9e2;
-  --amber: #8a6318;
-  --amber-soft: #f7eeda;
+  --sage: var(--ayam-primary);
+  --sage-soft: #edf3ee;
+  --clay: var(--ayam-signal-risk);
+  --clay-soft: #fbf0ee;
+  --amber: var(--ayam-accent);
+  --amber-soft: #fcf1ea;
   --indigo: #3d4b74;
   --indigo-soft: #e8ebf4;
 
@@ -32,15 +52,51 @@
   --font-body: "Work Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
 
-  /* Shape & depth */
+  /* Shape & depth (12-16px rounded corners, soft shadows) */
   --r-sm: 8px;
   --r-md: 14px;
-  --r-lg: 22px;
-  --shadow-soft: 0 1px 2px rgba(30, 42, 36, 0.04), 0 8px 24px -12px rgba(30, 42, 36, 0.12);
-  --shadow-lift: 0 2px 4px rgba(30, 42, 36, 0.05), 0 24px 48px -20px rgba(30, 42, 36, 0.22);
+  --r-lg: 16px;
+  --shadow-soft: 0 2px 6px rgba(43, 42, 38, 0.05), 0 10px 24px -12px rgba(43, 42, 38, 0.08);
+  --shadow-lift: 0 4px 12px rgba(43, 42, 38, 0.08), 0 20px 40px -16px rgba(43, 42, 38, 0.16);
 
   /* Rhythm */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ayam-bg: #1E241F;
+    --ayam-bg-card: #262E27;
+    --ayam-text: #EDEAE2;
+    --ayam-text-muted: #A6A69C;
+
+    --paper: var(--ayam-bg);
+    --paper-sunk: #181d19;
+    --surface: var(--ayam-bg-card);
+    --line: #333d34;
+    --line-strong: #465348;
+
+    --ink: var(--ayam-text);
+    --ink-soft: var(--ayam-text-muted);
+    --ink-faint: #7d7d74;
+
+    --sage-soft: #253328;
+    --amber-soft: #382c23;
+    --clay-soft: #392422;
+  }
+}
+
+/* ============================================================
+   Section 2.1 Bug Fix: Remove browser spinner arrows on number inputs
+   ============================================================ */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
 }
 
 * {
@@ -1857,6 +1913,15 @@ a.btn {
   position: relative;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
+}
+
+.ayi-number-input-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
 }
 
 .ayi-number-input,
@@ -1864,7 +1929,7 @@ a.btn {
   width: 100%;
   padding: 0.78rem 0.9rem;
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-body);
@@ -1873,18 +1938,73 @@ a.btn {
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
 }
 
-.ayi-number-prefix + .ayi-number-input { padding-left: 2rem; }
-.ayi-number-input:has(+ .ayi-number-suffix) { padding-right: 2.4rem; }
+.ayi-number-prefix + .ayi-number-input { padding-left: 2.2rem; }
+.ayi-number-input.has-suffix,
+.ayi-number-input:has(+ .ayi-number-suffix) { padding-right: 4.8rem; }
 
 .ayi-number-affix {
   position: absolute;
-  z-index: 1;
-  color: var(--ink-faint);
+  z-index: 2;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 500;
   pointer-events: none;
+  display: inline-flex;
+  align-items: center;
 }
 
 .ayi-number-prefix { left: 0.85rem; }
 .ayi-number-suffix { right: 0.85rem; }
+
+.ayi-number-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.ayi-stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--paper-sunk);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s var(--ease);
+}
+
+.ayi-stepper-btn:hover:not(:disabled) {
+  border-color: var(--ayam-primary);
+  background: var(--surface);
+  color: var(--ayam-primary);
+}
+
+.ayi-stepper-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ayi-methodology-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.25rem 0 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--r-sm);
+  background: var(--paper-sunk);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
 
 .ayi-number-input:focus,
 .ayi-item-value input[type="number"]:focus {

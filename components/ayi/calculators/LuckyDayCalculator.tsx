@@ -66,6 +66,7 @@ export default function LuckyDayCalculator() {
             ? [{ label: "Best day compared with normal", value: `${calculation.output.result.luckyMultiple}×` }]
             : []
         }
+        methodology="Run-Rate Anomaly Detection (differentiating transient revenue windfalls via 1.5x baseline threshold)"
         explanation={
           calculation.output && ready
             ? `We divided your ${formatMoney(bestDay.value)} best day by your ${formatMoney(normalDay.value)} normal day. The result is ${calculation.output.result.luckyMultiple} times normal. A bigger gap means the best day is more likely to be a one-off, so the normal day is safer for planning prices and stock.`

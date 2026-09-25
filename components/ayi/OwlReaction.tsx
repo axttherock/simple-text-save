@@ -1,4 +1,4 @@
-import Image from "next/image";
+import OwlMascot from "@/components/OwlMascot";
 import type { AyiMood } from "@/lib/ayi/types";
 
 export type OwlMood = AyiMood;
@@ -25,13 +25,7 @@ export default function OwlReaction({ mood, message, heading }: OwlReactionProps
     >
       <span className="ayi-sr-only">Ayi mood: {mood}.</span>
       <div className="ayi-reaction-avatar" aria-hidden="true">
-        <Image
-          className={`ayi-reaction-image ayi-reaction-image-${mood}`}
-          src="/guide.png"
-          alt=""
-          width={88}
-          height={88}
-        />
+        <OwlMascot mood={mood} character="ayi" size={88} />
         <span className="ayi-reaction-mood-mark">
           {mood === "happy" ? "✓" : mood === "thinking" ? "…" : "!"}
         </span>

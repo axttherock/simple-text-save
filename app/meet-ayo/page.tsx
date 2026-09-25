@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import AyoChat from "@/components/AyoChat";
 import Disclaimer from "@/components/Disclaimer";
+import OwlMascot from "@/components/OwlMascot";
 
 export const metadata = {
   title: "Meet Ayo - Your business adviser | AYAM",
@@ -19,7 +19,7 @@ export default function MeetAyoPage() {
 
       <header className="ayo-hero enter">
         <div className="ayo-hero-mark">
-          <Image src="/guide.png" alt="Ayo, the consulting owl" width={92} height={92} priority />
+          <OwlMascot character="ayo" mood="thinking" size={92} />
         </div>
         <div>
           <p className="label">A thoughtful second chair</p>

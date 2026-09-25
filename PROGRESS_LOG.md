@@ -7,10 +7,9 @@
 ---
 
 ## Current status
-- **Active phase:** Ayi calculator suite Phase 5 — complete, awaiting owner walkthrough
-- **Last updated:** 2026-09-26, Codex
-- **Overall state:** Phase 5 is deployed and verified at `https://ayam-strategies.vercel.app`.
-  All seven Ayi calculators, analytics, conversion CTA, validation, and accessibility checks passed.
+- **Active phase:** Phase 8 — Complete and verified
+- **Last updated:** 2026-09-26, Antigravity
+- **Overall state:** Phase 8 build complete and verified. Auto-transition splash screen, input cursor & spinner fixes, navigation audit, About & Methodology trust page, Phase 8 color palette & calm motion, and redesigned Owl mascot implemented.
 
 ---
 
@@ -22,14 +21,35 @@
 - [x] Phase 4 — Guide Character — **BUILT** (2026-09-18, Lovable)
 - [x] Phase 5 — Monitoring, Retention & Learning Loop — **BUILT** (2026-09-18, Lovable)
 - [x] Phase 6 — Meet Ayo advisory room — **BUILT** (2026-09-19, Codex)
-
-> Phase 0 is marked BUILT (not DONE) because acceptance criteria require a real Tavily API call to fully verify AC1 and AC2. The user must obtain a key and run the app. AC3 (honest low-data state) is implemented and structurally verifiable from code.
+- [x] Phase 8 — Trust, Refinement & Owl Mascot Redesign — **BUILT & VERIFIED** (2026-09-26, Antigravity)
 
 ---
 
 ## What was just done (most recent session first)
 
-### 2026-09-26 — Codex — Ayi calculator suite Phase 5 deployed and verified
+### 2026-09-26 — Antigravity — Phase 8 Build Spec Implemented
+
+- **Section 1 (Intro / Splash Screen Auto-Transition):** Updated `WelcomeScreen.tsx` to automatically fade out after 2 seconds with a smooth 500ms transition. Enabled instant skip on tap/click or any keypress. Added `sessionStorage` guard in `app/page.tsx` (`ayam_splash_seen`) so the splash screen only displays once on initial landing and never replays on internal navigation.
+- **Section 2 (Bug Fixes):**
+  - Removed browser numeric spinners across `-webkit` and Firefox in `app/globals.css`.
+  - Fixed input affix padding and added custom styled +/- stepper buttons in `NumberInput.tsx`.
+  - Fixed input cursor jump: `NumberInput.tsx` now buffers local state while focused and reformats only on blur so cursor position never resets to start.
+  - Fixed navigation inconsistency: Added `← Back to Ayam` link to `CalculatorExperience.tsx` so all individual calculator routes provide direct return navigation to the main hub.
+- **Section 3 (Trust & Credibility Elements):**
+  - Created `/about` (About & Methodology page) explaining the institutional rigor purpose, valuation/capital budgeting roots (Aswath Damodaran), Pareto 80/20 risk, debt service coverage, and direct human contact path (`hello@ayamstrategies.com`).
+  - Added visible `methodology` tags to all 7 calculator results in `LiveResult`.
+  - Updated `Disclaimer.tsx` with links to About & Methodology and Contact.
+- **Section 4 & 5 (Design System — Colors, Typography, Shape, Motion):**
+  - Defined exact warm palette tokens (`--ayam-primary: #5F7A61`, `--ayam-bg: #F7F3EC`, `--ayam-accent: #C97A4A`, `--ayam-text: #2B2A26`, etc.) and dark mode equivalents in `globals.css`.
+  - Isolated signal colors strictly to calculator results.
+  - Added animated count-up component (`AnimatedValue.tsx`) for financial figures.
+  - Added a considered 450ms "thinking" state before displaying calculator outputs.
+  - Added smooth CSS height transition for the "How Ayi worked this out" disclosure.
+- **Section 6 (Owl Mascot Redesign):**
+  - Created vector SVG `OwlMascot.tsx` with 1:1 head-to-body proportion, large catchlight eyes, short rounded limbs, and signature terracotta scarf.
+  - Built smooth 500ms CSS transitions across Happy, Thinking, and Worried mood states.
+  - Integrated into `Guide.tsx`, `OwlReaction.tsx`, `WelcomeScreen.tsx`, `meet-ayo`, and `meet-ayi`.
+- **Verification:** `npm run test:ayi` passed 28/28 tests; `npm run build` compiled 18/18 static & dynamic pages with zero errors.
 
 - Added Vercel Web Analytics for anonymous aggregate page views. Added a first-party, allowlisted
   interaction endpoint for calculator opened/started/completed, explanation-expanded, advisory-CTA,

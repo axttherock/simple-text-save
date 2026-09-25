@@ -136,6 +136,7 @@ export default function SellOrKeepPushingCalculator() {
               ]
             : []
         }
+        methodology="Opportunity Cost & Net Present Realization Framework (liquidation valuation vs. fatigue-adjusted enterprise continuation)"
         explanation={
           calculation.output && ready
             ? `We multiplied ${formatMoney(monthlyClear.value)} cleared in a normal month by ${monthsRealistic.value} months, giving ${formatMoney(calculation.output.result.expectedFromPushingOn)} from keeping going. We compared that with the ${formatMoney(saleOffer.value)} offer. Your energy answer stays beside the numbers because a close result can feel very different when you are running on empty.`

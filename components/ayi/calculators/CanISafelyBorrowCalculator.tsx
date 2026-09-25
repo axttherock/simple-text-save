@@ -117,6 +117,7 @@ export default function CanISafelyBorrowCalculator() {
               ]
             : []
         }
+        methodology="Debt Service Coverage & Asset-Liability Lifespan Matching (<50% slow-week cash flow ceiling)"
         explanation={
           calculation.output && ready
             ? `We divided the ${formatMoney(monthlyPayment.value)} monthly payment by 4.33, which is about ${formatMoney(calculation.output.result.weeklyPayment)} a week. We checked that against half of your ${formatMoney(slowWeekIncome.value)} slow-week sales: ${formatMoney(calculation.output.result.safeWeeklyPayment)}. We also checked that the ${loanYears.value}-year loan does not run longer than the ${assetLifeYears.value} years the ${assetLabel.toLowerCase()} should last.`

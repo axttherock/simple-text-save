@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import Disclaimer from "@/components/Disclaimer";
+import OwlMascot from "@/components/OwlMascot";
 import { CalculatorCard } from "@/components/ayi";
 import { AYI_CALCULATORS } from "@/lib/ayi/catalog";
 
@@ -21,7 +21,7 @@ export default function MeetAyiPage() {
 
       <header className="ayi-hero enter">
         <div className="ayi-hero-mark">
-          <Image src="/guide.png" alt="Ayi, the fluffy financer" width={104} height={104} priority />
+          <OwlMascot character="ayi" mood="happy" size={104} />
         </div>
         <div>
           <p className="label">Seven simple questions, seven honest answers</p>

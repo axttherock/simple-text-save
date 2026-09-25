@@ -60,8 +60,13 @@ export default function HomePage() {
   const [isClient, setIsClient] = useState(false);
   const [guideHidden, setGuideHiddenState] = useState(false);
   const [isReturning, setIsReturning] = useState(false);
-  const [showWelcome, setShowWelcome] = useState(true);
-  const dismissWelcome = useCallback(() => setShowWelcome(false), []);
+  const [showWelcome, setShowWelcome] = useState(false);
+  const dismissWelcome = useCallback(() => {
+    setShowWelcome(false);
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem("ayam_splash_seen", "true");
+    }
+  }, []);
 
   // Phase 5 — journal / learning loop
   const [journal, setJournal] = useState<JournalEntry[]>([]);
@@ -71,6 +76,10 @@ export default function HomePage() {
     // Client-only persisted values are intentionally hydrated after mount.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsClient(true);
+    const seen = typeof window !== "undefined" && sessionStorage.getItem("ayam_splash_seen");
+    if (!seen) {
+      setShowWelcome(true);
+    }
     setQueriesUsed(getQueriesUsed());
     setGuideHiddenState(isGuideHidden());
     setJournal(listEntries());

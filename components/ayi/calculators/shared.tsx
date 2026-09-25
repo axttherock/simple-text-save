@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import Disclaimer from "@/components/Disclaimer";
 import { OwlReaction } from "@/components/ayi";
+import AnimatedValue from "@/components/ayi/AnimatedValue";
 import { useAyiUsageAnalytics } from "@/components/ayi/AyiUsageAnalytics";
 import type { AyiNumericValue, AyiValueSource } from "@/components/ayi/types";
 import type { AyiCalculatorOutput, SourcedNumber } from "@/lib/ayi/types";
@@ -60,6 +61,7 @@ interface LiveResultProps<TResult> {
   figures?: ResultFigure[];
   explanation?: string;
   caution?: string;
+  methodology?: string;
 }
 
 export function LiveResult<TResult>({
@@ -69,13 +71,31 @@ export function LiveResult<TResult>({
   figures = [],
   explanation,
   caution,
+  methodology,
 }: LiveResultProps<TResult>) {
   const { markCompleted, markExplanationExpanded, markAdvisoryCtaClicked } =
     useAyiUsageAnalytics();
 
+  const [displayedOutput, setDisplayedOutput] = useState<AyiCalculatorOutput<TResult> | null>(output);
+  const [isThinking, setIsThinking] = useState(false);
+
   useEffect(() => {
-    if (output) markCompleted();
-  }, [markCompleted, output]);
+    if (!output) {
+      setDisplayedOutput(null);
+      setIsThinking(false);
+      return;
+    }
+
+    // Brief 450ms considered thinking animation before displaying result
+    setIsThinking(true);
+    const timer = setTimeout(() => {
+      setDisplayedOutput(output);
+      setIsThinking(false);
+      markCompleted();
+    }, 450);
+
+    return () => clearTimeout(timer);
+  }, [output, markCompleted]);
 
   if (error) {
     return (
@@ -89,7 +109,19 @@ export function LiveResult<TResult>({
     );
   }
 
-  if (!output) {
+  if (!displayedOutput && isThinking) {
+    return (
+      <section className="ayi-live-result" aria-live="polite">
+        <OwlReaction
+          mood="thinking"
+          heading="Ayi is working this through..."
+          message="Applying the framework and checking the numbers..."
+        />
+      </section>
+    );
+  }
+
+  if (!displayedOutput) {
     return (
       <section className="ayi-result-empty" aria-live="polite">
         <p className="label">Ayi is ready</p>
@@ -100,17 +132,26 @@ export function LiveResult<TResult>({
 
   return (
     <section className="ayi-live-result" aria-label="Your live result">
-      <OwlReaction mood={output.mood} message={output.message} />
+      <OwlReaction mood={displayedOutput.mood} message={displayedOutput.message} />
 
       {figures.length > 0 && (
         <dl className="ayi-result-figures">
           {figures.map((figure) => (
             <div key={figure.label}>
               <dt>{figure.label}</dt>
-              <dd>{figure.value}</dd>
+              <dd>
+                <AnimatedValue value={figure.value} />
+              </dd>
             </div>
           ))}
         </dl>
+      )}
+
+      {methodology && (
+        <div className="ayi-methodology-tag" aria-label="Analytical methodology">
+          <span aria-hidden="true">📐</span>
+          <span><strong>Methodology:</strong> {methodology}</span>
+        </div>
       )}
 
       {explanation && (

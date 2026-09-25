@@ -141,6 +141,7 @@ export default function ShouldIBuyThisCalculator() {
               ]
             : []
         }
+        methodology="Capital Budgeting & Hurdle-Rate ROI Model (risk-adjusted cost of capital payback)"
         explanation={
           calculation.output && ready
             ? `We multiplied ${formatMoney(dailyExtra.value)} extra on a good day by ${daysPerWeek.value} days a week and 50 working weeks. That gives ${formatMoney(calculation.output.result.yearlyExtra)} a year. We compared it with needing at least ${formatMoney(calculation.output.result.minimumNeeded)} a year to be worth the risk, using the ${safeMoneyRate.value}% safe-money rate plus the risk level you chose.`
