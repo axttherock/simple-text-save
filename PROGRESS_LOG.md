@@ -7,10 +7,10 @@
 ---
 
 ## Current status
-- **Active phase:** Ayi calculator suite Phase 5 — deployment in progress
+- **Active phase:** Ayi calculator suite Phase 5 — complete, awaiting owner walkthrough
 - **Last updated:** 2026-09-26, Codex
-- **Overall state:** Phase 5 source work is complete and locally verified. Production deployment and
-  live-URL verification are the remaining gates; do not mark Phase 5 deployed until those checks pass.
+- **Overall state:** Phase 5 is deployed and verified at `https://ayam-strategies.vercel.app`.
+  All seven Ayi calculators, analytics, conversion CTA, validation, and accessibility checks passed.
 
 ---
 
@@ -29,7 +29,7 @@
 
 ## What was just done (most recent session first)
 
-### 2026-09-26 — Codex — Ayi calculator suite Phase 5 source complete; deployment pending
+### 2026-09-26 — Codex — Ayi calculator suite Phase 5 deployed and verified
 
 - Added Vercel Web Analytics for anonymous aggregate page views. Added a first-party, allowlisted
   interaction endpoint for calculator opened/started/completed, explanation-expanded, advisory-CTA,
@@ -47,10 +47,18 @@
   the older release; updated asynchronous dynamic-route params accordingly. `npm audit --omit=dev`
   now reports zero vulnerabilities.
 - Local verification passed: 28/28 formula tests and the production build.
+- Pushed production source commit `90ef397` to GitHub `main`; the connected Vercel project deployed
+  it to `https://ayam-strategies.vercel.app`.
+- Production verification passed: `/meet-ayi` and all seven calculator routes returned HTTP 200;
+  every calculator produced a live result, every disclosure opened from the keyboard, the conversion
+  CTA rendered after results, and all seven browser-console checks returned no errors.
+- Production worried-state verification passed with a zero normal-day value: Ayi rendered the worried
+  mood, announced “Ayi mood: worried,” and explained that the comparison value must be above zero.
+- Production analytics verification passed: the Vercel Web Analytics script returned HTTP 200, a valid
+  allowlisted interaction returned 204, and a payload containing an extra email field was rejected 400.
 
-**Left off at:** commit the source-only changes (exclude tracked `.next` build output), push `main`,
-wait for the Vercel production deployment, then repeat the seven-route, console, analytics, and
-accessibility smoke checks on `https://ayam-strategies.vercel.app`.
+**Left off at:** Phase 5 is complete and live. Wait for the owner's full walkthrough before adding
+new calculator features or expanding the analytics/conversion system.
 
 ### 2026-09-25 — Codex — Ayi calculator suite Phase 4 complete
 
