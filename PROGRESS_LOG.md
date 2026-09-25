@@ -7,11 +7,10 @@
 ---
 
 ## Current status
-- **Active phase:** Phase 6 — Meet Ayo typed advisory room
-- **Last updated:** 2026-09-23, Codex
-- **Overall state:** Phase 6 LIVE — book-informed internal consulting playbook, typed multi-turn advice,
-  live research grounding, labelled numbers, optional charts, source disclosure, and privacy updates.
-  Production is deployed at `https://ayam-strategies.vercel.app/meet-ayo` with Groq and Tavily configured.
+- **Active phase:** Ayi calculator suite Phase 5 — deployment in progress
+- **Last updated:** 2026-09-26, Codex
+- **Overall state:** Phase 5 source work is complete and locally verified. Production deployment and
+  live-URL verification are the remaining gates; do not mark Phase 5 deployed until those checks pass.
 
 ---
 
@@ -29,6 +28,93 @@
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-26 — Codex — Ayi calculator suite Phase 5 source complete; deployment pending
+
+- Added Vercel Web Analytics for anonymous aggregate page views. Added a first-party, allowlisted
+  interaction endpoint for calculator opened/started/completed, explanation-expanded, advisory-CTA,
+  and exit stages. Events contain only the event name and calculator slug; extra fields are rejected.
+- Added a lightweight post-result conversion card linking users into the existing Meet Ayo advisory
+  room without obscuring or blocking the calculator result.
+- Wired every calculation error to the worried owl and tightened validation for negative, zero,
+  unrealistic, and division-by-zero inputs. Added seven focused invalid-input tests.
+- Added explicit screen-reader mood text, preserved polite live-result announcements, improved muted
+  text contrast, and verified form labels and disclosure semantics in the rendered accessibility tree.
+- Automated/rendered checks completed locally for all seven routes: live result visible, disclosure
+  operable with Enter, and axe reported zero violations. A separate invalid-input run confirmed the
+  worried owl and plain-language correction. Anonymous analytics responses/logs were also observed.
+- Upgraded Next.js from 14.2.35 to 16.3.6 because npm reported unresolved production advisories in
+  the older release; updated asynchronous dynamic-route params accordingly. `npm audit --omit=dev`
+  now reports zero vulnerabilities.
+- Local verification passed: 28/28 formula tests and the production build.
+
+**Left off at:** commit the source-only changes (exclude tracked `.next` build output), push `main`,
+wait for the Vercel production deployment, then repeat the seven-route, console, analytics, and
+accessibility smoke checks on `https://ayam-strategies.vercel.app`.
+
+### 2026-09-25 — Codex — Ayi calculator suite Phase 4 complete
+
+- Kept the established `public/guide.png` artwork and created three clearly differentiated reaction
+  treatments in CSS: happy uses a lifted, slightly brighter owl with sage accents; thinking uses a
+  softened amber treatment and reduced-motion-aware sway; worried uses a lowered, desaturated owl
+  with clay accents. The existing check, ellipsis, and warning marks remain visible mood cues.
+- Extended the shared live-result component with a native, keyboard-accessible disclosure titled
+  “How Ayi worked this out.” It is collapsed by default and remains secondary to the owl verdict.
+- Added a calculator-specific plain-language explanation to all seven results. Each explanation uses
+  the current user numbers and describes the actual arithmetic or checklist comparison without
+  introducing academic or corporate-finance terminology.
+- Verified in a production preview that the disclosure starts closed, opens with the expected live
+  values, and lays out correctly on desktop and a 390×844 mobile viewport.
+- Verified all happy, thinking, and worried owl classes, filters/transforms, background accents, and
+  status marks through the rendered page. Browser console checks returned no errors or warnings.
+- Final verification passed: strict TypeScript, 21/21 formula tests, and the full production build
+  with all seven Ayi calculator routes statically generated.
+
+**Left off at:** the Ayi MVP described by Phases 1–4 is complete. Stop here for the owner's full
+walkthrough. Phase 5 in the specification is future accessibility exploration and was not started.
+
+### 2026-09-24 — Codex — Ayi calculator suite Phase 3 complete
+
+- Added `/meet-ayi` with the approved eyebrow, headline, subhead, Ayi disclaimer, seven-card grid,
+  and the promise “Unlimited. Instant. No sign-up.”
+- Added seven statically generated App Router pages under `/ayi/[calculator]`, using a typed catalog
+  for slugs, titles, descriptions, icons, and route metadata.
+- Wired every Phase 1 input pattern to its matching Phase 2 pure function with immediate client-side
+  recalculation. There are no submit buttons, loading states, network calls, API routes, or AI providers.
+- Added a visible result provenance panel on every calculator. User-entered, estimated, and itemized
+  values remain distinct both beside the input and underneath the live result.
+- Calculator 3 supports direct totals or item-by-item bills/stock, preserves itemized provenance, and
+  includes its required tax-specific caution. The checklist and income-source calculators use their
+  purpose-built non-numeric interactions while retaining the same result contract.
+- Added a “Meet Ayi” link to the main Ayam header without changing Ayo's existing route or behavior.
+- Reused the quiet-paper design system and `ayi-*` CSS namespace. No new styling library or art asset
+  was introduced; all three moods continue to use `guide.png` pending Phase 4.
+- Verification passed: 21/21 formula tests, strict TypeScript, full production build with all seven
+  calculator paths prerendered, desktop/mobile visual checks, live calculation interaction, itemized
+  provenance interaction, accessibility-tree inspection, and zero browser console errors.
+
+**Left off at:** Phase 3 is complete and ready for review. Phase 4 owl artwork and the expandable
+“How Ayi worked this out” math explanation have not been started.
+
+### 2026-09-24 — Codex — Ayi calculator suite Phase 2 complete
+
+- Added seven standalone TypeScript calculators under `lib/ayi`; every function is synchronous, pure,
+  side-effect free, and returns the shared `{ result, mood, message }` envelope.
+- Added shared `user | estimated | itemized` provenance-bearing value types and made the Phase 1 UI
+  types consume the same source of truth.
+- Centralized the 3.5% safe-money rate, 25% tax reserve, risk buffers, asset lifespan picker values,
+  and Calculator 3 bill suggestions in `lib/ayi/defaults.ts`. The two rate comments explicitly mark
+  them current as of 2026 and requiring periodic review.
+- Added `lib/ayi/validation.ts` as an intentional extension beyond the Phase 2 spec. It rejects
+  impossible/non-finite inputs before formulas run and normalizes user-facing percentage points.
+- Added one isolated test file per calculator. The six numeric calculators each cover clear-good,
+  clear-bad, and boundary behavior; the checklist covers all checked, none checked, and mixed states.
+- Added the `npm run test:ayi` command using the lightweight `tsx` TypeScript test runner.
+- Verification passed: all 21 unit tests, strict TypeScript, full production build, and diff hygiene.
+  A scope scan found no React, API-route, provider, or network references in `lib/ayi`.
+
+**Left off at:** Phase 2 is complete and ready for review. Phase 3 pages, routes, and UI wiring have not
+been started and require the user's separate go-ahead.
 
 ### 2026-09-24 — Codex — Ayi calculator suite Phase 1 complete
 

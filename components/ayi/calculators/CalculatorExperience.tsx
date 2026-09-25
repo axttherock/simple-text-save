@@ -1,0 +1,61 @@
+"use client";
+
+import Link from "next/link";
+
+import AyiUsageAnalytics from "@/components/ayi/AyiUsageAnalytics";
+import CanISafelyBorrowCalculator from "@/components/ayi/calculators/CanISafelyBorrowCalculator";
+import EggsInOneBasketCalculator from "@/components/ayi/calculators/EggsInOneBasketCalculator";
+import LuckyDayCalculator from "@/components/ayi/calculators/LuckyDayCalculator";
+import SafeTakeHomeCalculator from "@/components/ayi/calculators/SafeTakeHomeCalculator";
+import SellOrKeepPushingCalculator from "@/components/ayi/calculators/SellOrKeepPushingCalculator";
+import ShouldIBuyThisCalculator from "@/components/ayi/calculators/ShouldIBuyThisCalculator";
+import WhoElseDoesThisAffectCalculator from "@/components/ayi/calculators/WhoElseDoesThisAffectCalculator";
+import { CalculatorFooter } from "@/components/ayi/calculators/shared";
+import {
+  getAyiCalculator,
+  type AyiCalculatorSlug,
+} from "@/lib/ayi/catalog";
+
+const CALCULATORS: Record<AyiCalculatorSlug, React.ComponentType> = {
+  "should-i-buy-this": ShouldIBuyThisCalculator,
+  "can-i-safely-borrow": CanISafelyBorrowCalculator,
+  "safe-take-home": SafeTakeHomeCalculator,
+  "who-else-does-this-affect": WhoElseDoesThisAffectCalculator,
+  "eggs-in-one-basket": EggsInOneBasketCalculator,
+  "was-that-a-lucky-day": LuckyDayCalculator,
+  "sell-or-keep-pushing": SellOrKeepPushingCalculator,
+};
+
+interface CalculatorExperienceProps {
+  slug: AyiCalculatorSlug;
+}
+
+export default function CalculatorExperience({ slug }: CalculatorExperienceProps) {
+  const calculator = getAyiCalculator(slug);
+  const Calculator = CALCULATORS[slug];
+
+  return (
+    <main className="shell ayi-calculator-shell">
+      <nav className="ayi-nav">
+        <Link href="/meet-ayi">← All Ayi calculators</Link>
+        <span className="mono-fine">No AI · Nothing is uploaded</span>
+      </nav>
+
+      <header className="ayi-page-heading enter">
+        <span className="ayi-page-icon" aria-hidden="true">
+          {calculator.icon}
+        </span>
+        <div>
+          <p className="label">Ayi&apos;s simple calculator</p>
+          <h1>{calculator.title}</h1>
+          <p>{calculator.description}</p>
+        </div>
+      </header>
+
+      <AyiUsageAnalytics calculator={slug}>
+        <Calculator />
+      </AyiUsageAnalytics>
+      <CalculatorFooter />
+    </main>
+  );
+}

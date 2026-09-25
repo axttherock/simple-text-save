@@ -1,4 +1,6 @@
-export type AyiValueSource = "user" | "estimated" | "itemized";
+import type { AyiValueSource } from "@/lib/ayi/types";
+
+export type { AyiValueSource } from "@/lib/ayi/types";
 
 export interface AyiNumericValue {
   value: number | null;

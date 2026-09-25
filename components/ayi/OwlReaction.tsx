@@ -1,6 +1,7 @@
 import Image from "next/image";
+import type { AyiMood } from "@/lib/ayi/types";
 
-export type OwlMood = "happy" | "thinking" | "worried";
+export type OwlMood = AyiMood;
 
 interface OwlReactionProps {
   mood: OwlMood;
@@ -22,6 +23,7 @@ export default function OwlReaction({ mood, message, heading }: OwlReactionProps
       aria-atomic="true"
       role="status"
     >
+      <span className="ayi-sr-only">Ayi mood: {mood}.</span>
       <div className="ayi-reaction-avatar" aria-hidden="true">
         <Image
           className={`ayi-reaction-image ayi-reaction-image-${mood}`}

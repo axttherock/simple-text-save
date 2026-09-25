@@ -32,7 +32,7 @@ is partly invented, or (b) consultant reports they can't afford. Ayam's promise 
 
 ## 2. Tech stack and how to run it
 
-- **Next.js 14 (App Router)** + **React 18** + **TypeScript (strict)**
+- **Next.js 16 (App Router)** + **React 18** + **TypeScript (strict)**
 - No UI framework, no component library — hand-written CSS in `app/globals.css` using CSS custom properties
 - Fonts: Fraunces (headings), Work Sans (body), IBM Plex Mono (data/labels)
 - Package manager in this sandbox: **bun** (npm also works)
@@ -41,6 +41,8 @@ is partly invented, or (b) consultant reports they can't afford. Ayam's promise 
 bun install          # or npm install
 bun run dev          # dev server (this sandbox serves it on http://localhost:8080)
 bun run build:dev    # production build + full typecheck — run this before declaring work done
+npm run test:ayi     # 28 isolated unit tests for the seven no-AI Ayi calculators
+npm run test:ayi:a11y # axe + keyboard/result checks (requires Chrome and a running production build)
 ```
 
 `tsconfig.json` must keep `"target": "es2020"`. Without it, iterating a `Set` (used in
@@ -94,6 +96,9 @@ app/
   terms/page.tsx          Terms — "informational, not professional advice"
   api/analyze/route.ts    POST /api/analyze — evidence-backed one-decision analysis
   api/ayo/route.ts        POST /api/ayo — guarded conversational advisory endpoint
+  api/ayi-analytics/      Allowlisted, input-free calculator funnel events
+  meet-ayi/page.tsx       Ayi's seven-calculator landing page
+  ayi/[calculator]/       Seven statically generated, no-network calculator pages
 
 components/
   Disclaimer.tsx          Always-visible "this is not professional advice" strip
@@ -105,6 +110,8 @@ components/
     UnsureButton.tsx      Applies a clearly labelled typical guess
     AddItemsList.tsx      Item-by-item entry with an itemized total
     PickerWithDefault.tsx Common picker with an editable suggested value
+    calculators/          Seven live forms + shared result, provenance, and math disclosure UI
+    AyiUsageAnalytics.tsx Anonymous calculator-stage and exit tracking
   Guide.tsx               "Ayo" the guide character (avatar + speech bubble + quiet mode)
   ProfilePill.tsx         Small button showing the saved business profile
   ProfileModal.tsx        Optional business profile capture (industry, product, city, country)
@@ -114,6 +121,18 @@ components/
   PaywallModal.tsx        Free-tier limit dialog (scaffolding only — no payments wired)
 
 lib/
+  ayi/                      Pure no-AI Ayi calculator engine
+    types.ts                Provenance-aware inputs + shared result/mood/message envelope
+    defaults.ts             Reviewable rates, lifespans, risk buffers, and bill suggestions
+    validation.ts           Phase 2 input-sanity extension
+    shouldIBuyThis.ts       Investment decision arithmetic
+    canISafelyBorrow.ts     Payment safety + useful-life match
+    safeTakeHome.ts         Cash commitments + tax reserve
+    whoElseDoesThisAffect.ts Checklist reflection
+    eggsInOneBasket.ts      Income-source concentration
+    luckyDay.ts             Best-day versus normal-day comparison
+    sellOrKeepPushing.ts    Expected proceeds + owner energy
+    __tests__/              Good/bad/borderline plus invalid-input cases (28 total)
   types.ts                All shared types. Read this first.
   orchestrator.ts         Fans out to all data sources in parallel, merges Source[]
   evidence.ts             Turns raw text/sources into evidence-typed claims + overall confidence
@@ -228,8 +247,22 @@ honestly how the advice has held up — including when it has held up badly.
 - **Phase 3** "Quiet paper" design system across every screen — done
 - **Phase 4** Ayo the guide character — done
 - **Phase 5** Decision journal, feedback, 7-day follow-ups, learning summary — done
+- **Ayi Phase 1** Shared calculator components and design-system integration — done
+- **Ayi Phase 2** Seven pure calculator functions, centralized defaults, and unit tests — done
+- **Ayi Phase 3** Landing page, seven live calculator routes, and visible provenance — done
+- **Ayi Phase 4** CSS owl expressions and collapsed plain-math explanations — done
+- **Ayi Phase 5** Deployment, privacy-safe analytics, conversion CTA, validation, accessibility — complete
 
 See `PROGRESS_LOG.md` for detail and for the current phase pointer.
+
+### Ayi usage measurement
+
+Vercel Web Analytics records anonymous aggregate page views, so each calculator's unique route shows
+which tools are opened. A first-party `/api/ayi-analytics` endpoint records only an allowlisted event
+name and calculator slug for started/completed/explanation/CTA/exit stages. It rejects extra fields and
+never receives calculator values, checklist answers, names, email addresses, or browser identifiers.
+On the Hobby plan these interaction events are inspected through Vercel runtime logs; Vercel's custom
+Web Analytics Events dashboard requires a paid plan.
 
 ### Sensible next steps (no phase spec exists yet)
 

@@ -68,6 +68,8 @@ export default function HomePage() {
   const [currentEntryId, setCurrentEntryId] = useState<string | null>(null);
 
   useEffect(() => {
+    // Client-only persisted values are intentionally hydrated after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsClient(true);
     setQueriesUsed(getQueriesUsed());
     setGuideHiddenState(isGuideHidden());
@@ -223,6 +225,9 @@ export default function HomePage() {
         </div>
 
         <div className="header-actions">
+          <Link className="btn btn-ghost btn-inline" href="/meet-ayi">
+            Meet Ayi
+          </Link>
           <Link className="btn btn-ghost btn-inline" href="/meet-ayo">
             Meet Ayo
           </Link>

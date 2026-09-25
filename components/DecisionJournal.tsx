@@ -95,6 +95,8 @@ function JournalCard({
   const [result, setResult] = useState<Outcome | "">("");
   const [note, setNote] = useState("");
 
+  // This timestamp decides whether a persisted follow-up is already due at render time.
+  // eslint-disable-next-line react-hooks/purity
   const due = !entry.outcome && new Date(entry.followUpAt).getTime() <= Date.now();
 
   return (

@@ -114,7 +114,7 @@ export default function AyoChat() {
     }
   }
 
-  function useStarter(starter: string) {
+  function chooseStarter(starter: string) {
     setDraft(starter);
     document.getElementById("ayo-message")?.focus();
   }
@@ -212,7 +212,7 @@ export default function AyoChat() {
       {messages.length === 1 && (
         <div className="ayo-starters" aria-label="Example questions">
           {STARTERS.map((starter) => (
-            <button type="button" className="ayo-starter" onClick={() => useStarter(starter)} key={starter}>
+            <button type="button" className="ayo-starter" onClick={() => chooseStarter(starter)} key={starter}>
               {starter}
             </button>
           ))}

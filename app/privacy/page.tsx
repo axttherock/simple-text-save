@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
       </p>
 
       <h1>Privacy Policy</h1>
-      <p className="mono-fine">Last updated 20 September 2026</p>
+      <p className="mono-fine">Last updated 25 September 2026</p>
 
       <h2>1. Your business profile stays with you</h2>
       <p>
@@ -49,7 +49,17 @@ export default function PrivacyPolicy() {
         each reply. Closing or refreshing the page clears the visible chat.
       </p>
 
-      <h2>6. Data deletion</h2>
+      <h2>6. Anonymous usage analytics</h2>
+      <p>
+        Ayam uses privacy-focused Vercel Web Analytics for anonymous, aggregated page views. It does
+        not use advertising cookies or build a profile that follows you across websites. For Ayi,
+        the site also records only an allowlisted calculator name and interaction stage—opened,
+        started, completed, explanation opened, advisory link clicked, or exit stage—in operational
+        logs. Calculator values, checklist answers, conversation text, names, email addresses, and
+        other identifiers are never included in these usage events.
+      </p>
+
+      <h2>7. Data deletion</h2>
       <p>
         Because your profile and journal live entirely on your device, you have complete control over
         them. Delete your profile at any time with &ldquo;Clear&rdquo; on the context pill on the main
@@ -57,7 +67,7 @@ export default function PrivacyPolicy() {
         browser&rsquo;s local storage to remove everything.
       </p>
 
-      <h2>7. Abuse protection and operational logs</h2>
+      <h2>8. Abuse protection and operational logs</h2>
       <p>
         To keep Meet Ayo available, the server temporarily keeps a one-way fingerprint derived from
         the connection address and a request count. This lives only in server memory and expires after

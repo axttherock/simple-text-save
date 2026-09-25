@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+
 import type { AyiLineItem, AyiNumericValue } from "@/components/ayi/types";
 
 interface AddItemsListProps {
@@ -36,6 +38,7 @@ export default function AddItemsList({
   maxItems = 12,
 }: AddItemsListProps) {
   const total = totalItems(items);
+  const nextItemId = useRef(0);
 
   function publish(nextItems: AyiLineItem[]) {
     onChange(nextItems);
@@ -44,7 +47,8 @@ export default function AddItemsList({
 
   function addItem(labelText = "") {
     if (items.length >= maxItems) return;
-    publish([...items, newItem(`${id}-${Date.now()}-${items.length}`, labelText)]);
+    nextItemId.current += 1;
+    publish([...items, newItem(`${id}-${items.length}-${nextItemId.current}`, labelText)]);
   }
 
   function updateItem(itemId: string, patch: Partial<AyiLineItem>) {

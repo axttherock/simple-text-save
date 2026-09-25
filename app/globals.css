@@ -15,7 +15,7 @@
   /* Ink */
   --ink: #1e2a24;
   --ink-soft: #4b574f;
-  --ink-faint: #8a8279;
+  --ink-faint: #6b645d;
 
   /* Accents */
   --sage: #47624f;
@@ -1231,6 +1231,455 @@ a.btn {
 
 /* ---------- Ayi calculator suite: shared components ---------- */
 
+.ayi-shell {
+  max-width: 68rem;
+}
+
+.ayi-calculator-shell {
+  max-width: 52rem;
+}
+
+.ayi-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.ayi-hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.ayi-hero-mark {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--paper-sunk);
+}
+
+.ayi-hero-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.ayi-hero h1,
+.ayi-page-heading h1 {
+  margin: 0.35rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.15rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.ayi-hero p:last-child,
+.ayi-page-heading p:last-child {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.ayi-free-note {
+  margin: 1rem 0 2.5rem;
+}
+
+.ayi-card-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.ayi-section-heading h2 {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3.5vw, 2rem);
+}
+
+.ayi-card-grid-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.ayi-page-heading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.ayi-page-heading h1 {
+  font-size: clamp(1.85rem, 5vw, 2.65rem);
+}
+
+.ayi-page-icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  font-size: 2rem;
+}
+
+.ayi-calculator-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ayi-form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.ayi-form-heading h2 {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+}
+
+.ayi-form-heading > p:last-child:not(.label) {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+}
+
+.ayi-choice-fieldset,
+.ayi-checklist {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ayi-choice-fieldset legend {
+  margin-bottom: 0.55rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.ayi-choice-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.ayi-choice {
+  width: auto;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.ayi-choice:hover,
+.ayi-choice-active {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.ayi-info-tip,
+.ayi-result-caution {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--amber);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--amber-soft);
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.ayi-result-empty {
+  padding: 1.25rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.ayi-result-empty p:last-child {
+  margin: 0.35rem 0 0;
+}
+
+.ayi-result-error {
+  border-color: var(--clay);
+  background: var(--clay-soft);
+  color: var(--clay);
+}
+
+.ayi-live-result {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ayi-validation-result {
+  display: block;
+}
+
+.ayi-math-disclosure {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.ayi-math-disclosure summary {
+  padding: 0.9rem 1rem;
+  color: var(--sage);
+  font-weight: 500;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.ayi-math-disclosure summary:hover {
+  color: var(--ink);
+  background: var(--sage-soft);
+}
+
+.ayi-math-disclosure[open] summary {
+  border-bottom: 1px solid var(--line);
+  background: var(--sage-soft);
+}
+
+.ayi-math-disclosure > div {
+  padding: 1rem;
+}
+
+.ayi-math-disclosure p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+.ayi-next-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--sage-soft);
+}
+
+.ayi-next-step h2 {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.ayi-next-step p:last-child {
+  max-width: 52ch;
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+}
+
+.ayi-next-step .btn {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.ayi-result-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.ayi-result-figures > div {
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.ayi-result-figures dt {
+  color: var(--ink-faint);
+  font-size: 0.72rem;
+}
+
+.ayi-result-figures dd {
+  margin: 0.25rem 0 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ayi-provenance {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper-sunk);
+}
+
+.ayi-provenance ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ayi-provenance li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.65rem;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.ayi-provenance li > span:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.ayi-provenance strong,
+.ayi-provenance small {
+  overflow-wrap: anywhere;
+}
+
+.ayi-provenance strong {
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.ayi-provenance small {
+  color: var(--ink-faint);
+  font-size: 0.72rem;
+}
+
+.ayi-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ayi-check-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.ayi-check-row:has(input:checked) {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+}
+
+.ayi-check-row input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.2rem;
+  accent-color: var(--sage);
+}
+
+.ayi-check-row span {
+  display: flex;
+  flex-direction: column;
+}
+
+.ayi-check-row small {
+  margin-top: 0.12rem;
+  color: var(--ink-faint);
+}
+
+.ayi-income-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.ayi-income-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.7fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper-sunk);
+}
+
+.ayi-text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ayi-text-field label {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.ayi-text-field input {
+  width: 100%;
+  padding: 0.78rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.ayi-text-field input:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(71, 98, 79, 0.12);
+}
+
+.ayi-income-remove {
+  width: auto;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--line-strong);
+  background: transparent;
+  color: var(--ink-faint);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
 .ayi-calculator-card {
   display: flex;
   flex-direction: column;
@@ -1325,9 +1774,35 @@ a.btn {
   transition: transform 0.25s var(--ease), filter 0.25s var(--ease);
 }
 
-.ayi-reaction-image-happy { transform: rotate(-2deg) translateY(-1px); }
-.ayi-reaction-image-thinking { filter: saturate(0.78); animation: ayi-thinking-sway 3.2s var(--ease) infinite; }
-.ayi-reaction-image-worried { filter: saturate(0.7) contrast(0.94); transform: rotate(2deg); }
+.ayi-reaction-happy .ayi-reaction-avatar {
+  background: var(--sage-soft);
+  box-shadow: inset 0 0 0 2px var(--sage-soft);
+}
+
+.ayi-reaction-thinking .ayi-reaction-avatar {
+  background: var(--amber-soft);
+  box-shadow: inset 0 0 0 2px var(--amber-soft);
+}
+
+.ayi-reaction-worried .ayi-reaction-avatar {
+  background: var(--clay-soft);
+  box-shadow: inset 0 0 0 2px var(--clay-soft);
+}
+
+.ayi-reaction-image-happy {
+  filter: saturate(1.08) contrast(1.02);
+  transform: rotate(-3deg) translateY(-2px) scale(1.02);
+}
+
+.ayi-reaction-image-thinking {
+  filter: saturate(0.72) sepia(0.08);
+  animation: ayi-thinking-sway 3.2s var(--ease) infinite;
+}
+
+.ayi-reaction-image-worried {
+  filter: saturate(0.58) contrast(0.94) brightness(0.98);
+  transform: rotate(3deg) translateY(2px) scale(0.98);
+}
 
 .ayi-reaction-mood-mark {
   position: absolute;
@@ -1600,8 +2075,23 @@ a.btn {
 }
 
 @media (max-width: 34rem) {
+  .ayi-nav { align-items: flex-start; }
+  .ayi-hero { grid-template-columns: 1fr; }
+  .ayi-hero-mark { width: 5.5rem; height: 5.5rem; }
+  .ayi-card-grid-items { grid-template-columns: 1fr; }
+  .ayi-page-heading { align-items: start; }
+  .ayi-page-icon { width: 3.6rem; height: 3.6rem; font-size: 1.55rem; }
+  .ayi-provenance ul { grid-template-columns: 1fr; }
+  .ayi-income-row { grid-template-columns: 1fr; align-items: stretch; }
+  .ayi-income-remove { justify-self: start; margin-bottom: 0; }
+  .ayi-next-step { align-items: stretch; flex-direction: column; }
+  .ayi-next-step .btn { align-self: flex-start; }
   .ayi-reaction { grid-template-columns: 1fr; }
   .ayi-reaction-avatar { width: 4.75rem; height: 4.75rem; }
   .ayi-item-row { grid-template-columns: 1fr minmax(6.5rem, 0.72fr) auto; }
   .ayi-items-total { width: 100%; justify-content: space-between; }
+}
+
+@media (min-width: 34.01rem) and (max-width: 58rem) {
+  .ayi-card-grid-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
