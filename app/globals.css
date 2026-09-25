@@ -64,28 +64,7 @@
   --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ayam-bg: #1E241F;
-    --ayam-bg-card: #262E27;
-    --ayam-text: #EDEAE2;
-    --ayam-text-muted: #A6A69C;
-
-    --paper: var(--ayam-bg);
-    --paper-sunk: #181d19;
-    --surface: var(--ayam-bg-card);
-    --line: #333d34;
-    --line-strong: #465348;
-
-    --ink: var(--ayam-text);
-    --ink-soft: var(--ayam-text-muted);
-    --ink-faint: #7d7d74;
-
-    --sage-soft: #253328;
-    --amber-soft: #382c23;
-    --clay-soft: #392422;
-  }
-}
+/* Dark mode intentionally disabled — AYAM always uses the warm light palette */
 
 /* ============================================================
    Section 2.1 Bug Fix: Remove browser spinner arrows on number inputs
