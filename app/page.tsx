@@ -15,12 +15,7 @@ import ProfilePill from "@/components/ProfilePill";
 import PaywallModal from "@/components/PaywallModal";
 import Disclaimer from "@/components/Disclaimer";
 import Guide from "@/components/Guide";
-import {
-  GuideContext,
-  contextForConfidence,
-  isGuideHidden,
-  setGuideHidden,
-} from "@/lib/guide";
+import { GuideContext, contextForConfidence } from "@/lib/guide";
 import {
   getStoredProfile,
   saveStoredProfile,
@@ -31,7 +26,7 @@ import {
 import { hasReachedLimit, incrementQueriesUsed, getQueriesUsed, FREE_TIER_LIMIT } from "@/lib/usage";
 import DecisionJournal from "@/components/DecisionJournal";
 import FeedbackRow from "@/components/FeedbackRow";
-import WelcomeScreen from "@/components/WelcomeScreen";
+import SplashScreen from "@/components/hero/SplashScreen";
 import {
   ActionTaken,
   Feedback,
@@ -58,7 +53,6 @@ export default function HomePage() {
   const [showPaywallModal, setShowPaywallModal] = useState(false);
   const [queriesUsed, setQueriesUsed] = useState(0);
   const [isClient, setIsClient] = useState(false);
-  const [guideHidden, setGuideHiddenState] = useState(false);
   const [isReturning, setIsReturning] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
   const dismissWelcome = useCallback(() => {
@@ -81,7 +75,6 @@ export default function HomePage() {
       setShowWelcome(true);
     }
     setQueriesUsed(getQueriesUsed());
-    setGuideHiddenState(isGuideHidden());
     setJournal(listEntries());
     const saved = getStoredProfile();
     if (saved) {
@@ -103,11 +96,6 @@ export default function HomePage() {
       document.body.style.overflow = previousOverflow;
     };
   }, [showWelcome]);
-
-  const handleHideGuide = () => {
-    setGuideHidden(true);
-    setGuideHiddenState(true);
-  };
 
   const handleSaveProfile = (newProfile: BusinessProfile) => {
     setProfile(newProfile);
@@ -214,7 +202,12 @@ export default function HomePage() {
 
   return (
     <main className="shell">
-      {showWelcome && <WelcomeScreen onDismiss={dismissWelcome} />}
+      {showWelcome && (
+        <SplashScreen
+          wingsOpenSrc="/images/owl-wings-open.png"
+          onDismiss={dismissWelcome}
+        />
+      )}
 
       {!showWelcome && showProfileModal && (
         <ProfileModal
@@ -263,13 +256,7 @@ export default function HomePage() {
       )}
 
       {/* Guide character */}
-      {!guideHidden && (
-        <Guide
-          key={guideContext}
-          context={guideContext}
-          onHide={guideContext === "welcome" || guideContext === "returning" ? handleHideGuide : undefined}
-        />
-      )}
+      <Guide key={guideContext} context={guideContext} />
 
       {/* Question form */}
       <form onSubmit={handleSubmit} className="card enter-delayed stack-sm">

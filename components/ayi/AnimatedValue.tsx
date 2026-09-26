@@ -22,6 +22,8 @@ export default function AnimatedValue({ value, duration = 500 }: AnimatedValuePr
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReducedMotion) {
+      // Prop-to-display synchronization is intentional when animation is disabled.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDisplayValue(value);
       return;
     }

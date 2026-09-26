@@ -160,10 +160,10 @@ export default function AboutPage() {
         <p style={{ margin: "0 0 0.5rem" }}>
           Email:{" "}
           <a
-            href="mailto:hello@ayamstrategies.com"
-            style={{ color: "var(--ayam-accent)", fontWeight: 600 }}
+            href="mailto:axtsam30@gmail.com"
+            style={{ color: "var(--ayam-primary-dark)", fontWeight: 600 }}
           >
-            hello@ayamstrategies.com
+            axtsam30@gmail.com
           </a>
         </p>
         <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--ink-soft)" }}>

@@ -79,6 +79,8 @@ export function LiveResult<TResult>({
   const [displayedOutput, setDisplayedOutput] = useState<AyiCalculatorOutput<TResult> | null>(output);
   const [isThinking, setIsThinking] = useState(false);
 
+  /* The displayed result deliberately lags the calculated output to show a short thinking state. */
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (!output) {
       setDisplayedOutput(null);
@@ -96,6 +98,7 @@ export function LiveResult<TResult>({
 
     return () => clearTimeout(timer);
   }, [output, markCompleted]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   if (error) {
     return (

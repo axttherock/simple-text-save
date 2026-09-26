@@ -13,10 +13,9 @@ interface GuideProps {
   context: GuideContext;
   /** Compact variant: smaller avatar, used inside modals. */
   compact?: boolean;
-  onHide?: () => void;
 }
 
-export default function Guide({ context, compact = false, onHide }: GuideProps) {
+export default function Guide({ context, compact = false }: GuideProps) {
   const line = guideLine(context);
   const size = compact ? 44 : 64;
   const mood = line.mood === "thinking" ? "thinking" : line.mood === "careful" ? "worried" : "happy";
@@ -36,12 +35,6 @@ export default function Guide({ context, compact = false, onHide }: GuideProps) 
         <p className="guide-name">{GUIDE_NAME}</p>
         <p className="guide-text">{line.text}</p>
       </div>
-
-      {onHide && (
-        <button type="button" className="guide-hide" onClick={onHide} aria-label={`Hide ${GUIDE_NAME}`}>
-          Quiet mode
-        </button>
-      )}
     </div>
   );
 }

@@ -20,7 +20,6 @@ export interface RateLimitResult {
 declare global {
   // Reuse the map across hot reloads and warm serverless invocations. This is a
   // best-effort first layer; a shared store is still needed for strict global limits.
-  // eslint-disable-next-line no-var
   var ayoRateLimitBuckets: Map<string, RateLimitBucket> | undefined;
 }
 

@@ -126,7 +126,7 @@ export default function AyoChat() {
           <article className={`ayo-message ayo-message-${message.role}`} key={message.id}>
             {message.role === "assistant" && (
               <div className="ayo-message-avatar" aria-hidden="true">
-                <Image src="/guide.png" alt="" width={42} height={42} />
+                <Image src="/images/owl-mascot.png" alt="" width={42} height={42} />
               </div>
             )}
             <div className="ayo-message-body">

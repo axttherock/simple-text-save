@@ -1,0 +1,73 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+interface SplashScreenProps {
+  wingsOpenSrc: string;
+  onDismiss: () => void;
+  displayMs?: number;
+  fadeMs?: number;
+  title?: string;
+  tagline?: string;
+}
+
+export default function SplashScreen({
+  wingsOpenSrc,
+  onDismiss,
+  displayMs = 2200,
+  fadeMs = 600,
+  title = "AYAM Strategies",
+  tagline = "Evidence-led business decisions, calmly explained.",
+}: SplashScreenProps) {
+  const [fading, setFading] = useState(false);
+  const dismissingRef = useRef(false);
+  const removeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const dismiss = useCallback(() => {
+    if (dismissingRef.current) return;
+    dismissingRef.current = true;
+    setFading(true);
+    removeTimerRef.current = setTimeout(onDismiss, fadeMs);
+  }, [fadeMs, onDismiss]);
+
+  useEffect(() => {
+    const fadeTimer = setTimeout(dismiss, displayMs);
+    const handleKey = () => dismiss();
+    window.addEventListener("keydown", handleKey);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      if (removeTimerRef.current) clearTimeout(removeTimerRef.current);
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [dismiss, displayMs]);
+
+  return (
+    <section
+      className={`ayam-splash ${fading ? "is-fading" : ""}`}
+      style={{ transitionDuration: `${fadeMs}ms` }}
+      onClick={dismiss}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Welcome to AYAM Strategies"
+      aria-describedby="ayam-splash-instruction"
+      tabIndex={0}
+      autoFocus
+    >
+      <div className="ayam-splash__content">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={wingsOpenSrc} alt="" className="ayam-splash__owl" />
+        <p className="ayam-splash__eyebrow">A clearer path forward</p>
+        <h1 className="ayam-splash__title">
+          Welcome to
+          <br />
+          {title}
+        </h1>
+        <p className="ayam-splash__tagline">{tagline}</p>
+        <p id="ayam-splash-instruction" className="ayam-splash__instruction">
+          Continuing shortly · Tap anywhere to skip
+        </p>
+      </div>
+    </section>
+  );
+}

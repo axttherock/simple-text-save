@@ -46,7 +46,7 @@ export default function Disclaimer({ variant = "ayam" }: DisclaimerProps) {
         <span style={{ color: "var(--line-strong)" }}> · </span>
         <Link href="/terms">Terms</Link>
         <span style={{ color: "var(--line-strong)" }}> · </span>
-        <a href="mailto:hello@ayamstrategies.com">Contact</a>
+        <a href="mailto:axtsam30@gmail.com">Contact</a>
       </p>
     </footer>
   );

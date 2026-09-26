@@ -23,10 +23,10 @@ is partly invented, or (b) consultant reports they can't afford. Ayam's promise 
 4. **No fake precision.** Confidence is HIGH / MODERATE / LOW / INSUFFICIENT. Never invented percentages.
 5. **Plain language.** No consulting jargon. A shop owner must be able to act on the answer.
 6. **Privacy by default.** There is no account, no database, no server-side storage of user data.
-   Profile, usage count, guide preference, and the decision journal all live in the browser's
+   Profile, usage count, and the decision journal all live in the browser's
    localStorage only, and the user can delete them.
-7. **Calm, "quiet paper" design.** Warm off-white surfaces, ink text, sage for trust signals, clay for
-   risk signals. No hype, no dashboards, no neon gradients.
+7. **Calm, "quiet paper" design.** Ivory surfaces, ink text, lavender brand accents, and pale-gray
+   dividers. Result colors are reserved for meaning. No hype, dashboards, or neon gradients.
 
 ---
 
@@ -90,7 +90,7 @@ When both AI keys exist, OpenAI is used. Never expose any API key through a `NEX
 ```
 app/
   layout.tsx              Root layout, fonts, global Disclaimer mount
-  globals.css             The entire design system + every component's styles
+  globals.css             Component styles and design-system aliases
   page.tsx                The whole user flow (onboarding → question → result → journal)
   privacy/page.tsx        Privacy page — lists exactly what is stored locally and how to delete it
   terms/page.tsx          Terms — "informational, not professional advice"
@@ -112,7 +112,10 @@ components/
     PickerWithDefault.tsx Common picker with an editable suggested value
     calculators/          Seven live forms + shared result, provenance, and math disclosure UI
     AyiUsageAnalytics.tsx Anonymous calculator-stage and exit tracking
-  Guide.tsx               "Ayo" the guide character (avatar + speech bubble + quiet mode)
+  Guide.tsx               "Ayo" the guide character (avatar + speech bubble)
+  hero/
+    SplashScreen.tsx      Session-only wings-open welcome sequence
+    splash.css            Splash styles
   ProfilePill.tsx         Small button showing the saved business profile
   ProfileModal.tsx        Optional business profile capture (industry, product, city, country)
   AnalysisResult.tsx      Renders the One-Decision Output + evidence claims + sources
@@ -149,7 +152,11 @@ lib/
     restcountries.ts      Country reference data (no key)
     mock.ts               Mock-mode results, incl. a deliberate low-data result
 
-public/guide.png          Ayo, the paper-cut owl mascot
+public/images/owl-mascot.png
+                          Shared Ayo/Ayi owl artwork supplied by the owner
+public/images/owl-wings-open.png
+                          Wings-open, no-scarf splash pose
+styles/theme.css          Global lavender + ivory + pale-gray palette
 docs/ayo-consulting-playbook.md
                           Original internal advisory method distilled from the consulting library
 app/meet-ayo/page.tsx     Typed Meet Ayo consulting room
@@ -208,9 +215,9 @@ app/page.tsx
 `lib/guide.ts` is the only place guide copy lives. It exposes contexts —
 `welcome`, `returning`, `thinking`, `confidence:high|moderate|low`, `insufficient`, `error`,
 `limit`, `profile`, `mock`, `followup` — and the caller picks a context; it never writes its own copy.
-`components/Guide.tsx` renders the avatar, the bubble, a compact variant for modals, a
-reduced-motion-aware thinking animation, and a "Quiet mode" toggle persisted under
-`ayam_guide_hidden`. Exactly one guide is visible per state.
+`components/Guide.tsx` renders the avatar, the bubble, a compact variant for modals, and a
+reduced-motion-aware thinking animation. Exactly one guide is visible per state. The former
+Quiet Mode label and its local-storage state were removed.
 
 Ayo's voice: calm, plain, never hype, never certain beyond the evidence, always nudging toward a
 cheap test.
@@ -224,7 +231,6 @@ cheap test.
 | `ayam_business_profile` | `lib/profile.ts` | Optional industry / product / city / country |
 | `ayam_onboarding_skipped` | `lib/profile.ts` | User chose to skip onboarding |
 | `ayam_queries_used` | `lib/usage.ts` | Free-tier counter, limit = 3 |
-| `ayam_guide_hidden` | `lib/guide.ts` | Quiet mode |
 | `ayam_journal` | `lib/journal.ts` | Decision journal, max 50 entries |
 
 `app/privacy/page.tsx` must stay in sync with this table.
@@ -274,10 +280,10 @@ Web Analytics Events dashboard requires a paid plan.
 
 ## Meet Ayo - typed advisory room
 
-`/meet-ayo` is a conversational business-advice experience for founders and small-business owners,
+`/meet-ayo` is a typed conversational business-advice experience for founders and small-business owners,
 with an initial focus on the USA and Europe. The consulting library has been distilled into original
 behavioral guidance in `docs/ayo-consulting-playbook.md` and `lib/advisor/playbook.ts`; book text is
-not shipped to the browser or copied into answers.
+not shipped to the browser or copied into answers. There is no voice-input or generated-voice feature.
 
 For each turn, the server researches the latest user question with the existing source orchestrator,
 then sends the recent conversation, profile context, and research packet to the configured Responses API.
@@ -303,7 +309,8 @@ enums, unknown fields, malformed number cards, negative chart values, and oversi
 
 ### Conventions to keep
 
-- Every colour, shadow, and radius is a CSS variable in `app/globals.css`. No hardcoded hex in components.
+- Brand colors live in `styles/theme.css`; component aliases, shadows, and radii live in
+  `app/globals.css`. Do not add hardcoded brand colors in components.
 - `"use client"` only where interactivity or localStorage is needed.
 - Run `bun run build:dev` before claiming completion; it typechecks the whole project.
 - Update `PROGRESS_LOG.md` and this README when behaviour changes.

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import "@/styles/theme.css";
 import "./globals.css";
+import "@/components/hero/splash.css";
 
 export const metadata: Metadata = {
   title: "AYAM — Global Business Brain",

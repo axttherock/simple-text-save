@@ -66,6 +66,8 @@ export default function NumberInput({
     // Only synchronize from external value prop when the field is not actively focused.
     // This prevents re-render resets and cursor jumps mid-typing or on refocus.
     if (!isFocused) {
+      // Intentional prop-to-draft synchronization after editing has finished.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLocalValue(value !== null && value !== undefined ? String(value) : "");
     }
   }, [value, isFocused]);

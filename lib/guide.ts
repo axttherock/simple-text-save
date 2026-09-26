@@ -10,7 +10,6 @@
 import { ConfidenceLevel } from "@/lib/types";
 
 export const GUIDE_NAME = "Ayo";
-export const GUIDE_HIDDEN_KEY = "ayam_guide_hidden";
 
 export type GuideContext =
   | "welcome"
@@ -95,14 +94,4 @@ export function contextForConfidence(
   if (confidence === "HIGH") return "result_high";
   if (confidence === "MODERATE") return "result_moderate";
   return "result_low";
-}
-
-export function isGuideHidden(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.localStorage.getItem(GUIDE_HIDDEN_KEY) === "true";
-}
-
-export function setGuideHidden(hidden: boolean): void {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(GUIDE_HIDDEN_KEY, hidden ? "true" : "false");
 }

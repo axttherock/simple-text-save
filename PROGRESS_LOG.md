@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active phase:** Phase 8 — Complete and verified
-- **Last updated:** 2026-09-26, Antigravity
-- **Overall state:** Phase 8 build complete and verified. Auto-transition splash screen, input cursor & spinner fixes, navigation audit, About & Methodology trust page, Phase 8 color palette & calm motion, and redesigned Owl mascot implemented.
+- **Active work:** Phase 9 visual refresh — verified and ready for production deployment
+- **Last updated:** 2026-09-27, Codex
+- **Overall state:** The wings-open splash, global lavender/ivory/pale-gray palette, Quiet Mode removal, updated contact email, and owner-supplied shared Ayo/Ayi owl are integrated and locally verified. The owl-audio idea was intentionally removed at the owner's request.
 
 ---
 
@@ -26,6 +26,66 @@
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-27 — Codex — Audio removed and shared Ayo/Ayi owl replaced
+
+- Removed the owl-hooter component, playback hook, root-layout mount, sound-control CSS, and audio
+  documentation. The site no longer requests an MP3 or renders a mute control.
+- Added the owner-supplied transparent owl at `public/images/owl-mascot.png` and made it the shared
+  mascot for Ayo and Ayi across guide bubbles, Meet Ayo, Meet Ayi, chat replies, and calculator moods.
+- Removed the superseded `public/guide.png`; current components use the canonical shared image path.
+- Verification passed: strict TypeScript, 28/28 Ayi unit tests, production build for all 18 generated
+  routes, lint with zero errors (one pre-existing font-placement warning), and diff hygiene.
+- Desktop and 390px mobile browser QA confirmed the new mascot loads, the layout has no horizontal
+  overflow, no audio UI remains, and no console warnings or errors were recorded.
+
+**Left off at:** commit the verified source, push `main`, wait for Vercel production, and verify the
+public site.
+
+### 2026-09-26 — Codex — Splash/theme/hoot integration prepared; audio asset blocked
+
+- Integrated `components/hero/SplashScreen.tsx` and its dedicated CSS, retaining the existing
+  session-only replay guard and wiring the supplied wings-open owl image at
+  `public/images/owl-wings-open.png`.
+- Mounted `OwlHootPlayer` once in `app/layout.tsx` with `/sounds/owl-hoot.mp3` and a 15-second
+  interval. The hook attempts autoplay, falls back to the first interaction, remains mounted after
+  the splash, pauses immediately on mute, and plays immediately when unmuted before continuing.
+- Added the new `styles/theme.css` globally and adapted the existing aliases to the lavender,
+  ivory, and pale-gray palette while preserving the intentional always-light theme.
+- Removed the Quiet Mode label, component prop, homepage state, local-storage key, helper functions,
+  and dead CSS. Confirmed no Quiet Mode text remains on the rendered Meet Ayo experience.
+- Replaced the public contact address with `axtsam30@gmail.com` and documented that Meet Ayo remains
+  typed-only; no voice-input or generated-voice feature was added.
+- Verification passed: strict TypeScript, 28/28 Ayi tests, production build for all 18 generated
+  routes, lint with zero errors (one pre-existing Google-font placement warning), npm production
+  audit with zero vulnerabilities, and diff hygiene.
+- Managed-browser QA passed on desktop and a 390px viewport: the splash image loads, theme tokens
+  apply, mute/unmute state is accessible, all 13 public routes render without horizontal overflow,
+  and no browser console warnings/errors were recorded.
+- The automated axe runner could not launch local headless Chrome because of the known macOS host
+  restriction recorded in the handoff. It failed before opening the app; managed-browser checks were
+  used instead.
+- **Blocking asset:** the supplied ZIP and attachments do not include `owl-hoot.mp3`. Actual hoot
+  playback, the 15-second audible repeat, and pause/resume audio behavior cannot be acceptance-tested
+  without that file. No production deploy was attempted, avoiding a live 404 and broken sound control.
+
+**Left off at:** add the real MP3 at `public/sounds/owl-hoot.mp3`, rerun build/browser audio checks,
+then commit, push `main`, wait for Vercel, and verify `https://ayam-strategies.vercel.app`.
+
+### 2026-09-26 — Codex — Complete cross-chat handoff created
+
+- Added `HANDOFF.md`, a self-contained 14-section restart document for moving the project into a new
+  coding conversation without repeating completed discovery or phases.
+- Recorded the owner's collaboration preferences, AYAM/Ayo/Ayi product boundaries, consulting-library
+  copyright boundary, current architecture, environment-variable names, analytics/privacy contract,
+  deployment workflow, verification history, known limitations, and recommended next priorities.
+- Confirmed local `HEAD` and GitHub `origin/main` both point to `1bea348`; confirmed the latest live
+  `/meet-ayi`, `/about`, `/ayi/should-i-buy-this`, and `/meet-ayo` routes return HTTP 200 and the live
+  About page contains the Phase 8 methodology content.
+- No credentials or secret values were placed in the handoff.
+
+**Left off at:** upload `HANDOFF.md` into the new chat and tell it to read that file,
+`PROGRESS_LOG.md`, and `README.md` before acting. Phase 8 remains the latest completed product phase.
 
 ### 2026-09-26 — Antigravity — Phase 8 Build Spec Implemented
 

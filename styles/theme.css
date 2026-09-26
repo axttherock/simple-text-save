@@ -1,0 +1,20 @@
+/* AYAM theme: one main lavender, one pale-gray accent, one ivory neutral. */
+:root {
+  --ayam-primary: #9b8fc7;
+  --ayam-primary-dark: #665a91;
+  --ayam-bg: #faf7f2;
+  --ayam-bg-card: #ffffff;
+  --ayam-accent: #c7c5c9;
+  --ayam-accent-hover: #aaa7ae;
+  --ayam-text: #2e2b33;
+  --ayam-text-muted: #696570;
+
+  /* Reserved for result meaning, not decoration. */
+  --ayam-signal-good: #58785f;
+  --ayam-signal-caution: #a77435;
+  --ayam-signal-risk: #a94f4b;
+
+  --ayam-font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+/* AYAM deliberately keeps the same calm light palette in every OS theme. */
