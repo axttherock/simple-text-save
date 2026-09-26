@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Phase 9 visual refresh — verified and ready for production deployment
+- **Active work:** Phase 9 visual refresh — complete, deployed, and production-verified
 - **Last updated:** 2026-09-27, Codex
-- **Overall state:** The wings-open splash, global lavender/ivory/pale-gray palette, Quiet Mode removal, updated contact email, and owner-supplied shared Ayo/Ayi owl are integrated and locally verified. The owl-audio idea was intentionally removed at the owner's request.
+- **Overall state:** The wings-open splash, global lavender/ivory/pale-gray palette, Quiet Mode removal, updated contact email, and owner-supplied shared Ayo/Ayi owl are live on production. The owl-audio idea was intentionally removed at the owner's request.
 
 ---
 
@@ -38,9 +38,15 @@
   routes, lint with zero errors (one pre-existing font-placement warning), and diff hygiene.
 - Desktop and 390px mobile browser QA confirmed the new mascot loads, the layout has no horizontal
   overflow, no audio UI remains, and no console warnings or errors were recorded.
+- Pushed source commit `ba2cdae` to GitHub `main`; the connected Vercel project deployed it to
+  `https://ayam-strategies.vercel.app`.
+- Production verification passed: the homepage, Ayo, Ayi, About, Privacy, Terms, and all seven
+  calculator routes returned HTTP 200; both owl assets returned 200; the new contact email rendered;
+  the theme tokens matched the lavender/ivory palette; and desktop plus 390px browser checks recorded
+  no console warnings/errors or horizontal overflow.
 
-**Left off at:** commit the verified source, push `main`, wait for Vercel production, and verify the
-public site.
+**Left off at:** Phase 9 is complete and live. Wait for the owner's production walkthrough before
+starting another feature phase.
 
 ### 2026-09-26 — Codex — Splash/theme/hoot integration prepared; audio asset blocked
 
