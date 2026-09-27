@@ -63,6 +63,29 @@ const scenarios = [
       await page.getByRole("button", { name: "Managing" }).click();
     },
   },
+  {
+    slug: "focus-finder",
+    resultSelector: '.ayam-card[aria-live="polite"]',
+    disclosureSelector: ".ayam-disclosure__toggle",
+    complete: async (page) => {
+      await page.locator("#focus-line-1-name").fill("Retail");
+      await page.locator("#focus-line-1-revenue").fill("70000");
+      await page.locator("#focus-line-2-name").fill("Wholesale");
+      await page.locator("#focus-line-2-revenue").fill("20000");
+      await page.locator("#focus-line-3-name").fill("Events");
+      await page.locator("#focus-line-3-revenue").fill("10000");
+    },
+  },
+  {
+    slug: "valuation-estimator",
+    resultSelector: '.ayam-card[aria-live="polite"]',
+    disclosureSelector: ".ayam-disclosure__toggle",
+    complete: async (page) => {
+      await page.locator("#ayi-valuation-revenue").fill("250000");
+      await page.locator("#ayi-valuation-profit").fill("60000");
+      await page.locator("#ayi-valuation-years").fill("4");
+    },
+  },
 ];
 
 function formatViolations(violations) {
@@ -102,8 +125,12 @@ async function keyboardCheck(page, slug) {
     if (signature) visited.add(signature);
   }
 
-  if (![...visited].some((entry) => entry.startsWith("SUMMARY|"))) {
-    throw new Error(`${slug}: disclosure summary was not reachable by keyboard.`);
+  if (
+    ![...visited].some(
+      (entry) => entry.startsWith("SUMMARY|") || entry.includes("|How Ayi worked this out"),
+    )
+  ) {
+    throw new Error(`${slug}: math disclosure was not reachable by keyboard.`);
   }
 }
 
@@ -120,9 +147,10 @@ try {
 
     await page.goto(`${baseUrl}/ayi/${scenario.slug}`, { waitUntil: "networkidle" });
     await scenario.complete(page);
-    await page.locator(".ayi-live-result").waitFor({ state: "visible" });
-    await page.locator(".ayi-math-disclosure summary").click();
-    await page.locator(".ayi-next-step a").focus();
+    await page.locator(scenario.resultSelector ?? ".ayi-live-result").waitFor({ state: "visible" });
+    await page.locator(scenario.disclosureSelector ?? ".ayi-math-disclosure summary").click();
+    const nextStep = page.locator(".ayi-next-step a");
+    if ((await nextStep.count()) > 0) await nextStep.focus();
     await page.waitForTimeout(100);
 
     await page.addScriptTag({ content: axeCore.source });

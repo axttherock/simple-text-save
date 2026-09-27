@@ -41,6 +41,18 @@ export const AYI_CALCULATORS = [
     title: "Should I sell, or keep pushing?",
     description: "Put the offer beside what continuing could earn, without ignoring your own energy.",
   },
+  {
+    slug: "focus-finder",
+    icon: "🎯",
+    title: "Focus Finder",
+    description: "Find which customers or product lines are driving most of your revenue.",
+  },
+  {
+    slug: "valuation-estimator",
+    icon: "💰",
+    title: "Valuation Estimator",
+    description: "Estimate a directional business-value range from fixed, transparent multiples.",
+  },
 ] as const;
 
 export type AyiCalculatorSlug = (typeof AYI_CALCULATORS)[number]["slug"];

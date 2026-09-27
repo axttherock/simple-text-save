@@ -43,10 +43,11 @@ export default function PrivacyPolicy() {
 
       <h2>5. Meet Ayo conversations</h2>
       <p>
-        Meet Ayo keeps the visible conversation in the current browser session so that follow-up questions
-        make sense. Ayam does not write that conversation to its own database. The recent conversation,
-        saved profile context, and live-research excerpts are transmitted to the configured AI provider for
-        each reply. Closing or refreshing the page clears the visible chat.
+        Meet Ayo keeps the visible conversation and answers entered into its guided tools in the current
+        browser session. Ayam does not write that content to its own database. The recent conversation or
+        guided-tool answers, saved profile context, and—during chat—live-research excerpts are transmitted
+        to the configured AI provider for each reply. Closing or refreshing the page clears the visible
+        chat and guided-tool answers.
       </p>
 
       <h2>6. Anonymous usage analytics</h2>

@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "@/styles/theme.css";
 import "./globals.css";
 import "@/components/hero/splash.css";
+import "@/components/shared/phase7-tools.css";
 
 export const metadata: Metadata = {
   title: "AYAM — Global Business Brain",

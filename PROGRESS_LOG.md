@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Phase 9 visual refresh — complete, deployed, and production-verified
+- **Active work:** Ayi deterministic-tool expansion and Ayo guided tools — complete and locally verified
 - **Last updated:** 2026-09-27, Codex
-- **Overall state:** The wings-open splash, global lavender/ivory/pale-gray palette, Quiet Mode removal, updated contact email, and owner-supplied shared Ayo/Ayi owl are live on production. The owl-audio idea was intentionally removed at the owner's request.
+- **Overall state:** Focus Finder and Valuation Estimator are complete in Ayi's deterministic suite; the AI-backed Strategy Kernel Builder and Decision Pressure-Test are isolated under Ayo. The change is locally verified and has not been deployed because this request did not authorize a production release.
 
 ---
 
@@ -26,6 +26,33 @@
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-27 — Codex — Ayi expansion and Ayo guided-tool boundary
+
+- Added Focus Finder and Valuation Estimator to `/meet-ayi` and the generic Ayi route system at
+  `/ayi/focus-finder` and `/ayi/valuation-estimator`.
+- Both tools use transparent local TypeScript calculations only. Focus Finder sorts entered revenue
+  lines and highlights the smallest group reaching roughly 80%; Valuation Estimator uses fixed,
+  disclosed sector multiples and a disclosed operating-history adjustment.
+- Kept Strategy Kernel Builder and Decision Pressure-Test off Ayi entirely. Added them as clearly
+  labelled AI-assisted tools on `/meet-ayo`, with routes `/ayo/strategy-kernel` and
+  `/ayo/decision-pressure-test`.
+- Guided Ayo requests use the existing validated `/api/ayo` path with live web research disabled;
+  their answers still go to the configured AI provider, and the UI/privacy copy says so directly.
+- The existing `/meet-ayi` promise—“Your numbers stay in this page and are never sent to an AI
+  service.”—was not changed and remains accurate for all nine Ayi tools.
+- Added seven focused unit cases for the new deterministic calculations (35 Ayi tests total).
+- Verification passed: 35/35 Ayi unit tests, strict TypeScript, lint with zero errors (one existing
+  font-placement warning), production build with all 22 generated routes, and diff hygiene.
+- Desktop and 390px mobile browser QA verified all four new routes, the nine-card Ayi grid, both
+  calculations, no horizontal overflow, and no browser console warnings or errors. Source inspection
+  confirms Ayi only calls its input-free analytics endpoint and never `/api/ayo`.
+- Extended the axe/keyboard regression runner to cover both new calculators. Its local headless-Chrome
+  launch remains blocked by the previously documented macOS host restriction (Chrome exits before it
+  opens a page); the equivalent managed-browser label, keyboard, layout, and console checks passed.
+
+**Left off at:** the expansion is complete locally. Deploy only when the owner explicitly requests a
+production release.
 
 ### 2026-09-27 — Codex — Audio removed and shared Ayo/Ayi owl replaced
 

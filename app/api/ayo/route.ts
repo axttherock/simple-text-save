@@ -290,7 +290,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   const startedAt = Date.now();
   const latestQuestion = body.messages.at(-1)!.content.trim();
-  const research = await orchestrateSources(latestQuestion, body.profile);
+  const research = body.skipResearch === true
+    ? { sources: [] as Source[], tavilyAnswer: null }
+    : await orchestrateSources(latestQuestion, body.profile);
   const sources = publicSources(research.sources);
 
   const profileText = body.profile

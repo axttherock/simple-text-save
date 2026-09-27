@@ -54,5 +54,6 @@ export interface AyoAdvice {
 export interface AyoChatRequest {
   messages: AyoConversationMessage[];
   profile?: BusinessProfile;
+  /** Guided Ayo tools use the model but do not need live-source searches. */
+  skipResearch?: boolean;
 }
-

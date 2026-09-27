@@ -6,9 +6,9 @@ import { CalculatorCard } from "@/components/ayi";
 import { AYI_CALCULATORS } from "@/lib/ayi/catalog";
 
 export const metadata = {
-  title: "Meet Ayi - Seven simple business calculators | AYAM",
+  title: "Meet Ayi - Nine simple business calculators | AYAM",
   description:
-    "Seven free, instant business calculators with transparent arithmetic and no AI guessing.",
+    "Nine free, instant business calculators with transparent arithmetic and no AI guessing.",
 };
 
 export default function MeetAyiPage() {
@@ -24,7 +24,7 @@ export default function MeetAyiPage() {
           <OwlMascot character="ayi" mood="happy" size={104} />
         </div>
         <div>
-          <p className="label">Seven simple questions, seven honest answers</p>
+          <p className="label">Nine simple tools, nine honest answers</p>
           <h1>Meet Ayi, the fluffy financer.</h1>
           <p>
             Big businesses pay smart people a lot of money to answer questions like these. Ayi turns

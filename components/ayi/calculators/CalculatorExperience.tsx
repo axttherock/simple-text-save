@@ -10,6 +10,8 @@ import SafeTakeHomeCalculator from "@/components/ayi/calculators/SafeTakeHomeCal
 import SellOrKeepPushingCalculator from "@/components/ayi/calculators/SellOrKeepPushingCalculator";
 import ShouldIBuyThisCalculator from "@/components/ayi/calculators/ShouldIBuyThisCalculator";
 import WhoElseDoesThisAffectCalculator from "@/components/ayi/calculators/WhoElseDoesThisAffectCalculator";
+import FocusFinder from "@/components/ayi/FocusFinder";
+import ValuationEstimator from "@/components/ayi/ValuationEstimator";
 import { CalculatorFooter } from "@/components/ayi/calculators/shared";
 import {
   getAyiCalculator,
@@ -24,6 +26,8 @@ const CALCULATORS: Record<AyiCalculatorSlug, React.ComponentType> = {
   "eggs-in-one-basket": EggsInOneBasketCalculator,
   "was-that-a-lucky-day": LuckyDayCalculator,
   "sell-or-keep-pushing": SellOrKeepPushingCalculator,
+  "focus-finder": FocusFinder,
+  "valuation-estimator": ValuationEstimator,
 };
 
 interface CalculatorExperienceProps {

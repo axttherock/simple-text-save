@@ -36,9 +36,43 @@ export default function MeetAyoPage() {
         your judgment; she does not replace legal, tax, accounting, or regulated financial advice.
       </div>
 
+      <section className="ayo-guided-tools" aria-labelledby="ayo-guided-tools-heading">
+        <div className="ayi-section-heading">
+          <p className="label">Guided tools with Ayo</p>
+          <h2 id="ayo-guided-tools-heading">Work through a decision step by step</h2>
+          <p>
+            These two tools are AI-assisted. Your answers are sent to Ayo&apos;s configured AI
+            provider for analysis and are not written to an AYAM database.
+          </p>
+        </div>
+        <div className="ayo-guided-grid">
+          <article className="ayo-guided-card">
+            <div className="ayo-guided-card-heading">
+              <span className="ayi-calculator-card-icon" aria-hidden="true">🧭</span>
+              <span className="badge badge-assumption">AI-assisted</span>
+            </div>
+            <h3>Strategy Kernel Builder</h3>
+            <p>Shape a messy problem into a diagnosis, guiding policy, and coherent actions.</p>
+            <Link className="btn btn-ghost btn-inline" href="/ayo/strategy-kernel">
+              Start guided tool <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+          <article className="ayo-guided-card">
+            <div className="ayo-guided-card-heading">
+              <span className="ayi-calculator-card-icon" aria-hidden="true">🦉</span>
+              <span className="badge badge-assumption">AI-assisted</span>
+            </div>
+            <h3>Decision Pressure-Test</h3>
+            <p>Check a decision for sunk costs, unsupported confidence, and false urgency.</p>
+            <Link className="btn btn-ghost btn-inline" href="/ayo/decision-pressure-test">
+              Start guided tool <span aria-hidden="true">→</span>
+            </Link>
+          </article>
+        </div>
+      </section>
+
       <AyoChat />
       <Disclaimer />
     </main>
   );
 }
-

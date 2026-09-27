@@ -41,7 +41,7 @@ is partly invented, or (b) consultant reports they can't afford. Ayam's promise 
 bun install          # or npm install
 bun run dev          # dev server (this sandbox serves it on http://localhost:8080)
 bun run build:dev    # production build + full typecheck — run this before declaring work done
-npm run test:ayi     # 28 isolated unit tests for the seven no-AI Ayi calculators
+npm run test:ayi     # 35 isolated unit tests for the nine no-AI Ayi calculators
 npm run test:ayi:a11y # axe + keyboard/result checks (requires Chrome and a running production build)
 ```
 
@@ -97,8 +97,9 @@ app/
   api/analyze/route.ts    POST /api/analyze — evidence-backed one-decision analysis
   api/ayo/route.ts        POST /api/ayo — guarded conversational advisory endpoint
   api/ayi-analytics/      Allowlisted, input-free calculator funnel events
-  meet-ayi/page.tsx       Ayi's seven-calculator landing page
-  ayi/[calculator]/       Seven statically generated, no-network calculator pages
+  meet-ayi/page.tsx       Ayi's nine-calculator landing page
+  ayi/[calculator]/       Nine statically generated, no-network calculator pages
+  ayo/                    Ayo's two AI-assisted guided-tool pages
 
 components/
   Disclaimer.tsx          Always-visible "this is not professional advice" strip
@@ -110,7 +111,7 @@ components/
     UnsureButton.tsx      Applies a clearly labelled typical guess
     AddItemsList.tsx      Item-by-item entry with an itemized total
     PickerWithDefault.tsx Common picker with an editable suggested value
-    calculators/          Seven live forms + shared result, provenance, and math disclosure UI
+    calculators/          Nine live forms + shared result, provenance, and math disclosure UI
     AyiUsageAnalytics.tsx Anonymous calculator-stage and exit tracking
   Guide.tsx               "Ayo" the guide character (avatar + speech bubble)
   hero/
@@ -135,7 +136,9 @@ lib/
     eggsInOneBasket.ts      Income-source concentration
     luckyDay.ts             Best-day versus normal-day comparison
     sellOrKeepPushing.ts    Expected proceeds + owner energy
-    __tests__/              Good/bad/borderline plus invalid-input cases (28 total)
+    focusFinder.ts          Deterministic revenue-concentration sorting
+    valuationEstimator.ts   Fixed, reviewable sector-multiple estimate
+    __tests__/              Good/bad/borderline plus invalid-input cases (35 total)
   types.ts                All shared types. Read this first.
   orchestrator.ts         Fans out to all data sources in parallel, merges Source[]
   evidence.ts             Turns raw text/sources into evidence-typed claims + overall confidence
@@ -258,6 +261,8 @@ honestly how the advice has held up — including when it has held up badly.
 - **Ayi Phase 3** Landing page, seven live calculator routes, and visible provenance — done
 - **Ayi Phase 4** CSS owl expressions and collapsed plain-math explanations — done
 - **Ayi Phase 5** Deployment, privacy-safe analytics, conversion CTA, validation, accessibility — complete
+- **Ayi expansion** Focus Finder and Valuation Estimator added as deterministic tools — complete
+- **Ayo guided tools** Strategy Kernel Builder and Decision Pressure-Test — complete
 
 See `PROGRESS_LOG.md` for detail and for the current phase pointer.
 
@@ -284,6 +289,11 @@ Web Analytics Events dashboard requires a paid plan.
 with an initial focus on the USA and Europe. The consulting library has been distilled into original
 behavioral guidance in `docs/ayo-consulting-playbook.md` and `lib/advisor/playbook.ts`; book text is
 not shipped to the browser or copied into answers. There is no voice-input or generated-voice feature.
+
+Strategy Kernel Builder (`/ayo/strategy-kernel`) and Decision Pressure-Test
+(`/ayo/decision-pressure-test`) live under Ayo because both send their guided answers to the configured
+AI model. They deliberately skip live web research, but use the same validated `/api/ayo` response path.
+They must not be presented as Ayi tools: all nine Ayi calculators remain deterministic and make no AI calls.
 
 For each turn, the server researches the latest user question with the existing source orchestrator,
 then sends the recent conversation, profile context, and research packet to the configured Responses API.
