@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Ayi deterministic-tool expansion and Ayo guided tools — complete, deployed, and production-verified
-- **Last updated:** 2026-09-27, Codex
-- **Overall state:** Focus Finder and Valuation Estimator are live in Ayi's deterministic suite; the AI-backed Strategy Kernel Builder and Decision Pressure-Test are isolated under Ayo and live on production.
+- **Active work:** Splash exit refinement and guided-tool verification — complete, deployed, and production-verified
+- **Last updated:** 2026-09-28, Codex
+- **Overall state:** The splash now gives the wings-open owl its own 900ms retreat before the page fades. Both Ayo guided tools use the real `/api/ayo` engine and carry visible “Guided · AI-assisted” badges. Valuation multiples remain explicitly flagged as placeholder data awaiting a sourced market-data pass.
 
 ---
 
@@ -26,6 +26,32 @@
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-28 — Codex — Three-stage splash exit and guided-tool verification
+
+- Compared the live repository implementation with `ayam-phase7-tools-3.zip`. The repository still
+  had the older single-stage splash fade, so the updated exit behavior was adapted to preserve the
+  existing `onDismiss` callback, session-only guard, focus semantics, and body-scroll cleanup.
+- The splash now holds visibly, retreats only the existing wings-open owl over 900ms with ease-in
+  scaling and upward drift, then fades the full splash over 600ms. No owl artwork was regenerated or
+  changed. Early click/tap/keypress uses the same retreat-then-fade path.
+- Confirmed the ZIP's `/api/ayo/analyze` value is only a placeholder. The integrated Strategy Kernel
+  Builder and Decision Pressure-Test already use `lib/advisor/guided-tools.ts`, which posts to the
+  real `/api/ayo` route with `skipResearch: true`; no placeholder endpoint exists in repository code.
+- Completed both guided tools end to end with synthetic answers. Each returned and rendered a real
+  structured Ayo result, and browser consoles stayed clear.
+- Changed both Ayo-page card badges from “AI-assisted” to “Guided · AI-assisted.”
+- Added an explicit `PLACEHOLDER DATA` warning beside the valuation sector-multiple table and updated
+  the README. Those multiples still require a sourced market/geography data pass.
+- Verification passed: 35/35 Ayi unit tests, strict TypeScript, production build for all 22 generated
+  routes, lint with zero errors (one existing font-placement warning), and diff hygiene.
+- Desktop and 390×844 browser QA passed with no console warnings/errors or horizontal overflow.
+  Production timing checks observed all four states: visible, owl retreat, splash fade, and unmounted.
+- Pushed feature commit `44d5239` to GitHub `main`; Vercel deployed it to
+  `https://ayam-strategies.vercel.app` and the production badge/splash checks passed.
+
+**Left off at:** the splash refinement is live. Before treating Valuation Estimator as market-ready,
+replace the placeholder sector multiples with current, sourced data for the target geography.
 
 ### 2026-09-27 — Codex — Ayi expansion and Ayo guided-tool boundary
 
