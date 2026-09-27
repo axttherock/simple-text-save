@@ -20,6 +20,13 @@ interface SectorMultiple {
   earningsMultiple: MultipleRange;
 }
 
+/**
+ * PLACEHOLDER DATA — directional defaults only.
+ *
+ * These ranges are not sourced from a live transaction database and must receive
+ * a proper market/geography data pass before they are treated as current valuation
+ * benchmarks. Keep the in-product directional-estimate warning attached to results.
+ */
 export const VALUATION_SECTOR_MULTIPLES: Record<ValuationSector, SectorMultiple> = {
   retail_ecommerce: {
     label: "Retail / E-commerce",

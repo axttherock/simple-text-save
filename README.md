@@ -115,8 +115,8 @@ components/
     AyiUsageAnalytics.tsx Anonymous calculator-stage and exit tracking
   Guide.tsx               "Ayo" the guide character (avatar + speech bubble)
   hero/
-    SplashScreen.tsx      Session-only wings-open welcome sequence
-    splash.css            Splash styles
+    SplashScreen.tsx      Session-only wings-open welcome with owl retreat, then page fade
+    splash.css            Entrance, 900ms owl retreat, and final splash-fade styles
   ProfilePill.tsx         Small button showing the saved business profile
   ProfileModal.tsx        Optional business profile capture (industry, product, city, country)
   AnalysisResult.tsx      Renders the One-Decision Output + evidence claims + sources
@@ -137,7 +137,7 @@ lib/
     luckyDay.ts             Best-day versus normal-day comparison
     sellOrKeepPushing.ts    Expected proceeds + owner energy
     focusFinder.ts          Deterministic revenue-concentration sorting
-    valuationEstimator.ts   Fixed, reviewable sector-multiple estimate
+    valuationEstimator.ts   Placeholder sector multiples; real market-data pass still required
     __tests__/              Good/bad/borderline plus invalid-input cases (35 total)
   types.ts                All shared types. Read this first.
   orchestrator.ts         Fans out to all data sources in parallel, merges Source[]

@@ -32,7 +32,16 @@
   width: min(76vw, 34rem);
   height: auto;
   margin-bottom: 0.5rem;
-  animation: ayam-owl-entrance 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  animation: ayam-owl-entrance 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-property: transform, opacity;
+  transition-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+.ayam-splash__owl.is-retreating {
+  opacity: 0.15;
+  transform: scale(0.72) translateY(-18px);
 }
 
 @keyframes ayam-owl-entrance {
@@ -68,7 +77,10 @@
 .ayam-splash__instruction { margin-top: 0.75rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ayam-splash__owl { animation: none; }
+  .ayam-splash__owl {
+    animation: none;
+    transition: none;
+  }
 }
 
 @media (max-width: 34rem) {

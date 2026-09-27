@@ -6,6 +6,7 @@ interface SplashScreenProps {
   wingsOpenSrc: string;
   onDismiss: () => void;
   displayMs?: number;
+  retreatMs?: number;
   fadeMs?: number;
   title?: string;
   tagline?: string;
@@ -15,20 +16,23 @@ export default function SplashScreen({
   wingsOpenSrc,
   onDismiss,
   displayMs = 2200,
+  retreatMs = 900,
   fadeMs = 600,
   title = "AYAM Strategies",
   tagline = "Evidence-led business decisions, calmly explained.",
 }: SplashScreenProps) {
-  const [fading, setFading] = useState(false);
+  const [phase, setPhase] = useState<"visible" | "retreating" | "fading">("visible");
   const dismissingRef = useRef(false);
+  const retreatTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const removeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const dismiss = useCallback(() => {
     if (dismissingRef.current) return;
     dismissingRef.current = true;
-    setFading(true);
-    removeTimerRef.current = setTimeout(onDismiss, fadeMs);
-  }, [fadeMs, onDismiss]);
+    setPhase("retreating");
+    retreatTimerRef.current = setTimeout(() => setPhase("fading"), retreatMs);
+    removeTimerRef.current = setTimeout(onDismiss, retreatMs + fadeMs);
+  }, [fadeMs, onDismiss, retreatMs]);
 
   useEffect(() => {
     const fadeTimer = setTimeout(dismiss, displayMs);
@@ -37,6 +41,7 @@ export default function SplashScreen({
 
     return () => {
       clearTimeout(fadeTimer);
+      if (retreatTimerRef.current) clearTimeout(retreatTimerRef.current);
       if (removeTimerRef.current) clearTimeout(removeTimerRef.current);
       window.removeEventListener("keydown", handleKey);
     };
@@ -44,7 +49,7 @@ export default function SplashScreen({
 
   return (
     <section
-      className={`ayam-splash ${fading ? "is-fading" : ""}`}
+      className={`ayam-splash ${phase === "fading" ? "is-fading" : ""}`}
       style={{ transitionDuration: `${fadeMs}ms` }}
       onClick={dismiss}
       role="dialog"
@@ -56,7 +61,12 @@ export default function SplashScreen({
     >
       <div className="ayam-splash__content">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={wingsOpenSrc} alt="" className="ayam-splash__owl" />
+        <img
+          src={wingsOpenSrc}
+          alt=""
+          className={`ayam-splash__owl ${phase !== "visible" ? "is-retreating" : ""}`}
+          style={{ transitionDuration: `${retreatMs}ms` }}
+        />
         <p className="ayam-splash__eyebrow">A clearer path forward</p>
         <h1 className="ayam-splash__title">
           Welcome to

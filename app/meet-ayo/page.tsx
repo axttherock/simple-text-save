@@ -49,7 +49,7 @@ export default function MeetAyoPage() {
           <article className="ayo-guided-card">
             <div className="ayo-guided-card-heading">
               <span className="ayi-calculator-card-icon" aria-hidden="true">🧭</span>
-              <span className="badge badge-assumption">AI-assisted</span>
+              <span className="badge badge-assumption">Guided · AI-assisted</span>
             </div>
             <h3>Strategy Kernel Builder</h3>
             <p>Shape a messy problem into a diagnosis, guiding policy, and coherent actions.</p>
@@ -60,7 +60,7 @@ export default function MeetAyoPage() {
           <article className="ayo-guided-card">
             <div className="ayo-guided-card-heading">
               <span className="ayi-calculator-card-icon" aria-hidden="true">🦉</span>
-              <span className="badge badge-assumption">AI-assisted</span>
+              <span className="badge badge-assumption">Guided · AI-assisted</span>
             </div>
             <h3>Decision Pressure-Test</h3>
             <p>Check a decision for sunk costs, unsupported confidence, and false urgency.</p>
