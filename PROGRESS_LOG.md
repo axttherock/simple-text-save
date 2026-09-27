@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Ayi deterministic-tool expansion and Ayo guided tools — complete and locally verified
+- **Active work:** Ayi deterministic-tool expansion and Ayo guided tools — complete, deployed, and production-verified
 - **Last updated:** 2026-09-27, Codex
-- **Overall state:** Focus Finder and Valuation Estimator are complete in Ayi's deterministic suite; the AI-backed Strategy Kernel Builder and Decision Pressure-Test are isolated under Ayo. The change is locally verified and has not been deployed because this request did not authorize a production release.
+- **Overall state:** Focus Finder and Valuation Estimator are live in Ayi's deterministic suite; the AI-backed Strategy Kernel Builder and Decision Pressure-Test are isolated under Ayo and live on production.
 
 ---
 
@@ -50,9 +50,17 @@
 - Extended the axe/keyboard regression runner to cover both new calculators. Its local headless-Chrome
   launch remains blocked by the previously documented macOS host restriction (Chrome exits before it
   opens a page); the equivalent managed-browser label, keyboard, layout, and console checks passed.
+- Live guided requests for both Ayo tools returned HTTP 200 through `/api/ayo`, produced the expected
+  structured envelope, and confirmed `usedLiveResearch: false`. The broader Ayo acceptance suite passed
+  four of five scenarios; the current-research scenario twice encountered the configured Groq fallback's
+  structured-output/rate-limit instability after OpenAI reported no credit.
+- Pushed feature commit `5c18f14` to GitHub `main`; the connected Vercel project deployed it to
+  `https://ayam-strategies.vercel.app`.
+- Production verification returned HTTP 200 for all four new routes, confirmed the correct links on
+  `/meet-ayi` and `/meet-ayo`, and recorded no browser console warnings or errors on either parent page.
 
-**Left off at:** the expansion is complete locally. Deploy only when the owner explicitly requests a
-production release.
+**Left off at:** the expansion is live. The only remaining test-environment issue is the existing
+headless-Chrome host restriction; provider reliability is limited by the current free-tier fallback.
 
 ### 2026-09-27 — Codex — Audio removed and shared Ayo/Ayi owl replaced
 
