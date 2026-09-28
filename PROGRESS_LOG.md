@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Splash exit refinement and guided-tool verification — complete, deployed, and production-verified
+- **Active work:** Phase A Decision Assurance foundation — source deployed; Vercel Blob/cron-secret provisioning still pending account authentication
 - **Last updated:** 2026-09-28, Codex
-- **Overall state:** The splash now gives the wings-open owl its own 900ms retreat before the page fades. Both Ayo guided tools use the real `/api/ayo` engine and carry visible “Guided · AI-assisted” badges. Valuation multiples remain explicitly flagged as placeholder data awaiting a sourced market-data pass.
+- **Overall state:** Real January 2026 Damodaran multiples, shared Ayo client retries, and the Decision Contract schema/store are implemented. The production Valuation Estimator is live and verified. Phase A is not complete until Vercel Blob storage and `CRON_SECRET` are provisioned and the monthly cron is visibly active.
 
 ---
 
@@ -26,6 +26,27 @@
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-28 — Codex — Phase A implementation deployed; cron provisioning pending
+
+- Replaced placeholder valuation multiples with the 5 January 2026 Damodaran US public-company
+  EV/Sales and EV/EBITDA workbooks. AYAM sectors use documented, firm-count-weighted mappings and
+  low/mid/high values apply 30%/25%/20% private-company discounts.
+- Added a checked-in last-known-good snapshot, workbook parser, date comparison, failure-safe refresh,
+  Vercel Blob persistence adapter, secured monthly cron route, and `vercel.json` schedule.
+- Added a shared Ayo browser client with one bounded retry and retained-input error copy. Ayo chat and
+  both guided tools use it. Unit tests simulated retry-success, double failure, and non-retryable 400;
+  browser QA against deliberately invalid provider keys showed the chat and Strategy Kernel error UI.
+- Added the typed Decision Contract schema and localStorage CRUD foundation, separate from but designed
+  to link with the existing decision journal. No Phase B UI or generation was added.
+- Verification so far: 44/44 tests, strict TypeScript, lint with zero errors (one existing font warning),
+  production build, live NYU workbook parity, local cron unchanged-path HTTP 200, and production
+  desktop/mobile Valuation Estimator checks with no overflow or console errors.
+- Pushed `dda56e7` to `main`; the production estimator at
+  `https://ayam-strategies.vercel.app/ayi/valuation-estimator` shows the sourced January 2026 data.
+- **Still required before Phase A can be called complete:** authenticate to the project's Vercel
+  account, create/connect a Blob store, set a random `CRON_SECRET`, redeploy, verify the cron appears
+  in project settings, and invoke it once against persistent storage. Do not start Phase B yet.
 
 ### 2026-09-28 — Codex — Three-stage splash exit and guided-tool verification
 
