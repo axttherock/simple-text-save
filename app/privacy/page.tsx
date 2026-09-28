@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
       </p>
 
       <h1>Privacy Policy</h1>
-      <p className="mono-fine">Last updated 25 September 2026</p>
+      <p className="mono-fine">Last updated 28 September 2026</p>
 
       <h2>1. Your business profile stays with you</h2>
       <p>
@@ -50,7 +50,15 @@ export default function PrivacyPolicy() {
         chat and guided-tool answers.
       </p>
 
-      <h2>6. Anonymous usage analytics</h2>
+      <h2>6. Decision Contracts</h2>
+      <p>
+        The Decision Contract foundation stores structured decision records in this browser&apos;s
+        local storage only. It is not yet connected to the interface, and nothing in a Decision
+        Contract is uploaded unless a future feature clearly asks you to send it for analysis.
+        Clearing browser storage removes these records.
+      </p>
+
+      <h2>7. Anonymous usage analytics</h2>
       <p>
         Ayam uses privacy-focused Vercel Web Analytics for anonymous, aggregated page views. It does
         not use advertising cookies or build a profile that follows you across websites. For Ayi,
@@ -60,15 +68,15 @@ export default function PrivacyPolicy() {
         other identifiers are never included in these usage events.
       </p>
 
-      <h2>7. Data deletion</h2>
+      <h2>8. Data deletion</h2>
       <p>
-        Because your profile and journal live entirely on your device, you have complete control over
-        them. Delete your profile at any time with &ldquo;Clear&rdquo; on the context pill on the main
+        Because your profile, journal, and future Decision Contracts live entirely on your device,
+        you have complete control over them. Delete your profile at any time with &ldquo;Clear&rdquo; on the context pill on the main
         page, delete your journal with &ldquo;Delete journal&rdquo; at the bottom of it, or clear your
         browser&rsquo;s local storage to remove everything.
       </p>
 
-      <h2>8. Abuse protection and operational logs</h2>
+      <h2>9. Abuse protection and operational logs</h2>
       <p>
         To keep Meet Ayo available, the server temporarily keeps a one-way fingerprint derived from
         the connection address and a request count. This lives only in server memory and expires after

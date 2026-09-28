@@ -23,7 +23,7 @@ is partly invented, or (b) consultant reports they can't afford. Ayam's promise 
 4. **No fake precision.** Confidence is HIGH / MODERATE / LOW / INSUFFICIENT. Never invented percentages.
 5. **Plain language.** No consulting jargon. A shop owner must be able to act on the answer.
 6. **Privacy by default.** There is no account, no database, no server-side storage of user data.
-   Profile, usage count, and the decision journal all live in the browser's
+   Profile, usage count, the decision journal, and future Decision Contracts all live in the browser's
    localStorage only, and the user can delete them.
 7. **Calm, "quiet paper" design.** Ivory surfaces, ink text, lavender brand accents, and pale-gray
    dividers. Result colors are reserved for meaning. No hype, dashboards, or neon gradients.
@@ -137,7 +137,7 @@ lib/
     luckyDay.ts             Best-day versus normal-day comparison
     sellOrKeepPushing.ts    Expected proceeds + owner energy
     focusFinder.ts          Deterministic revenue-concentration sorting
-    valuationEstimator.ts   Placeholder sector multiples; real market-data pass still required
+    valuationEstimator.ts   Sourced Damodaran multiple calculation and private-company adjustment
     __tests__/              Good/bad/borderline plus invalid-input cases (35 total)
   types.ts                All shared types. Read this first.
   orchestrator.ts         Fans out to all data sources in parallel, merges Source[]
@@ -148,6 +148,8 @@ lib/
   profile.ts              localStorage business profile
   usage.ts                localStorage free-tier counter (3 questions)
   journal.ts              localStorage decision journal + learning summary
+  decision-contract.ts    Phase A schema + localStorage store for future Decision Contracts
+  valuation/              Damodaran workbook parser, mappings, fallback data, Blob storage + refresh
   sources/
     tavily.ts             Web research (needs TAVILY_API_KEY)
     worldbank.ts          World Bank indicators (no key)
@@ -235,6 +237,7 @@ cheap test.
 | `ayam_onboarding_skipped` | `lib/profile.ts` | User chose to skip onboarding |
 | `ayam_queries_used` | `lib/usage.ts` | Free-tier counter, limit = 3 |
 | `ayam_journal` | `lib/journal.ts` | Decision journal, max 50 entries |
+| `ayam_decision_contracts` | `lib/decision-contract.ts` | Phase A Decision Contract store, max 50 records; no UI writes it yet |
 
 `app/privacy/page.tsx` must stay in sync with this table.
 
@@ -245,6 +248,19 @@ later the app asks how it turned out ("I went ahead with it" / "I decided agains
 "Still deciding", then the result), and the user can snooze ("Ask me later") or delete the whole
 journal. `learningSummary()` stays **silent until three outcomes have been judged**, then reports
 honestly how the advice has held up — including when it has held up badly.
+
+### Valuation data refresh
+
+The Valuation Estimator uses the 5 January 2026 US public-company EV/Sales and EV/EBITDA
+workbooks from Aswath Damodaran / NYU Stern. AYAM's broader sectors map to named Damodaran
+industries in `lib/valuation/config.ts`, blended by company count. The displayed range applies a
+30% / 25% / 20% discount to the public-company multiple, reflecting the commonly cited 20–30%
+private-company illiquidity convention; this remains a directional screen, not an appraisal.
+
+`/api/cron/refresh-valuations` runs monthly through `vercel.json`. It downloads both workbooks,
+parses their `Date updated`/`Date of Analysis` field, and writes to Vercel Blob only when the source
+date is newer. `BLOB_READ_WRITE_TOKEN` and `CRON_SECRET` are server-only production variables.
+Fetch, parse, or storage failures retain the checked-in last-known-good snapshot.
 
 ---
 

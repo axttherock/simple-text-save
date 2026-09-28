@@ -8,12 +8,15 @@
     "build:dev": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "node --import tsx --test lib/ayi/__tests__/*.test.ts lib/advisor/__tests__/*.test.ts lib/valuation/__tests__/*.test.ts lib/__tests__/*.test.ts",
     "test:ayi": "node --import tsx --test lib/ayi/__tests__/*.test.ts",
     "test:ayi:a11y": "node scripts/test-ayi-a11y.mjs",
     "test:ayo:live": "node scripts/test-ayo-live.mjs"
   },
   "dependencies": {
+    "@e965/xlsx": "^0.20.3",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "^2.8.0",
     "next": "^16.3.6",
     "react": "^18",
     "react-dom": "^18"

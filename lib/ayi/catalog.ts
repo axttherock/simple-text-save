@@ -51,7 +51,7 @@ export const AYI_CALCULATORS = [
     slug: "valuation-estimator",
     icon: "💰",
     title: "Valuation Estimator",
-    description: "Estimate a directional business-value range from fixed, transparent multiples.",
+    description: "Estimate a directional business-value range from sourced, transparent multiples.",
   },
 ] as const;
 

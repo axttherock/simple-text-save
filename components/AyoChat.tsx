@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useState } from "react";
 import AyoChart from "@/components/AyoChart";
+import { requestAyoAdvice } from "@/lib/advisor/client";
 import {
   AyoAdvice,
   AyoConversationMessage,
@@ -79,22 +80,10 @@ export default function AyoChat() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/ayo", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: apiHistory(nextMessages),
-          profile: getStoredProfile() ?? undefined,
-        }),
+      const advice = await requestAyoAdvice({
+        messages: apiHistory(nextMessages),
+        profile: getStoredProfile() ?? undefined,
       });
-      const data = await response.json();
-
-      if (!response.ok) {
-        setError(data.error ?? "Ayo could not answer just now.");
-        return;
-      }
-
-      const advice = data as AyoAdvice;
       const conversationText = [advice.reply, advice.nextQuestion]
         .filter(Boolean)
         .join("\n\n");
@@ -107,8 +96,12 @@ export default function AyoChat() {
           advice,
         },
       ]);
-    } catch {
-      setError("The connection was interrupted. Your message is still visible above; please try again.");
+    } catch (caught) {
+      setError(
+        caught instanceof Error
+          ? caught.message
+          : "The connection was interrupted. Your message is still visible above; please try again.",
+      );
     } finally {
       setLoading(false);
     }
@@ -219,7 +212,7 @@ export default function AyoChat() {
         </div>
       )}
 
-      {error && <div className="note note-clay">{error}</div>}
+      {error && <div className="note note-clay" role="alert">{error}</div>}
 
       <form
         className={`ayo-composer ${messages.length > 2 ? "ayo-composer-sticky" : ""}`}

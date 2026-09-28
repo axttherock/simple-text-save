@@ -1,4 +1,5 @@
 import type { AyoAdvice } from "@/lib/advisor/types";
+import { requestAyoAdvice } from "@/lib/advisor/client";
 import { getStoredProfile } from "@/lib/profile";
 
 export interface KernelSummary {
@@ -25,34 +26,11 @@ function clipped(value: string | undefined, maxLength = 320): string {
 }
 
 async function askGuidedAyo(prompt: string): Promise<AyoAdvice> {
-  const response = await fetch("/api/ayo", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      messages: [{ role: "user", content: prompt }],
-      profile: getStoredProfile() ?? undefined,
-      skipResearch: true,
-    }),
+  return requestAyoAdvice({
+    messages: [{ role: "user", content: prompt }],
+    profile: getStoredProfile() ?? undefined,
+    skipResearch: true,
   });
-  const data: unknown = await response.json();
-  if (!response.ok) {
-    const message =
-      data && typeof data === "object" && "error" in data && typeof data.error === "string"
-        ? data.error
-        : "Ayo could not complete the analysis.";
-    throw new Error(message);
-  }
-  if (
-    !data ||
-    typeof data !== "object" ||
-    !("reply" in data) ||
-    typeof data.reply !== "string" ||
-    !("assumptions" in data) ||
-    !Array.isArray(data.assumptions)
-  ) {
-    throw new Error("Ayo returned an incomplete guided-tool response.");
-  }
-  return data as AyoAdvice;
 }
 
 export async function buildKernelSummary(

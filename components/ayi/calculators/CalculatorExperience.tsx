@@ -17,6 +17,7 @@ import {
   getAyiCalculator,
   type AyiCalculatorSlug,
 } from "@/lib/ayi/catalog";
+import type { ValuationDataset } from "@/lib/valuation/types";
 
 const CALCULATORS: Record<AyiCalculatorSlug, React.ComponentType> = {
   "should-i-buy-this": ShouldIBuyThisCalculator,
@@ -27,14 +28,15 @@ const CALCULATORS: Record<AyiCalculatorSlug, React.ComponentType> = {
   "was-that-a-lucky-day": LuckyDayCalculator,
   "sell-or-keep-pushing": SellOrKeepPushingCalculator,
   "focus-finder": FocusFinder,
-  "valuation-estimator": ValuationEstimator,
+  "valuation-estimator": () => null,
 };
 
 interface CalculatorExperienceProps {
   slug: AyiCalculatorSlug;
+  valuationDataset?: ValuationDataset;
 }
 
-export default function CalculatorExperience({ slug }: CalculatorExperienceProps) {
+export default function CalculatorExperience({ slug, valuationDataset }: CalculatorExperienceProps) {
   const calculator = getAyiCalculator(slug);
   const Calculator = CALCULATORS[slug];
 
@@ -61,7 +63,11 @@ export default function CalculatorExperience({ slug }: CalculatorExperienceProps
       </header>
 
       <AyiUsageAnalytics calculator={slug}>
-        <Calculator />
+        {slug === "valuation-estimator" && valuationDataset ? (
+          <ValuationEstimator dataset={valuationDataset} />
+        ) : (
+          <Calculator />
+        )}
       </AyiUsageAnalytics>
       <CalculatorFooter />
     </main>

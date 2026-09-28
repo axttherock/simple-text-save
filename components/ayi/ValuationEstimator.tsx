@@ -11,14 +11,18 @@ import {
 } from "@/components/shared/CalculatorPrimitives";
 import {
   calculateValuation,
-  VALUATION_SECTOR_MULTIPLES,
   type ValuationSector,
 } from "@/lib/ayi/valuationEstimator";
+import type { ValuationDataset } from "@/lib/valuation/types";
 
-export default function ValuationEstimator() {
+interface ValuationEstimatorProps {
+  dataset: ValuationDataset;
+}
+
+export default function ValuationEstimator({ dataset }: ValuationEstimatorProps) {
   const [sector, setSector] = useState<ValuationSector>("professional_services");
   const [annualRevenue, setAnnualRevenue] = useState<number | "">("");
-  const [annualProfit, setAnnualProfit] = useState<number | "">("");
+  const [annualEbitda, setAnnualEbitda] = useState<number | "">("");
   const [yearsInOperation, setYearsInOperation] = useState<number | "">("");
   const { markCompleted } = useAyiUsageAnalytics();
 
@@ -27,10 +31,10 @@ export default function ValuationEstimator() {
     return calculateValuation({
       sector,
       annualRevenue,
-      annualProfit: annualProfit === "" ? 0 : annualProfit,
+      annualEbitda: annualEbitda === "" ? 0 : annualEbitda,
       yearsInOperation: yearsInOperation === "" ? 5 : yearsInOperation,
-    });
-  }, [annualProfit, annualRevenue, sector, yearsInOperation]);
+    }, dataset);
+  }, [annualEbitda, annualRevenue, dataset, sector, yearsInOperation]);
 
   useEffect(() => {
     if (result) markCompleted();
@@ -52,7 +56,7 @@ export default function ValuationEstimator() {
             value={sector}
             onChange={(event) => setSector(event.target.value as ValuationSector)}
           >
-            {Object.entries(VALUATION_SECTOR_MULTIPLES).map(([key, value]) => (
+            {Object.entries(dataset.sectors).map(([key, value]) => (
               <option key={key} value={key}>
                 {value.label}
               </option>
@@ -69,11 +73,11 @@ export default function ValuationEstimator() {
           placeholder="e.g. 250000"
         />
         <NumberField
-          id="ayi-valuation-profit"
-          label="Annual profit (owner earnings / SDE)"
+          id="ayi-valuation-ebitda"
+          label="Annual EBITDA"
           prefix="$"
-          value={annualProfit}
-          onChange={setAnnualProfit}
+          value={annualEbitda}
+          onChange={setAnnualEbitda}
           placeholder="e.g. 60000"
         />
         <NumberField
@@ -110,20 +114,36 @@ export default function ValuationEstimator() {
           </div>
 
           <ResultBand tone="caution">
-            This is a directional estimate, not a formal valuation. Do not use it in a sale, loan
-            application, or investor conversation without professional review.
+            This is a directional enterprise-value estimate, not an equity valuation or formal
+            appraisal. Subtract debt and add surplus cash only with professional review.
           </ResultBand>
+
+          <p className="fine">
+            Data last updated <strong>{dataset.datasetDate}</strong>. Source:{" "}
+            <a
+              href={
+                result.method === "ebitda"
+                  ? dataset.sectors[sector].ebitdaMultiple.source.pageUrl
+                  : dataset.sectors[sector].revenueMultiple.source.pageUrl
+              }
+              target="_blank"
+              rel="noreferrer"
+            >
+              Damodaran / NYU Stern
+            </a>.
+          </p>
 
           <AyiDisclosure>
             <p>
               Ayi used a <strong>{result.methodLabel}</strong> for{" "}
-              {VALUATION_SECTOR_MULTIPLES[sector].label.toLowerCase()} businesses.
+              {dataset.sectors[sector].label.toLowerCase()} businesses.
             </p>
             {result.operatingHistoryNote && <p>{result.operatingHistoryNote}</p>}
             <p>
-              These fixed, reviewable sector ranges are directional defaults—not live market data
-              and not an AI prediction. Customer concentration, owner dependence, contracts, debt,
-              and growth can materially change a real valuation.
+              The source data covers US public companies. Ayi reduced the public multiple by
+              20–30% as a broad private-company illiquidity adjustment. This is not an AI
+              prediction or a substitute for a transaction-based appraisal. Customer concentration,
+              owner dependence, contracts, debt, cash, and growth can materially change equity value.
             </p>
           </AyiDisclosure>
         </div>

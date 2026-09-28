@@ -13,7 +13,9 @@ interface CalculatorPageProps {
 }
 
 export function generateStaticParams() {
-  return AYI_CALCULATORS.map(({ slug }) => ({ calculator: slug }));
+  return AYI_CALCULATORS.filter(({ slug }) => slug !== "valuation-estimator").map(({ slug }) => ({
+    calculator: slug,
+  }));
 }
 
 export async function generateMetadata({ params }: CalculatorPageProps): Promise<Metadata> {
