@@ -44,7 +44,7 @@ test("parses analysis date, mappings, provenance, and private-company discounts"
 test("does not overwrite storage when the source date is unchanged", async () => {
   let saves = 0;
   const result = await refreshValuationData({
-    load: async () => FALLBACK_VALUATION_DATASET,
+    load: async () => ({ dataset: FALLBACK_VALUATION_DATASET, persisted: true }),
     fetchLatest: async () => FALLBACK_VALUATION_DATASET,
     save: async () => { saves += 1; },
   });
@@ -52,11 +52,22 @@ test("does not overwrite storage when the source date is unchanged", async () =>
   assert.equal(saves, 0);
 });
 
+test("seeds persistent storage when only the bundled fallback exists", async () => {
+  let savedDate: string | null = null;
+  const result = await refreshValuationData({
+    load: async () => ({ dataset: FALLBACK_VALUATION_DATASET, persisted: false }),
+    fetchLatest: async () => FALLBACK_VALUATION_DATASET,
+    save: async (dataset) => { savedDate = dataset.datasetDate; },
+  });
+  assert.deepEqual(result, { status: "seeded", currentDate: "2026-01-05" });
+  assert.equal(savedDate, "2026-01-05");
+});
+
 test("persists a strictly newer source date", async () => {
   const newer = { ...FALLBACK_VALUATION_DATASET, datasetDate: "2027-01-05" };
   let savedDate: string | null = null;
   const result = await refreshValuationData({
-    load: async () => FALLBACK_VALUATION_DATASET,
+    load: async () => ({ dataset: FALLBACK_VALUATION_DATASET, persisted: true }),
     fetchLatest: async () => newer,
     save: async (dataset) => { savedDate = dataset.datasetDate; },
   });
@@ -68,7 +79,7 @@ test("leaves storage untouched when fetching fails", async () => {
   let saves = 0;
   await assert.rejects(
     refreshValuationData({
-      load: async () => FALLBACK_VALUATION_DATASET,
+      load: async () => ({ dataset: FALLBACK_VALUATION_DATASET, persisted: true }),
       fetchLatest: async () => { throw new Error("network down"); },
       save: async () => { saves += 1; },
     }),

@@ -19,12 +19,19 @@ function isValuationDataset(value: unknown): value is ValuationDataset {
   );
 }
 
-export async function loadStoredValuationDataset(): Promise<ValuationDataset> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return FALLBACK_VALUATION_DATASET;
+export interface StoredValuationState {
+  dataset: ValuationDataset;
+  persisted: boolean;
+}
+
+export async function loadStoredValuationState(): Promise<StoredValuationState> {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    return { dataset: FALLBACK_VALUATION_DATASET, persisted: false };
+  }
   try {
     const result = await list({ prefix: DATA_PATH, limit: 1 });
     const blob = result.blobs.find((item) => item.pathname === DATA_PATH);
-    if (!blob) return FALLBACK_VALUATION_DATASET;
+    if (!blob) return { dataset: FALLBACK_VALUATION_DATASET, persisted: false };
     const response = await fetch(`${blob.url}?v=${blob.uploadedAt.getTime()}`, {
       cache: "no-store",
       signal: AbortSignal.timeout(5_000),
@@ -32,14 +39,18 @@ export async function loadStoredValuationDataset(): Promise<ValuationDataset> {
     if (!response.ok) throw new Error(`stored dataset returned HTTP ${response.status}`);
     const dataset: unknown = await response.json();
     if (!isValuationDataset(dataset)) throw new Error("stored dataset failed validation");
-    return dataset;
+    return { dataset, persisted: true };
   } catch (error) {
     console.error("Valuation data read failed; serving bundled last-known-good data", {
       error: error instanceof Error ? error.message : "unknown error",
       fallbackDate: FALLBACK_VALUATION_DATASET.datasetDate,
     });
-    return FALLBACK_VALUATION_DATASET;
+    return { dataset: FALLBACK_VALUATION_DATASET, persisted: false };
   }
+}
+
+export async function loadStoredValuationDataset(): Promise<ValuationDataset> {
+  return (await loadStoredValuationState()).dataset;
 }
 
 export async function saveValuationDataset(dataset: ValuationDataset): Promise<void> {

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { refreshValuationData } from "@/lib/valuation/refresh";
 import {
-  loadStoredValuationDataset,
+  loadStoredValuationState,
   saveValuationDataset,
 } from "@/lib/valuation/storage";
 
@@ -16,10 +16,15 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   try {
     const result = await refreshValuationData({
-      load: loadStoredValuationDataset,
+      load: loadStoredValuationState,
       save: saveValuationDataset,
     });
-    if (result.status === "updated") {
+    if (result.status === "seeded") {
+      console.info("Valuation dataset seeded in persistent storage", {
+        source: "Aswath Damodaran / NYU Stern",
+        currentDate: result.currentDate,
+      });
+    } else if (result.status === "updated") {
       console.info("Valuation dataset updated", {
         source: "Aswath Damodaran / NYU Stern",
         oldDate: result.oldDate,
