@@ -20,7 +20,6 @@ export type GuideContext =
   | "result_low"
   | "insufficient"
   | "error"
-  | "limit"
   | "profile"
   | "mock"
   | "followup";
@@ -62,10 +61,6 @@ const LINES: Record<GuideContext, GuideLine> = {
   error: {
     mood: "careful",
     text: "That didn't go through. Nothing is broken on your side — try asking again in a moment.",
-  },
-  limit: {
-    mood: "warm",
-    text: "That's all your free questions for now. Nothing you've saved is lost — it stays in this browser.",
   },
   profile: {
     mood: "warm",

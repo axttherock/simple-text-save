@@ -90,6 +90,177 @@ body {
   padding: 3.5rem 1.25rem 4rem;
 }
 
+/* ---------- Homepage ---------- */
+
+.home-shell {
+  max-width: 72rem;
+}
+
+.home-header {
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  text-align: center;
+}
+
+.home-intro,
+.home-help,
+.home-trust {
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.home-intro {
+  margin-top: 0;
+}
+
+.home-section-heading {
+  max-width: 46rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-section-heading--centered {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.home-heading {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.home-intro-image {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: clamp(1rem, 2.5vw, 2rem);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.home-intro-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-help-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-soft);
+  transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease);
+}
+
+.home-help-card:hover {
+  color: var(--ink);
+  border-color: var(--ayam-primary);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-3px);
+}
+
+.home-help-visual {
+  position: relative;
+  aspect-ratio: 0.95;
+  overflow: hidden;
+  background: var(--ayam-bg);
+}
+
+.home-help-visual img {
+  object-fit: cover;
+}
+
+.home-help-card--ayi .home-help-visual img {
+  object-position: left center;
+}
+
+.home-help-card--ayo .home-help-visual img {
+  object-position: right center;
+}
+
+.home-help-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.home-help-copy h3 {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.home-help-copy > p:not(.label) {
+  margin: 0.65rem 0 1.25rem;
+  color: var(--ink-soft);
+}
+
+.home-help-button {
+  margin-top: auto;
+}
+
+.home-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-trust-item {
+  padding: 1.35rem 1rem;
+  text-align: center;
+  background: var(--paper-sunk);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.home-trust-item p {
+  max-width: 14rem;
+  margin: 0.75rem auto 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.home-trust-icon {
+  display: inline-grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  color: var(--ayam-primary);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.home-trust-icon svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-trust-icon .home-trust-icon__dot {
+  fill: currentColor;
+  stroke: none;
+}
+
 .stack-xs > * + * { margin-top: 0.5rem; }
 .stack-sm > * + * { margin-top: 0.875rem; }
 .stack > * + * { margin-top: 1.5rem; }
@@ -526,6 +697,11 @@ input::placeholder {
 
 /* ---------- Mobile ---------- */
 
+@media (max-width: 46rem) {
+  .home-help-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .home-help-card { max-width: 34rem; margin-inline: auto; }
+}
+
 @media (max-width: 34rem) {
   .shell { padding: 2rem 1rem 3rem; }
   .card, .card-decision { padding: 1.25rem 1.1rem; }
@@ -533,6 +709,12 @@ input::placeholder {
   .btn { width: 100%; text-align: center; }
   .btn-inline { width: auto; }
   .overlay { align-items: flex-start; padding: 0.75rem; }
+
+  .home-header { margin-bottom: 2.5rem; }
+  .home-intro, .home-help, .home-trust { margin-top: 3.75rem; }
+  .home-intro { margin-top: 0; }
+  .home-trust-grid { grid-template-columns: 1fr; }
+  .home-help-button { width: auto; }
 }
 
 /* ---------- Guide character (Phase 4) ---------- */

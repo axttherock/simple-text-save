@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
 interface SplashScreenProps {
   wingsOpenSrc: string;
@@ -15,9 +15,9 @@ interface SplashScreenProps {
 export default function SplashScreen({
   wingsOpenSrc,
   onDismiss,
-  displayMs = 2200,
-  retreatMs = 900,
-  fadeMs = 600,
+  displayMs = 2400,
+  retreatMs = 1200,
+  fadeMs = 700,
   title = "AYAM Strategies",
   tagline = "Evidence-led business decisions, calmly explained.",
 }: SplashScreenProps) {
@@ -49,7 +49,7 @@ export default function SplashScreen({
 
   return (
     <section
-      className={`ayam-splash ${phase === "fading" ? "is-fading" : ""}`}
+      className={`ayam-splash is-${phase}`}
       style={{ transitionDuration: `${fadeMs}ms` }}
       onClick={dismiss}
       role="dialog"
@@ -65,7 +65,7 @@ export default function SplashScreen({
           src={wingsOpenSrc}
           alt=""
           className={`ayam-splash__owl ${phase !== "visible" ? "is-retreating" : ""}`}
-          style={{ transitionDuration: `${retreatMs}ms` }}
+          style={{ "--retreat-duration": `${retreatMs}ms` } as CSSProperties}
         />
         <p className="ayam-splash__eyebrow">A clearer path forward</p>
         <h1 className="ayam-splash__title">

@@ -1,91 +1,53 @@
 "use client";
 
-// ============================================================
-// AYAM — Main page (Phase 3 visual layer over Phase 2 logic)
-// Skippable Profile Onboarding (localStorage) -> One-Decision Output
-// Includes Usage Tracking & Paywall scaffolding.
-// ============================================================
-
-import { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { AnalyzeError, DecisionOutput, BusinessProfile } from "@/lib/types";
-import AnalysisResultView from "@/components/AnalysisResult";
-import ProfileModal from "@/components/ProfileModal";
-import ProfilePill from "@/components/ProfilePill";
-import PaywallModal from "@/components/PaywallModal";
+import { useCallback, useEffect, useState } from "react";
+
 import Disclaimer from "@/components/Disclaimer";
-import Guide from "@/components/Guide";
-import { GuideContext, contextForConfidence } from "@/lib/guide";
-import {
-  getStoredProfile,
-  saveStoredProfile,
-  hasSkippedOnboarding,
-  markOnboardingSkipped,
-  clearProfile,
-} from "@/lib/profile";
-import { hasReachedLimit, incrementQueriesUsed, getQueriesUsed, FREE_TIER_LIMIT } from "@/lib/usage";
-import DecisionJournal from "@/components/DecisionJournal";
-import FeedbackRow from "@/components/FeedbackRow";
 import SplashScreen from "@/components/hero/SplashScreen";
-import {
-  ActionTaken,
-  Feedback,
-  JournalEntry,
-  Outcome,
-  clearJournal,
-  dueFollowUps,
-  listEntries,
-  recordDecision,
-  setFeedback,
-  setOutcome,
-  snoozeFollowUp,
-} from "@/lib/journal";
+
+function MagnifyingGlassIcon() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <circle cx="21" cy="21" r="11" />
+      <path d="m29 29 10 10" />
+      <path d="M16.5 21h9M21 16.5v9" />
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path d="M24 5 39 11v11c0 9.5-5.8 17.2-15 21-9.2-3.8-15-11.5-15-21V11L24 5Z" />
+      <path d="m17 24 5 5 10-11" />
+    </svg>
+  );
+}
+
+function QuestionMarkIcon() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path d="M17 17.5a7.5 7.5 0 0 1 14.5 2.7c0 5.3-7.5 5.3-7.5 10.3" />
+      <circle cx="24" cy="38" r="1.5" className="home-trust-icon__dot" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
-  const [question, setQuestion] = useState("");
-  const [decision, setDecision] = useState<DecisionOutput | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-
-  // Profile & Usage state
-  const [profile, setProfile] = useState<BusinessProfile | null>(null);
-  const [showProfileModal, setShowProfileModal] = useState(false);
-  const [showPaywallModal, setShowPaywallModal] = useState(false);
-  const [queriesUsed, setQueriesUsed] = useState(0);
-  const [isClient, setIsClient] = useState(false);
-  const [isReturning, setIsReturning] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
   const dismissWelcome = useCallback(() => {
     setShowWelcome(false);
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("ayam_splash_seen", "true");
-    }
+    sessionStorage.setItem("ayam_splash_seen", "true");
   }, []);
 
-  // Phase 5 — journal / learning loop
-  const [journal, setJournal] = useState<JournalEntry[]>([]);
-  const [currentEntryId, setCurrentEntryId] = useState<string | null>(null);
-
   useEffect(() => {
-    // Client-only persisted values are intentionally hydrated after mount.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setIsClient(true);
-    const seen = typeof window !== "undefined" && sessionStorage.getItem("ayam_splash_seen");
-    if (!seen) {
+    if (!sessionStorage.getItem("ayam_splash_seen")) {
+      // Client-only session state is intentionally hydrated after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setShowWelcome(true);
     }
-    setQueriesUsed(getQueriesUsed());
-    setJournal(listEntries());
-    const saved = getStoredProfile();
-    if (saved) {
-      setProfile(saved);
-      setIsReturning(true);
-    } else if (!hasSkippedOnboarding()) {
-      setShowProfileModal(true);
-    } else {
-      setIsReturning(true);
-    }
-
   }, []);
 
   useEffect(() => {
@@ -97,111 +59,8 @@ export default function HomePage() {
     };
   }, [showWelcome]);
 
-  const handleSaveProfile = (newProfile: BusinessProfile) => {
-    setProfile(newProfile);
-    saveStoredProfile(newProfile);
-    setShowProfileModal(false);
-  };
-
-  const handleSkipProfile = () => {
-    markOnboardingSkipped();
-    setShowProfileModal(false);
-  };
-
-  const handleClearProfile = () => {
-    clearProfile();
-    setProfile(null);
-  };
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!question.trim()) return;
-
-    if (hasReachedLimit()) {
-      setShowPaywallModal(true);
-      return;
-    }
-
-    setLoading(true);
-    setDecision(null);
-    setError(null);
-
-    try {
-      const res = await fetch("/api/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: question.trim(), profile: profile || undefined }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError((data as AnalyzeError).error ?? "Something went wrong.");
-      } else {
-        const result = data as DecisionOutput;
-        setDecision(result);
-        const entry = recordDecision(result);
-        setCurrentEntryId(entry.id);
-        setJournal(listEntries());
-        const newUsage = incrementQueriesUsed();
-        setQueriesUsed(newUsage);
-      }
-    } catch {
-      setError("Network error — could not reach the analysis server.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  const handleFeedback = (feedback: Feedback) => {
-    if (!currentEntryId) return;
-    setJournal(setFeedback(currentEntryId, feedback));
-  };
-
-  const handleRecordOutcome = (
-    id: string,
-    action: ActionTaken,
-    result?: Outcome,
-    note?: string,
-  ) => {
-    setJournal(setOutcome(id, { action, result, note }));
-  };
-
-  const handleSnooze = (id: string) => setJournal(snoozeFollowUp(id));
-
-  const handleClearJournal = () => {
-    clearJournal();
-    setJournal([]);
-    setCurrentEntryId(null);
-  };
-
-  // Prevent hydration mismatch for modal
-  if (!isClient) return null;
-
-  const atLimit = queriesUsed >= FREE_TIER_LIMIT;
-
-  const pendingFollowUps = dueFollowUps(journal);
-  const currentEntry = journal.find((e) => e.id === currentEntryId);
-
-  let guideContext: GuideContext;
-  if (loading) {
-    guideContext = "thinking";
-  } else if (error) {
-    guideContext = "error";
-  } else if (decision) {
-    guideContext = decision.fullResult.isMock
-      ? "mock"
-      : contextForConfidence(decision.fullResult.confidence, decision.fullResult.lowDataFlag);
-  } else if (atLimit) {
-    guideContext = "limit";
-  } else if (pendingFollowUps.length > 0) {
-    guideContext = "followup";
-  } else {
-    guideContext = isReturning ? "returning" : "welcome";
-  }
-
   return (
-    <main className="shell">
+    <main className="shell home-shell">
       {showWelcome && (
         <SplashScreen
           wingsOpenSrc="/images/owl-wings-open.png"
@@ -209,149 +68,95 @@ export default function HomePage() {
         />
       )}
 
-      {!showWelcome && showProfileModal && (
-        <ProfileModal
-          initialProfile={profile}
-          onSave={handleSaveProfile}
-          onSkip={handleSkipProfile}
-        />
-      )}
-
-      {showPaywallModal && <PaywallModal onDismiss={() => setShowPaywallModal(false)} />}
-
-      {/* Header */}
-      <header className="row-between enter" style={{ marginBottom: "2rem" }}>
-        <div>
-          <h1 className="wordmark">Ayam</h1>
-          <p className="tagline">A calm second opinion for business decisions.</p>
-        </div>
-
-        <div className="header-actions">
-          <Link className="btn btn-ghost btn-inline" href="/meet-ayi">
-            Meet Ayi
-          </Link>
-          <Link className="btn btn-ghost btn-inline" href="/meet-ayo">
-            Meet Ayo
-          </Link>
-          <span className={atLimit ? "pill pill-warn" : "pill"} style={{ fontFamily: "var(--font-mono)" }}>
-            {queriesUsed} / {FREE_TIER_LIMIT} free questions
-          </span>
-        </div>
+      <header className="home-header enter">
+        <h1 className="wordmark">Ayam</h1>
+        <p className="tagline">A calm second opinion for business decisions.</p>
       </header>
 
-      {profile && (
-        <ProfilePill
-          profile={profile}
-          onEdit={() => setShowProfileModal(true)}
-          onClear={handleClearProfile}
-        />
-      )}
-
-      {!profile && !showProfileModal && (
-        <div style={{ marginBottom: "1.25rem" }}>
-          <button type="button" className="btn-link" onClick={() => setShowProfileModal(true)}>
-            + Add business context
-          </button>
+      <section className="home-intro enter-delayed" aria-labelledby="home-intro-title">
+        <div className="home-section-heading">
+          <p className="label">What is this?</p>
+          <h2 id="home-intro-title" className="home-heading">
+            Big decisions are scary when you&rsquo;re guessing. AYAM helps you stop guessing.
+          </h2>
         </div>
-      )}
-
-      {/* Guide character */}
-      <Guide key={guideContext} context={guideContext} />
-
-      {/* Question form */}
-      <form onSubmit={handleSubmit} className="card enter-delayed stack-sm">
-        <label className="label" htmlFor="question">
-          Ask a business question
-        </label>
-        <textarea
-          id="question"
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          placeholder="e.g. What is the current inflation rate in India? · What is the market size for electric vehicles in Southeast Asia?"
-          rows={4}
-        />
-        <div className="row" style={{ flexWrap: "wrap", justifyContent: "space-between" }}>
-          <button
-            type="submit"
-            className="btn btn-primary btn-inline"
-            disabled={loading || atLimit || !question.trim()}
-          >
-            {loading ? "Thinking…" : "Analyse"}
-          </button>
-          <span className="mono-fine">Evidence-tagged · Source-cited · No fabrication</span>
+        <div className="home-intro-image">
+          <Image
+            src="/images/homepage-intro.png"
+            alt="A worried business owner stands at a fork in the road beside a supportive owl."
+            width={2848}
+            height={1496}
+            priority
+            sizes="(max-width: 760px) 100vw, 1080px"
+          />
         </div>
-      </form>
+      </section>
 
-      {/* Error state */}
-      {error && (
-        <div className="note note-clay enter" style={{ marginTop: "1.5rem" }}>
-          {error}
+      <section className="home-help" aria-labelledby="home-help-title">
+        <div className="home-section-heading home-section-heading--centered">
+          <p className="label">Two ways to get help</p>
+          <h2 id="home-help-title" className="home-heading">Choose the kind of help you need.</h2>
         </div>
-      )}
 
-      {/* Loading state */}
-      {loading && (
-        <div
-          className="enter"
-          style={{
-            textAlign: "center",
-            padding: "3rem 0",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: "0.9rem",
-          }}
-        >
-          <span className="breathing" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <p className="fine">Reading public sources and weighing the evidence…</p>
+        <div className="home-help-grid">
+          <Link className="home-help-card home-help-card--ayi" href="/meet-ayi">
+            <div className="home-help-visual">
+              <Image
+                src="/images/ayi-ayo-split.png"
+                alt="A focused owl holds a calculator beside percentage, division, multiplication and money symbols."
+                fill
+                sizes="(max-width: 760px) 100vw, 540px"
+              />
+            </div>
+            <div className="home-help-copy">
+              <p className="label">Ayi · Instant calculation</p>
+              <h3>Have a number question?</h3>
+              <p>Ayi does the math instantly — free, no AI, just honest calculation.</p>
+              <span className="btn btn-primary home-help-button">Meet Ayi</span>
+            </div>
+          </Link>
+
+          <Link className="home-help-card home-help-card--ayo" href="/meet-ayo">
+            <div className="home-help-visual">
+              <Image
+                src="/images/ayi-ayo-split.png"
+                alt="A conversational owl gestures beneath a speech bubble."
+                fill
+                sizes="(max-width: 760px) 100vw, 540px"
+              />
+            </div>
+            <div className="home-help-copy">
+              <p className="label">Ayo · Guided conversation</p>
+              <h3>Have a messier question?</h3>
+              <p>Ayo talks it through with you, using real research.</p>
+              <span className="btn btn-primary home-help-button">Meet Ayo</span>
+            </div>
+          </Link>
         </div>
-      )}
+      </section>
 
-      {/* Follow-up nudge */}
-      {!loading && pendingFollowUps.length > 0 && (
-        <div className="followup-banner enter">
-          <p>
-            {pendingFollowUps.length === 1
-              ? "One earlier decision is waiting on you: how did it turn out?"
-              : `${pendingFollowUps.length} earlier decisions are waiting on you: how did they turn out?`}
-          </p>
-          <span className="mono-fine">Open your journal below</span>
+      <section className="home-trust" aria-labelledby="home-trust-title">
+        <div className="home-section-heading home-section-heading--centered">
+          <p className="label">Why trust us</p>
+          <h2 id="home-trust-title" className="home-heading">Clear about what we know—and what we don&rsquo;t.</h2>
         </div>
-      )}
-
-      {/* Result */}
-      {decision && !loading && (
-        <>
-          <AnalysisResultView decision={decision} />
-          <FeedbackRow value={currentEntry?.feedback} onChange={handleFeedback} />
-        </>
-      )}
-
-      {/* Empty state */}
-      {!decision && !error && !loading && (
-        <div style={{ textAlign: "center", padding: "3rem 0.5rem" }} className="stack-xs">
-          <p className="display" style={{ color: "var(--ink-soft)" }}>
-            One question. One clear recommendation.
-          </p>
-          <p className="fine">
-            Every number comes labelled with where it came from — and Ayam says &ldquo;I don&rsquo;t know&rdquo;
-            when the data isn&rsquo;t there.
-          </p>
+        <div className="home-trust-grid">
+          <div className="home-trust-item">
+            <span className="home-trust-icon"><MagnifyingGlassIcon /></span>
+            <p>Shows its work, every time</p>
+          </div>
+          <div className="home-trust-item">
+            <span className="home-trust-icon"><ShieldIcon /></span>
+            <p>Your numbers stay private</p>
+          </div>
+          <div className="home-trust-item">
+            <span className="home-trust-icon"><QuestionMarkIcon /></span>
+            <p>Says &ldquo;I don&rsquo;t know&rdquo; when it doesn&rsquo;t</p>
+          </div>
         </div>
-      )}
+      </section>
 
-      {!decision && <Disclaimer />}
-
-      <DecisionJournal
-        entries={journal}
-        onRecordOutcome={handleRecordOutcome}
-        onSnooze={handleSnooze}
-        onClear={handleClearJournal}
-      />
+      <Disclaimer />
     </main>
   );
 }

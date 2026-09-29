@@ -23,7 +23,7 @@ is partly invented, or (b) consultant reports they can't afford. Ayam's promise 
 4. **No fake precision.** Confidence is HIGH / MODERATE / LOW / INSUFFICIENT. Never invented percentages.
 5. **Plain language.** No consulting jargon. A shop owner must be able to act on the answer.
 6. **Privacy by default.** There is no account, no database, no server-side storage of user data.
-   Profile, usage count, the decision journal, and future Decision Contracts all live in the browser's
+   Profile, the decision journal, and future Decision Contracts all live in the browser's
    localStorage only, and the user can delete them.
 7. **Calm, "quiet paper" design.** Ivory surfaces, ink text, lavender brand accents, and pale-gray
    dividers. Result colors are reserved for meaning. No hype, dashboards, or neon gradients.
@@ -122,7 +122,6 @@ components/
   AnalysisResult.tsx      Renders the One-Decision Output + evidence claims + sources
   FeedbackRow.tsx         "Was this useful?" yes/no on each answer
   DecisionJournal.tsx     Local journal, 7-day follow-ups, outcome capture, learning summary
-  PaywallModal.tsx        Free-tier limit dialog (scaffolding only — no payments wired)
 
 lib/
   ayi/                      Pure no-AI Ayi calculator engine
@@ -146,7 +145,6 @@ lib/
   decision.ts             Shapes an AnalysisResult into the One-Decision Output
   guide.ts                Single source of truth for everything Ayo says
   profile.ts              localStorage business profile
-  usage.ts                localStorage free-tier counter (3 questions)
   journal.ts              localStorage decision journal + learning summary
   decision-contract.ts    Phase A schema + localStorage store for future Decision Contracts
   valuation/              Damodaran workbook parser, mappings, fallback data, Blob storage + refresh
@@ -219,7 +217,7 @@ app/page.tsx
 
 `lib/guide.ts` is the only place guide copy lives. It exposes contexts —
 `welcome`, `returning`, `thinking`, `confidence:high|moderate|low`, `insufficient`, `error`,
-`limit`, `profile`, `mock`, `followup` — and the caller picks a context; it never writes its own copy.
+`profile`, `mock`, `followup` — and the caller picks a context; it never writes its own copy.
 `components/Guide.tsx` renders the avatar, the bubble, a compact variant for modals, and a
 reduced-motion-aware thinking animation. Exactly one guide is visible per state. The former
 Quiet Mode label and its local-storage state were removed.
@@ -235,7 +233,6 @@ cheap test.
 | --- | --- | --- |
 | `ayam_business_profile` | `lib/profile.ts` | Optional industry / product / city / country |
 | `ayam_onboarding_skipped` | `lib/profile.ts` | User chose to skip onboarding |
-| `ayam_queries_used` | `lib/usage.ts` | Free-tier counter, limit = 3 |
 | `ayam_journal` | `lib/journal.ts` | Decision journal, max 50 entries |
 | `ayam_decision_contracts` | `lib/decision-contract.ts` | Phase A Decision Contract store, max 50 records; no UI writes it yet |
 
@@ -268,7 +265,7 @@ Fetch, parse, or storage failures retain the checked-in last-known-good snapshot
 
 - **Phase 0** Foundation & feasibility — done
 - **Phase 1** Real research loop: sources, evidence typing, relevance gate, one-decision output — done
-- **Phase 2** Privacy & terms pages, local profile, free-tier limit, paywall scaffolding — done
+- **Phase 2** Privacy & terms pages and local profile — done
 - **Phase 3** "Quiet paper" design system across every screen — done
 - **Phase 4** Ayo the guide character — done
 - **Phase 5** Decision journal, feedback, 7-day follow-ups, learning summary — done
@@ -293,7 +290,6 @@ Web Analytics Events dashboard requires a paid plan.
 
 ### Sensible next steps (no phase spec exists yet)
 
-- Real payments behind `PaywallModal` (currently scaffolding only)
 - More data sources: trade/customs data, local price indices, company registries
 - Stronger evidence classification (currently keyword/heuristic driven in `evidence.ts`)
 - Export an answer as a one-page PDF/print sheet

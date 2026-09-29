@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Phase A Decision Assurance foundation — complete and production-verified
+- **Active work:** Homepage redesign — approved, final verification passed, production deployment in progress
 - **Last updated:** 2026-09-29, Codex
-- **Overall state:** Real January 2026 Damodaran multiples, shared Ayo client retries, the Decision Contract schema/store, persistent Vercel Blob storage, and the secured monthly production cron are implemented and verified. Phase B has not started.
+- **Overall state:** The redesigned homepage and smoother session splash are approved and ready to deploy. The three-question product quota has been removed. Phase A remains complete and production-verified; Phase B has not started.
 
 ---
 
@@ -27,6 +27,23 @@
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-29 — Codex — Homepage redesign approved for production
+
+- Removed the homepage question form and Analyse action without changing Ayo's dedicated chat page.
+- Added the supplied homepage intro and Ayi/Ayo split illustrations with descriptive alt text.
+- Rebuilt `/` as: existing session splash and wordmark, “What is this?”, responsive Ayi/Ayo help
+  cards, three inline-SVG trust points, then the unchanged disclaimer/footer.
+- Removed the visible three-free-question claim and deleted the dormant local counter/paywall code.
+  Ayo's operational abuse protection remains separate from product access and is not a user quota.
+- Smoothed the splash with a gentler owl arrival, staggered copy, a real 1.2-second receding keyframe,
+  and a 700ms final page fade. Reduced-motion users still receive an animation-free transition.
+- Verified the production build at 1440×1000 and 390×844. The help cards change from two columns to
+  one, the trust row stacks on mobile, both route links are correct, no horizontal overflow occurs,
+  and browser console warnings/errors are empty at both sizes.
+- Automated checks passed: 45/45 tests, strict TypeScript, production build, and lint with zero errors
+  (one existing font-placement warning).
+- The user approved the homepage; production deployment is now authorized.
 
 ### 2026-09-29 — Codex — Phase A production provisioning complete
 
