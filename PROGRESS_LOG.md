@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Phase A Decision Assurance foundation — source deployed; Vercel Blob/cron-secret provisioning still pending account authentication
-- **Last updated:** 2026-09-28, Codex
-- **Overall state:** Real January 2026 Damodaran multiples, shared Ayo client retries, and the Decision Contract schema/store are implemented. The production Valuation Estimator is live and verified. Phase A is not complete until Vercel Blob storage and `CRON_SECRET` are provisioned and the monthly cron is visibly active.
+- **Active work:** Phase A Decision Assurance foundation — complete and production-verified
+- **Last updated:** 2026-09-29, Codex
+- **Overall state:** Real January 2026 Damodaran multiples, shared Ayo client retries, the Decision Contract schema/store, persistent Vercel Blob storage, and the secured monthly production cron are implemented and verified. Phase B has not started.
 
 ---
 
@@ -22,10 +22,30 @@
 - [x] Phase 5 — Monitoring, Retention & Learning Loop — **BUILT** (2026-09-18, Lovable)
 - [x] Phase 6 — Meet Ayo advisory room — **BUILT** (2026-09-19, Codex)
 - [x] Phase 8 — Trust, Refinement & Owl Mascot Redesign — **BUILT & VERIFIED** (2026-09-26, Antigravity)
+- [x] Phase A — Decision Assurance System foundation — **BUILT, DEPLOYED & VERIFIED** (2026-09-29, Codex)
 
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-29 — Codex — Phase A production provisioning complete
+
+- Fixed the first-run persistence edge case: when the bundled dataset is current but Blob is empty,
+  the refresh now seeds persistent storage instead of incorrectly returning `unchanged`. Added a
+  regression test; the full suite now passes 45/45.
+- Created the public `ayam-valuation-data` Vercel Blob store and connected it to the
+  `simple-text-save` project for Production and Preview with `BLOB_READ_WRITE_TOKEN`.
+- Added a production-only secret `CRON_SECRET` and redeployed commit `03e32b9` successfully.
+- Confirmed Vercel Cron Jobs is enabled and lists `/api/cron/refresh-valuations` on
+  `0 5 5 * *` (05:00 UTC on day 5 of every month).
+- Manually ran the production cron twice. The first run returned HTTP 200 and logged that the
+  2026-01-05 Damodaran dataset was seeded; Blob now contains
+  `valuation/damodaran-latest.json` (13.2 kB). The second run returned HTTP 200 and logged that the
+  dataset was already current, confirming the date guard preserves the stored copy.
+- Final verification: 45/45 tests, strict TypeScript, successful production build, lint with zero
+  errors (one existing font-placement warning), production deployment Ready, and desktop plus
+  390×844 mobile Valuation Estimator checks with no console warnings/errors or horizontal overflow.
+- Phase A is complete. Phase B Decision Contract generation has not started.
 
 ### 2026-09-28 — Codex — Phase A implementation deployed; cron provisioning pending
 
