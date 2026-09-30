@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Homepage redesign — approved, final verification passed, production deployment in progress
-- **Last updated:** 2026-09-29, Codex
-- **Overall state:** The redesigned homepage and smoother session splash are approved and ready to deploy. The three-question product quota has been removed. Phase A remains complete and production-verified; Phase B has not started.
+- **Active work:** Homepage redesign — deployed and production-verified
+- **Last updated:** 2026-09-30, Codex
+- **Overall state:** The redesigned homepage and smoother session splash are live. The three-question product quota has been removed. Phase A remains complete and production-verified; Phase B has not started.
 
 ---
 
@@ -28,7 +28,7 @@
 
 ## What was just done (most recent session first)
 
-### 2026-09-29 — Codex — Homepage redesign approved for production
+### 2026-09-30 — Codex — Homepage redesign deployed and verified
 
 - Removed the homepage question form and Analyse action without changing Ayo's dedicated chat page.
 - Added the supplied homepage intro and Ayi/Ayo split illustrations with descriptive alt text.
@@ -43,7 +43,10 @@
   and browser console warnings/errors are empty at both sizes.
 - Automated checks passed: 45/45 tests, strict TypeScript, production build, and lint with zero errors
   (one existing font-placement warning).
-- The user approved the homepage; production deployment is now authorized.
+- The user approved the homepage. Commit `783646e` was pushed to `main` and deployed at
+  `https://ayam-strategies.vercel.app/`. Production desktop and 390×844 mobile checks confirmed the
+  new content, correct Ayi/Ayo routes, no three-question message, no horizontal overflow, and no
+  browser console warnings or errors.
 
 ### 2026-09-29 — Codex — Phase A production provisioning complete
 
