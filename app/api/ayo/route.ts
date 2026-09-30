@@ -2,14 +2,21 @@ import { NextRequest, NextResponse } from "next/server";
 import { orchestrateSources } from "@/lib/orchestrator";
 import { AYO_CONSULTING_PLAYBOOK, AYO_RESPONSE_SCHEMA } from "@/lib/advisor/playbook";
 import {
+  DECISION_CONTRACT_PLAYBOOK,
+  DECISION_CONTRACT_SCHEMA,
+  isDecisionContractDraft,
+  normalizeDecisionContractDraft,
+  validDecisionContractContext,
+} from "@/lib/advisor/decision-contract";
+import {
   consumeAyoRequest,
   rateLimitHeaders,
 } from "@/lib/advisor/request-guard";
 import { isModelAdvice } from "@/lib/advisor/validation";
 import {
   AyoAdvice,
-  AyoChatRequest,
   AyoConversationMessage,
+  AyoRequest,
   AyoSource,
 } from "@/lib/advisor/types";
 import { Source } from "@/lib/types";
@@ -28,6 +35,13 @@ interface AyoProvider {
   endpoint: string;
   model: string;
   supportsStoreFlag: boolean;
+}
+
+interface ProviderRequestOptions {
+  instructions: string;
+  maxOutputTokens: number;
+  schema: Record<string, unknown>;
+  schemaName: string;
 }
 
 function configuredProviders(): AyoProvider[] {
@@ -208,18 +222,22 @@ function hasNoProviderCredit(status: number, code: string | null): boolean {
   );
 }
 
-async function requestProvider(provider: AyoProvider, input: string): Promise<Response> {
+async function requestProvider(
+  provider: AyoProvider,
+  input: string,
+  options: ProviderRequestOptions,
+): Promise<Response> {
   const requestPayload: Record<string, unknown> = {
     model: provider.model,
-    instructions: AYO_CONSULTING_PLAYBOOK,
+    instructions: options.instructions,
     input,
-    max_output_tokens: 1_500,
+    max_output_tokens: options.maxOutputTokens,
     text: {
       format: {
         type: "json_schema",
-        name: "ayo_advice",
+        name: options.schemaName,
         strict: provider.name === "openai",
-        schema: AYO_RESPONSE_SCHEMA,
+        schema: options.schema,
       },
     },
   };
@@ -253,10 +271,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     );
   }
 
-  let body: AyoChatRequest;
+  let body: AyoRequest;
 
   try {
-    body = (await readRequestBody(req)) as AyoChatRequest;
+    body = (await readRequestBody(req)) as AyoRequest;
   } catch (error) {
     if (error instanceof PayloadTooLargeError) {
       return NextResponse.json(
@@ -270,9 +288,23 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     );
   }
 
-  if (!body || !validMessages(body.messages) || body.messages.at(-1)?.role !== "user") {
+  const contractMode = Boolean(body && body.mode === "decision-contract");
+  const validRequest = contractMode
+    ? validDecisionContractContext("context" in body ? body.context : null)
+    : Boolean(
+        body &&
+        "messages" in body &&
+        validMessages(body.messages) &&
+        body.messages.at(-1)?.role === "user",
+      );
+
+  if (!validRequest) {
     return NextResponse.json(
-      { error: "Send between 1 and 12 non-empty messages, ending with a user message." },
+      {
+        error: contractMode
+          ? "A completed advisory context is required to create a Decision Contract."
+          : "Send between 1 and 12 non-empty messages, ending with a user message.",
+      },
       { status: 400, headers: limitHeaders },
     );
   }
@@ -289,26 +321,49 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   const startedAt = Date.now();
-  const latestQuestion = body.messages.at(-1)!.content.trim();
-  const research = body.skipResearch === true
-    ? { sources: [] as Source[], tavilyAnswer: null }
-    : await orchestrateSources(latestQuestion, body.profile);
-  const sources = publicSources(research.sources);
+  let latestQuestion = "Decision Contract generation";
+  let sources: AyoSource[] = [];
+  let input: string;
+  let providerOptions: ProviderRequestOptions;
 
-  const profileText = body.profile
-    ? JSON.stringify(body.profile)
-    : "No saved business profile. Ask for only the missing context that could change the advice.";
+  if (contractMode) {
+    const contractRequest = body as Extract<AyoRequest, { mode: "decision-contract" }>;
+    input = `TODAY\n${new Date().toISOString().slice(0, 10)}\n\nCOMPLETED SESSION CONTEXT\n${contractRequest.context}\n\nCreate the Decision Contract now. Do not ask another question.`;
+    providerOptions = {
+      instructions: `${AYO_CONSULTING_PLAYBOOK}\n\n${DECISION_CONTRACT_PLAYBOOK}`,
+      maxOutputTokens: 1_800,
+      schema: DECISION_CONTRACT_SCHEMA,
+      schemaName: "decision_contract",
+    };
+  } else {
+    const adviceRequest = body as Exclude<AyoRequest, { mode: "decision-contract" }>;
+    latestQuestion = adviceRequest.messages.at(-1)!.content.trim();
+    const research = adviceRequest.skipResearch === true
+      ? { sources: [] as Source[], tavilyAnswer: null }
+      : await orchestrateSources(latestQuestion, adviceRequest.profile);
+    sources = publicSources(research.sources);
 
-  const input = `BUSINESS PROFILE\n${profileText}\n\nCONVERSATION\n${transcript(
-    body.messages,
-  )}\n\nLIVE RESEARCH PACKET\n${researchPacket(
-    research.sources,
-    research.tavilyAnswer,
-  )}\n\nRespond to the final USER message. Do not mention this packet or the internal playbook.`;
+    const profileText = adviceRequest.profile
+      ? JSON.stringify(adviceRequest.profile)
+      : "No saved business profile. Ask for only the missing context that could change the advice.";
+
+    input = `BUSINESS PROFILE\n${profileText}\n\nCONVERSATION\n${transcript(
+      adviceRequest.messages,
+    )}\n\nLIVE RESEARCH PACKET\n${researchPacket(
+      research.sources,
+      research.tavilyAnswer,
+    )}\n\nRespond to the final USER message. Do not mention this packet or the internal playbook.`;
+    providerOptions = {
+      instructions: AYO_CONSULTING_PLAYBOOK,
+      maxOutputTokens: 1_500,
+      schema: AYO_RESPONSE_SCHEMA,
+      schemaName: "ayo_advice",
+    };
+  }
 
   try {
     let provider = providers[0];
-    let response = await requestProvider(provider, input);
+    let response = await requestProvider(provider, input, providerOptions);
     let errorCode = response.ok ? null : await providerErrorCode(response);
 
     if (!response.ok && hasNoProviderCredit(response.status, errorCode) && providers.length > 1) {
@@ -317,7 +372,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         fallback: providers[1].name,
       });
       provider = providers[1];
-      response = await requestProvider(provider, input);
+      response = await requestProvider(provider, input, providerOptions);
       errorCode = response.ok ? null : await providerErrorCode(response);
     }
 
@@ -325,7 +380,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       console.warn("Ayo provider rejected structured output; retrying once", {
         provider: provider.name,
       });
-      response = await requestProvider(provider, input);
+      response = await requestProvider(provider, input, providerOptions);
       errorCode = response.ok ? null : await providerErrorCode(response);
     }
 
@@ -376,6 +431,22 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     }
 
     const parsed: unknown = JSON.parse(outputText);
+    if (contractMode) {
+      if (!isDecisionContractDraft(parsed)) {
+        return NextResponse.json(
+          { error: "Ayo returned an incomplete Decision Contract." },
+          { status: 502, headers: limitHeaders },
+        );
+      }
+
+      console.info("Ayo Decision Contract generated", {
+        provider: provider.name,
+        model: provider.model,
+        durationMs: Date.now() - startedAt,
+      });
+      return NextResponse.json(normalizeDecisionContractDraft(parsed), { headers: limitHeaders });
+    }
+
     if (!isModelAdvice(parsed)) {
       return NextResponse.json(
         { error: "Ayo returned an incomplete response." },

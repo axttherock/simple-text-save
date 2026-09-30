@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
       </p>
 
       <h1>Privacy Policy</h1>
-      <p className="mono-fine">Last updated 28 September 2026</p>
+      <p className="mono-fine">Last updated 30 September 2026</p>
 
       <h2>1. Your business profile stays with you</h2>
       <p>
@@ -52,10 +52,11 @@ export default function PrivacyPolicy() {
 
       <h2>6. Decision Contracts</h2>
       <p>
-        The Decision Contract foundation stores structured decision records in this browser&apos;s
-        local storage only. It is not yet connected to the interface, and nothing in a Decision
-        Contract is uploaded unless a future feature clearly asks you to send it for analysis.
-        Clearing browser storage removes these records.
+        When you choose &ldquo;Create Decision Contract,&rdquo; the completed Ayo conversation or
+        Pressure-Test context is sent once more to the configured AI provider to draft the contract.
+        You review and edit that draft before saving. Saved Decision Contracts—including any actual
+        outcome you add later—remain in this browser&apos;s local storage and are not uploaded to an
+        AYAM database. Clearing browser storage removes these records.
       </p>
 
       <h2>7. Anonymous usage analytics</h2>
@@ -70,7 +71,7 @@ export default function PrivacyPolicy() {
 
       <h2>8. Data deletion</h2>
       <p>
-        Because your profile, journal, and future Decision Contracts live entirely on your device,
+        Because your profile, journal, and saved Decision Contracts live entirely on your device,
         you have complete control over them. Delete your profile at any time with &ldquo;Clear&rdquo; on the context pill on the main
         page, delete your journal with &ldquo;Delete journal&rdquo; at the bottom of it, or clear your
         browser&rsquo;s local storage to remove everything.

@@ -7,6 +7,10 @@ import {
   saveDecisionContract,
   type DecisionContractStorage,
 } from "@/lib/decision-contract";
+import {
+  isDecisionContractDraft,
+  reversibilityLabel,
+} from "@/lib/advisor/decision-contract";
 
 function memoryStorage(): DecisionContractStorage {
   const values = new Map<string, string>();
@@ -44,5 +48,26 @@ test("rejects a reversibility score outside 1–10", () => {
   assert.throws(
     () => createDecisionContract({ ...base, reversibilityScore: 11 }),
     /1 to 10/,
+  );
+});
+
+test("accepts a complete generated draft and derives its plain-language label", () => {
+  assert.equal(isDecisionContractDraft(base), true);
+  assert.equal(reversibilityLabel(2), "Hard to undo");
+  assert.equal(reversibilityLabel(6), "Somewhat reversible");
+  assert.equal(reversibilityLabel(9), "Easy to undo");
+});
+
+test("rejects a generated draft whose label contradicts its reversibility score", () => {
+  assert.equal(
+    isDecisionContractDraft({ ...base, reversibilityLabel: "Hard to undo" }),
+    false,
+  );
+});
+
+test("rejects an empty required field before local persistence", () => {
+  assert.throws(
+    () => createDecisionContract({ ...base, recommendedAction: "   " }),
+    /required fields cannot be empty/,
   );
 });

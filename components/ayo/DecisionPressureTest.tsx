@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import DecisionContractGenerator from "@/components/ayo/DecisionContractGenerator";
 import {
   ChatBubble,
   ChatThread,
@@ -137,6 +138,14 @@ export default function DecisionPressureTest() {
             ))
           )}
           <p className="ayam-tool__note">This is a second opinion, not a verdict. You still make the call.</p>
+          <DecisionContractGenerator
+            context={JSON.stringify({
+              source: "Ayo Decision Pressure-Test",
+              answers,
+              result,
+            })}
+            sourceLabel="Pressure-Test"
+          />
           <button type="button" className="ayam-tool__restart" onClick={restart}>
             Pressure-test another decision
           </button>

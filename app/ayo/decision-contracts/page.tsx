@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import DecisionContractLibrary from "@/components/ayo/DecisionContractLibrary";
+import Disclaimer from "@/components/Disclaimer";
+
+export const metadata: Metadata = {
+  title: "Decision Contracts | Ayo by AYAM",
+  description: "Review locally saved AYAM Decision Contracts and record what actually happened.",
+};
+
+export default function DecisionContractsPage() {
+  return (
+    <main className="shell ayo-guided-shell">
+      <nav className="ayo-nav">
+        <Link href="/meet-ayo">← Back to Meet Ayo</Link>
+        <span className="mono-fine">Stored only in this browser</span>
+      </nav>
+      <header className="decision-contract-page-header">
+        <p className="label">Decision assurance</p>
+        <h1>Saved Decision Contracts</h1>
+        <p>
+          Revisit what you decided, what would change your mind, and whether the expected outcome
+          actually happened. AYAM does not upload these saved records.
+        </p>
+      </header>
+      <DecisionContractLibrary />
+      <Disclaimer />
+    </main>
+  );
+}

@@ -56,4 +56,13 @@ export interface AyoChatRequest {
   profile?: BusinessProfile;
   /** Guided Ayo tools use the model but do not need live-source searches. */
   skipResearch?: boolean;
+  mode?: "advice";
 }
+
+export interface AyoDecisionContractRequest {
+  mode: "decision-contract";
+  /** Completed session summary sent only when the user chooses to generate a contract. */
+  context: string;
+}
+
+export type AyoRequest = AyoChatRequest | AyoDecisionContractRequest;

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { FormEvent, useState } from "react";
 import AyoChart from "@/components/AyoChart";
+import DecisionContractGenerator from "@/components/ayo/DecisionContractGenerator";
 import { requestAyoAdvice } from "@/lib/advisor/client";
 import {
   AyoAdvice,
@@ -53,6 +54,27 @@ function sourceMarkers(text: string): React.ReactNode[] {
     }
     return part;
   });
+}
+
+function decisionContractContext(messages: DisplayMessage[], throughIndex: number): string {
+  const relevant = messages
+    .slice(0, throughIndex + 1)
+    .filter((message) => message.id !== "opening")
+    .slice(-10)
+    .map((message) => ({
+      role: message.role,
+      content: message.content,
+      advice: message.advice
+        ? {
+            decision: message.advice.decision,
+            assumptions: message.advice.assumptions,
+            numbers: message.advice.numbers,
+            confidence: message.advice.confidence,
+            sources: message.advice.sources,
+          }
+        : undefined,
+    }));
+  return JSON.stringify({ source: "Meet Ayo advisory session", conversation: relevant });
 }
 
 export default function AyoChat() {
@@ -115,7 +137,7 @@ export default function AyoChat() {
   return (
     <div className="ayo-room">
       <section className="ayo-thread" aria-live="polite">
-        {messages.map((message) => (
+        {messages.map((message, messageIndex) => (
           <article className={`ayo-message ayo-message-${message.role}`} key={message.id}>
             {message.role === "assistant" && (
               <div className="ayo-message-avatar" aria-hidden="true">
@@ -186,6 +208,14 @@ export default function AyoChat() {
                   </ol>
                 </details>
               )}
+
+              {message.advice?.decision &&
+                (message.advice.stage === "ADVISING" || message.advice.stage === "PLANNING") && (
+                  <DecisionContractGenerator
+                    context={decisionContractContext(messages, messageIndex)}
+                    sourceLabel="Ayo session"
+                  />
+                )}
             </div>
           </article>
         ))}

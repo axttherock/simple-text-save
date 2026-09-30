@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Homepage redesign — deployed and production-verified
+- **Active work:** Decision Assurance Phase B — built and locally verified; awaiting production approval
 - **Last updated:** 2026-09-30, Codex
-- **Overall state:** The redesigned homepage and smoother session splash are live. The three-question product quota has been removed. Phase A remains complete and production-verified; Phase B has not started.
+- **Overall state:** Phase B now generates strict Decision Contract drafts from meaningful Ayo sessions and completed Pressure-Tests, requires review before local saving, and supports local outcome follow-up. Production remains on the prior homepage release until this Phase B build is approved for deployment.
 
 ---
 
@@ -23,10 +23,35 @@
 - [x] Phase 6 — Meet Ayo advisory room — **BUILT** (2026-09-19, Codex)
 - [x] Phase 8 — Trust, Refinement & Owl Mascot Redesign — **BUILT & VERIFIED** (2026-09-26, Antigravity)
 - [x] Phase A — Decision Assurance System foundation — **BUILT, DEPLOYED & VERIFIED** (2026-09-29, Codex)
+- [x] Phase B — Decision Contract generation and outcome follow-up — **BUILT & LOCALLY VERIFIED** (2026-09-30, Codex; not yet deployed)
 
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-09-30 — Codex — Decision Assurance Phase B built and locally verified
+
+- Added strict Decision Contract generation to the existing `/api/ayo` endpoint, reusing provider
+  failover, request limits, timeouts, bounded browser retry, and privacy-safe operational logging.
+- Added opt-in “Create Decision Contract” entry points after meaningful ADVISING/PLANNING Ayo replies
+  and completed Decision Pressure-Tests. The UI clearly says the completed context is sent to the
+  configured AI provider once more; nothing is generated or saved silently.
+- Added a complete editable review form for recommendation, evidence status, reversal threshold,
+  scenarios, reversibility, smallest safe experiment, stop condition, review date, and expected
+  outcome. Runtime validation rejects incomplete or internally inconsistent generated drafts.
+- Added `/ayo/decision-contracts`, linked from `/meet-ayo`, for browser-local saved records and later
+  actual-outcome capture. Strategy Kernel Builder remains unchanged, matching the recorded Phase B
+  boundary of significant Ayo or Pressure-Test sessions.
+- Updated the Privacy Policy and README to distinguish provider-side draft generation from local-only
+  persistence. Saved contracts and actual outcomes are never uploaded to an AYAM database.
+- Verified a real local provider flow end to end using synthetic business context: Pressure-Test
+  analysis, contract generation, user edit, local save, library reload, outcome save, and second reload.
+  Direct `POST /api/ayo` contract-mode testing returned HTTP 200 with every required schema field.
+- Automated checks passed: 50/50 tests, strict TypeScript, production build (23 generated pages), and
+  lint with zero errors (one existing Next.js font-placement warning). Desktop and 390×844 browser QA
+  found no console warnings/errors and no horizontal overflow.
+- **Deployment state:** not deployed in this session because the request started Phase B but did not
+  authorize a production release. Production still serves commit `09e3739`.
 
 ### 2026-09-30 — Codex — Homepage redesign deployed and verified
 

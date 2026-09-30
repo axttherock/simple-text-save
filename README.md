@@ -23,7 +23,7 @@ is partly invented, or (b) consultant reports they can't afford. Ayam's promise 
 4. **No fake precision.** Confidence is HIGH / MODERATE / LOW / INSUFFICIENT. Never invented percentages.
 5. **Plain language.** No consulting jargon. A shop owner must be able to act on the answer.
 6. **Privacy by default.** There is no account, no database, no server-side storage of user data.
-   Profile, the decision journal, and future Decision Contracts all live in the browser's
+   Profile, the decision journal, and saved Decision Contracts all live in the browser's
    localStorage only, and the user can delete them.
 7. **Calm, "quiet paper" design.** Ivory surfaces, ink text, lavender brand accents, and pale-gray
    dividers. Result colors are reserved for meaning. No hype, dashboards, or neon gradients.
@@ -99,7 +99,8 @@ app/
   api/ayi-analytics/      Allowlisted, input-free calculator funnel events
   meet-ayi/page.tsx       Ayi's nine-calculator landing page
   ayi/[calculator]/       Nine statically generated, no-network calculator pages
-  ayo/                    Ayo's two AI-assisted guided-tool pages
+  ayo/                    Ayo's guided tools and local Decision Contract library
+    decision-contracts/   Review saved contracts and record actual outcomes
 
 components/
   Disclaimer.tsx          Always-visible "this is not professional advice" strip
@@ -146,7 +147,9 @@ lib/
   guide.ts                Single source of truth for everything Ayo says
   profile.ts              localStorage business profile
   journal.ts              localStorage decision journal + learning summary
-  decision-contract.ts    Phase A schema + localStorage store for future Decision Contracts
+  decision-contract.ts    Decision Contract schema + validated localStorage CRUD
+  advisor/
+    decision-contract.ts  Strict generation schema, runtime validation, and field playbook
   valuation/              Damodaran workbook parser, mappings, fallback data, Blob storage + refresh
   sources/
     tavily.ts             Web research (needs TAVILY_API_KEY)
@@ -234,7 +237,7 @@ cheap test.
 | `ayam_business_profile` | `lib/profile.ts` | Optional industry / product / city / country |
 | `ayam_onboarding_skipped` | `lib/profile.ts` | User chose to skip onboarding |
 | `ayam_journal` | `lib/journal.ts` | Decision journal, max 50 entries |
-| `ayam_decision_contracts` | `lib/decision-contract.ts` | Phase A Decision Contract store, max 50 records; no UI writes it yet |
+| `ayam_decision_contracts` | `lib/decision-contract.ts` | Reviewed Decision Contracts and user-recorded outcomes, max 50 records |
 
 `app/privacy/page.tsx` must stay in sync with this table.
 
@@ -276,6 +279,8 @@ Fetch, parse, or storage failures retain the checked-in last-known-good snapshot
 - **Ayi Phase 5** Deployment, privacy-safe analytics, conversion CTA, validation, accessibility — complete
 - **Ayi expansion** Focus Finder and Valuation Estimator added as deterministic tools — complete
 - **Ayo guided tools** Strategy Kernel Builder and Decision Pressure-Test — complete
+- **Decision Assurance Phase A** Sourced valuation refresh, Ayo resilience, contract schema/store — complete
+- **Decision Assurance Phase B** Reviewed contract generation and local outcome follow-up — built and locally verified
 
 See `PROGRESS_LOG.md` for detail and for the current phase pointer.
 
@@ -294,6 +299,20 @@ Web Analytics Events dashboard requires a paid plan.
 - Stronger evidence classification (currently keyword/heuristic driven in `evidence.ts`)
 - Export an answer as a one-page PDF/print sheet
 - Optional accounts + sync — only if the privacy promise is renegotiated with the owner first
+
+### Decision Contracts
+
+After a meaningful Meet Ayo answer or a completed Decision Pressure-Test, the user can explicitly
+ask Ayo to create a Decision Contract. The completed session context is then sent to the configured
+AI provider once more under a strict schema. The user sees and can edit every field before anything
+is saved. Strategy Kernel Builder is intentionally not an entry point because the agreed Phase B
+boundary covers Ayo conversations and the Pressure-Test.
+
+The saved record lives only under `ayam_decision_contracts` in the current browser. The
+`/ayo/decision-contracts` page displays the recommendation, evidence status, reversal threshold,
+downside/base/upside scenarios, reversibility, smallest safe experiment, stop condition, review date,
+and expected outcome. The user can later record the actual outcome locally. The server logs provider,
+model, and duration for generation, but never logs the contract or session text.
 
 ## Meet Ayo - typed advisory room
 

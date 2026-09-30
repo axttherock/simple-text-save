@@ -1,6 +1,5 @@
-// Phase A foundation only: no UI writes Decision Contracts yet.
-// This is deliberately separate from lib/journal.ts. The existing journal stores a compact
-// question/recommendation/follow-up record; Phase B can link a contract ID from that journal
+// Decision Contracts deliberately stay separate from lib/journal.ts. The journal stores compact
+// question/recommendation/follow-up entries; these richer review records can later be linked by ID
 // without bloating or migrating the journal's established entries.
 
 const DECISION_CONTRACT_KEY = "ayam_decision_contracts";
@@ -57,6 +56,20 @@ function validIsoDate(value: string): boolean {
 }
 
 function assertValid(contract: DecisionContract): void {
+  const requiredText = [
+    contract.recommendedAction,
+    contract.strongestEvidence,
+    contract.reversalThreshold,
+    contract.scenarios.downside,
+    contract.scenarios.base,
+    contract.scenarios.upside,
+    contract.smallestSafeExperiment,
+    contract.stopCondition,
+    contract.expectedOutcome,
+  ];
+  if (requiredText.some((value) => !value.trim())) {
+    throw new Error("Decision Contract required fields cannot be empty.");
+  }
   if (!Number.isInteger(contract.reversibilityScore) || contract.reversibilityScore < 1 || contract.reversibilityScore > 10) {
     throw new Error("Decision Contract reversibilityScore must be an integer from 1 to 10.");
   }
