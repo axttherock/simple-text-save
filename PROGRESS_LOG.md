@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Decision Assurance Phase C — built; visual QA and deployment pending
+- **Active work:** Decision Assurance Phase C — deployed and production-verified
 - **Last updated:** 2026-10-01, Codex
-- **Overall state:** Phase B remains live. Phase C adds the local Decision Review Loop and passes automated validation, but has not been deployed because desktop/mobile interaction QA remains pending.
+- **Overall state:** Phase C is live. Decision Contracts now support locally stored review states, expected-versus-actual learning, changed-condition and lesson capture, recurring-pattern summaries, filters, and print/PDF output.
 
 ---
 
@@ -24,13 +24,13 @@
 - [x] Phase 8 — Trust, Refinement & Owl Mascot Redesign — **BUILT & VERIFIED** (2026-09-26, Antigravity)
 - [x] Phase A — Decision Assurance System foundation — **BUILT, DEPLOYED & VERIFIED** (2026-09-29, Codex)
 - [x] Phase B — Decision Contract generation and outcome follow-up — **BUILT, DEPLOYED & VERIFIED** (2026-10-01, Codex)
-- [ ] Phase C — Decision Review Loop — **BUILT; VISUAL QA & DEPLOYMENT PENDING** (2026-10-01, Codex)
+- [x] Phase C — Decision Review Loop — **BUILT, DEPLOYED & VERIFIED** (2026-10-01, Codex)
 
 ---
 
 ## What was just done (most recent session first)
 
-### 2026-10-01 — Codex — Decision Review Loop built; visual QA pending
+### 2026-10-01 — Codex — Decision Review Loop deployed and production-verified
 
 - Added deterministic review states for upcoming, due-soon, due-today, overdue, and reviewed contracts,
   with overdue work sorted first and All / Needs review / Reviewed filters.
@@ -45,9 +45,15 @@
 - Automated checks passed: 55/55 tests, strict TypeScript, production build (23 generated pages), and
   lint with zero errors (one existing Next.js font-placement warning). Tests cover legacy migration,
   every date status, priority sorting, outcome totals, and the repeated-pattern threshold.
-- **Remaining gate:** the browser controller refused the existing localhost URL under its security
-  policy. No bypass was attempted. Desktop/mobile interaction QA and console inspection are still
-  required before Phase C is committed, pushed, or deployed.
+- The user approved deployment. Feature commit `da981a3` was pushed to `main`; Vercel served the new
+  review-loop copy and route at `https://ayam-strategies.vercel.app/ayo/decision-contracts`.
+- Production checks passed at 1280×900 and 390×844: no horizontal overflow and no browser console
+  warnings/errors. The empty-state route and updated privacy copy rendered successfully.
+- A synthetic production Pressure-Test exercised the retained-input failure path: the first provider
+  response failed strict validation, and the retry then hit the provider rate limit. The page kept all
+  five answers and showed a clear retry action/error as designed. No further provider calls were made.
+  Local Phase C review persistence and calculations remain covered by the 55 passing automated tests;
+  a seeded production review was not created during this rate-limited check.
 
 ### 2026-10-01 — Codex — Decision Assurance Phase B deployed and production-verified
 

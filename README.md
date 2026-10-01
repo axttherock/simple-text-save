@@ -281,7 +281,7 @@ Fetch, parse, or storage failures retain the checked-in last-known-good snapshot
 - **Ayo guided tools** Strategy Kernel Builder and Decision Pressure-Test — complete
 - **Decision Assurance Phase A** Sourced valuation refresh, Ayo resilience, contract schema/store — complete
 - **Decision Assurance Phase B** Reviewed contract generation and local outcome follow-up — deployed and verified
-- **Decision Assurance Phase C** Due-date review loop, expected-versus-actual learning, and local pattern summary — built; visual QA pending
+- **Decision Assurance Phase C** Due-date review loop, expected-versus-actual learning, and local pattern summary — deployed and verified
 
 See `PROGRESS_LOG.md` for detail and for the current phase pointer.
 
