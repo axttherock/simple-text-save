@@ -6,7 +6,7 @@ import Disclaimer from "@/components/Disclaimer";
 
 export const metadata: Metadata = {
   title: "Decision Contracts | Ayo by AYAM",
-  description: "Review locally saved AYAM Decision Contracts and record what actually happened.",
+  description: "Review locally saved AYAM Decision Contracts, compare expected and actual outcomes, and capture lessons.",
 };
 
 export default function DecisionContractsPage() {
@@ -21,7 +21,8 @@ export default function DecisionContractsPage() {
         <h1>Saved Decision Contracts</h1>
         <p>
           Revisit what you decided, what would change your mind, and whether the expected outcome
-          actually happened. AYAM does not upload these saved records.
+          actually happened. Capture what changed and what you will remember next time. AYAM does
+          not upload these saved records.
         </p>
       </header>
       <DecisionContractLibrary />

@@ -1,6 +1,6 @@
 // Decision Contracts deliberately stay separate from lib/journal.ts. The journal stores compact
-// question/recommendation/follow-up entries; these richer review records can later be linked by ID
-// without bloating or migrating the journal's established entries.
+// evidence-analysis entries, while contracts come from Ayo sessions and Pressure-Tests. Phase C
+// records that source explicitly instead of inventing a journal entry or confidence level.
 
 const DECISION_CONTRACT_KEY = "ayam_decision_contracts";
 const MAX_CONTRACTS = 50;
@@ -18,6 +18,9 @@ export interface DecisionScenarios {
   upside: string;
 }
 
+export type DecisionContractSource = "ayo_session" | "pressure_test" | "legacy";
+export type DecisionOutcomeAssessment = "better_than_expected" | "as_expected" | "worse_than_expected";
+
 export interface DecisionContract {
   id: string;
   recommendedAction: string;
@@ -32,14 +35,26 @@ export interface DecisionContract {
   reviewDate: string;
   expectedOutcome: string;
   actualOutcome: string | null;
+  outcomeAssessment: DecisionOutcomeAssessment | null;
+  whatChanged: string | null;
+  lessonLearned: string | null;
+  reviewedAt: string | null;
+  source: DecisionContractSource;
   createdAt: string;
   updatedAt: string;
 }
 
 export type NewDecisionContract = Omit<
   DecisionContract,
-  "id" | "createdAt" | "updatedAt" | "actualOutcome"
-> & { actualOutcome?: string | null };
+  | "id"
+  | "createdAt"
+  | "updatedAt"
+  | "actualOutcome"
+  | "outcomeAssessment"
+  | "whatChanged"
+  | "lessonLearned"
+  | "reviewedAt"
+>;
 
 export interface DecisionContractStorage {
   getItem(key: string): string | null;
@@ -85,7 +100,18 @@ function read(storage: DecisionContractStorage | null = browserStorage()): Decis
   if (!storage) return [];
   try {
     const parsed: unknown = JSON.parse(storage.getItem(DECISION_CONTRACT_KEY) ?? "[]");
-    return Array.isArray(parsed) ? (parsed as DecisionContract[]) : [];
+    if (!Array.isArray(parsed)) return [];
+    return (parsed as Partial<DecisionContract>[])
+      .filter((contract): contract is Partial<DecisionContract> & { id: string } => typeof contract.id === "string")
+      .map((contract) => ({
+        ...contract,
+        actualOutcome: typeof contract.actualOutcome === "string" ? contract.actualOutcome : null,
+        outcomeAssessment: contract.outcomeAssessment ?? null,
+        whatChanged: typeof contract.whatChanged === "string" ? contract.whatChanged : null,
+        lessonLearned: typeof contract.lessonLearned === "string" ? contract.lessonLearned : null,
+        reviewedAt: typeof contract.reviewedAt === "string" ? contract.reviewedAt : null,
+        source: contract.source ?? "legacy",
+      })) as DecisionContract[];
   } catch {
     return [];
   }
@@ -107,7 +133,11 @@ export function createDecisionContract(
   const timestamp = now.toISOString();
   const contract: DecisionContract = {
     ...input,
-    actualOutcome: input.actualOutcome ?? null,
+    actualOutcome: null,
+    outcomeAssessment: null,
+    whatChanged: null,
+    lessonLearned: null,
+    reviewedAt: null,
     id: `${now.getTime()}-${Math.random().toString(36).slice(2, 8)}`,
     createdAt: timestamp,
     updatedAt: timestamp,

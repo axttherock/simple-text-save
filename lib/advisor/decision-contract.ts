@@ -1,6 +1,6 @@
 import type { NewDecisionContract } from "@/lib/decision-contract";
 
-export type DecisionContractDraft = Omit<NewDecisionContract, "actualOutcome">;
+export type DecisionContractDraft = Omit<NewDecisionContract, "source">;
 
 const MAX_CONTEXT_LENGTH = 16_000;
 

@@ -545,6 +545,65 @@
 .decision-contract-outcome .decision-contract-field { flex: 1; }
 .decision-contract-record__footer { align-items: center; border-top: 1px solid var(--ayam-accent); padding-top: 0.8rem; }
 
+.decision-review-dashboard {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--ayam-accent);
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, var(--ayam-primary) 7%, var(--ayam-bg-card));
+}
+
+.decision-review-dashboard__heading,
+.decision-contract-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.decision-review-dashboard__heading h2 { margin: 0.25rem 0 0; }
+.decision-review-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+.decision-review-stats div { display: grid; gap: 0.2rem; padding: 0.8rem; border-radius: 0.8rem; background: var(--ayam-bg-card); }
+.decision-review-stats strong { color: var(--ayam-primary-dark); font-family: var(--font-heading); font-size: 1.6rem; }
+.decision-review-stats span { color: var(--ayam-text-muted); font-size: 0.8rem; }
+.decision-review-outcome-read { margin: 0; }
+.decision-review-patterns { padding: 0.9rem 1rem; border-left: 4px solid var(--ayam-primary); background: var(--ayam-bg-card); }
+.decision-review-patterns ul { margin: 0.5rem 0; padding-left: 1.2rem; }
+.decision-review-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.decision-contract-meta { justify-content: flex-start; margin-bottom: 0.5rem; }
+
+.decision-review-status {
+  display: inline-flex;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: var(--ayam-bg);
+  color: var(--ayam-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.decision-review-status--overdue,
+.decision-review-status--due_today { background: color-mix(in srgb, var(--ayam-signal-risk) 18%, var(--ayam-bg-card)); color: var(--ayam-signal-risk); }
+.decision-review-status--due_soon { background: color-mix(in srgb, var(--ayam-signal-caution) 20%, var(--ayam-bg-card)); color: var(--ayam-text); }
+.decision-review-status--reviewed { background: color-mix(in srgb, var(--ayam-signal-good) 24%, var(--ayam-bg-card)); color: var(--ayam-text); }
+
+.decision-contract-review {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.25rem);
+  border: 1px solid color-mix(in srgb, var(--ayam-primary) 30%, var(--ayam-accent));
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, var(--ayam-primary) 5%, var(--ayam-bg-card));
+}
+
+.decision-contract-review h3 { margin: 0.2rem 0 0; }
+.decision-review-assessment { margin: 0; padding: 0; border: 0; }
+.decision-review-assessment legend { margin-bottom: 0.55rem; font-weight: 700; }
+.decision-review-assessment .row { flex-wrap: wrap; }
+
 @media (max-width: 700px) {
   .ayam-focus-row { grid-template-columns: 1fr auto; }
   .ayam-focus-row__name { grid-column: 1 / -1; }
@@ -562,6 +621,18 @@
   .decision-contract-record__header,
   .decision-contract-record__footer,
   .decision-contract-outcome { align-items: stretch; flex-direction: column; }
+  .decision-review-dashboard__heading { align-items: stretch; flex-direction: column; }
+  .decision-review-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  .no-print,
+  .ayo-nav,
+  .site-footer { display: none !important; }
+  .decision-contract-library { display: block; }
+  .decision-review-dashboard,
+  .decision-contract-record { break-inside: avoid; box-shadow: none; margin-bottom: 1rem; }
+  .decision-contract-review textarea { border: 0; padding: 0; resize: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

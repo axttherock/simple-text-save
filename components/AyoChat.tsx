@@ -214,6 +214,7 @@ export default function AyoChat() {
                   <DecisionContractGenerator
                     context={decisionContractContext(messages, messageIndex)}
                     sourceLabel="Ayo session"
+                    source="ayo_session"
                   />
                 )}
             </div>

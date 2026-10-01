@@ -280,7 +280,8 @@ Fetch, parse, or storage failures retain the checked-in last-known-good snapshot
 - **Ayi expansion** Focus Finder and Valuation Estimator added as deterministic tools — complete
 - **Ayo guided tools** Strategy Kernel Builder and Decision Pressure-Test — complete
 - **Decision Assurance Phase A** Sourced valuation refresh, Ayo resilience, contract schema/store — complete
-- **Decision Assurance Phase B** Reviewed contract generation and local outcome follow-up — built and locally verified
+- **Decision Assurance Phase B** Reviewed contract generation and local outcome follow-up — deployed and verified
+- **Decision Assurance Phase C** Due-date review loop, expected-versus-actual learning, and local pattern summary — built; visual QA pending
 
 See `PROGRESS_LOG.md` for detail and for the current phase pointer.
 
@@ -311,8 +312,16 @@ boundary covers Ayo conversations and the Pressure-Test.
 The saved record lives only under `ayam_decision_contracts` in the current browser. The
 `/ayo/decision-contracts` page displays the recommendation, evidence status, reversal threshold,
 downside/base/upside scenarios, reversibility, smallest safe experiment, stop condition, review date,
-and expected outcome. The user can later record the actual outcome locally. The server logs provider,
-model, and duration for generation, but never logs the contract or session text.
+and expected outcome. Phase C prioritizes overdue and upcoming reviews, compares expected with actual
+outcomes, records changed conditions and reusable lessons, and surfaces repeated evidence-gap themes
+using a disclosed local keyword heuristic. Users can print or save the record as a PDF through the
+browser. The server logs provider, model, and duration for generation, but never logs the contract,
+review, lesson, or session text.
+
+The older homepage decision journal remains separate because it records the legacy evidence-analysis
+flow with its own confidence metadata. Ayo and Pressure-Test contracts now store explicit source
+provenance instead of fabricating a journal entry or confidence level. Existing Phase B records are
+migrated in memory with `legacy` provenance and empty Phase C review fields; no local data is discarded.
 
 ## Meet Ayo - typed advisory room
 

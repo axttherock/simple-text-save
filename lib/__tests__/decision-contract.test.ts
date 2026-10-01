@@ -37,8 +37,11 @@ const base = {
 
 test("creates and locally stores a complete Decision Contract", () => {
   const storage = memoryStorage();
-  const created = createDecisionContract(base, new Date("2026-09-28T10:00:00Z"));
+  const created = createDecisionContract({ ...base, source: "pressure_test" }, new Date("2026-09-28T10:00:00Z"));
   assert.equal(created.actualOutcome, null);
+  assert.equal(created.outcomeAssessment, null);
+  assert.equal(created.reviewedAt, null);
+  assert.equal(created.source, "pressure_test");
   assert.equal(created.createdAt, created.updatedAt);
   saveDecisionContract(created, storage, new Date("2026-09-28T11:00:00Z"));
   assert.equal(listDecisionContracts(storage)[0].updatedAt, "2026-09-28T11:00:00.000Z");
@@ -46,7 +49,7 @@ test("creates and locally stores a complete Decision Contract", () => {
 
 test("rejects a reversibility score outside 1–10", () => {
   assert.throws(
-    () => createDecisionContract({ ...base, reversibilityScore: 11 }),
+    () => createDecisionContract({ ...base, source: "ayo_session", reversibilityScore: 11 }),
     /1 to 10/,
   );
 });
@@ -67,7 +70,53 @@ test("rejects a generated draft whose label contradicts its reversibility score"
 
 test("rejects an empty required field before local persistence", () => {
   assert.throws(
-    () => createDecisionContract({ ...base, recommendedAction: "   " }),
+    () => createDecisionContract({ ...base, source: "ayo_session", recommendedAction: "   " }),
     /required fields cannot be empty/,
   );
+});
+
+test("migrates a Phase B record with local Phase C defaults", () => {
+  const values = new Map<string, string>();
+  values.set("ayam_decision_contracts", JSON.stringify([{
+    ...base,
+    id: "legacy-contract",
+    actualOutcome: null,
+    createdAt: "2026-09-28T10:00:00.000Z",
+    updatedAt: "2026-09-28T10:00:00.000Z",
+  }]));
+  const storage: DecisionContractStorage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => { values.set(key, value); },
+    removeItem: (key) => { values.delete(key); },
+  };
+
+  const migrated = listDecisionContracts(storage)[0];
+  assert.equal(migrated.source, "legacy");
+  assert.equal(migrated.outcomeAssessment, null);
+  assert.equal(migrated.whatChanged, null);
+  assert.equal(migrated.lessonLearned, null);
+  assert.equal(migrated.reviewedAt, null);
+});
+
+test("persists a complete Phase C review locally", () => {
+  const storage = memoryStorage();
+  const created = createDecisionContract(
+    { ...base, source: "ayo_session" },
+    new Date("2026-09-28T10:00:00Z"),
+  );
+  saveDecisionContract({
+    ...created,
+    actualOutcome: "Two customers renewed.",
+    outcomeAssessment: "as_expected",
+    whatChanged: "The pilot took one week longer than planned.",
+    lessonLearned: "Measure onboarding time before scaling.",
+    reviewedAt: "2026-10-28T10:00:00.000Z",
+  }, storage, new Date("2026-10-28T10:00:00Z"));
+
+  const reviewed = listDecisionContracts(storage)[0];
+  assert.equal(reviewed.actualOutcome, "Two customers renewed.");
+  assert.equal(reviewed.outcomeAssessment, "as_expected");
+  assert.equal(reviewed.whatChanged, "The pilot took one week longer than planned.");
+  assert.equal(reviewed.lessonLearned, "Measure onboarding time before scaling.");
+  assert.equal(reviewed.reviewedAt, "2026-10-28T10:00:00.000Z");
 });

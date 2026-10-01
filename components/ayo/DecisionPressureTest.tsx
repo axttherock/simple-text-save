@@ -145,6 +145,7 @@ export default function DecisionPressureTest() {
               result,
             })}
             sourceLabel="Pressure-Test"
+            source="pressure_test"
           />
           <button type="button" className="ayam-tool__restart" onClick={restart}>
             Pressure-test another decision

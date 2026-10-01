@@ -13,10 +13,12 @@ import {
   listDecisionContracts,
   saveDecisionContract,
 } from "@/lib/decision-contract";
+import type { DecisionContractSource } from "@/lib/decision-contract";
 
 interface Props {
   context: string;
   sourceLabel: string;
+  source: Exclude<DecisionContractSource, "legacy">;
 }
 
 type ListField = keyof DecisionContractDraft["evidenceStatus"];
@@ -33,7 +35,7 @@ function lines(value: string): string[] {
   return value.split("\n").map((item) => item.trim()).filter(Boolean).slice(0, 6);
 }
 
-export default function DecisionContractGenerator({ context, sourceLabel }: Props) {
+export default function DecisionContractGenerator({ context, sourceLabel, source }: Props) {
   const [draft, setDraft] = useState<DecisionContractDraft | null>(null);
   const [generating, setGenerating] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -90,7 +92,7 @@ export default function DecisionContractGenerator({ context, sourceLabel }: Prop
     setSaving(true);
     setError(null);
     try {
-      const created = createDecisionContract(draft);
+      const created = createDecisionContract({ ...draft, source });
       saveDecisionContract(created);
       if (!listDecisionContracts().some((contract) => contract.id === created.id)) {
         throw new Error("This browser could not save the contract. Check its storage permissions and try again.");

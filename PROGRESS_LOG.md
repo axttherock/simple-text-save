@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Decision Assurance Phase B — deployed and production-verified
+- **Active work:** Decision Assurance Phase C — built; visual QA and deployment pending
 - **Last updated:** 2026-10-01, Codex
-- **Overall state:** Phase B is live. Meaningful Ayo sessions and completed Pressure-Tests can generate strict, editable Decision Contract drafts; reviewed contracts and later outcomes remain only in the user's browser.
+- **Overall state:** Phase B remains live. Phase C adds the local Decision Review Loop and passes automated validation, but has not been deployed because desktop/mobile interaction QA remains pending.
 
 ---
 
@@ -24,10 +24,30 @@
 - [x] Phase 8 — Trust, Refinement & Owl Mascot Redesign — **BUILT & VERIFIED** (2026-09-26, Antigravity)
 - [x] Phase A — Decision Assurance System foundation — **BUILT, DEPLOYED & VERIFIED** (2026-09-29, Codex)
 - [x] Phase B — Decision Contract generation and outcome follow-up — **BUILT, DEPLOYED & VERIFIED** (2026-10-01, Codex)
+- [ ] Phase C — Decision Review Loop — **BUILT; VISUAL QA & DEPLOYMENT PENDING** (2026-10-01, Codex)
 
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-10-01 — Codex — Decision Review Loop built; visual QA pending
+
+- Added deterministic review states for upcoming, due-soon, due-today, overdue, and reviewed contracts,
+  with overdue work sorted first and All / Needs review / Reviewed filters.
+- Expanded browser-local contract reviews with expected-versus-actual assessment, changed conditions,
+  a reusable lesson, review timestamp, and explicit Ayo-session / Pressure-Test source provenance.
+- Added an in-place migration for Phase B records. Older contracts retain every existing field and gain
+  `legacy` provenance plus empty Phase C review fields; no journal entry or confidence level is invented.
+- Added a local dashboard showing overdue, due-soon, reviewed, and total counts, plus outcome totals.
+  Repeated evidence-gap themes appear only after two contracts match a disclosed keyword heuristic;
+  this summary does not call AI or upload contract content.
+- Added print / save-PDF styling and updated privacy and product documentation for local review notes.
+- Automated checks passed: 55/55 tests, strict TypeScript, production build (23 generated pages), and
+  lint with zero errors (one existing Next.js font-placement warning). Tests cover legacy migration,
+  every date status, priority sorting, outcome totals, and the repeated-pattern threshold.
+- **Remaining gate:** the browser controller refused the existing localhost URL under its security
+  policy. No bypass was attempted. Desktop/mobile interaction QA and console inspection are still
+  required before Phase C is committed, pushed, or deployed.
 
 ### 2026-10-01 — Codex — Decision Assurance Phase B deployed and production-verified
 

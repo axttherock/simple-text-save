@@ -55,8 +55,9 @@ export default function PrivacyPolicy() {
         When you choose &ldquo;Create Decision Contract,&rdquo; the completed Ayo conversation or
         Pressure-Test context is sent once more to the configured AI provider to draft the contract.
         You review and edit that draft before saving. Saved Decision Contracts—including any actual
-        outcome you add later—remain in this browser&apos;s local storage and are not uploaded to an
-        AYAM database. Clearing browser storage removes these records.
+        outcome, changed conditions, outcome comparison, or lesson you add later—remain in this
+        browser&apos;s local storage and are not uploaded to an AYAM database. Clearing browser storage
+        removes these records.
       </p>
 
       <h2>7. Anonymous usage analytics</h2>
