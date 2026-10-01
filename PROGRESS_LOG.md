@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Decision Assurance Phase B — built and locally verified; awaiting production approval
-- **Last updated:** 2026-09-30, Codex
-- **Overall state:** Phase B now generates strict Decision Contract drafts from meaningful Ayo sessions and completed Pressure-Tests, requires review before local saving, and supports local outcome follow-up. Production remains on the prior homepage release until this Phase B build is approved for deployment.
+- **Active work:** Decision Assurance Phase B — deployed and production-verified
+- **Last updated:** 2026-10-01, Codex
+- **Overall state:** Phase B is live. Meaningful Ayo sessions and completed Pressure-Tests can generate strict, editable Decision Contract drafts; reviewed contracts and later outcomes remain only in the user's browser.
 
 ---
 
@@ -23,13 +23,13 @@
 - [x] Phase 6 — Meet Ayo advisory room — **BUILT** (2026-09-19, Codex)
 - [x] Phase 8 — Trust, Refinement & Owl Mascot Redesign — **BUILT & VERIFIED** (2026-09-26, Antigravity)
 - [x] Phase A — Decision Assurance System foundation — **BUILT, DEPLOYED & VERIFIED** (2026-09-29, Codex)
-- [x] Phase B — Decision Contract generation and outcome follow-up — **BUILT & LOCALLY VERIFIED** (2026-09-30, Codex; not yet deployed)
+- [x] Phase B — Decision Contract generation and outcome follow-up — **BUILT, DEPLOYED & VERIFIED** (2026-10-01, Codex)
 
 ---
 
 ## What was just done (most recent session first)
 
-### 2026-09-30 — Codex — Decision Assurance Phase B built and locally verified
+### 2026-10-01 — Codex — Decision Assurance Phase B deployed and production-verified
 
 - Added strict Decision Contract generation to the existing `/api/ayo` endpoint, reusing provider
   failover, request limits, timeouts, bounded browser retry, and privacy-safe operational logging.
@@ -50,8 +50,13 @@
 - Automated checks passed: 50/50 tests, strict TypeScript, production build (23 generated pages), and
   lint with zero errors (one existing Next.js font-placement warning). Desktop and 390×844 browser QA
   found no console warnings/errors and no horizontal overflow.
-- **Deployment state:** not deployed in this session because the request started Phase B but did not
-  authorize a production release. Production still serves commit `09e3739`.
+- The user approved deployment. Feature commit `5d81db7` was pushed to `main` and Vercel served the
+  new `/ayo/decision-contracts` route at `https://ayam-strategies.vercel.app/ayo/decision-contracts`.
+- Production `POST /api/ayo` in `decision-contract` mode returned HTTP 200 with all eleven required
+  generated fields. The configured OpenAI account had no available credit, and the existing Groq
+  fallback completed the contract successfully.
+- Production browser verification passed at 1280px desktop and 390×844 mobile: the route rendered,
+  no horizontal overflow occurred, and browser console warnings/errors were empty at both sizes.
 
 ### 2026-09-30 — Codex — Homepage redesign deployed and verified
 
