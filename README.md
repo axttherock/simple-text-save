@@ -290,7 +290,7 @@ Fetch, parse, or storage failures retain the checked-in last-known-good snapshot
 - **Decision Assurance Phase A** Sourced valuation refresh, Ayo resilience, contract schema/store — complete
 - **Decision Assurance Phase B** Reviewed contract generation and local outcome follow-up — deployed and verified
 - **Decision Assurance Phase C** Due-date review loop, expected-versus-actual learning, and local pattern summary — deployed and verified
-- **Decision Assurance Phase D** Provider failover hardening, local calibration, unified timeline, generic reminders, and privacy-safe lifecycle measurement — built and locally verified
+- **Decision Assurance Phase D** Provider failover hardening, local calibration, unified timeline, generic reminders, and privacy-safe lifecycle measurement — deployed and verified
 
 See `PROGRESS_LOG.md` for detail and for the current phase pointer.
 

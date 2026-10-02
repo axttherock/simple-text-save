@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Decision Assurance Phase D — built and locally verified; awaiting deployment approval
+- **Active work:** Decision Assurance Phase D — built, deployed, and production-verified
 - **Last updated:** 2026-10-03, Codex
-- **Overall state:** Phase D is ready to deploy. Ayo now has broader provider failover; Decision Contracts capture explicit calibration signals; `/decisions` unifies the browser-local journal and contracts; generic calendar reminders and content-free lifecycle measurement are in place.
+- **Overall state:** Phase D is live in production. Ayo now has broader provider failover; Decision Contracts capture explicit calibration signals; `/decisions` unifies the browser-local journal and contracts; generic calendar reminders and content-free lifecycle measurement are in place.
 
 ---
 
@@ -25,13 +25,13 @@
 - [x] Phase A — Decision Assurance System foundation — **BUILT, DEPLOYED & VERIFIED** (2026-09-29, Codex)
 - [x] Phase B — Decision Contract generation and outcome follow-up — **BUILT, DEPLOYED & VERIFIED** (2026-10-01, Codex)
 - [x] Phase C — Decision Review Loop — **BUILT, DEPLOYED & VERIFIED** (2026-10-01, Codex)
-- [x] Phase D — Decision Reliability & Calibration — **BUILT & LOCALLY VERIFIED** (2026-10-03, Codex)
+- [x] Phase D — Decision Reliability & Calibration — **BUILT, DEPLOYED & VERIFIED** (2026-10-03, Codex)
 
 ---
 
 ## What was just done (most recent session first)
 
-### 2026-10-03 — Codex — Decision Reliability & Calibration built and locally verified
+### 2026-10-03 — Codex — Decision Reliability & Calibration deployed and production-verified
 
 - Extracted Ayo provider routing into a tested failover layer. `AYO_PROVIDER_ORDER` controls priority;
   OpenAI then Groq remains the safe default. Each provider receives an independent 18-second timeout.
@@ -65,7 +65,11 @@
   generic calendar output, and analytics payload rejection.
 - Local production-browser QA passed at 1280×900 and 390×844 for `/decisions` and
   `/ayo/decision-contracts`: no horizontal overflow and no browser console warnings/errors. The final
-  mobile Decision Contracts navigation was adjusted to stack cleanly. Phase D has not been deployed.
+  mobile Decision Contracts navigation was adjusted to stack cleanly.
+- Feature commit `e7e957e` was pushed to `main` and deployed by Vercel. Production returned 200 for
+  `/decisions`, `/ayo/decision-contracts`, `/meet-ayo`, and `/privacy`; the allowlisted
+  `/api/decision-analytics` event returned 204. Live browser checks at 1280×900 and 390×844 found no
+  horizontal overflow or application console errors, and the updated privacy disclosure rendered.
 
 ### 2026-10-01 — Codex — Decision Review Loop deployed and production-verified
 
