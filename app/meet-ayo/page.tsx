@@ -15,6 +15,7 @@ export default function MeetAyoPage() {
       <nav className="ayo-nav">
         <Link href="/">← Back to Ayam</Link>
         <div className="row">
+          <Link href="/decisions">Your decisions</Link>
           <Link href="/ayo/decision-contracts">Saved Decision Contracts</Link>
           <span className="mono-fine">Private session · No account</span>
         </div>

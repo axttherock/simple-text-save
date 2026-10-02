@@ -43,12 +43,34 @@ export interface JournalEntry {
   outcome?: JournalOutcome;
 }
 
-function read(): JournalEntry[] {
-  if (typeof window === "undefined") return [];
+export interface JournalStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
+
+function browserStorage(): JournalStorage | null {
+  return typeof window === "undefined" ? null : window.localStorage;
+}
+
+function read(storage: JournalStorage | null = browserStorage()): JournalEntry[] {
+  if (!storage) return [];
   try {
-    const raw = window.localStorage.getItem(JOURNAL_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? (parsed as JournalEntry[]) : [];
+    const raw = storage.getItem(JOURNAL_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((entry): entry is JournalEntry => Boolean(
+      entry &&
+      typeof entry === "object" &&
+      typeof entry.id === "string" &&
+      typeof entry.question === "string" &&
+      typeof entry.recommendation === "string" &&
+      typeof entry.createdAt === "string" &&
+      typeof entry.followUpAt === "string" &&
+      typeof entry.confidence === "string" &&
+      typeof entry.lowData === "boolean" &&
+      typeof entry.isMock === "boolean",
+    ));
   } catch {
     return [];
   }
@@ -64,8 +86,8 @@ function write(entries: JournalEntry[]): void {
 }
 
 /** Newest first. */
-export function listEntries(): JournalEntry[] {
-  return read();
+export function listEntries(storage: JournalStorage | null = browserStorage()): JournalEntry[] {
+  return read(storage);
 }
 
 export function recordDecision(decision: DecisionOutput): JournalEntry {

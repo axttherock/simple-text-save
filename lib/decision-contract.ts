@@ -20,6 +20,37 @@ export interface DecisionScenarios {
 
 export type DecisionContractSource = "ayo_session" | "pressure_test" | "legacy";
 export type DecisionOutcomeAssessment = "better_than_expected" | "as_expected" | "worse_than_expected";
+export type AssumptionResult = "held" | "failed" | "unclear";
+export type ConditionResult = "triggered" | "not_triggered" | "unclear";
+export type LessonTheme =
+  | "demand"
+  | "pricing_margin"
+  | "execution_capacity"
+  | "timing"
+  | "cash_flow"
+  | "evidence_quality"
+  | "external_change"
+  | "reversibility"
+  | "other";
+
+export const DECISION_LESSON_THEMES: readonly LessonTheme[] = [
+  "demand",
+  "pricing_margin",
+  "execution_capacity",
+  "timing",
+  "cash_flow",
+  "evidence_quality",
+  "external_change",
+  "reversibility",
+  "other",
+];
+
+const LESSON_THEMES = new Set<LessonTheme>(DECISION_LESSON_THEMES);
+
+export interface AssumptionReview {
+  assumption: string;
+  result: AssumptionResult;
+}
 
 export interface DecisionContract {
   id: string;
@@ -38,6 +69,10 @@ export interface DecisionContract {
   outcomeAssessment: DecisionOutcomeAssessment | null;
   whatChanged: string | null;
   lessonLearned: string | null;
+  assumptionReviews: AssumptionReview[];
+  reversalThresholdResult: ConditionResult | null;
+  stopConditionResult: ConditionResult | null;
+  lessonThemes: LessonTheme[];
   reviewedAt: string | null;
   source: DecisionContractSource;
   createdAt: string;
@@ -53,6 +88,10 @@ export type NewDecisionContract = Omit<
   | "outcomeAssessment"
   | "whatChanged"
   | "lessonLearned"
+  | "assumptionReviews"
+  | "reversalThresholdResult"
+  | "stopConditionResult"
+  | "lessonThemes"
   | "reviewedAt"
 >;
 
@@ -68,6 +107,31 @@ function browserStorage(): DecisionContractStorage | null {
 
 function validIsoDate(value: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime());
+}
+
+function normalizedText(value: string): string {
+  return value.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+function normalizeAssumptionReviews(
+  value: unknown,
+  assumptions: string[],
+): AssumptionReview[] {
+  if (!Array.isArray(value)) return [];
+  const canonical = new Map(assumptions.map((assumption) => [normalizedText(assumption), assumption]));
+  const seen = new Set<string>();
+  const reviews: AssumptionReview[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== "object" || !("assumption" in item) || !("result" in item)) continue;
+    if (typeof item.assumption !== "string") continue;
+    if (item.result !== "held" && item.result !== "failed" && item.result !== "unclear") continue;
+    const key = normalizedText(item.assumption);
+    const assumption = canonical.get(key);
+    if (!assumption || seen.has(key)) continue;
+    seen.add(key);
+    reviews.push({ assumption, result: item.result });
+  }
+  return reviews;
 }
 
 function assertValid(contract: DecisionContract): void {
@@ -94,6 +158,24 @@ function assertValid(contract: DecisionContract): void {
   if (!validIsoDate(contract.reviewDate)) {
     throw new Error("Decision Contract reviewDate must be an ISO date (YYYY-MM-DD).");
   }
+  if (!(["ayo_session", "pressure_test", "legacy"] as const).includes(contract.source)) {
+    throw new Error("Decision Contract source is invalid.");
+  }
+  if (normalizeAssumptionReviews(contract.assumptionReviews, contract.evidenceStatus.assumed).length !== contract.assumptionReviews.length) {
+    throw new Error("Assumption reviews must be unique and match the contract's recorded assumptions.");
+  }
+  if (contract.reversalThresholdResult !== null && !(["triggered", "not_triggered", "unclear"] as const).includes(contract.reversalThresholdResult)) {
+    throw new Error("Decision Contract reversal threshold result is invalid.");
+  }
+  if (contract.stopConditionResult !== null && !(["triggered", "not_triggered", "unclear"] as const).includes(contract.stopConditionResult)) {
+    throw new Error("Decision Contract stop condition result is invalid.");
+  }
+  if (new Set(contract.lessonThemes).size !== contract.lessonThemes.length || contract.lessonThemes.some((theme) => !LESSON_THEMES.has(theme))) {
+    throw new Error("Decision Contract lesson themes are invalid.");
+  }
+  if (contract.lessonLearned?.trim() && contract.lessonThemes.length === 0) {
+    throw new Error("Choose at least one lesson theme when recording a lesson.");
+  }
 }
 
 function read(storage: DecisionContractStorage | null = browserStorage()): DecisionContract[] {
@@ -109,6 +191,25 @@ function read(storage: DecisionContractStorage | null = browserStorage()): Decis
         outcomeAssessment: contract.outcomeAssessment ?? null,
         whatChanged: typeof contract.whatChanged === "string" ? contract.whatChanged : null,
         lessonLearned: typeof contract.lessonLearned === "string" ? contract.lessonLearned : null,
+        assumptionReviews: normalizeAssumptionReviews(
+          contract.assumptionReviews,
+          contract.evidenceStatus?.assumed ?? [],
+        ),
+        reversalThresholdResult: contract.reversalThresholdResult === "triggered" ||
+          contract.reversalThresholdResult === "not_triggered" ||
+          contract.reversalThresholdResult === "unclear"
+          ? contract.reversalThresholdResult
+          : null,
+        stopConditionResult: contract.stopConditionResult === "triggered" ||
+          contract.stopConditionResult === "not_triggered" ||
+          contract.stopConditionResult === "unclear"
+          ? contract.stopConditionResult
+          : null,
+        lessonThemes: Array.isArray(contract.lessonThemes)
+          ? [...new Set(contract.lessonThemes.filter(
+              (item): item is LessonTheme => LESSON_THEMES.has(item as LessonTheme),
+            ))]
+          : [],
         reviewedAt: typeof contract.reviewedAt === "string" ? contract.reviewedAt : null,
         source: contract.source ?? "legacy",
       })) as DecisionContract[];
@@ -137,6 +238,10 @@ export function createDecisionContract(
     outcomeAssessment: null,
     whatChanged: null,
     lessonLearned: null,
+    assumptionReviews: [],
+    reversalThresholdResult: null,
+    stopConditionResult: null,
+    lessonThemes: [],
     reviewedAt: null,
     id: `${now.getTime()}-${Math.random().toString(36).slice(2, 8)}`,
     createdAt: timestamp,
@@ -157,9 +262,17 @@ export function saveDecisionContract(
   storage: DecisionContractStorage | null = browserStorage(),
   now = new Date(),
 ): DecisionContract {
-  const next = { ...contract, updatedAt: now.toISOString() };
+  const stored = read(storage);
+  const existing = stored.find((item) => item.id === contract.id);
+  // Calibration measures time to the first review. Once recorded, later edits must not
+  // silently move that baseline forward.
+  const next = {
+    ...contract,
+    reviewedAt: existing?.reviewedAt ?? contract.reviewedAt,
+    updatedAt: now.toISOString(),
+  };
   assertValid(next);
-  write([next, ...read(storage).filter((item) => item.id !== next.id)], storage);
+  write([next, ...stored.filter((item) => item.id !== next.id)], storage);
   return next;
 }
 

@@ -40,6 +40,10 @@ test("creates and locally stores a complete Decision Contract", () => {
   const created = createDecisionContract({ ...base, source: "pressure_test" }, new Date("2026-09-28T10:00:00Z"));
   assert.equal(created.actualOutcome, null);
   assert.equal(created.outcomeAssessment, null);
+  assert.deepEqual(created.assumptionReviews, []);
+  assert.equal(created.reversalThresholdResult, null);
+  assert.equal(created.stopConditionResult, null);
+  assert.deepEqual(created.lessonThemes, []);
   assert.equal(created.reviewedAt, null);
   assert.equal(created.source, "pressure_test");
   assert.equal(created.createdAt, created.updatedAt);
@@ -95,6 +99,10 @@ test("migrates a Phase B record with local Phase C defaults", () => {
   assert.equal(migrated.outcomeAssessment, null);
   assert.equal(migrated.whatChanged, null);
   assert.equal(migrated.lessonLearned, null);
+  assert.deepEqual(migrated.assumptionReviews, []);
+  assert.equal(migrated.reversalThresholdResult, null);
+  assert.equal(migrated.stopConditionResult, null);
+  assert.deepEqual(migrated.lessonThemes, []);
   assert.equal(migrated.reviewedAt, null);
 });
 
@@ -110,6 +118,10 @@ test("persists a complete Phase C review locally", () => {
     outcomeAssessment: "as_expected",
     whatChanged: "The pilot took one week longer than planned.",
     lessonLearned: "Measure onboarding time before scaling.",
+    assumptionReviews: [{ assumption: "Price holds", result: "held" }],
+    reversalThresholdResult: "not_triggered",
+    stopConditionResult: "unclear",
+    lessonThemes: ["timing", "evidence_quality"],
     reviewedAt: "2026-10-28T10:00:00.000Z",
   }, storage, new Date("2026-10-28T10:00:00Z"));
 
@@ -118,5 +130,93 @@ test("persists a complete Phase C review locally", () => {
   assert.equal(reviewed.outcomeAssessment, "as_expected");
   assert.equal(reviewed.whatChanged, "The pilot took one week longer than planned.");
   assert.equal(reviewed.lessonLearned, "Measure onboarding time before scaling.");
+  assert.deepEqual(reviewed.assumptionReviews, [{ assumption: "Price holds", result: "held" }]);
+  assert.equal(reviewed.reversalThresholdResult, "not_triggered");
+  assert.equal(reviewed.stopConditionResult, "unclear");
+  assert.deepEqual(reviewed.lessonThemes, ["timing", "evidence_quality"]);
   assert.equal(reviewed.reviewedAt, "2026-10-28T10:00:00.000Z");
+});
+
+test("preserves the first review timestamp when a completed review is edited", () => {
+  const storage = memoryStorage();
+  const created = createDecisionContract(
+    { ...base, source: "ayo_session" },
+    new Date("2026-09-28T10:00:00Z"),
+  );
+  saveDecisionContract(created, storage, new Date("2026-09-28T11:00:00Z"));
+  const firstReview = saveDecisionContract({
+    ...created,
+    actualOutcome: "Two customers renewed.",
+    outcomeAssessment: "as_expected",
+    assumptionReviews: [{ assumption: "Price holds", result: "held" }],
+    reversalThresholdResult: "not_triggered",
+    stopConditionResult: "not_triggered",
+    reviewedAt: "2026-10-28T10:00:00.000Z",
+  }, storage, new Date("2026-10-28T10:00:00Z"));
+  const edited = saveDecisionContract({
+    ...firstReview,
+    actualOutcome: "Two customers renewed and one expanded.",
+    reviewedAt: "2026-11-05T10:00:00.000Z",
+  }, storage, new Date("2026-11-05T10:00:00Z"));
+
+  assert.equal(edited.reviewedAt, "2026-10-28T10:00:00.000Z");
+  assert.equal(listDecisionContracts(storage)[0].reviewedAt, "2026-10-28T10:00:00.000Z");
+});
+
+test("rejects assumption reviews that do not uniquely match a recorded assumption", () => {
+  const created = createDecisionContract({ ...base, source: "ayo_session" });
+  assert.throws(
+    () => saveDecisionContract({
+      ...created,
+      assumptionReviews: [{ assumption: "An assumption that was never recorded", result: "failed" }],
+    }, memoryStorage()),
+    /unique and match/,
+  );
+  assert.throws(
+    () => saveDecisionContract({
+      ...created,
+      assumptionReviews: [
+        { assumption: "Price holds", result: "held" },
+        { assumption: "  price   holds  ", result: "failed" },
+      ],
+    }, memoryStorage()),
+    /unique and match/,
+  );
+});
+
+test("rejects invalid review condition values and lesson themes", () => {
+  const created = createDecisionContract({ ...base, source: "ayo_session" });
+  assert.throws(
+    () => saveDecisionContract({
+      ...created,
+      reversalThresholdResult: "maybe" as never,
+    }, memoryStorage()),
+    /reversal threshold result is invalid/,
+  );
+  assert.throws(
+    () => saveDecisionContract({
+      ...created,
+      stopConditionResult: "stopped" as never,
+    }, memoryStorage()),
+    /stop condition result is invalid/,
+  );
+  assert.throws(
+    () => saveDecisionContract({
+      ...created,
+      lessonThemes: ["invented_theme" as never],
+    }, memoryStorage()),
+    /lesson themes are invalid/,
+  );
+});
+
+test("requires a structured theme whenever a lesson is recorded", () => {
+  const created = createDecisionContract({ ...base, source: "ayo_session" });
+  assert.throws(
+    () => saveDecisionContract({
+      ...created,
+      lessonLearned: "Validate willingness to pay sooner.",
+      lessonThemes: [],
+    }, memoryStorage()),
+    /at least one lesson theme/,
+  );
 });

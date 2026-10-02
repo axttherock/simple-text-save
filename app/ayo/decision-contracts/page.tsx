@@ -12,9 +12,12 @@ export const metadata: Metadata = {
 export default function DecisionContractsPage() {
   return (
     <main className="shell ayo-guided-shell">
-      <nav className="ayo-nav">
+      <nav className="ayo-nav decision-library-nav">
         <Link href="/meet-ayo">← Back to Meet Ayo</Link>
-        <span className="mono-fine">Stored only in this browser</span>
+        <div className="row">
+          <Link href="/decisions">Your decision timeline</Link>
+          <span className="mono-fine">Stored only in this browser</span>
+        </div>
       </nav>
       <header className="decision-contract-page-header">
         <p className="label">Decision assurance</p>

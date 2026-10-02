@@ -56,6 +56,7 @@ OPENAI_API_KEY=sk-...        # preferred provider for Meet Ayo
 OPENAI_MODEL=gpt-6-astra     # optional model override
 GROQ_API_KEY=gsk_...         # temporary free-tier fallback
 GROQ_MODEL=openai/gpt-oss-20b
+AYO_PROVIDER_ORDER=openai,groq # optional priority override; configured providers only
 ```
 
 Copy `.env.local.example` → `.env.local`. **With no key the app runs in MOCK MODE**: clearly labeled
@@ -81,7 +82,8 @@ pass/fail diagnostics, not the advisory response text.
 The production site runs on Vercel because the project requires server-side Next.js API routes.
 Connect the GitHub repository, keep `main` as the production branch, and configure
 `TAVILY_API_KEY` plus either `OPENAI_API_KEY` or `GROQ_API_KEY` in Vercel for Production and Preview.
-When both AI keys exist, OpenAI is used. Never expose any API key through a `NEXT_PUBLIC_` variable.
+When both AI keys exist, the default order is OpenAI then Groq; `AYO_PROVIDER_ORDER` can change that
+priority without a code change. Never expose any API key through a `NEXT_PUBLIC_` variable.
 
 ---
 
@@ -97,10 +99,12 @@ app/
   api/analyze/route.ts    POST /api/analyze — evidence-backed one-decision analysis
   api/ayo/route.ts        POST /api/ayo — guarded conversational advisory endpoint
   api/ayi-analytics/      Allowlisted, input-free calculator funnel events
+  api/decision-analytics/ Allowlisted, content-free Decision Contract lifecycle events
   meet-ayi/page.tsx       Ayi's nine-calculator landing page
   ayi/[calculator]/       Nine statically generated, no-network calculator pages
   ayo/                    Ayo's guided tools and local Decision Contract library
     decision-contracts/   Review saved contracts and record actual outcomes
+  decisions/page.tsx      Unified local timeline and deterministic calibration view
 
 components/
   Disclaimer.tsx          Always-visible "this is not professional advice" strip
@@ -148,6 +152,10 @@ lib/
   profile.ts              localStorage business profile
   journal.ts              localStorage decision journal + learning summary
   decision-contract.ts    Decision Contract schema + validated localStorage CRUD
+  decision-calibration.ts Pure local assumption/condition/outcome calibration summaries
+  decision-timeline.ts    Derived union of legacy journal + Decision Contract records
+  decision-reminder.ts    Generic, content-free calendar reminder generation
+  analytics/              Strict Decision Contract lifecycle event allowlist + client
   advisor/
     decision-contract.ts  Strict generation schema, runtime validation, and field playbook
   valuation/              Damodaran workbook parser, mappings, fallback data, Blob storage + refresh
@@ -236,7 +244,7 @@ cheap test.
 | --- | --- | --- |
 | `ayam_business_profile` | `lib/profile.ts` | Optional industry / product / city / country |
 | `ayam_onboarding_skipped` | `lib/profile.ts` | User chose to skip onboarding |
-| `ayam_journal` | `lib/journal.ts` | Decision journal, max 50 entries |
+| `ayam_decision_journal` | `lib/journal.ts` | Legacy decision journal, max 50 entries |
 | `ayam_decision_contracts` | `lib/decision-contract.ts` | Reviewed Decision Contracts and user-recorded outcomes, max 50 records |
 
 `app/privacy/page.tsx` must stay in sync with this table.
@@ -282,6 +290,7 @@ Fetch, parse, or storage failures retain the checked-in last-known-good snapshot
 - **Decision Assurance Phase A** Sourced valuation refresh, Ayo resilience, contract schema/store — complete
 - **Decision Assurance Phase B** Reviewed contract generation and local outcome follow-up — deployed and verified
 - **Decision Assurance Phase C** Due-date review loop, expected-versus-actual learning, and local pattern summary — deployed and verified
+- **Decision Assurance Phase D** Provider failover hardening, local calibration, unified timeline, generic reminders, and privacy-safe lifecycle measurement — built and locally verified
 
 See `PROGRESS_LOG.md` for detail and for the current phase pointer.
 
@@ -294,7 +303,7 @@ never receives calculator values, checklist answers, names, email addresses, or 
 On the Hobby plan these interaction events are inspected through Vercel runtime logs; Vercel's custom
 Web Analytics Events dashboard requires a paid plan.
 
-### Sensible next steps (no phase spec exists yet)
+### Sensible next steps
 
 - More data sources: trade/customs data, local price indices, company registries
 - Stronger evidence classification (currently keyword/heuristic driven in `evidence.ts`)
@@ -317,6 +326,19 @@ outcomes, records changed conditions and reusable lessons, and surfaces repeated
 using a disclosed local keyword heuristic. Users can print or save the record as a PDF through the
 browser. The server logs provider, model, and duration for generation, but never logs the contract,
 review, lesson, or session text.
+
+Phase D adds explicit held / failed / unclear checks for each recorded assumption, explicit reversal-
+threshold and stop-condition results, and user-selected lesson themes. `/decisions` derives a unified
+timeline from the existing journal and Decision Contracts without merging or rewriting either store.
+Its calibration view compares outcomes across all three reversibility bands and summarizes review
+timing, failed assumptions, threshold results, and repeated user-selected themes. All calculations stay
+in the browser and make no AI request. Calendar downloads contain a generic review title and `/decisions`
+link but no decision text; a calendar provider may sync the file after the user imports it.
+
+The first-party `/api/decision-analytics` endpoint accepts only one allowlisted lifecycle event name.
+It rejects extra fields and never receives contract IDs, dates, decision content, outcomes, profile
+data, or calibration values. These operational events show whether the review loop is used without
+turning private decision records into analytics data.
 
 The older homepage decision journal remains separate because it records the legacy evidence-analysis
 flow with its own confidence metadata. Ayo and Pressure-Test contracts now store explicit source
@@ -341,10 +363,12 @@ The response is schema-constrained so the UI can safely render advice, assumptio
 an optional bar chart, confidence, and current public sources. OpenAI responses use `store: false`;
 Groq does not support that request field, so its account-level Data Controls govern retention.
 
-Meet Ayo prefers `OPENAI_API_KEY` and falls back to `GROQ_API_KEY` with
-`openai/gpt-oss-20b`. If OpenAI is configured but has exhausted credit, the route automatically tries
-Groq. OpenAI uses strict constrained output; Groq uses schema-guided output followed by the same strict
-runtime validator. The fallback is intended for early testing under Groq's free-tier limits; obtain
+Meet Ayo defaults to `OPENAI_API_KEY` and then `GROQ_API_KEY` with `openai/gpt-oss-20b`;
+`AYO_PROVIDER_ORDER` can change that priority. The route advances to another configured
+provider on timeouts, network failures, rate limits, upstream/server failures, unavailable credentials
+or models, empty payloads, malformed JSON, and schema-invalid output. It does not cascade ordinary
+client-validation failures. OpenAI uses strict constrained output; Groq uses schema-guided output
+followed by the same strict runtime validator. The fallback is intended for early testing under Groq's free-tier limits; obtain
 the key only from the owner's Groq account and enable Zero Data Retention in Groq Data Controls when
 appropriate. If `TAVILY_API_KEY` is absent, Ayo can still converse, but must not pretend to have current
 external evidence. Never expose a provider key through a `NEXT_PUBLIC_` variable.

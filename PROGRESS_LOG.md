@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Decision Assurance Phase C — deployed and production-verified
-- **Last updated:** 2026-10-01, Codex
-- **Overall state:** Phase C is live. Decision Contracts now support locally stored review states, expected-versus-actual learning, changed-condition and lesson capture, recurring-pattern summaries, filters, and print/PDF output.
+- **Active work:** Decision Assurance Phase D — built and locally verified; awaiting deployment approval
+- **Last updated:** 2026-10-03, Codex
+- **Overall state:** Phase D is ready to deploy. Ayo now has broader provider failover; Decision Contracts capture explicit calibration signals; `/decisions` unifies the browser-local journal and contracts; generic calendar reminders and content-free lifecycle measurement are in place.
 
 ---
 
@@ -25,10 +25,47 @@
 - [x] Phase A — Decision Assurance System foundation — **BUILT, DEPLOYED & VERIFIED** (2026-09-29, Codex)
 - [x] Phase B — Decision Contract generation and outcome follow-up — **BUILT, DEPLOYED & VERIFIED** (2026-10-01, Codex)
 - [x] Phase C — Decision Review Loop — **BUILT, DEPLOYED & VERIFIED** (2026-10-01, Codex)
+- [x] Phase D — Decision Reliability & Calibration — **BUILT & LOCALLY VERIFIED** (2026-10-03, Codex)
 
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-10-03 — Codex — Decision Reliability & Calibration built and locally verified
+
+- Extracted Ayo provider routing into a tested failover layer. `AYO_PROVIDER_ORDER` controls priority;
+  OpenAI then Groq remains the safe default. Each provider receives an independent 18-second timeout.
+  Timeouts, network failures, rate limits, auth/model availability failures, upstream 5xx responses,
+  empty/malformed output, and schema-invalid output advance to the next configured provider. Ordinary
+  request-validation 4xx responses stop without cascading.
+- Added privacy-safe request tracing and provider/failover response headers. Provider logs include only
+  request ID, provider, attempt, failure class/status/code, timing, and fallback state—never prompts,
+  instructions, output, profile content, or credentials. Existing browser-side bounded retry and
+  retained-input error states remain shared by chat, Strategy Kernel Builder, Pressure-Test, and
+  Decision Contract generation.
+- Expanded Decision Contract reviews with explicit held / failed / unclear results for each recorded
+  assumption, explicit reversal-threshold and stop-condition results, and user-selected lesson themes.
+  The first `reviewedAt` timestamp is preserved across later edits so timing calibration cannot drift.
+- Added `/decisions`, a browser-local unified timeline derived from both `ayam_decision_journal` and
+  `ayam_decision_contracts`. It keeps source-specific metadata separate and does not invent confidence,
+  provenance, or outcomes while sorting actionable reviews first.
+- Added deterministic local calibration for failed assumptions, threshold and stop-condition results,
+  repeated user-selected lesson themes, outcome comparisons across hard / partial / easy reversibility,
+  and planned-versus-actual review timing. No calibration data calls AI or leaves the browser.
+- Added generic `.ics` review reminders with a one-day alert and `/decisions` link. Decision text is not
+  included, and the UI explains that a calendar provider may sync the imported generic reminder.
+- Added a strict `/api/decision-analytics` allowlist for seven lifecycle events. The endpoint rejects
+  extra fields and never accepts IDs, dates, counts, decisions, outcomes, lessons, or profile data.
+  The Privacy Policy and README now document timeline/calibration locality, reminder behavior, telemetry,
+  failover configuration, and the correct legacy journal storage key.
+- Automated verification passed: 85/85 unit tests, strict TypeScript, production build (25 generated
+  pages/routes), diff check, and lint with zero errors (one existing Next.js font-placement warning).
+  Tests cover every provider failure class, privacy-safe logs/headers, review-schema migration and
+  validation, stable first-review timing, all reversibility/outcome combinations, timeline merging,
+  generic calendar output, and analytics payload rejection.
+- Local production-browser QA passed at 1280×900 and 390×844 for `/decisions` and
+  `/ayo/decision-contracts`: no horizontal overflow and no browser console warnings/errors. The final
+  mobile Decision Contracts navigation was adjusted to stack cleanly. Phase D has not been deployed.
 
 ### 2026-10-01 — Codex — Decision Review Loop deployed and production-verified
 

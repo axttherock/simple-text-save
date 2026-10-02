@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 
+import { trackDecisionEvent } from "@/lib/analytics/decision-client";
 import { requestAyoDecisionContract } from "@/lib/advisor/client";
 import {
   reversibilityLabel,
@@ -98,6 +99,7 @@ export default function DecisionContractGenerator({ context, sourceLabel, source
         throw new Error("This browser could not save the contract. Check its storage permissions and try again.");
       }
       setSavedId(created.id);
+      trackDecisionEvent("contract_saved");
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "The Decision Contract could not be saved.");
     } finally {

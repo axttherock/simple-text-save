@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
       </p>
 
       <h1>Privacy Policy</h1>
-      <p className="mono-fine">Last updated 30 September 2026</p>
+      <p className="mono-fine">Last updated 3 October 2026</p>
 
       <h2>1. Your business profile stays with you</h2>
       <p>
@@ -59,6 +59,13 @@ export default function PrivacyPolicy() {
         browser&apos;s local storage and are not uploaded to an AYAM database. Clearing browser storage
         removes these records.
       </p>
+      <p>
+        The decision timeline and calibration summaries are calculated on your device from the saved
+        Decision Contracts and earlier decision-journal records in this browser. Assumption checks,
+        threshold results, lesson themes, timing, and outcome comparisons stay local and are not sent
+        to an AI provider. Calendar reminders are generated in the browser without decision text;
+        importing one may cause your chosen calendar provider to sync that generic reminder.
+      </p>
 
       <h2>7. Anonymous usage analytics</h2>
       <p>
@@ -68,6 +75,12 @@ export default function PrivacyPolicy() {
         started, completed, explanation opened, advisory link clicked, or exit stage—in operational
         logs. Calculator values, checklist answers, conversation text, names, email addresses, and
         other identifiers are never included in these usage events.
+      </p>
+      <p>
+        For the Decision Contract review loop, the site records only an allowlisted lifecycle event
+        such as contract saved, review page opened, review saved, overdue reviews presented, calendar
+        reminder downloaded, print requested, or timeline opened. These events contain no contract ID,
+        dates, counts, decision text, outcome, lesson, profile data, or other custom fields.
       </p>
 
       <h2>8. Data deletion</h2>
