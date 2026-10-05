@@ -1,10 +1,11 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+
+import ToolIcon from "@/components/ToolIcon";
 
 interface CalculatorCardProps {
   title: string;
   href: string;
-  icon: ReactNode;
+  iconSrc: string;
   description?: string;
   actionLabel?: string;
 }
@@ -12,14 +13,14 @@ interface CalculatorCardProps {
 export default function CalculatorCard({
   title,
   href,
-  icon,
+  iconSrc,
   description,
   actionLabel = "Open",
 }: CalculatorCardProps) {
   return (
     <article className="ayi-calculator-card">
       <div className="ayi-calculator-card-icon" aria-hidden="true">
-        {icon}
+        <ToolIcon src={iconSrc} sizes="48px" />
       </div>
       <div className="ayi-calculator-card-copy">
         <h2>{title}</h2>

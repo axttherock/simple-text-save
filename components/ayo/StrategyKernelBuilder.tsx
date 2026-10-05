@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ToolIcon from "@/components/ToolIcon";
 
 import {
   ChatBubble,
@@ -12,6 +13,7 @@ import {
   buildKernelSummary,
   type KernelSummary,
 } from "@/lib/advisor/guided-tools";
+import { AYO_TOOL_ICONS } from "@/lib/tool-icons";
 
 const STEPS = [
   {
@@ -105,7 +107,9 @@ export default function StrategyKernelBuilder() {
   return (
     <div className="ayam-tool">
       <header className="ayam-tool__header">
-        <div className="ayam-tool__icon" aria-hidden="true">🧭</div>
+        <div className="ayam-tool__icon" aria-hidden="true">
+          <ToolIcon src={AYO_TOOL_ICONS.strategyKernel} sizes="56px" />
+        </div>
         <p className="label">AI-assisted guided tool</p>
         <h1>Build a strategy kernel</h1>
         <p>Turn a messy problem into a diagnosis, one guiding policy, and coherent actions.</p>

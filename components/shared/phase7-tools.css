@@ -54,6 +54,11 @@
   grid-row: 1 / 4;
 }
 
+.ayam-tool__icon .ayam-route-icon {
+  width: 82%;
+  height: 82%;
+}
+
 .ayam-tool__eyebrow {
   margin-bottom: 0.35rem;
   color: var(--ayam-primary-dark);

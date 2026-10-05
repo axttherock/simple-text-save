@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import ToolIcon from "@/components/ToolIcon";
 import AyiUsageAnalytics from "@/components/ayi/AyiUsageAnalytics";
 import CanISafelyBorrowCalculator from "@/components/ayi/calculators/CanISafelyBorrowCalculator";
 import EggsInOneBasketCalculator from "@/components/ayi/calculators/EggsInOneBasketCalculator";
@@ -53,7 +54,7 @@ export default function CalculatorExperience({ slug, valuationDataset }: Calcula
 
       <header className="ayi-page-heading enter">
         <span className="ayi-page-icon" aria-hidden="true">
-          {calculator.icon}
+          <ToolIcon src={calculator.iconSrc} sizes="72px" />
         </span>
         <div>
           <p className="label">Ayi&apos;s simple calculator</p>

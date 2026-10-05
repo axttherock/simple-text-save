@@ -2,6 +2,8 @@ import Link from "next/link";
 import AyoChat from "@/components/AyoChat";
 import Disclaimer from "@/components/Disclaimer";
 import OwlMascot from "@/components/OwlMascot";
+import ToolIcon from "@/components/ToolIcon";
+import { AYO_TOOL_ICONS } from "@/lib/tool-icons";
 
 export const metadata = {
   title: "Meet Ayo - Your business adviser | AYAM",
@@ -52,7 +54,9 @@ export default function MeetAyoPage() {
         <div className="ayo-guided-grid">
           <article className="ayo-guided-card">
             <div className="ayo-guided-card-heading">
-              <span className="ayi-calculator-card-icon" aria-hidden="true">🧭</span>
+              <span className="ayi-calculator-card-icon" aria-hidden="true">
+                <ToolIcon src={AYO_TOOL_ICONS.strategyKernel} sizes="48px" />
+              </span>
               <span className="badge badge-assumption">Guided · AI-assisted</span>
             </div>
             <h3>Strategy Kernel Builder</h3>
@@ -63,7 +67,9 @@ export default function MeetAyoPage() {
           </article>
           <article className="ayo-guided-card">
             <div className="ayo-guided-card-heading">
-              <span className="ayi-calculator-card-icon" aria-hidden="true">🦉</span>
+              <span className="ayi-calculator-card-icon" aria-hidden="true">
+                <ToolIcon src={AYO_TOOL_ICONS.decisionPressureTest} sizes="48px" />
+              </span>
               <span className="badge badge-assumption">Guided · AI-assisted</span>
             </div>
             <h3>Decision Pressure-Test</h3>

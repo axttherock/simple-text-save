@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ToolIcon from "@/components/ToolIcon";
 
 import DecisionContractGenerator from "@/components/ayo/DecisionContractGenerator";
 import {
@@ -13,6 +14,7 @@ import {
   analyzePressureTest,
   type PressureTestResult,
 } from "@/lib/advisor/guided-tools";
+import { AYO_TOOL_ICONS } from "@/lib/tool-icons";
 
 const QUESTIONS = [
   {
@@ -72,7 +74,9 @@ export default function DecisionPressureTest() {
   return (
     <div className="ayam-tool">
       <header className="ayam-tool__header">
-        <div className="ayam-tool__icon" aria-hidden="true">🦉</div>
+        <div className="ayam-tool__icon" aria-hidden="true">
+          <ToolIcon src={AYO_TOOL_ICONS.decisionPressureTest} sizes="56px" />
+        </div>
         <p className="label">AI-assisted guided tool</p>
         <h1>Pressure-test a decision</h1>
         <p>Five short questions help Ayo look for unsupported confidence, sunk costs, and false urgency.</p>

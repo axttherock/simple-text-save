@@ -48,7 +48,7 @@ export default function MeetAyiPage() {
           {AYI_CALCULATORS.map((calculator) => (
             <CalculatorCard
               key={calculator.slug}
-              icon={calculator.icon}
+              iconSrc={calculator.iconSrc}
               title={calculator.title}
               description={calculator.description}
               href={`/ayi/${calculator.slug}`}
