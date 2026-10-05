@@ -7,9 +7,9 @@
 ---
 
 ## Current status
-- **Active work:** Decision Assurance Phase D — built, deployed, and production-verified
-- **Last updated:** 2026-10-03, Codex
-- **Overall state:** Phase D is live in production. Ayo now has broader provider failover; Decision Contracts capture explicit calibration signals; `/decisions` unifies the browser-local journal and contracts; generic calendar reminders and content-free lifecycle measurement are in place.
+- **Active work:** Custom tool icon pass — deployed and production-verified
+- **Last updated:** 2026-10-06, Codex
+- **Overall state:** Phase D remains live in production. The nine Ayi calculators and two Ayo guided tools now use route-matched transparent custom icons in both card and tool-header contexts; the separate Pro badge asset is reserved until a feature is explicitly assigned to a premium tier.
 
 ---
 
@@ -30,6 +30,28 @@
 ---
 
 ## What was just done (most recent session first)
+
+### 2026-10-06 — Codex — Custom tool icon pass deployed and production-verified
+
+- Replaced all route-listing emoji for the nine Ayi calculators and the two Ayo guided tools with
+  shared image-backed icons. The same route assets now appear at consistent visual weight in grid
+  cards and in the larger calculator / guided-tool page headers.
+- The supplied source artwork contained a baked checkerboard rather than usable transparency. It was
+  faithfully cleaned into real RGBA artwork and normalized to 512×512 production PNGs before use, so
+  the icons remain crisp without stretching on both desktop and mobile.
+- Added a dedicated Pro / exclusive badge asset and constant, but intentionally did not render it on
+  “Guided · AI-assisted” tools because that label is not a premium tier. The asset is ready for the
+  first feature that is actually classified as Pro.
+- Added asset-contract tests covering every route mapping, file presence, 512×512 RGBA dimensions,
+  and unique assignments. Automated verification passed: 87/87 tests, strict TypeScript, production
+  build (25 generated pages/routes), diff check, and lint with zero errors (one existing Next.js
+  font-placement warning).
+- Local and production browser QA passed at desktop and 390×844 mobile sizes for the Ayi grid, an Ayi
+  tool header, the Ayo guided-tool list, and an Ayo tool header. All icons loaded, no emoji fallback
+  remained, no horizontal overflow occurred, and browser console warnings/errors were empty.
+- Feature commit `b866999` was pushed to `main` and deployed by Vercel. Production returned HTTP 200
+  for both tool listings, representative tool routes, and all twelve icon assets at
+  `https://ayam-strategies.vercel.app`.
 
 ### 2026-10-03 — Codex — Decision Reliability & Calibration deployed and production-verified
 

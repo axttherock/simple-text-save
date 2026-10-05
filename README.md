@@ -108,6 +108,7 @@ app/
 
 components/
   Disclaimer.tsx          Always-visible "this is not professional advice" strip
+  ToolIcon.tsx            Shared, non-stretching route icon renderer for Ayi and Ayo
   ayi/                    Phase 1 shared UI for the no-AI Ayi calculator suite
     types.ts              Numeric provenance: user / estimated / itemized
     CalculatorCard.tsx    Landing-grid calculator tile
@@ -170,6 +171,7 @@ public/images/owl-mascot.png
                           Shared Ayo/Ayi owl artwork supplied by the owner
 public/images/owl-wings-open.png
                           Wings-open, no-scarf splash pose
+public/images/icons/      Twelve 512×512 transparent route and reserved Pro badge assets
 styles/theme.css          Global lavender + ivory + pale-gray palette
 docs/ayo-consulting-playbook.md
                           Original internal advisory method distilled from the consulting library
@@ -291,6 +293,7 @@ Fetch, parse, or storage failures retain the checked-in last-known-good snapshot
 - **Decision Assurance Phase B** Reviewed contract generation and local outcome follow-up — deployed and verified
 - **Decision Assurance Phase C** Due-date review loop, expected-versus-actual learning, and local pattern summary — deployed and verified
 - **Decision Assurance Phase D** Provider failover hardening, local calibration, unified timeline, generic reminders, and privacy-safe lifecycle measurement — deployed and verified
+- **Custom tool icon pass** Route-matched Ayi/Ayo card and header icons, plus a reserved Pro badge asset — deployed and verified
 
 See `PROGRESS_LOG.md` for detail and for the current phase pointer.
 
