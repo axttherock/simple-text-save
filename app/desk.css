@@ -286,6 +286,76 @@
   }
 }
 
+.bench-block + .bench-block {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
+.bench-mark {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.bench-mark h3 {
+  margin: 8px 0 0;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.05;
+}
+
+.bench-work {
+  display: grid;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.bench-picks,
+.bench-tests {
+  display: grid;
+}
+
+.bench-pick {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bench-pick span {
+  display: inline-block;
+  width: 2.2rem;
+  color: var(--muted);
+  font-family: Fraunces, Georgia, serif;
+}
+
+.bench-pick.is-on {
+  color: var(--accent);
+}
+
+.bench-panel {
+  min-width: 0;
+  padding: 8px 0 0;
+}
+
+.bench-tests {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (min-width: 900px) {
+  .bench-work {
+    grid-template-columns: 280px 1fr;
+    align-items: start;
+  }
+}
+
 @media (max-width: 720px) {
   .desk-nav {
     display: none;

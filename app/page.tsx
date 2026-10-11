@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { AYI_CALCULATORS } from "@/lib/ayi/catalog";
+import FrontBench from "@/components/desk/FrontBench";
+import { loadStoredValuationDataset } from "@/lib/valuation/storage";
 import "./desk.css";
 
 const MAIL = "mailto:axtsam30@gmail.com";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const dataset = await loadStoredValuationDataset();
   return (
     <div className="desk">
       <header className="desk-header">
@@ -78,19 +80,7 @@ export default function HomePage() {
                 </p>
               </article>
             </div>
-            <ol className="desk-calcs">
-              {AYI_CALCULATORS.map((calculator, index) => (
-                <li key={calculator.slug}>
-                  <Link className="desk-calc" href={`/ayi/${calculator.slug}`}>
-                    <span className="desk-calc-n">0{index + 1}</span>
-                    <span>
-                      <strong>{calculator.title}</strong>
-                      <p>{calculator.description}</p>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
+            <FrontBench dataset={dataset} />
           </div>
         </section>
 

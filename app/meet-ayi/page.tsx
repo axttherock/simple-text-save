@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import Disclaimer from "@/components/Disclaimer";
+import OwlMascot from "@/components/OwlMascot";
 import { CalculatorCard } from "@/components/ayi";
 import { AYI_CALCULATORS } from "@/lib/ayi/catalog";
 
@@ -19,8 +20,9 @@ export default function MeetAyiPage() {
       </nav>
 
       <header className="ayi-hero enter">
+        <OwlMascot character="ayi" size={88} ariaHidden={false} />
         <div>
-          <p className="label">Nine calculations. No model.</p>
+          <p className="label">Ayi</p>
           <h1>Ayi does the arithmetic and shows the working.</h1>
           <p>
             Type in your own numbers. Ayi tells you what the figure is, and what it is not. No sign-up.

@@ -3,19 +3,19 @@
 :root {
   /* Aliased ground & surfaces */
   --paper: var(--ayam-bg);
-  --paper-sunk: #f0eef2;
+  --paper-sunk: #e7e0d4;
   --surface: var(--ayam-bg-card);
-  --line: #dedce1;
-  --line-strong: #c7c5c9;
+  --line: #ddd4c6;
+  --line-strong: #cfc4b6;
 
   /* Ink */
   --ink: var(--ayam-text);
   --ink-soft: var(--ayam-text-muted);
-  --ink-faint: #85818a;
+  --ink-faint: #8a8176;
 
   /* Accents */
   --sage: var(--ayam-primary);
-  --sage-soft: #eeebf7;
+  --sage-soft: #ebe4d6;
   --clay: var(--ayam-signal-risk);
   --clay-soft: #faefef;
   --amber: var(--ayam-accent);
@@ -401,7 +401,7 @@ a:hover {
 }
 
 .note-amber { background: var(--amber-soft); border-color: #e6d3a9; color: var(--amber); }
-.note-sage { background: var(--sage-soft); border-color: #c9dbcd; color: var(--sage); }
+.note-sage { background: var(--sage-soft); border-color: #ddd4c6; color: var(--ink); }
 .note-clay { background: var(--clay-soft); border-color: #eccbbd; color: var(--clay); }
 
 /* ---------- Pills & badges ---------- */

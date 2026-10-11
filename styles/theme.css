@@ -1,13 +1,13 @@
-/* AYAM theme: one main lavender, one pale-gray accent, one ivory neutral. */
+/* AYAM theme: the desk palette. Paper, ink, plum. */
 :root {
-  --ayam-primary: #9b8fc7;
-  --ayam-primary-dark: #665a91;
-  --ayam-bg: #faf7f2;
-  --ayam-bg-card: #ffffff;
-  --ayam-accent: #c7c5c9;
-  --ayam-accent-hover: #aaa7ae;
-  --ayam-text: #2e2b33;
-  --ayam-text-muted: #696570;
+  --ayam-primary: #4b1d7a;
+  --ayam-primary-dark: #2a1048;
+  --ayam-bg: #f3efe7;
+  --ayam-bg-card: #faf7f1;
+  --ayam-accent: #cfc4b6;
+  --ayam-accent-hover: #b7ab9a;
+  --ayam-text: #1b1423;
+  --ayam-text-muted: #5c5348;
 
   /* Reserved for result meaning, not decoration. */
   --ayam-signal-good: #58785f;
