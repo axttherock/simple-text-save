@@ -103,13 +103,15 @@
   margin-top: 8px;
 }
 
-.desk-button {
+.desk a.desk-button,
+.desk a.desk-button:hover {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
   padding: 0 18px;
-  background: var(--ink);
-  color: var(--paper);
+  background: #1b1423;
+  color: #f3efe7;
+  border-bottom: 0;
 }
 
 .desk-section {
@@ -153,8 +155,42 @@
   color: var(--muted);
 }
 
-.desk-list li + li {
-  margin-top: 10px;
+.desk-calcs {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.desk a.desk-calc,
+.desk a.desk-calc:hover {
+  display: grid;
+  gap: 8px 28px;
+  padding: 18px 0;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.desk a.desk-calc:hover strong {
+  color: var(--accent);
+}
+
+.desk-calc-n {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.desk-calc strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 560;
+}
+
+.desk-calc p {
+  margin: 4px 0 0;
+  color: var(--muted);
 }
 
 .desk-steps,
@@ -217,6 +253,11 @@
 }
 
 @media (min-width: 800px) {
+  .desk a.desk-calc {
+    grid-template-columns: 48px 1fr;
+    align-items: baseline;
+  }
+
   .desk-split,
   .desk-steps,
   .desk-facts {

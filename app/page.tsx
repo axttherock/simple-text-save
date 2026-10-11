@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AYI_CALCULATORS } from "@/lib/ayi/catalog";
 import "./desk.css";
 
 const MAIL = "mailto:axtsam30@gmail.com";
@@ -59,7 +60,7 @@ export default function HomePage() {
                 </p>
                 <p>
                   <Link className="desk-mail" href="/meet-ayi">
-                    Meet Ayi
+                    How Ayi works
                   </Link>
                 </p>
               </article>
@@ -77,6 +78,19 @@ export default function HomePage() {
                 </p>
               </article>
             </div>
+            <ol className="desk-calcs">
+              {AYI_CALCULATORS.map((calculator, index) => (
+                <li key={calculator.slug}>
+                  <Link className="desk-calc" href={`/ayi/${calculator.slug}`}>
+                    <span className="desk-calc-n">0{index + 1}</span>
+                    <span>
+                      <strong>{calculator.title}</strong>
+                      <p>{calculator.description}</p>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

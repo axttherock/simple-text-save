@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import Disclaimer from "@/components/Disclaimer";
-import OwlMascot from "@/components/OwlMascot";
 import { CalculatorCard } from "@/components/ayi";
 import { AYI_CALCULATORS } from "@/lib/ayi/catalog";
 
@@ -20,16 +19,12 @@ export default function MeetAyiPage() {
       </nav>
 
       <header className="ayi-hero enter">
-        <div className="ayi-hero-mark">
-          <OwlMascot character="ayi" mood="happy" size={104} />
-        </div>
         <div>
-          <p className="label">Nine simple tools, nine honest answers</p>
-          <h1>Meet Ayi, the fluffy financer.</h1>
+          <p className="label">Nine calculations. No model.</p>
+          <h1>Ayi does the arithmetic and shows the working.</h1>
           <p>
-            Big businesses pay smart people a lot of money to answer questions like these. Ayi turns
-            those same questions into simple calculators — type in your own numbers, and Ayi tells
-            you exactly what to do. No finance degree. No guessing.
+            Type in your own numbers. Ayi tells you what the figure is, and what it is not. No sign-up.
+            Nothing is sent to an AI service.
           </p>
         </div>
       </header>
