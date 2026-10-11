@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import OwlMascot from "@/components/OwlMascot";
 import AyoChat from "@/components/AyoChat";
 import StrategyKernelBuilder from "@/components/ayo/StrategyKernelBuilder";
@@ -28,99 +28,123 @@ const FORMS: Record<Exclude<AyiCalculatorSlug, "valuation-estimator">, Component
   "focus-finder": FocusFinder,
 };
 
+type Mode = "calculate" | "test" | "talk";
+
+const MODES: { id: Mode; name: string; line: string }[] = [
+  { id: "calculate", name: "Calculate", line: "A number, with the working shown." },
+  { id: "test", name: "Test", line: "A plan, checked before you trust it." },
+  { id: "talk", name: "Talk", line: "A question that will not fit a sum." },
+];
+
 export default function FrontBench({ dataset }: { dataset: ValuationDataset }) {
+  const [mode, setMode] = useState<Mode>("calculate");
+
+  useEffect(() => {
+    const apply = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash === "calculate" || hash === "test" || hash === "talk") setMode(hash);
+    };
+    apply();
+    window.addEventListener("hashchange", apply);
+    return () => window.removeEventListener("hashchange", apply);
+  }, []);
   const [slug, setSlug] = useState<AyiCalculatorSlug>("should-i-buy-this");
   const [test, setTest] = useState<"kernel" | "pressure">("kernel");
   const active = AYI_CALCULATORS.find((item) => item.slug === slug)!;
   const Form = slug === "valuation-estimator" ? null : FORMS[slug];
 
   return (
-    <div className="bench">
-      <section className="bench-block" aria-labelledby="ayi-why">
-        <div className="bench-mark">
-          <OwlMascot character="ayi" size={84} ariaHidden={false} />
-          <div>
-            <p className="desk-kicker">Ayi</p>
-            <h3 id="ayi-why">Here because a number should not be a guess.</h3>
+    <div className="bench" id="instruments">
+      <div className="bench-modes" role="tablist" aria-label="How to start">
+        {MODES.map((item) => (
+          <button
+            key={item.id}
+            id={item.id}
+            type="button"
+            role="tab"
+            aria-selected={mode === item.id}
+            className={mode === item.id ? "bench-mode is-on" : "bench-mode"}
+            onClick={() => {
+              setMode(item.id);
+              window.history.replaceState(null, "", `#${item.id}`);
+            }}
+          >
+            <OwlMascot character={item.id === "calculate" ? "ayi" : "ayo"} size={56} />
+            <span>
+              <strong>{item.id === "calculate" ? "Ayi" : "Ayo"} · {item.name}</strong>
+              {item.line}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {mode === "calculate" && (
+        <section className="bench-block" aria-labelledby="ayi-why">
+          <h3 id="ayi-why">Pick one question. The calculation stays here.</h3>
+          <div className="bench-work">
+            <div className="bench-picks" role="tablist" aria-label="Ayi calculators">
+              {AYI_CALCULATORS.map((calculator, index) => (
+                <button
+                  key={calculator.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={slug === calculator.slug}
+                  className={slug === calculator.slug ? "bench-pick is-on" : "bench-pick"}
+                  onClick={() => setSlug(calculator.slug)}
+                >
+                  <span>0{index + 1}</span>
+                  {calculator.title}
+                </button>
+              ))}
+            </div>
+            <div className="bench-panel" role="tabpanel">
+              <p className="desk-kicker">{active.title}</p>
+              <p className="desk-copy">{active.description}</p>
+              {slug === "valuation-estimator" ? <ValuationEstimator dataset={dataset} /> : Form ? <Form /> : null}
+            </div>
           </div>
-        </div>
-        <p className="desk-copy">
-          Ayi does the arithmetic and shows the working. No model is invited to decorate a figure. Pick one question.
-          The calculation stays on this page.
-        </p>
-        <div className="bench-work">
-          <div className="bench-picks" role="tablist" aria-label="Ayi calculators">
-            {AYI_CALCULATORS.map((calculator, index) => (
-              <button
-                key={calculator.slug}
-                type="button"
-                role="tab"
-                aria-selected={slug === calculator.slug}
-                className={slug === calculator.slug ? "bench-pick is-on" : "bench-pick"}
-                onClick={() => setSlug(calculator.slug)}
-              >
-                <span>0{index + 1}</span>
-                {calculator.title}
-              </button>
-            ))}
+        </section>
+      )}
+
+      {mode === "test" && (
+        <section className="bench-block" aria-labelledby="tests-why">
+          <h3 id="tests-why">Choose the test that matches the doubt.</h3>
+          <div className="bench-tests" role="tablist" aria-label="Ayo tests">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={test === "kernel"}
+              className={test === "kernel" ? "bench-pick is-on" : "bench-pick"}
+              onClick={() => setTest("kernel")}
+            >
+              <strong>Strategy Kernel</strong>
+              Turn a mess into a diagnosis, a policy, and the next actions.
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={test === "pressure"}
+              className={test === "pressure" ? "bench-pick is-on" : "bench-pick"}
+              onClick={() => setTest("pressure")}
+            >
+              <strong>Pressure-Test</strong>
+              Look for sunk cost, unsupported confidence, and false urgency.
+            </button>
           </div>
           <div className="bench-panel" role="tabpanel">
-            <p className="desk-kicker">Ayi · {active.title}</p>
-            <p className="desk-copy">{active.description}</p>
-            {slug === "valuation-estimator" ? <ValuationEstimator dataset={dataset} /> : Form ? <Form /> : null}
+            {test === "kernel" ? <StrategyKernelBuilder /> : <DecisionPressureTest />}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="bench-block" aria-labelledby="tests-why">
-        <div className="bench-mark">
-          <OwlMascot character="ayo" mood="thinking" size={84} ariaHidden={false} />
-          <div>
-            <p className="desk-kicker">Ayo · the tests</p>
-            <h3 id="tests-why">Here because a tidy story is not a decision.</h3>
+      {mode === "talk" && (
+        <section className="bench-block" aria-labelledby="chat-why">
+          <h3 id="chat-why">Say it plainly. Ayo will not invent what it does not know.</h3>
+          <div className="bench-panel">
+            <AyoChat />
           </div>
-        </div>
-        <p className="desk-copy">
-          These two tests slow a confident plan down. One turns a mess into a diagnosis. The other checks the decision
-          for sunk cost, unsupported confidence, and false urgency.
-        </p>
-        <div className="bench-tests">
-          <button
-            type="button"
-            className={test === "kernel" ? "bench-pick is-on" : "bench-pick"}
-            onClick={() => setTest("kernel")}
-          >
-            Strategy Kernel Builder
-          </button>
-          <button
-            type="button"
-            className={test === "pressure" ? "bench-pick is-on" : "bench-pick"}
-            onClick={() => setTest("pressure")}
-          >
-            Decision Pressure-Test
-          </button>
-        </div>
-        <div className="bench-panel">
-          {test === "kernel" ? <StrategyKernelBuilder /> : <DecisionPressureTest />}
-        </div>
-      </section>
-
-      <section className="bench-block" aria-labelledby="chat-why">
-        <div className="bench-mark">
-          <OwlMascot character="ayo" size={84} ariaHidden={false} />
-          <div>
-            <p className="desk-kicker">Ayo</p>
-            <h3 id="chat-why">Here because the question is not one sum.</h3>
-          </div>
-        </div>
-        <p className="desk-copy">
-          Use the box when the decision will not fit a calculator. Ayo walks it with you and says when it does not
-          know. It does not sign for you.
-        </p>
-        <div className="bench-panel">
-          <AyoChat />
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

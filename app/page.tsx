@@ -1,4 +1,3 @@
-import Link from "next/link";
 import FrontBench from "@/components/desk/FrontBench";
 import { loadStoredValuationDataset } from "@/lib/valuation/storage";
 import "./desk.css";
@@ -15,9 +14,10 @@ export default async function HomePage() {
             AYAM Strategies
           </a>
           <nav className="desk-nav" aria-label="Primary">
-            <a href="#instruments">Instruments</a>
+            <a href="#calculate">Calculate</a>
+            <a href="#test">Test</a>
+            <a href="#talk">Talk</a>
             <a href="#method">Method</a>
-            <a href="#compare">Compare</a>
             <a href="#desk">Desk</a>
           </nav>
           <a className="desk-mail" href={MAIL}>
@@ -38,48 +38,19 @@ export default async function HomePage() {
             <a className="desk-button" href={MAIL}>
               Commission a brief
             </a>
-            <a className="desk-mail" href="#instruments">
-              Start with an instrument
+            <a className="desk-mail" href="#calculate">
+              Start with a calculator
             </a>
           </div>
         </section>
 
-        <section id="instruments" className="desk-section">
+        <section className="desk-section">
           <div className="desk-wrap">
-            <p className="desk-kicker">One house</p>
-            <h2>The instruments open the question. The desk signs the answer.</h2>
+            <p className="desk-kicker">Start here</p>
+            <h2>One question at a time.</h2>
             <p className="desk-copy">
-              Ayi and Ayo are not a second company, and they are not a subscription with a new name. They are how you
-              enter. When the reading has to move money, it leaves this desk with a person on it.
+              Ayi calculates. Ayo tests a plan or talks it through. Nothing else is on screen until you ask for it.
             </p>
-            <div className="desk-split">
-              <article>
-                <p className="desk-kicker">Ayi · a number</p>
-                <h3>Instant calculation</h3>
-                <p className="desk-copy">
-                  A figure, not a judgment. The math is instant and it shows the working. No model is invited to
-                  decorate it. Nine calculators. No sign-up. Your numbers stay on the page.
-                </p>
-                <p>
-                  <Link className="desk-mail" href="/meet-ayi">
-                    How Ayi works
-                  </Link>
-                </p>
-              </article>
-              <article>
-                <p className="desk-kicker">Ayo · a messier question</p>
-                <h3>A guided conversation</h3>
-                <p className="desk-copy">
-                  The decision is not one sum. Ayo walks it with you, from research you can check, and it says when it
-                  does not know. Use Ayo before you spend. It does not sign for you.
-                </p>
-                <p>
-                  <Link className="desk-mail" href="/meet-ayo">
-                    Meet Ayo
-                  </Link>
-                </p>
-              </article>
-            </div>
             <FrontBench dataset={dataset} />
           </div>
         </section>
