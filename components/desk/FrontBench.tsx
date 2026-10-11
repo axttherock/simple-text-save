@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ComponentType } from "react";
+import { useState, type ComponentType } from "react";
 import OwlMascot from "@/components/OwlMascot";
 import AyoChat from "@/components/AyoChat";
 import StrategyKernelBuilder from "@/components/ayo/StrategyKernelBuilder";
@@ -38,16 +38,6 @@ const MODES: { id: Mode; name: string; line: string }[] = [
 
 export default function FrontBench({ dataset }: { dataset: ValuationDataset }) {
   const [mode, setMode] = useState<Mode>("calculate");
-
-  useEffect(() => {
-    const apply = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (hash === "calculate" || hash === "test" || hash === "talk") setMode(hash);
-    };
-    apply();
-    window.addEventListener("hashchange", apply);
-    return () => window.removeEventListener("hashchange", apply);
-  }, []);
   const [slug, setSlug] = useState<AyiCalculatorSlug>("should-i-buy-this");
   const [test, setTest] = useState<"kernel" | "pressure">("kernel");
   const active = AYI_CALCULATORS.find((item) => item.slug === slug)!;
@@ -59,14 +49,14 @@ export default function FrontBench({ dataset }: { dataset: ValuationDataset }) {
         {MODES.map((item) => (
           <button
             key={item.id}
-            id={item.id}
             type="button"
             role="tab"
             aria-selected={mode === item.id}
             className={mode === item.id ? "bench-mode is-on" : "bench-mode"}
             onClick={() => {
+              const y = window.scrollY;
               setMode(item.id);
-              window.history.replaceState(null, "", `#${item.id}`);
+              requestAnimationFrame(() => window.scrollTo(0, y));
             }}
           >
             <OwlMascot character={item.id === "calculate" ? "ayi" : "ayo"} size={56} />

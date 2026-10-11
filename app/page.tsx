@@ -14,9 +14,6 @@ export default async function HomePage() {
             AYAM Strategies
           </a>
           <nav className="desk-nav" aria-label="Primary">
-            <a href="#calculate">Calculate</a>
-            <a href="#test">Test</a>
-            <a href="#talk">Talk</a>
             <a href="#method">Method</a>
             <a href="#desk">Desk</a>
           </nav>
@@ -39,7 +36,7 @@ export default async function HomePage() {
               <a className="desk-button" href={MAIL}>
                 Commission a brief
               </a>
-              <a className="desk-mail" href="#calculate">
+              <a className="desk-mail" href="#instruments">
                 Start with a calculator
               </a>
             </div>
@@ -117,8 +114,8 @@ export default async function HomePage() {
               </article>
             </div>
             <p className="desk-copy">
-              In 2023, a field experiment with 758 consultants at Boston Consulting Group gave some of them GPT-4 and
-              some of them nothing. These figures are a study, not a promise about your file.
+              In 2023, a field experiment with 758 consultants gave some of them a general model and some of them
+              nothing. These figures are a study, not a promise about your file.
             </p>
             <div className="desk-facts">
               <div className="desk-fact">

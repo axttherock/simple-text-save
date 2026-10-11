@@ -80,6 +80,8 @@
 }
 
 .desk-kicker {
+  display: block;
+  margin: 0 0 14px;
   color: var(--accent);
   font-size: 12px;
   letter-spacing: 0.22em;
@@ -88,9 +90,9 @@
 
 .desk-hero h1 {
   max-width: 12ch;
-  margin: 16px 0 0;
+  margin: 0;
   font-size: clamp(48px, 7vw, 76px);
-  line-height: 0.96;
+  line-height: 1.02;
 }
 
 .desk-lead {
@@ -98,7 +100,7 @@
   margin: 0;
   color: var(--muted);
   font-size: 20px;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .desk-actions {
@@ -430,6 +432,59 @@
   padding: 22px 20px 8px;
   border: 1px solid var(--line);
   background: #faf7f1;
+}
+
+.bench-panel .desk-copy {
+  margin: 0 0 1.15rem;
+  line-height: 1.55;
+}
+
+.bench-panel h2,
+.bench-panel h3,
+.bench-panel h4 {
+  margin: 0 0 0.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.bench-panel p,
+.bench-panel li,
+.bench-panel label,
+.bench-panel legend {
+  line-height: 1.55;
+}
+
+.desk .ayi-form-heading .label,
+.desk .ayi-page-heading .label,
+.desk .ayi-hero .label {
+  display: block;
+  margin-bottom: 0.7rem;
+}
+
+.desk .ayi-form-heading h2,
+.desk .ayi-hero h1,
+.desk .ayi-page-heading h1 {
+  margin: 0 0 0.75rem;
+  line-height: 1.15;
+}
+
+.desk .ayi-form-heading > p,
+.desk .ayi-hero p,
+.desk .ayi-page-heading p {
+  margin-top: 0;
+  line-height: 1.55;
+}
+
+.desk .field,
+.desk .ayi-number-field,
+.desk .ayi-picker-with-default,
+.desk .ayi-text-field {
+  gap: 0.7rem;
+}
+
+.desk .ayi-form-card,
+.desk .ayi-calculator-workspace {
+  gap: 1.5rem;
 }
 
 .bench-tests {
