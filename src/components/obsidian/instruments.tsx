@@ -155,6 +155,10 @@ export function Instruments() {
         setMode("calculate");
         setSlug("value");
       }
+      if (window.location.hash === "#charge") {
+        setMode("calculate");
+        setSlug("price");
+      }
     };
     apply();
     window.addEventListener("hashchange", apply);

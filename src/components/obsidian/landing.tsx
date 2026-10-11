@@ -27,7 +27,7 @@ export function ObsidianPage() {
 
   function openAccess() {
     setArmed(true);
-    document.getElementById("access")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
   }
 
   return (
@@ -37,16 +37,20 @@ export function ObsidianPage() {
           AYAM
         </a>
         <nav className="ob-nav-links">
-          <a href="#desk">The desk</a>
-          <a href="#worth">Free estimate</a>
+          <a href="#start">Start</a>
+          <a href="#desk">Questions</a>
+          <a href="#sample">Sample</a>
+          <a href="#book">Book</a>
         </nav>
       </header>
 
       <main id="top">
         <Hero onEstimate={openWorth} onGoal={openAccess} />
+        <Start onQuestions={() => document.getElementById("desk")?.scrollIntoView({ behavior: "smooth" })} />
+        <Sample />
+        <Desk audio={audio} />
         <Why />
         <Lexicon />
-        <Desk audio={audio} />
         <Method />
         <AddBacks />
         <Stats />
@@ -68,7 +72,7 @@ function Hero({ onEstimate, onGoal }: { onEstimate: () => void; onGoal: () => vo
         Get your free valuation estimate
       </button>
       <button className="ob-textlink" type="button" onClick={onGoal}>
-        Or tell us the goal
+        Or book a 20-minute window
       </button>
       <div className="ob-owls">
         <figure>
@@ -248,6 +252,56 @@ function Mechanism() {
           )}
         </div>
       </div>
+    </section>
+  );
+}
+
+function Start({ onQuestions }: { onQuestions: () => void }) {
+  const steps = [
+    ["01", "Pick one question", "Not the whole page. One worry is enough."],
+    ["02", "Type numbers you already know", "No file. No spreadsheet. Leave a blank if you do not have it."],
+    ["03", "Read one sentence", "That sentence is the answer. Book a window only if you want a person on it."],
+  ];
+  return (
+    <section className="ob-method" id="start">
+      <p className="ob-kicker">Start here</p>
+      <h2>Three steps. Then you are in it.</h2>
+      <div className="ob-steps">
+        {steps.map(([n, title, body]) => (
+          <article key={n} className="ob-glass">
+            <p className="ob-kicker">{n}</p>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+      <button className="ob-cta" type="button" onClick={onQuestions}>
+        Open the questions
+      </button>
+    </section>
+  );
+}
+
+function Sample() {
+  function openSample() {
+    history.replaceState(null, "", "#charge");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    document.getElementById("desk")?.scrollIntoView({ behavior: "smooth" });
+  }
+  return (
+    <section className="ob-method" id="sample">
+      <p className="ob-kicker">A sample, already filled</p>
+      <h2>This is what an answer looks like.</h2>
+      <article className="ob-glass ob-sample">
+        <p className="ob-kicker">What should I charge?</p>
+        <p>
+          A rival charges $120. The extra you create is worth about $50 to the customer. A fair ask on this screen is $135, so most of that extra stays with them. The ceiling is $170. This is a screen, not a quote.
+        </p>
+        <p className="ob-note">These numbers are an example. Yours replace them.</p>
+        <button className="ob-textlink" type="button" onClick={openSample}>
+          Try it with your numbers
+        </button>
+      </article>
     </section>
   );
 }
@@ -546,9 +600,12 @@ function AddBacks() {
 
 const GOALS = ["Sell my business", "Buy a competitor", "Fix cash flow", "Secure a business loan"] as const;
 
+const WINDOWS = ["This week, morning", "This week, afternoon", "Next week, morning", "Next week, afternoon"] as const;
+
 function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
   const [sent, setSent] = useState(false);
   const [goals, setGoals] = useState<string[]>([]);
+  const [windowChoice, setWindowChoice] = useState("");
 
   function toggle(goal: string) {
     setGoals((current) => (current.includes(goal) ? current.filter((item) => item !== goal) : [...current, goal]));
@@ -556,23 +613,32 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (goals.length === 0) return;
+    if (goals.length === 0 || !windowChoice) return;
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
-    const body = [`Name: ${name}`, `Email: ${email}`, `Goal: ${goals.join("; ")}`].join("\n");
-    window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("A goal for the desk")}&body=${encodeURIComponent(body)}`;
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Goal: ${goals.join("; ")}`,
+      `Window: ${windowChoice}`,
+      "Length: 20 minutes",
+      "Nothing is held until Axt confirms.",
+    ].join("\n");
+    window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("A 20-minute window")}&body=${encodeURIComponent(body)}`;
     setSent(true);
     onReady();
   }
 
   return (
-    <footer className="ob-close" id="access">
+    <footer className="ob-close" id="book">
       <p className="ob-quiet">A named person. A written result. A direct line.</p>
       <div className={`ob-glass ob-brief ${armed ? "is-building" : ""}`}>
-        <p className="ob-kicker">Your goal</p>
-        <Scramble text="Tell us what you want the business to do." play={armed} />
-        <p className="ob-lead">No company file. No spreadsheet. Pick the goal, leave a name, and Axt writes back. The desk does not close for a holiday.</p>
+        <p className="ob-kicker">Book a window</p>
+        <Scramble text="Twenty minutes. You pick the window." play={armed} />
+        <p className="ob-lead">
+          Nothing is held until Axt replies. This opens your mail with the window you picked. The desk does not close for a holiday.
+        </p>
         <form onSubmit={onSubmit}>
           <fieldset className="ob-aims">
             <legend>What is your primary goal?</legend>
@@ -588,6 +654,20 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
               </button>
             ))}
           </fieldset>
+          <fieldset className="ob-aims">
+            <legend>When should the call be?</legend>
+            {WINDOWS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className={windowChoice === item ? "is-on" : undefined}
+                aria-pressed={windowChoice === item}
+                onClick={() => setWindowChoice(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </fieldset>
           <label>
             Name
             <input name="name" required autoComplete="name" />
@@ -596,11 +676,11 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
             Email
             <input name="email" type="email" required autoComplete="email" />
           </label>
-          <button type="submit" disabled={goals.length === 0}>
-            Run a financial health check
+          <button type="submit" disabled={goals.length === 0 || !windowChoice}>
+            Request this window
           </button>
         </form>
-        {sent && <p className="ob-note">Your mail app should open with the note.</p>}
+        {sent && <p className="ob-note">Your mail app should open with the window. It is not booked until Axt writes back.</p>}
       </div>
       <div className="ob-foot">
         <span>AYAM Strategies</span>

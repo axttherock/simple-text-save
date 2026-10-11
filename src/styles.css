@@ -922,9 +922,37 @@ body:has(.ob-root) {
   }
 }
 
+.ob-steps {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.ob-steps article,
+.ob-sample {
+  padding: 22px;
+}
+
+.ob-steps h3,
+.ob-sample p {
+  margin: 8px 0 0;
+}
+
+.ob-sample .ob-note {
+  margin-top: 14px;
+}
+
 .ob-nav-links {
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+}
+
+@media (min-width: 860px) {
+  .ob-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .ob-nav-links a,
