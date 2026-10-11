@@ -1,162 +1,228 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import "./desk.css";
 
-import Disclaimer from "@/components/Disclaimer";
-import SplashScreen from "@/components/hero/SplashScreen";
-
-function MagnifyingGlassIcon() {
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <circle cx="21" cy="21" r="11" />
-      <path d="m29 29 10 10" />
-      <path d="M16.5 21h9M21 16.5v9" />
-    </svg>
-  );
-}
-
-function ShieldIcon() {
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <path d="M24 5 39 11v11c0 9.5-5.8 17.2-15 21-9.2-3.8-15-11.5-15-21V11L24 5Z" />
-      <path d="m17 24 5 5 10-11" />
-    </svg>
-  );
-}
-
-function QuestionMarkIcon() {
-  return (
-    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <path d="M17 17.5a7.5 7.5 0 0 1 14.5 2.7c0 5.3-7.5 5.3-7.5 10.3" />
-      <circle cx="24" cy="38" r="1.5" className="home-trust-icon__dot" />
-    </svg>
-  );
-}
+const MAIL = "mailto:axtsam30@gmail.com";
 
 export default function HomePage() {
-  const [showWelcome, setShowWelcome] = useState(false);
-  const dismissWelcome = useCallback(() => {
-    setShowWelcome(false);
-    sessionStorage.setItem("ayam_splash_seen", "true");
-  }, []);
-
-  useEffect(() => {
-    if (!sessionStorage.getItem("ayam_splash_seen")) {
-      // Client-only session state is intentionally hydrated after mount.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setShowWelcome(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!showWelcome) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [showWelcome]);
-
   return (
-    <main className="shell home-shell">
-      {showWelcome && (
-        <SplashScreen
-          wingsOpenSrc="/images/owl-wings-open.png"
-          onDismiss={dismissWelcome}
-        />
-      )}
-
-      <header className="home-header enter">
-        <h1 className="wordmark">Ayam</h1>
-        <p className="tagline">A calm second opinion for business decisions.</p>
+    <div className="desk">
+      <header className="desk-header">
+        <div className="desk-wrap desk-header-inner">
+          <a className="desk-mark" href="#top">
+            AYAM Strategies
+          </a>
+          <nav className="desk-nav" aria-label="Primary">
+            <a href="#instruments">Instruments</a>
+            <a href="#method">Method</a>
+            <a href="#compare">Compare</a>
+            <a href="#desk">Desk</a>
+          </nav>
+          <a className="desk-mail" href={MAIL}>
+            axtsam30@gmail.com
+          </a>
+        </div>
       </header>
 
-      <section className="home-intro enter-delayed" aria-labelledby="home-intro-title">
-        <div className="home-section-heading">
-          <p className="label">What is this?</p>
-          <h2 id="home-intro-title" className="home-heading">
-            Big decisions are scary when you&rsquo;re guessing. AYAM helps you stop guessing.
-          </h2>
-        </div>
-        <div className="home-intro-image">
-          <Image
-            src="/images/homepage-intro.png"
-            alt="A worried business owner stands at a fork in the road beside a supportive owl."
-            width={2848}
-            height={1496}
-            priority
-            sizes="(max-width: 760px) 100vw, 1080px"
-          />
-        </div>
-      </section>
-
-      <section className="home-help" aria-labelledby="home-help-title">
-        <div className="home-section-heading home-section-heading--centered">
-          <p className="label">Two ways to get help</p>
-          <h2 id="home-help-title" className="home-heading">Choose the kind of help you need.</h2>
-        </div>
-
-        <div className="home-help-grid">
-          <Link className="home-help-card home-help-card--ayi" href="/meet-ayi">
-            <div className="home-help-visual">
-              <Image
-                src="/images/ayi-ayo-split.png"
-                alt="A focused owl holds a calculator beside percentage, division, multiplication and money symbols."
-                fill
-                sizes="(max-width: 760px) 100vw, 540px"
-              />
-            </div>
-            <div className="home-help-copy">
-              <p className="label">Ayi · Instant calculation</p>
-              <h3>Have a number question?</h3>
-              <p>Ayi does the math instantly — free, no AI, just honest calculation.</p>
-              <span className="btn btn-primary home-help-button">Meet Ayi</span>
-            </div>
-          </Link>
-
-          <Link className="home-help-card home-help-card--ayo" href="/meet-ayo">
-            <div className="home-help-visual">
-              <Image
-                src="/images/ayi-ayo-split.png"
-                alt="A conversational owl gestures beneath a speech bubble."
-                fill
-                sizes="(max-width: 760px) 100vw, 540px"
-              />
-            </div>
-            <div className="home-help-copy">
-              <p className="label">Ayo · Guided conversation</p>
-              <h3>Have a messier question?</h3>
-              <p>Ayo talks it through with you, using real research.</p>
-              <span className="btn btn-primary home-help-button">Meet Ayo</span>
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      <section className="home-trust" aria-labelledby="home-trust-title">
-        <div className="home-section-heading home-section-heading--centered">
-          <p className="label">Why trust us</p>
-          <h2 id="home-trust-title" className="home-heading">Clear about what we know—and what we don&rsquo;t.</h2>
-        </div>
-        <div className="home-trust-grid">
-          <div className="home-trust-item">
-            <span className="home-trust-icon"><MagnifyingGlassIcon /></span>
-            <p>Shows its work, every time</p>
+      <main id="top">
+        <section className="desk-wrap desk-hero">
+          <p className="desk-kicker">AI intelligence and data analysis</p>
+          <h1>The analysis is done before the money moves.</h1>
+          <p className="desk-lead">
+            Data interpretation is hard. Done by hand, it is slow and easy to misread. AI intelligence drafts that
+            reading in seconds. A person signs what you see.
+          </p>
+          <div className="desk-actions">
+            <a className="desk-button" href={MAIL}>
+              Commission a brief
+            </a>
+            <a className="desk-mail" href="#instruments">
+              Start with an instrument
+            </a>
           </div>
-          <div className="home-trust-item">
-            <span className="home-trust-icon"><ShieldIcon /></span>
-            <p>Your numbers stay private</p>
-          </div>
-          <div className="home-trust-item">
-            <span className="home-trust-icon"><QuestionMarkIcon /></span>
-            <p>Says &ldquo;I don&rsquo;t know&rdquo; when it doesn&rsquo;t</p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <Disclaimer />
-    </main>
+        <section id="instruments" className="desk-section">
+          <div className="desk-wrap">
+            <p className="desk-kicker">One house</p>
+            <h2>The instruments open the question. The desk signs the answer.</h2>
+            <p className="desk-copy">
+              Ayi and Ayo are not a second company, and they are not a subscription with a new name. They are how you
+              enter. When the reading has to move money, it leaves this desk with a person on it.
+            </p>
+            <div className="desk-split">
+              <article>
+                <p className="desk-kicker">Ayi · a number</p>
+                <h3>Instant calculation</h3>
+                <p className="desk-copy">
+                  A figure, not a judgment. The math is instant and it shows the working. No model is invited to
+                  decorate it. Nine calculators. No sign-up. Your numbers stay on the page.
+                </p>
+                <p>
+                  <Link className="desk-mail" href="/meet-ayi">
+                    Meet Ayi
+                  </Link>
+                </p>
+              </article>
+              <article>
+                <p className="desk-kicker">Ayo · a messier question</p>
+                <h3>A guided conversation</h3>
+                <p className="desk-copy">
+                  The decision is not one sum. Ayo walks it with you, from research you can check, and it says when it
+                  does not know. Use Ayo before you spend. It does not sign for you.
+                </p>
+                <p>
+                  <Link className="desk-mail" href="/meet-ayo">
+                    Meet Ayo
+                  </Link>
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="method" className="desk-section">
+          <div className="desk-wrap">
+            <p className="desk-kicker">Method</p>
+            <h2>One cut. Then a signature.</h2>
+            <div className="desk-steps">
+              <div className="desk-step">
+                <span>01</span>
+                <h3>Frame the decision</h3>
+                <p>One sentence. The choice the data has to inform, not a tour of the tools.</p>
+              </div>
+              <div className="desk-step">
+                <span>02</span>
+                <h3>Cut the data and label it</h3>
+                <p>Every claim is verified, an estimate, an assumption, or unknown.</p>
+              </div>
+              <div className="desk-step">
+                <span>03</span>
+                <h3>Let AI draft. A person signs.</h3>
+                <p>Interpretation by hand is slow. AI intelligence drafts that reading in seconds.</p>
+              </div>
+              <div className="desk-step">
+                <span>04</span>
+                <h3>One gate, then a call</h3>
+                <p>Scale, change, or stop. No second system until the first one has earned it.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="compare" className="desk-section">
+          <div className="desk-wrap">
+            <p className="desk-kicker">Human, then AI</p>
+            <h2>The cost of a first reading is collapsing. Judgment is not.</h2>
+            <p className="desk-copy">
+              Intelligence used to be scarce and locked inside a few people. A small operator can now hold a first
+              reading that once took a department. The person does not disappear. The person is the one who can be
+              asked why.
+            </p>
+            <div className="desk-split">
+              <article>
+                <p className="desk-kicker">Before · a person alone</p>
+                <h3>Hours, and two stories</h3>
+                <ul className="desk-list">
+                  <li>The slow part is hunting columns and rewriting the same comparison.</li>
+                  <li>Two careful people can read one file and return two businesses.</li>
+                  <li>A tired reader fills a hole with a fluent sentence. Nothing is labeled.</li>
+                </ul>
+              </article>
+              <article>
+                <p className="desk-kicker">After · AI, then a person</p>
+                <h3>Seconds, then a signature</h3>
+                <ul className="desk-list">
+                  <li>The model drafts the reading in seconds. The cut is the same every time.</li>
+                  <li>Each line is verified, an estimate, an assumption, or unknown.</li>
+                  <li>A missing column stays blank. The person signs what may move money.</li>
+                </ul>
+              </article>
+            </div>
+            <p className="desk-copy">
+              In 2023, a field experiment with 758 consultants at Boston Consulting Group gave some of them GPT-4 and
+              some of them nothing. These figures are a study, not a promise about your file.
+            </p>
+            <div className="desk-facts">
+              <div className="desk-fact">
+                <strong>12.2%</strong>
+                <p>More tasks finished, inside what the model could do.</p>
+              </div>
+              <div className="desk-fact">
+                <strong>25.1%</strong>
+                <p>Faster. Speed of the work, not speed of a signed decision.</p>
+              </div>
+              <div className="desk-fact">
+                <strong>40%+</strong>
+                <p>Higher scored quality on those inside-reach tasks.</p>
+              </div>
+              <div className="desk-fact">
+                <strong>−19 pt</strong>
+                <p>Worse on one harder judgment task, off the edge of the model.</p>
+              </div>
+            </div>
+            <h3 style={{ marginTop: 56, fontSize: 36, maxWidth: "18ch" }}>
+              Everyone can buy the same intelligence. That is why it is not the advantage.
+            </h3>
+            <div>
+              <div className="desk-row">
+                <h3>The plug is not the work</h3>
+                <p>A subscription is the new electricity. A firm that only resells the plug has nothing to sell.</p>
+              </div>
+              <div className="desk-row">
+                <h3>You are not beaten by the model</h3>
+                <p>You are beaten by the operator who aims it and refuses the fluent wrong answer.</p>
+              </div>
+              <div className="desk-row">
+                <h3>The engine is not the orbit</h3>
+                <p>The product is the system around it: the cut, the blank, the test, and a person who can be asked why.</p>
+              </div>
+              <div className="desk-row">
+                <h3>No stake, no signature</h3>
+                <p>The subscription will answer. It has no stake in your cash drawer, and it cannot stand behind the sentence.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="desk" className="desk-section">
+          <div className="desk-wrap">
+            <p className="desk-kicker">What only this desk will do</p>
+            <h2>A named person. A written result. A direct line.</h2>
+            <div>
+              <div className="desk-row">
+                <h3>Sign your file</h3>
+                <p>A subscription can draft any file. It cannot put a name on yours. Axt signs what a client is allowed to see.</p>
+              </div>
+              <div className="desk-row">
+                <h3>Leave the hole empty</h3>
+                <p>The model will fill a gap to sound finished. This desk will not. An unknown stays unknown.</p>
+              </div>
+              <div className="desk-row">
+                <h3>Aim at your constraint</h3>
+                <p>Only a reading pointed at your cash, your cost, and your customer changes the move.</p>
+              </div>
+              <div className="desk-row">
+                <h3>Stay when others close</h3>
+                <p>Other desks take Christmas and go dark. This one does not. The work runs 24 hours a day, 7 days a week.</p>
+              </div>
+            </div>
+            <p className="desk-copy">
+              If the draft and the cash drawer disagree, the cash drawer is right.
+            </p>
+            <a className="desk-button" href={MAIL}>
+              Write to the desk
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="desk-wrap desk-footer">
+          <p className="desk-mark">AYAM Strategies</p>
+          <p>Ayi calculates. Ayo talks it through. Axt signs.</p>
+          <a href={MAIL}>axtsam30@gmail.com</a>
+        </div>
+      </footer>
+    </div>
   );
 }
