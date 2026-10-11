@@ -28,7 +28,15 @@ const FORMS: Record<Exclude<AyiCalculatorSlug, "valuation-estimator">, Component
   "focus-finder": FocusFinder,
 };
 
+
+
 type Mode = "calculate" | "test" | "talk";
+
+function holdScroll(update: () => void) {
+  const y = window.scrollY;
+  update();
+  requestAnimationFrame(() => window.scrollTo(0, y));
+}
 
 const MODES: { id: Mode; name: string; line: string }[] = [
   { id: "calculate", name: "Calculate", line: "A number, with the working shown." },
@@ -53,11 +61,7 @@ export default function FrontBench({ dataset }: { dataset: ValuationDataset }) {
             role="tab"
             aria-selected={mode === item.id}
             className={mode === item.id ? "bench-mode is-on" : "bench-mode"}
-            onClick={() => {
-              const y = window.scrollY;
-              setMode(item.id);
-              requestAnimationFrame(() => window.scrollTo(0, y));
-            }}
+            onClick={() => holdScroll(() => setMode(item.id))}
           >
             <OwlMascot character={item.id === "calculate" ? "ayi" : "ayo"} size={56} />
             <span>
@@ -80,7 +84,7 @@ export default function FrontBench({ dataset }: { dataset: ValuationDataset }) {
                   role="tab"
                   aria-selected={slug === calculator.slug}
                   className={slug === calculator.slug ? "bench-pick is-on" : "bench-pick"}
-                  onClick={() => setSlug(calculator.slug)}
+                  onClick={() => holdScroll(() => setSlug(calculator.slug))}
                 >
                   <span>0{index + 1}</span>
                   {calculator.title}
@@ -105,7 +109,7 @@ export default function FrontBench({ dataset }: { dataset: ValuationDataset }) {
               role="tab"
               aria-selected={test === "kernel"}
               className={test === "kernel" ? "bench-pick is-on" : "bench-pick"}
-              onClick={() => setTest("kernel")}
+              onClick={() => holdScroll(() => setTest("kernel"))}
             >
               <strong>Strategy Kernel</strong>
               Turn a mess into a diagnosis, a policy, and the next actions.
@@ -115,7 +119,7 @@ export default function FrontBench({ dataset }: { dataset: ValuationDataset }) {
               role="tab"
               aria-selected={test === "pressure"}
               className={test === "pressure" ? "bench-pick is-on" : "bench-pick"}
-              onClick={() => setTest("pressure")}
+              onClick={() => holdScroll(() => setTest("pressure"))}
             >
               <strong>Pressure-Test</strong>
               Look for sunk cost, unsupported confidence, and false urgency.

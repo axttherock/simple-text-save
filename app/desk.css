@@ -337,6 +337,7 @@
 
 .bench {
   margin-top: 36px;
+  overflow-anchor: none;
 }
 
 .bench-modes {

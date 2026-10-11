@@ -441,12 +441,19 @@ a:hover {
   border-radius: 999px;
 }
 
-.badge-fact { background: var(--sage-soft); color: var(--sage); }
-.badge-calc { background: var(--indigo-soft); color: var(--indigo); }
-.badge-model { background: var(--amber-soft); color: var(--amber); }
-.badge-inference { background: #ece9f2; color: #4c4468; }
-.badge-hypothesis { background: var(--clay-soft); color: var(--clay); }
-.badge-opinion { background: var(--paper-sunk); color: var(--ink-soft); }
+.badge,
+.badge-fact,
+.badge-calc,
+.badge-model,
+.badge-inference,
+.badge-hypothesis,
+.badge-opinion,
+.badge-calculation,
+.badge-example,
+.badge-assumption {
+  background: transparent;
+  color: var(--ink);
+}
 
 /* ---------- Controls ---------- */
 
@@ -1039,9 +1046,15 @@ a.btn {
   color: var(--ink-faint);
 }
 
-.badge-calculation { background: var(--indigo-soft); color: var(--indigo); }
-.badge-example { background: var(--amber-soft); color: var(--amber); }
-.badge-assumption { background: var(--clay-soft); color: var(--clay); }
+.badge-calculation,
+.badge-example,
+.badge-assumption,
+.ayi-source-badge,
+.ayi-source-badge-estimated,
+.ayi-source-badge-itemized {
+  background: transparent;
+  color: var(--ink);
+}
 
 .ayo-chart {
   margin: 1rem 0 0;
@@ -1829,10 +1842,9 @@ a.btn {
 
 .ayi-number-field-heading {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
 }
 
 .ayi-number-field label,
@@ -1873,7 +1885,7 @@ a.btn {
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
 }
 
-.ayi-number-prefix + .ayi-number-input { padding-left: 2.2rem; }
+.ayi-number-prefix + .ayi-number-input { padding-left: 2.75rem; }
 .ayi-number-input.has-suffix,
 .ayi-number-input:has(+ .ayi-number-suffix) { padding-right: 4.8rem; }
 
@@ -1888,8 +1900,8 @@ a.btn {
   align-items: center;
 }
 
-.ayi-number-prefix { left: 0.85rem; }
-.ayi-number-suffix { right: 0.85rem; }
+.ayi-number-prefix { left: 1.05rem; }
+.ayi-number-suffix { right: 1rem; }
 
 .ayi-number-stepper {
   display: inline-flex;
@@ -1970,8 +1982,12 @@ a.btn {
   letter-spacing: 0.03em;
 }
 
-.ayi-source-badge-estimated { background: var(--amber-soft); color: var(--amber); }
-.ayi-source-badge-itemized { background: var(--sage-soft); color: var(--sage); }
+.ayi-source-badge,
+.ayi-source-badge-estimated,
+.ayi-source-badge-itemized {
+  background: transparent;
+  color: var(--ink);
+}
 
 .ayi-field-help {
   margin: 0;
@@ -2043,13 +2059,13 @@ a.btn {
 
 .ayi-item-value > span {
   position: absolute;
-  left: 0.75rem;
+  left: 1rem;
   z-index: 1;
   color: var(--ink-faint);
   pointer-events: none;
 }
 
-.ayi-item-value input[type="number"] { padding-left: 1.75rem; }
+.ayi-item-value input[type="number"] { padding-left: 2.25rem; }
 
 .ayi-item-remove {
   display: grid;
