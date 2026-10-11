@@ -73,6 +73,12 @@
   padding: 72px 0 64px;
 }
 
+.desk-hero-aside {
+  display: grid;
+  align-content: end;
+  gap: 22px;
+}
+
 .desk-kicker {
   color: var(--accent);
   font-size: 12px;
@@ -120,10 +126,21 @@
 }
 
 .desk-section h2 {
-  max-width: 18ch;
+  max-width: 16ch;
   margin: 12px 0 0;
   font-size: clamp(36px, 5vw, 52px);
   line-height: 1;
+}
+
+.desk-section-head {
+  display: grid;
+  gap: 16px;
+  align-items: end;
+}
+
+.desk-section-head h2,
+.desk-section-head .desk-copy {
+  margin: 0;
 }
 
 .desk-copy {
@@ -253,15 +270,46 @@
 }
 
 @media (min-width: 800px) {
-  .desk a.desk-calc {
-    grid-template-columns: 48px 1fr;
-    align-items: baseline;
+  .desk-hero {
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.7fr);
+    column-gap: 48px;
+    align-items: end;
   }
 
-  .desk-split,
-  .desk-steps,
-  .desk-facts {
-    grid-template-columns: 1fr 1fr;
+  .desk-hero .desk-kicker {
+    grid-column: 1 / -1;
+  }
+
+  .desk-hero-aside {
+    padding-left: 32px;
+    border-left: 1px solid var(--line);
+    min-height: 100%;
+  }
+
+  .desk-section-head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
+    column-gap: 48px;
+  }
+
+  .desk-section-head h2 {
+    max-width: none;
+  }
+
+  .desk-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 22px;
+  }
+
+  .desk-step {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-content: start;
+    padding-right: 0;
+  }
+
+  .desk-step span {
+    font-size: 22px;
   }
 
   .desk-facts {
@@ -269,7 +317,6 @@
   }
 
   .desk-split article:first-child,
-  .desk-step:nth-child(odd),
   .desk-fact {
     padding-right: 28px;
   }
@@ -408,10 +455,21 @@
   }
 }
 
+.bench-picks {
+  align-content: start;
+}
+
 @media (min-width: 900px) {
   .bench-work {
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 260px minmax(0, 1fr);
     align-items: start;
+  }
+
+  .bench-picks {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 104px);
+    overflow: auto;
   }
 }
 

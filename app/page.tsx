@@ -30,27 +30,30 @@ export default async function HomePage() {
         <section className="desk-wrap desk-hero">
           <p className="desk-kicker">AI intelligence and data analysis</p>
           <h1>The analysis is done before the money moves.</h1>
-          <p className="desk-lead">
-            Data interpretation is hard. Done by hand, it is slow and easy to misread. AI intelligence drafts that
-            reading in seconds. A person signs what you see.
-          </p>
-          <div className="desk-actions">
-            <a className="desk-button" href={MAIL}>
-              Commission a brief
-            </a>
-            <a className="desk-mail" href="#calculate">
-              Start with a calculator
-            </a>
+          <div className="desk-hero-aside">
+            <p className="desk-lead">
+              Data interpretation is hard. Done by hand, it is slow and easy to misread. AI intelligence drafts that
+              reading in seconds. A person signs what you see.
+            </p>
+            <div className="desk-actions">
+              <a className="desk-button" href={MAIL}>
+                Commission a brief
+              </a>
+              <a className="desk-mail" href="#calculate">
+                Start with a calculator
+              </a>
+            </div>
           </div>
         </section>
 
         <section className="desk-section">
           <div className="desk-wrap">
-            <p className="desk-kicker">Start here</p>
-            <h2>One question at a time.</h2>
-            <p className="desk-copy">
-              Ayi calculates. Ayo tests a plan or talks it through. Nothing else is on screen until you ask for it.
-            </p>
+            <div className="desk-section-head">
+              <h2>One question at a time.</h2>
+              <p className="desk-copy">
+                Ayi calculates. Ayo tests a plan or talks it through. Nothing else is on screen until you ask for it.
+              </p>
+            </div>
             <FrontBench dataset={dataset} />
           </div>
         </section>
