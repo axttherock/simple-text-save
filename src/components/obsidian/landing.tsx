@@ -1,33 +1,25 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { Instruments } from "@/components/obsidian/instruments";
 import { RISK_BUFFERS, type AyiRiskLevel } from "@/lib/ayi/defaults";
 import { shouldIBuyThis } from "@/lib/ayi/shouldIBuyThis";
 import { money } from "@/lib/ayi/validation";
+import { sendInquiry } from "@/lib/send-inquiry";
+import type { DecisionKind } from "@/lib/brief";
 
 const MAIL = "axtsam30@gmail.com";
 const MAIL_ALT = "akshatsinghchauhan38@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
-const SOURCES = ["Tape", "Filings", "Credit", "Rates", "Ledger"];
-
-const MESSY = [
-  "rev_q,,,, 4.2e6 ??",
-  "debt  NULL   11800000",
-  "ebitda   —    see tab 3",
-  "cash  220k or 2.2m",
-  "note: ask finance",
-];
 
 export function ObsidianPage() {
   const [armed, setArmed] = useState(false);
   const audio = useDeskAudio();
 
-  function openWorth() {
-    history.replaceState(null, "", "#worth");
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-    document.getElementById("worth")?.scrollIntoView({ behavior: "smooth" });
+  function openProof() {
+    document.getElementById("proof")?.scrollIntoView({ behavior: "smooth" });
   }
 
-  function openAccess() {
+  function openBook() {
     setArmed(true);
     document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
   }
@@ -38,51 +30,69 @@ export function ObsidianPage() {
         <a className="ob-mark" href="#top">
           AYAM
         </a>
-        <nav className="ob-nav-links">
-          <a href="#start">Start</a>
-          <a href="#desk">Questions</a>
-          <a href="#sample">Sample</a>
-          <a href="#book">Book</a>
+        <nav className="ob-nav-links" aria-label="Primary">
+          <a href="#proof">Sample analyses</a>
+          <a href="#how" className="ob-nav-hide-sm">
+            How it works
+          </a>
+          <a href="#founder" className="ob-nav-hide-sm">
+            About
+          </a>
+          <button type="button" className="ob-nav-book" onClick={openBook}>
+            Book a 20-minute call
+          </button>
         </nav>
       </header>
 
       <main id="top">
-        <Hero onEstimate={openWorth} onGoal={openAccess} />
-        <Start onQuestions={() => document.getElementById("desk")?.scrollIntoView({ behavior: "smooth" })} />
-        <Sample />
+        <Hero onBook={openBook} onProof={openProof} />
+        <TrustStrip />
+        <GetDont />
+        <Proof onBook={openBook} />
+        <HowItWorks />
+        <Founder />
         <Desk audio={audio} />
-        <Why />
         <Lexicon />
-        <Method />
-        <AddBacks />
-        <Stats />
+        <Ethics />
+        <Faq />
         <Close armed={armed} onReady={audio.chime} />
       </main>
+
+      <a className="ob-mobile-book" href="#book">
+        Book a 20-minute call
+      </a>
     </div>
   );
 }
 
-function Hero({ onEstimate, onGoal }: { onEstimate: () => void; onGoal: () => void }) {
+function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) {
   return (
     <section className="ob-hero">
-      <p className="ob-kicker">AYAM Strategies</p>
-      <h1>Know exactly what your business is worth — and how to make it worth more.</h1>
-      <p className="ob-lead">
-        Corporate-level modeling, scaled for an owner. The price, the week, the cash that is stuck, and a sale you can explain.
+      <p className="ob-kicker">Decision Contracts · AYAM Strategies</p>
+      <h1>Know if your next big bet pays — before you make it.</h1>
+      <p className="ob-lead ob-measure">
+        A new line, a second site, a key hire, a loan. One expensive go-or-stop decision, turned into numbers you can
+        check. Each figure is Verified, Estimate, or Unknown. AI-crafted, shaped by a person&apos;s judgment. One cut.
+        Then a signature.
       </p>
-      <button className="ob-cta" type="button" onClick={onEstimate}>
-        Get your free valuation estimate
-      </button>
-      <button className="ob-textlink" type="button" onClick={onGoal}>
-        Or book a 20-minute window
-      </button>
+      <div className="ob-hero-actions">
+        <button className="ob-cta" type="button" onClick={onBook}>
+          Book a 20-minute call
+        </button>
+        <button className="ob-textlink" type="button" onClick={onProof}>
+          See a real analysis first
+        </button>
+      </div>
+      <p className="ob-obj">
+        Do you need my books? Not for the call. What if the answer is stop? Then it worked. Models draft. I sign.
+      </p>
       <div className="ob-owls">
         <figure>
-          <img src="/owl-ayi.jpg" alt="" width={160} height={160} />
+          <img src="/owl-ayi.jpg" alt="" width={120} height={120} loading="lazy" />
           <figcaption>Ayi · the number</figcaption>
         </figure>
         <figure>
-          <img src="/owl-ayo.jpg" alt="" width={160} height={160} />
+          <img src="/owl-ayo.jpg" alt="" width={120} height={120} loading="lazy" />
           <figcaption>Ayo · the question</figcaption>
         </figure>
       </div>
@@ -90,185 +100,147 @@ function Hero({ onEstimate, onGoal }: { onEstimate: () => void; onGoal: () => vo
   );
 }
 
-function Dashboard() {
+function TrustStrip() {
   return (
-    <div className="ob-stage" aria-hidden="true">
-      <div className="ob-slab">
-        <div className="ob-slab-bar">
-          <span>Valuation framework</span>
-          <span className="ob-live">Live</span>
-        </div>
-        <div className="ob-slab-grid">
-          <div className="ob-pane">
-            <p>Enterprise value</p>
-            <strong>48.6</strong>
-            <Spark />
-          </div>
-          <div className="ob-pane">
-            <p>Debt coverage</p>
-            <Ring value="1.84×" />
-          </div>
-          <div className="ob-pane ob-pane-wide">
-            <p>Cut</p>
-            <ul>
-              <li>
-                <span>Revenue</span>
-                <em>Verified</em>
-              </li>
-              <li>
-                <span>Net debt</span>
-                <em>Estimate</em>
-              </li>
-              <li>
-                <span>One-off legal</span>
-                <em>Unknown</em>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Spark() {
-  return (
-    <svg className="ob-spark" viewBox="0 0 240 72" fill="none">
-      <path
-        d="M0 54 C 24 50, 36 58, 52 44 S 88 18, 110 28 150 12, 176 22 220 8, 240 16"
-        stroke="currentColor"
-        strokeWidth="1.6"
+    <section className="ob-trust" aria-label="Who you deal with">
+      <img
+        className="ob-trust-photo"
+        src="/akshat-founder.webp"
+        alt="Akshat Singh Chauhan, Founder, AYAM Strategies"
+        width={72}
+        height={107}
       />
-    </svg>
-  );
-}
-
-function Ring({ value, amount = 72 }: { value: string; amount?: number }) {
-  const dash = Math.max(12, Math.min(168, (amount / 100) * 188));
-  return (
-    <div className="ob-ring">
-      <svg viewBox="0 0 80 80">
-        <circle cx="40" cy="40" r="30" />
-        <circle cx="40" cy="40" r="30" className="ob-ring-arc" style={{ strokeDasharray: `${dash} 188` }} />
-      </svg>
-      <b>{value}</b>
-    </div>
-  );
-}
-
-function Authority() {
-  return (
-    <section className="ob-authority" aria-label="Sources the desk reads">
-      <p>Reads the record. Does not borrow a name.</p>
-      <ul>
-        {SOURCES.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function Mechanism() {
-  const ref = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setProgress(1);
-      return;
-    }
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = node.getBoundingClientRect();
-        const total = node.offsetHeight - window.innerHeight;
-        const seen = Math.min(Math.max(-rect.top, 0), total);
-        setProgress(total > 0 ? seen / total : 1);
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  const stage = progress < 0.34 ? 0 : progress < 0.67 ? 1 : 2;
-
-  return (
-    <section className="ob-mechanism" ref={ref} id="method">
-      <div className="ob-mechanism-sticky">
-        <div>
-          <p className="ob-kicker">The cut</p>
-          <h2>A file arrives messy. It leaves labeled.</h2>
-          <ol>
-            <li className={stage === 0 ? "is-on" : undefined}>Raw columns. Holes. Two stories in one sheet.</li>
-            <li className={stage === 1 ? "is-on" : undefined}>The model drafts the reading in seconds. The cut does not change.</li>
-            <li className={stage === 2 ? "is-on" : undefined}>A person signs what may move money. Unknown stays blank.</li>
-          </ol>
-        </div>
-        <div className="ob-glass ob-transform" data-stage={stage}>
-          {stage === 0 && (
-            <pre>
-              {MESSY.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </pre>
-          )}
-          {stage === 1 && (
-            <div className="ob-draft">
-              <span />
-              <span />
-              <span />
-              <p>Drafting the reading</p>
-            </div>
-          )}
-          {stage === 2 && (
-            <div className="ob-clean">
-              <p>Signed reading</p>
-              <strong>Scale. Do not add a second system.</strong>
-              <ul>
-                <li>
-                  <span>Coverage</span>
-                  <b>1.84×</b>
-                  <em>Verified</em>
-                </li>
-                <li>
-                  <span>Value</span>
-                  <b>48.6</b>
-                  <em>Estimate</em>
-                </li>
-                <li>
-                  <span>Legal reserve</span>
-                  <b>—</b>
-                  <em>Unknown</em>
-                </li>
-              </ul>
-            </div>
-          )}
-        </div>
+      <div>
+        <p className="ob-kicker">Who signs this</p>
+        <p className="ob-trust-name">Akshat Singh Chauhan · Founder</p>
+        <p className="ob-note">
+          I take one decision at a time. Models may draft. I check the numbers and I sign what can move money. Owners in
+          the US, UK, EU, Canada, Australia and New Zealand.
+        </p>
       </div>
+      <a className="ob-textlink" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+        LinkedIn profile
+      </a>
     </section>
   );
 }
 
-function Start({ onQuestions }: { onQuestions: () => void }) {
-  const steps = [
-    ["01", "Pick one question", "Not the whole page. One worry is enough."],
-    ["02", "Type numbers you already know", "No file. No spreadsheet. Leave a blank if you do not have it."],
-    ["03", "Read one sentence", "That sentence is the answer. Book a window only if you want a person on it."],
+function GetDont() {
+  const get = [
+    "One Decision Contract you can act on",
+    "Every number labelled Verified, Estimate, or Unknown",
+    "A go, wait, or stop — with change-course points written down",
+    "A small test you can run before a big bet",
+  ];
+  const dont = [
+    "A retainer for “strategy” with no end",
+    "A slide deck that cannot be checked",
+    "Numbers invented to fill a blank",
+    "Your data used to train anything or shown to anyone else",
   ];
   return (
-    <section className="ob-method" id="start">
-      <p className="ob-kicker">Start here</p>
-      <h2>Three steps. Then you are in it.</h2>
-      <div className="ob-steps">
+    <section className="ob-method" id="scope">
+      <p className="ob-kicker">The offer</p>
+      <h2>What you get. What you don&apos;t.</h2>
+      <div className="ob-split-cols">
+        <article className="ob-glass ob-pad">
+          <h3>What you get</h3>
+          <ul className="ob-checklist">
+            {get.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+        <article className="ob-glass ob-pad">
+          <h3>What you don&apos;t</h3>
+          <ul className="ob-checklist ob-checklist-mute">
+            {dont.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function Proof({ onBook }: { onBook: () => void }) {
+  const cards = [
+    {
+      label: "A US seed-cracker brand",
+      decision: "Should a second production line fill — and does that reach a nine-figure sales goal?",
+      finding:
+        "Small packs earned about 2.7× more per ounce than the large club-store box. Same product, same oven. Filling both lines at today’s mix looked like roughly double this year’s sales — useful, but not the long goal on its own. The lever was price per ounce, not just more packs.",
+      labels: [
+        ["Pack price gap", "Verified"],
+        ["Two-line sales range", "Estimate"],
+        ["Customer payment terms", "Unknown"],
+      ] as const,
+      gets: "A go / wait / stop on the line, with the price-per-ounce bar written down and a 90-day checkpoint.",
+    },
+    {
+      label: "A Brazilian premium food brand",
+      decision: "Where should corporate gifting, new stores and franchise partners start?",
+      finding:
+        "Year-end bonus pay in the country is large and lands heavily where the brand already sells — so gifting learns fast before Christmas, then feeds store and franchise maps. A scored shortlist of real companies came first; high-income districts at about 3× the city average ranked for stores.",
+      labels: [
+        ["Bonus-pay calendar", "Verified"],
+        ["District income multiple", "Estimate"],
+        ["Margin per gift kit", "Unknown"],
+      ] as const,
+      gets: "A scored target list, a city and district screen, a partner scorecard, and a 30-60-90 day order of work.",
+    },
+  ];
+  return (
+    <section className="ob-method" id="proof">
+      <p className="ob-kicker">Proof you can check</p>
+      <h2>Sample analyses. Names removed.</h2>
+      <p className="ob-lead ob-measure">
+        Built from public sources. Not paid engagements. Every claim stays labelled so you can see the working.
+      </p>
+      <div className="ob-proof-grid">
+        {cards.map((card) => (
+          <article key={card.label} className="ob-glass ob-pad ob-proof-card">
+            <p className="ob-kicker">Sample analysis, built from public sources</p>
+            <h3>{card.label}</h3>
+            <p className="ob-proof-q">{card.decision}</p>
+            <p>{card.finding}</p>
+            <ul className="ob-label-row">
+              {card.labels.map(([name, tag]) => (
+                <li key={name}>
+                  <span>{name}</span>
+                  <em data-tag={tag}>{tag}</em>
+                </li>
+              ))}
+            </ul>
+            <p className="ob-note">
+              <strong>What the owner gets:</strong> {card.gets}
+            </p>
+          </article>
+        ))}
+      </div>
+      <div className="ob-cta-row">
+        <button className="ob-cta" type="button" onClick={onBook}>
+          Book a call about your decision
+        </button>
+        <p className="ob-obj">No books needed for the call. If I cannot help, I say so.</p>
+      </div>
+    </section>
+  );
+}
+
+function HowItWorks() {
+  const steps = [
+    ["01", "Frame one decision", "Name the money question. Not the whole business — one bet."],
+    ["02", "Cut the data and label it", "Each figure is Verified, Estimate, or Unknown. Unknown stays blank."],
+    ["03", "Draft, then a person signs", "AI-crafted reading in minutes. Nothing that can move money goes out unsigned."],
+    ["04", "A small test first", "A written go, wait, or stop — and a checkpoint before a bigger bet."],
+  ];
+  return (
+    <section className="ob-method" id="how">
+      <p className="ob-kicker">Method</p>
+      <h2>One cut. Then a signature.</h2>
+      <div className="ob-steps ob-steps-4">
         {steps.map(([n, title, body]) => (
           <article key={n} className="ob-glass">
             <p className="ob-kicker">{n}</p>
@@ -277,95 +249,81 @@ function Start({ onQuestions }: { onQuestions: () => void }) {
           </article>
         ))}
       </div>
-      <button className="ob-cta" type="button" onClick={onQuestions}>
-        Open the questions
-      </button>
     </section>
   );
 }
 
-function Sample() {
-  function openSample() {
-    history.replaceState(null, "", "#charge");
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-    document.getElementById("desk")?.scrollIntoView({ behavior: "smooth" });
-  }
+function Founder() {
   return (
-    <section className="ob-method" id="sample">
-      <p className="ob-kicker">A sample, already filled</p>
-      <h2>This is what an answer looks like.</h2>
-      <article className="ob-glass ob-sample">
-        <p className="ob-kicker">What should I charge?</p>
-        <p>
-          A rival charges $120. The extra you create is worth about $50 to the customer. A fair ask on this screen is $135, so most of that extra stays with them. The ceiling is $170. This is a screen, not a quote.
-        </p>
-        <p className="ob-note">These numbers are an example. Yours replace them.</p>
-        <button className="ob-textlink" type="button" onClick={openSample}>
-          Try it with your numbers
-        </button>
-      </article>
-    </section>
-  );
-}
-
-function Why() {
-  return (
-    <section className="ob-method" id="why">
-      <h2>Why we use corporate finance for small businesses.</h2>
-      <p className="ob-lead">
-        Accountants tell you what you did. We tell you what you are worth. Most small businesses only look at their numbers at tax time, to see what they owe. Corporate finance is different. It is the math used by large companies and investors to look at future cash, to see what a loan can carry, and to raise the price a buyer might pay. We took those same tools and made them plain enough for an owner who wants to grow, protect, and one day sell. The screens also cover the price, where the week goes, cash that is sitting still, and whether a customer is worth winning again.
-      </p>
+    <section className="ob-method ob-founder" id="founder">
+      <p className="ob-kicker">About</p>
+      <div className="ob-founder-grid">
+        <img
+          className="ob-founder-photo"
+          src="/akshat-founder.webp"
+          alt="Akshat Singh Chauhan, Founder, AYAM Strategies"
+          width={280}
+          height={416}
+          loading="lazy"
+        />
+        <div>
+          <h2>I&apos;ve sat on the operator side. AYAM exists for the call with too little evidence.</h2>
+          <p className="ob-lead">
+            I&apos;ve sat on the operator side — sales targets, suppliers, production lines. AYAM exists because owners
+            make big calls with too little evidence.
+          </p>
+          <p>
+            Before founding AYAM Strategies, I ran outbound at Movidu Technology: 1,600+ prospects, 170 sales (10.6%
+            conversion), 4th nationwide, with Best Debutant and Best Performance awards. As liaison officer at
+            Aadiananta Construction &amp; Suppliers I scaled the active vendor network from 1 to 30 onboarded suppliers
+            a month, negotiated with 60+ suppliers, and cut delivery timelines by 15%. Earlier field work in dairy
+            quality control (Lucknow Producers Cooperative Milk Union) and farm-machinery evaluation (CSAUA&amp;T /
+            ICAR) taught me where decisions meet operations: supply, quality, ROI.
+          </p>
+          <p>
+            MBA, Jaipuria Institute of Management (2024–2026). B.Tech Agricultural Engineering, CSAUA&amp;T Kanpur
+            (2018–2022). Online course: Artificial Intelligence in Marketing, Darden School of Business, University of
+            Virginia (2025).
+          </p>
+          <p className="ob-note">
+            I take one decision at a time. If yours is not a fit, I tell you on the call.{" "}
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
 
 const LEXICON = [
   {
-    term: "Discounted cash flow and terminal value",
+    term: "Decision Contract",
+    name: "One bet, written",
+    body: "A single go-or-stop question, the numbers that decide it, and the checkpoint where you change course.",
+  },
+  {
+    term: "Verified / Estimate / Unknown",
+    name: "Honesty labels",
+    body: "Verified is a receipt. Estimate shows the working. Unknown stays blank — fluency is not a source.",
+  },
+  {
+    term: "Discounted cash flow",
     name: "The future wealth predictor",
-    body: "How much cash the business can generate over the next five years, and what a buyer might pay for that cash today.",
+    body: "How much cash the business can generate, and what a buyer might pay for that cash today.",
   },
   {
-    term: "EBITDA normalization and add-backs",
-    name: "Finding your hidden profit",
-    body: "A car, health cover, or owner pay run through the company lowers the tax number. Enter those costs and the model adds them back, so a buyer sees the cash the business actually makes. The range can rise. It is an estimate, not a new price.",
-  },
-  {
-    term: "Debt service coverage ratio",
+    term: "Debt service coverage",
     name: "The safe borrowing limit",
-    body: "Before a loan for equipment or more space, the screen tests a slow week. It shows how much the payment can be before it squeezes the cash you keep.",
-  },
-  {
-    term: "Revenue concentration risk",
-    name: "The too-many-eggs test",
-    body: "If the biggest customer leaves, does the business still stand? The screen shows where the money comes from, before a buyer or a lender has to point at it.",
-  },
-  {
-    term: "Value to the customer",
-    name: "What you should charge",
-    body: "Start from what a rival charges. Add only a share of the extra time or money you save the customer. Most of that extra stays with them. The rest is a fair ask, not a quote.",
-  },
-  {
-    term: "The one constraint",
-    name: "Where the week gets stuck",
-    body: "A business is usually held by one pile: one person, the orders, the replies, or the stock. Clear that first. The rest of the week waits on it.",
-  },
-  {
-    term: "Cash tied up in the work",
-    name: "Where the cash is stuck",
-    body: "Profit on paper is not cash in the bank. Unpaid bills and stock on a shelf are the two places it hides.",
-  },
-  {
-    term: "Cost to win, value if they stay",
-    name: "Are customers worth winning?",
-    body: "What you spend to find one customer, set against what they pay if they stay. If the first number is larger, more ads will not fix it.",
+    body: "Before a loan, the screen tests a slow week and shows how much the payment can be before it squeezes cash.",
   },
 ];
 
 function Lexicon() {
   return (
     <section className="ob-method" id="lexicon">
-      <p className="ob-kicker">The same math, in plain words</p>
+      <p className="ob-kicker">Plain words</p>
       <h2>What it is. What it means for you.</h2>
       <div className="ob-lex">
         {LEXICON.map((item) => (
@@ -383,20 +341,16 @@ function Lexicon() {
 function Desk({ audio }: { audio: DeskAudio }) {
   return (
     <section className="ob-bento-wrap" id="desk">
-      <p className="ob-kicker">The desk</p>
+      <p className="ob-kicker">Try a screen</p>
       <h2>One question at a time.</h2>
+      <p className="ob-lead ob-measure">Optional. A quick screen with your numbers — not a Decision Contract.</p>
       <div className="ob-bento">
         <Purchase audio={audio} />
         <article className="ob-glass ob-card-risk" onMouseEnter={audio.hum}>
           <p className="ob-kicker">Ayo</p>
-          <img className="ob-owl-sm" src="/owl-ayo.jpg" alt="" width={72} height={72} />
+          <img className="ob-owl-sm" src="/owl-ayo.jpg" alt="" width={72} height={72} loading="lazy" />
           <h3>A plain question, when a number is not enough.</h3>
-          <p className="ob-note">Say what changed. The draft will not invent a figure you did not give. A person signs what may move money.</p>
-        </article>
-        <article className="ob-glass">
-          <p className="ob-kicker">Coverage</p>
-          <Ring value="1.84×" />
-          <p className="ob-note">Debt service against cash the business keeps. A figure, not a mood.</p>
+          <p className="ob-note">Say what changed. The draft will not invent a figure you did not give.</p>
         </article>
         <article className="ob-glass">
           <p className="ob-kicker">Gate</p>
@@ -446,7 +400,7 @@ function Purchase({ audio }: { audio: DeskAudio }) {
   return (
     <article className="ob-glass ob-card-chat" onMouseEnter={audio.hum}>
       <header className="ob-desk-head">
-        <img className="ob-owl-sm" src="/owl-ayi.jpg" alt="" width={72} height={72} />
+        <img className="ob-owl-sm" src="/owl-ayi.jpg" alt="" width={72} height={72} loading="lazy" />
         <div>
           <p className="ob-kicker">Ayi</p>
           <h3>Can I afford to expand?</h3>
@@ -508,165 +462,154 @@ function Purchase({ audio }: { audio: DeskAudio }) {
             </li>
           </ol>
           <p className="ob-result">
-            {reading || "Enter the three figures. You will see, in plain words, whether the expansion clears the screen. A blank stays blank."}
+            {reading ||
+              "Enter the three figures. You will see, in plain words, whether the expansion clears the screen. A blank stays blank."}
           </p>
-          <p className="ob-note">A screening cut: cash, a required return, then a haircut. Not an appraisal, and not a signed value.</p>
+          <p className="ob-note">A screening cut — not an appraisal, and not a signed value.</p>
         </div>
       </div>
     </article>
   );
 }
 
-function Method() {
-  const steps = [
-    ["01", "Frame the decision", "Name the money question. Buy, borrow, value, or coverage."],
-    ["02", "Cut the data and label it", "Each figure is verified, an estimate, or unknown."],
-    ["03", "Let AI draft", "Seconds. The draft is not the signature."],
-    ["04", "One gate, then a call", "A person signs what may move money."],
-  ];
+function Ethics() {
   return (
-    <section className="ob-method">
-      <h2>One cut. Then a signature.</h2>
-      <div>
-        {steps.map(([index, label, body]) => (
-          <article key={index}>
-            <span>{index}</span>
-            <h3>{label}</h3>
-            <p>{body}</p>
-          </article>
+    <section className="ob-method" id="ethics">
+      <p className="ob-kicker">How I handle your numbers</p>
+      <h2>Data stays yours. Unknown stays blank.</h2>
+      <article className="ob-glass ob-pad ob-measure-wide">
+        <p>
+          You send only what the decision needs. I do not ask for full books on the first call. Drafts may be
+          machine-assisted. Nothing that can move money goes out without my signature. Your margins and files are not
+          training fodder and not a public case study unless you say so in writing.
+        </p>
+        <p className="ob-note">
+          Full notice: <Link to="/privacy">Privacy</Link>.
+        </p>
+      </article>
+    </section>
+  );
+}
+
+const FAQ = [
+  {
+    q: "Do you need my books for the call?",
+    a: "No. Bring the decision and any figures you already trust. Books come later, only if we agree to work.",
+  },
+  {
+    q: "What if the answer is stop?",
+    a: "Then the Decision Contract did its job. A clear stop is worth more than a polite maybe.",
+  },
+  {
+    q: "Is a model writing this?",
+    a: "Models may draft. I check the numbers and I sign what can move money. Unknown stays blank.",
+  },
+  {
+    q: "Do you take every decision?",
+    a: "No. I take one decision at a time. If I cannot help, I say so on the call.",
+  },
+];
+
+function Faq() {
+  return (
+    <section className="ob-method" id="faq">
+      <p className="ob-kicker">Before you book</p>
+      <h2>Short answers.</h2>
+      <div className="ob-faq">
+        {FAQ.map((item) => (
+          <details key={item.q} className="ob-glass ob-pad">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
         ))}
       </div>
     </section>
   );
 }
-
-function AddBacks() {
-  const [email, setEmail] = useState("");
-  const [opened, setOpened] = useState(false);
-
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const address = email.trim();
-    if (!address) return;
-    window.open("/checklist", "_blank", "noopener");
-    const note = document.createElement("a");
-    note.href = `mailto:${MAIL}?subject=${encodeURIComponent("Exit checklist")}&body=${encodeURIComponent(`Email: ${address}\nAsked for the 10 things to fix before a sale.`)}`;
-    note.click();
-    setOpened(true);
-  }
-
-  return (
-    <section className="ob-method" id="add-backs">
-      <p className="ob-kicker">Before a sale</p>
-      <h2>The books often hide what the business is worth.</h2>
-      <p className="ob-lead">
-        Many owners price the company off the tax return. Owner pay, a personal vehicle, and a one-off legal bill were taken out to lower tax. Add those back, when they are truly not a cost of running the business, and the market value is often higher. This page does not guess them. You enter them on the worth screen, and the range moves.
-      </p>
-      <form className="ob-magnet" onSubmit={onSubmit}>
-        <p>10 things to fix before you sell. The list opens as soon as you leave an email.</p>
-        <label>
-          Email
-          <input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
-        </label>
-        <button className="ob-cta" type="submit">
-          Open the checklist
-        </button>
-      </form>
-      {opened && <p className="ob-note">The checklist should be open in a new tab. Your mail app has the note to the desk.</p>}
-    </section>
-  );
-}
-  function Stats() {
-  const rows = [
-    ["12.2%", 12.2, "More of the work finished", "On tasks a model can actually do, people using it finished 12.2% more. A field study. Not this desk’s client book."],
-    ["25.1%", 25.1, "Less time on the same work", "The same study. The draft was faster. The signature was not."],
-    ["40%+", 40, "Higher scored quality", "On those inside-reach tasks only. A better draft is not a promise about your file."],
-  ] as const;
-  return (
-    <section className="ob-stats">
-      <h2>The cost of a first reading is collapsing. Judgment is not.</h2>
-      <p className="ob-lead">A field study of work a model can do. Read the figure. Do not treat it as a forecast for your file.</p>
-      <div>
-        {rows.map(([figure, amount, title, body]) => (
-          <article key={figure}>
-            <Ring value={figure} amount={amount} />
-            <Spark />
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-const GOALS = ["Sell my business", "Buy a competitor", "Fix cash flow", "Secure a business loan"] as const;
-
-const WINDOWS = ["This week, morning", "This week, afternoon", "Next week, morning", "Next week, afternoon"] as const;
 
 function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
   const [sent, setSent] = useState(false);
-  const [goals, setGoals] = useState<string[]>([]);
-  const [windowChoice, setWindowChoice] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [kind, setKind] = useState<DecisionKind>("analysis");
 
-  function toggle(goal: string) {
-    setGoals((current) => (current.includes(goal) ? current.filter((item) => item !== goal) : [...current, goal]));
-  }
-
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (goals.length === 0 || !windowChoice) return;
+    setError("");
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Goal: ${goals.join("; ")}`,
-      `Window: ${windowChoice}`,
-      "Length: 20 minutes",
-      "Nothing is held until Axt confirms.",
-    ].join("\n");
-    window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("A 20-minute window")}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-    onReady();
+    const decision = String(data.get("decision") || "").trim();
+    const website = String(data.get("website") || "").trim();
+    if (!name || !email || decision.length < 12) {
+      setError("Name, email, and a one-sentence decision are required.");
+      return;
+    }
+    setBusy(true);
+    try {
+      await sendInquiry({
+        data: {
+          name,
+          email,
+          company: "",
+          region: "",
+          decision,
+          kind,
+          website,
+        },
+      });
+      setSent(true);
+      onReady();
+    } catch (caught) {
+      const message = caught instanceof Error ? caught.message : "The message did not send.";
+      setError(message);
+      // Fallback: open mail if the hosted inbox is not ready
+      if (/activat|did not send|Write directly/i.test(message)) {
+        const body = [`Name: ${name}`, `Email: ${email}`, `Decision: ${decision}`, `Kind: ${kind}`].join("\n");
+        window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("A 20-minute decision call")}&body=${encodeURIComponent(body)}`;
+        setSent(true);
+      }
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
     <footer className="ob-close" id="book">
       <p className="ob-quiet">A named person. A written result. A direct line.</p>
       <div className={`ob-glass ob-brief ${armed ? "is-building" : ""}`}>
-        <p className="ob-kicker">Book a window</p>
-        <Scramble text="Twenty minutes. You pick the window." play={armed} />
+        <p className="ob-kicker">Book a 20-minute decision call</p>
+        <Scramble text="You tell me the decision. I tell you which number decides it." play={armed} />
         <p className="ob-lead">
-          Nothing is held until Axt replies. This opens your mail with the window you picked. The desk does not close for a holiday.
+          About 40 seconds. No slides. Nothing is held until I confirm.{" "}
+          <Link to="/privacy">Privacy</Link>.
         </p>
-        <form onSubmit={onSubmit}>
+        <p className="ob-obj">Do you need my books? Not for the call. Models draft. I sign.</p>
+        <form onSubmit={onSubmit} noValidate>
+          <input
+            className="ob-hp"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <fieldset className="ob-aims">
-            <legend>What is your primary goal?</legend>
-            {GOALS.map((item) => (
+            <legend>What kind of work? (optional)</legend>
+            {(
+              [
+                ["analysis", "Data analysis"],
+                ["ai", "AI intelligence"],
+                ["pilot", "Gated pilot"],
+              ] as const
+            ).map(([id, label]) => (
               <button
-                key={item}
+                key={id}
                 type="button"
-                className={goals.includes(item) ? "is-on" : undefined}
-                aria-pressed={goals.includes(item)}
-                onClick={() => toggle(item)}
+                className={kind === id ? "is-on" : undefined}
+                aria-pressed={kind === id}
+                onClick={() => setKind(id)}
               >
-                {item}
-              </button>
-            ))}
-          </fieldset>
-          <fieldset className="ob-aims">
-            <legend>When should the call be?</legend>
-            {WINDOWS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={windowChoice === item ? "is-on" : undefined}
-                aria-pressed={windowChoice === item}
-                onClick={() => setWindowChoice(item)}
-              >
-                {item}
+                {label}
               </button>
             ))}
           </fieldset>
@@ -675,23 +618,33 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
             <input name="name" required autoComplete="name" />
           </label>
           <label>
-            Email
+            Work email
             <input name="email" type="email" required autoComplete="email" />
           </label>
-          <button type="submit" disabled={goals.length === 0 || !windowChoice}>
-            Request this window
+          <label>
+            The decision, in one sentence
+            <textarea name="decision" required rows={3} minLength={12} placeholder="e.g. Should we open a second site this year?" />
+          </label>
+          <button type="submit" disabled={busy}>
+            {busy ? "Sending…" : "Request the call"}
           </button>
         </form>
-        {sent && <p className="ob-note">Your mail app should open with the window. It is not booked until Axt writes back.</p>}
+        {error && <p className="ob-note ob-error">{error}</p>}
+        {sent && (
+          <p className="ob-note">
+            Request received. I will write back to confirm a window. If nothing arrives, email {MAIL}.
+          </p>
+        )}
       </div>
       <div className="ob-foot">
         <span>AYAM Strategies</span>
-        <span style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+        <span className="ob-foot-links">
           <a href={`mailto:${MAIL}`}>{MAIL}</a>
           <a href={`mailto:${MAIL_ALT}`}>{MAIL_ALT}</a>
           <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
+          <Link to="/privacy">Privacy</Link>
         </span>
       </div>
     </footer>

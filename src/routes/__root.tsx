@@ -1,4 +1,5 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
@@ -14,14 +15,14 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "AYAM Strategies helps an owner see what the business is worth, fix the cash, and get ready for a sale. A person signs what you see.",
+          "Know if your next big bet pays — before you make it. Decision Contracts for owner-led businesses. Every number labelled Verified, Estimate, or Unknown.",
       },
       { name: "theme-color", content: "#0B0F19" },
       { property: "og:title", content: APP_NAME },
       {
         property: "og:description",
         content:
-          "AI intelligence and data analysis. The first reading is drafted in seconds. A person signs what you see.",
+          "One expensive go-or-stop decision, turned into numbers you can check. AI-crafted, shaped by a person's judgment.",
       },
       { property: "og:image", content: "https://ayam-strategies.vercel.app/og.jpg" },
       { property: "og:image:width", content: "1200" },
@@ -37,7 +38,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap",
       },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
@@ -59,6 +60,7 @@ export const Route = createRootRoute({
         <AuthProvider>
           <Outlet />
         </AuthProvider>
+        <Analytics />
         <Scripts />
       </body>
     </html>
