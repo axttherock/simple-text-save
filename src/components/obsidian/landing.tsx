@@ -5,6 +5,8 @@ import { shouldIBuyThis } from "@/lib/ayi/shouldIBuyThis";
 import { money } from "@/lib/ayi/validation";
 
 const MAIL = "axtsam30@gmail.com";
+const MAIL_ALT = "akshatsinghchauhan38@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
 const SOURCES = ["Tape", "Filings", "Credit", "Rates", "Ledger"];
 
 const MESSY = [
@@ -684,7 +686,13 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
       </div>
       <div className="ob-foot">
         <span>AYAM Strategies</span>
-        <a href={`mailto:${MAIL}`}>{MAIL}</a>
+        <span style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+          <a href={`mailto:${MAIL}`}>{MAIL}</a>
+          <a href={`mailto:${MAIL_ALT}`}>{MAIL_ALT}</a>
+          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+        </span>
       </div>
     </footer>
   );
