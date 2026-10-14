@@ -1,4 +1,4 @@
-export type DecisionKind = "analysis" | "ai" | "pilot";
+export type DecisionKind = "analysis" | "ai" | "pilot" | "contract";
 
 export const KINDS: { id: DecisionKind; label: string; line: string }[] = [
   {
@@ -15,6 +15,11 @@ export const KINDS: { id: DecisionKind; label: string; line: string }[] = [
     id: "pilot",
     label: "Gated pilot",
     line: "One test, a written stop condition, then scale, change, or stop.",
+  },
+  {
+    id: "contract",
+    label: "Decision Contract",
+    line: "One go-or-stop question, the numbers that decide it, and a signed answer with change-course points.",
   },
 ];
 
@@ -43,6 +48,14 @@ const GATES: Record<DecisionKind, { unknowns: string[]; gate: string }> = {
     ],
     gate: "Measure the baseline. Run one small test. Scale, change, or stop. No second bet in the same window.",
   },
+  contract: {
+    unknowns: [
+      "The one decision, stated as a go-or-stop question.",
+      "What a “go” must clear, written down before the numbers come in.",
+      "Which figures are Verified, which are Estimates, and which stay Unknown.",
+    ],
+    gate: "Frame the decision, label every figure, find the number that decides it. A person signs the go, wait, or stop.",
+  },
 };
 
 export type BriefInput = {
@@ -59,7 +72,7 @@ export function kindLabel(kind: DecisionKind) {
 }
 
 export function isKind(value: unknown): value is DecisionKind {
-  return value === "analysis" || value === "ai" || value === "pilot";
+  return value === "analysis" || value === "ai" || value === "pilot" || value === "contract";
 }
 
 export function buildBrief(input: BriefInput) {

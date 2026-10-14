@@ -14,6 +14,7 @@ const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
 export function ObsidianPage() {
   const [armed, setArmed] = useState(false);
   const audio = useDeskAudio();
+  useScrollReveal();
 
   function openProof() {
     document.getElementById("proof")?.scrollIntoView({ behavior: "smooth" });
@@ -61,6 +62,69 @@ export function ObsidianPage() {
         Book a 20-minute call
       </a>
     </div>
+  );
+}
+
+function useScrollReveal() {
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("main > section, main > footer, .ob-close"));
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    nodes.forEach((n) => n.classList.add("ob-reveal"));
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle("is-visible", e.isIntersecting)),
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    nodes.forEach((n) => io.observe(n));
+    return () => {
+      io.disconnect();
+      nodes.forEach((n) => n.classList.remove("ob-reveal", "is-visible"));
+    };
+  }, []);
+}
+
+function CostFigure() {
+  return (
+    <figure className="ob-figure ob-glass ob-pad">
+      <p className="ob-eyebrow">Figure 1 · Illustrative</p>
+      <h3>Decide before you spend.</h3>
+      <svg viewBox="0 0 520 220" role="img" aria-label="Illustrative chart: money at risk rises steadily when you spend first and learn later; with a small test first it stays low until the go decision.">
+        <line x1="50" y1="180" x2="500" y2="180" stroke="currentColor" strokeOpacity=".35" />
+        <line x1="50" y1="20" x2="50" y2="180" stroke="currentColor" strokeOpacity=".35" />
+        <path d="M50 175 C 160 150, 260 90, 490 30" fill="none" stroke="#e8b4b0" strokeWidth="3" strokeDasharray="7 6" />
+        <path d="M50 175 L 230 165 L 260 165" fill="none" stroke="#c43a5a" strokeWidth="3" />
+        <path d="M260 165 C 340 140, 420 110, 490 95" fill="none" stroke="#c43a5a" strokeWidth="3" />
+        <line x1="260" y1="40" x2="260" y2="180" stroke="currentColor" strokeOpacity=".4" strokeDasharray="3 4" />
+        <text x="266" y="52" fontSize="12" fill="currentColor">Go / stop point</text>
+        <text x="330" y="40" fontSize="12" fill="#e8b4b0">Spend first, learn later</text>
+        <text x="330" y="128" fontSize="12" fill="#c43a5a">Small test, then decide</text>
+        <text x="275" y="205" fontSize="11" fill="currentColor" textAnchor="middle">Time →</text>
+        <text x="20" y="100" fontSize="11" fill="currentColor" transform="rotate(-90 20 100)" textAnchor="middle">Money at risk</text>
+      </svg>
+      <figcaption className="ob-note">
+        <strong>What this means:</strong> a small test keeps the money at risk low until the numbers say go. Shape is
+        illustrative, not data.
+      </figcaption>
+    </figure>
+  );
+}
+
+function MethodFlow() {
+  const steps = ["Frame", "Gather", "Label", "Model", "Sign & test"];
+  return (
+    <figure className="ob-figure">
+      <p className="ob-eyebrow">Figure 2 · The method at a glance</p>
+      <svg viewBox="0 0 560 90" role="img" aria-label="Five steps: Frame, Gather, Label, Model, Sign and test.">
+        {steps.map((label, i) => (
+          <g key={label} transform={`translate(${12 + i * 110} 20)`}>
+            <rect width="92" height="44" rx="22" fill="none" stroke="#e8b4b0" strokeOpacity=".7" />
+            <text x="46" y="27" fontSize="13" fill="currentColor" textAnchor="middle">{label}</text>
+            {i < steps.length - 1 && <path d="M96 22 h12 m-5 -4 l5 4 l-5 4" fill="none" stroke="#c43a5a" strokeWidth="2" />}
+          </g>
+        ))}
+      </svg>
+    </figure>
   );
 }
 
@@ -124,6 +188,7 @@ function GetDont() {
           </ul>
         </article>
       </div>
+      <CostFigure />
       <p className="ob-fit">
         <strong>For:</strong> owner-led businesses facing one expensive call — a line, a site, a hire, a loan.{" "}
         <strong>Not for:</strong> ongoing marketing work or open-ended retainers.
@@ -189,6 +254,7 @@ function Proof({ onBook }: { onBook: () => void }) {
       </div>
       <div className="ob-glass ob-pad ob-methodology">
         <h3>Methodology</h3>
+        <MethodFlow />
         <ol>
           <li>Frame the one decision and what a “go” must clear.</li>
           <li>Gather public data, then the owner&apos;s own numbers.</li>
@@ -263,13 +329,11 @@ function Founder() {
           loading="lazy"
         />
         <div className="ob-founder-text">
-          <h2>Built on the operator side.</h2>
+          <h2>MBA. Engineer.</h2>
           <p className="ob-founder-name">Akshat Singh Chauhan · Founder</p>
           <p className="ob-lead">
-            MBA. Engineer. I&apos;ve worked on sales targets, suppliers and production lines. I built AYAM to give owners
-            a clear answer before a big bet.
+            A die-hard believer that what you can&apos;t do and what I can&apos;t do, we can do together.
           </p>
-          <p className="ob-note">MBA, Jaipuria Institute of Management · B.Tech Engineering</p>
           <a className="ob-textlink" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
             LinkedIn profile
           </a>
@@ -582,6 +646,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
                 ["analysis", "Data analysis"],
                 ["ai", "AI intelligence"],
                 ["pilot", "Gated pilot"],
+                ["contract", "Decision Contract"],
               ] as const
             ).map(([id, label]) => (
               <button

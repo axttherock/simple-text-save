@@ -1841,3 +1841,34 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .ob-founder-photo { opacity: 1; transform: none; transition: none; }
 }
+
+/* round 4: typography (Playfair Display + Source Sans 3), pills, gaps, FAQ glow, reveal, figures */
+:root { --font-sans: "Source Sans 3", "Source Sans Pro", ui-sans-serif, system-ui, sans-serif; --font-display: "Playfair Display", Georgia, serif; }
+.ob-root { font-family: var(--font-sans); }
+.ob-root h1, .ob-root h2, .ob-root h3, .ob-faq summary { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
+.ob-root h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.08; }
+.ob-root h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.15; }
+.ob-root h3 { font-size: 1.3rem; line-height: 1.25; }
+.ob-kicker, .ob-eyebrow { font-family: var(--font-sans); font-weight: 600; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--color-cyan); }
+.ob-eyebrow { margin: 0 0 8px; }
+.ob-cta, .ob-nav-links .ob-nav-book, .ob-mobile-book, .ob-brief form button[type="submit"] {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap;
+  padding: 1rem 2.5rem; height: auto; min-height: 0; line-height: 1.2; font-weight: 600; border-radius: 999px;
+}
+.ob-nav-links .ob-nav-book { padding: .65rem 1.6rem; }
+.ob-modes { margin-bottom: 24px; padding: 6px 4px; gap: 10px; }
+.ob-modes button, .ob-picks button, .ob-aims button { padding: 0 20px; }
+.ob-work { margin-top: 20px; }
+.ob-picks { padding: 4px; margin-bottom: 8px; }
+.ob-method > .ob-faq { display: grid !important; gap: 14px; }
+.ob-faq details { border: 1px solid var(--color-line); transition: border-color .25s ease, box-shadow .25s ease; }
+.ob-faq details:hover, .ob-faq details[open], .ob-faq details:focus-within {
+  border-color: rgb(232 180 176 / .6); box-shadow: 0 0 0 1px rgb(232 180 176 / .25), 0 0 28px rgb(107 15 36 / .55);
+}
+.ob-figure { margin: 24px 0 8px; color: var(--color-mist); }
+.ob-figure svg { width: 100%; height: auto; display: block; margin-top: 10px; font-family: var(--font-sans); }
+.ob-methodology .ob-figure { margin: 8px 0 16px; }
+.ob-reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.ob-reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .ob-reveal { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 520px) { .ob-cta { padding: .9rem 1.8rem; } }
