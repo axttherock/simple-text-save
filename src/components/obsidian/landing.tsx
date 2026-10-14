@@ -267,18 +267,18 @@ function Founder() {
           loading="lazy"
         />
         <div>
-          <h2>I&apos;ve sat on the operator side. AYAM exists for the call with too little evidence.</h2>
+          <h2>Built on the operator side.</h2>
           <p className="ob-lead">
             I&apos;ve sat on the operator side — sales targets, suppliers, production lines. AYAM exists because owners
             make big calls with too little evidence.
           </p>
           <p>
-            Before founding AYAM Strategies, I ran outbound at Movidu Technology: 1,600+ prospects, 170 sales (10.6%
+            In a business development internship at Movidu Technology, I ran an outbound campaign: 1,600+ prospects, 170 sales (10.6%
             conversion), 4th nationwide, with Best Debutant and Best Performance awards. As liaison officer at
             Aadiananta Construction &amp; Suppliers I scaled the active vendor network from 1 to 30 onboarded suppliers
             a month, negotiated with 60+ suppliers, and cut delivery timelines by 15%. Earlier field work in dairy
-            quality control (Lucknow Producers Cooperative Milk Union) and farm-machinery evaluation (CSAUA&amp;T /
-            ICAR) taught me where decisions meet operations: supply, quality, ROI.
+            quality control (Lucknow Producers Cooperative Milk Union) and farm-machinery evaluation (Northern Region Farm Machinery Training &amp; Testing Institute, Govt. of
+            India, and ICAR) taught me where decisions meet operations: supply, quality, ROI.
           </p>
           <p>
             MBA, Jaipuria Institute of Management (2024–2026). B.Tech Agricultural Engineering, CSAUA&amp;T Kanpur
