@@ -46,7 +46,6 @@ export function ObsidianPage() {
 
       <main id="top">
         <Hero onBook={openBook} onProof={openProof} />
-        <TrustStrip />
         <GetDont />
         <Proof onBook={openBook} />
         <HowItWorks />
@@ -86,41 +85,6 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
       <p className="ob-obj">
         Do you need my books? Not for the call. What if the answer is stop? Then it worked. Models draft. I sign.
       </p>
-      <div className="ob-owls">
-        <figure>
-          <img src="/owl-ayi.jpg" alt="" width={120} height={120} loading="lazy" />
-          <figcaption>Ayi · the number</figcaption>
-        </figure>
-        <figure>
-          <img src="/owl-ayo.jpg" alt="" width={120} height={120} loading="lazy" />
-          <figcaption>Ayo · the question</figcaption>
-        </figure>
-      </div>
-    </section>
-  );
-}
-
-function TrustStrip() {
-  return (
-    <section className="ob-trust" aria-label="Who you deal with">
-      <img
-        className="ob-trust-photo"
-        src="/akshat-founder.webp"
-        alt="Akshat Singh Chauhan, Founder, AYAM Strategies"
-        width={72}
-        height={107}
-      />
-      <div>
-        <p className="ob-kicker">Who signs this</p>
-        <p className="ob-trust-name">Akshat Singh Chauhan · Founder</p>
-        <p className="ob-note">
-          I take one decision at a time. Models may draft. I check the numbers and I sign what can move money. Owners in
-          the US, UK, EU, Canada, Australia and New Zealand.
-        </p>
-      </div>
-      <a className="ob-textlink" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-        LinkedIn profile
-      </a>
     </section>
   );
 }
@@ -160,6 +124,10 @@ function GetDont() {
           </ul>
         </article>
       </div>
+      <p className="ob-fit">
+        <strong>For:</strong> owner-led businesses facing one expensive call — a line, a site, a hire, a loan.{" "}
+        <strong>Not for:</strong> ongoing marketing work or open-ended retainers.
+      </p>
     </section>
   );
 }
@@ -219,9 +187,22 @@ function Proof({ onBook }: { onBook: () => void }) {
           </article>
         ))}
       </div>
+      <div className="ob-glass ob-pad ob-methodology">
+        <h3>Methodology</h3>
+        <ol>
+          <li>Frame the one decision and what a “go” must clear.</li>
+          <li>Gather public data, then the owner&apos;s own numbers.</li>
+          <li>Label every figure Verified, Estimate, or Unknown.</li>
+          <li>Model the scenarios and find the threshold that decides it.</li>
+          <li>A person signs it — then a small test before the big bet.</li>
+        </ol>
+        <p className="ob-note">
+          Every business is different. We meet challenges as they come and adapt the method to your situation.
+        </p>
+      </div>
       <div className="ob-cta-row">
         <button className="ob-cta" type="button" onClick={onBook}>
-          Book a call about your decision
+          Book a 20-minute call
         </button>
         <p className="ob-obj">No books needed for the call. If I cannot help, I say so.</p>
       </div>
@@ -254,43 +235,44 @@ function HowItWorks() {
 }
 
 function Founder() {
+  const ref = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      rootMargin: "-15% 0px -20% 0px",
+      threshold: 0,
+    });
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
   return (
-    <section className="ob-method ob-founder" id="founder">
+    <section ref={ref} className={`ob-method ob-founder${inView ? " is-in" : ""}`} id="founder">
       <p className="ob-kicker">About</p>
       <div className="ob-founder-grid">
         <img
           className="ob-founder-photo"
           src="/akshat-founder.webp"
           alt="Akshat Singh Chauhan, Founder, AYAM Strategies"
-          width={280}
-          height={416}
+          width={240}
+          height={357}
           loading="lazy"
         />
-        <div>
+        <div className="ob-founder-text">
           <h2>Built on the operator side.</h2>
+          <p className="ob-founder-name">Akshat Singh Chauhan · Founder</p>
           <p className="ob-lead">
-            I&apos;ve sat on the operator side — sales targets, suppliers, production lines. AYAM exists because owners
-            make big calls with too little evidence.
+            MBA. Engineer. I&apos;ve worked on sales targets, suppliers and production lines. I built AYAM to give owners
+            a clear answer before a big bet.
           </p>
-          <p>
-            In a business development internship at Movidu Technology, I ran an outbound campaign: 1,600+ prospects, 170 sales (10.6%
-            conversion), 4th nationwide, with Best Debutant and Best Performance awards. As liaison officer at
-            Aadiananta Construction &amp; Suppliers I scaled the active vendor network from 1 to 30 onboarded suppliers
-            a month, negotiated with 60+ suppliers, and cut delivery timelines by 15%. Earlier field work in dairy
-            quality control (Lucknow Producers Cooperative Milk Union) and farm-machinery evaluation (Northern Region Farm Machinery Training &amp; Testing Institute, Govt. of
-            India, and ICAR) taught me where decisions meet operations: supply, quality, ROI.
-          </p>
-          <p>
-            MBA, Jaipuria Institute of Management (2024–2026). B.Tech Agricultural Engineering, CSAUA&amp;T Kanpur
-            (2018–2022). Online course: Artificial Intelligence in Marketing, Darden School of Business, University of
-            Virginia (2025).
-          </p>
-          <p className="ob-note">
-            I take one decision at a time. If yours is not a fit, I tell you on the call.{" "}
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          </p>
+          <p className="ob-note">MBA, Jaipuria Institute of Management · B.Tech Engineering</p>
+          <a className="ob-textlink" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+            LinkedIn profile
+          </a>
         </div>
       </div>
     </section>
@@ -629,6 +611,11 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
             {busy ? "Sending…" : "Request the call"}
           </button>
         </form>
+        <ol className="ob-after">
+          <li><b>1</b> I reply within one working day to confirm a time.</li>
+          <li><b>2</b> 20 minutes: you describe the decision; I name the number that decides it.</li>
+          <li><b>3</b> If a Decision Contract would help, you get a written scope. If not, I say so.</li>
+        </ol>
         {error && <p className="ob-note ob-error">{error}</p>}
         {sent && (
           <p className="ob-note">
