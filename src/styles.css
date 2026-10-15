@@ -2039,3 +2039,7 @@ html { scroll-behavior: smooth; }
 .ob-case summary .ob-case-q { font-size: .98rem; }
 .ob-case summary .ob-case-tag { letter-spacing: .14em; text-transform: uppercase; font-size: .7rem; }
 .ob-case summary .ob-case-out { letter-spacing: .06em; text-transform: uppercase; }
+.ob-case summary { grid-template-columns: 1fr; }
+.ob-case dd ul, .ob-case dd ol { margin: 4px 0 0; padding-left: 1.2rem; }
+.ob-case dd ul { list-style: disc; } .ob-case dd ol { list-style: decimal; }
+.ob-case dd li { margin: 3px 0; } .ob-case dd li::marker { color: #c43a5a; }
