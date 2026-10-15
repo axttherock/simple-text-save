@@ -64,12 +64,19 @@ iframe{min-height:70vh}
 <section class="form">
 <label>Email type</label>
 <div class="tabs" id="tabs"></div>
+<label for="region">Recipient region / country</label><select id="region">
+<option value="">Not set</option>
+<optgroup label="Nordic"><option>Finland</option><option>Sweden</option><option>Norway</option><option>Denmark</option><option>Iceland</option><option>Faroe Islands</option></optgroup>
+<optgroup label="Europe"><option>Germany</option><option>Austria</option><option>Switzerland</option><option>Netherlands</option><option>Belgium</option><option>France</option><option>Spain</option><option>Italy</option><option>Portugal</option><option>Ireland</option><option>United Kingdom</option></optgroup>
+<optgroup label="Americas &amp; Pacific"><option>United States</option><option>Canada</option><option>Mexico</option><option>Brazil</option><option>Australia</option></optgroup>
+<option>Other</option></select>
+<p class="hint">Choosing a country sets the language below; you can still change it.</p>
 <label for="lang">Recipient language</label><select id="lang">
 <option value="">English only</option>
 <optgroup label="Nordic"><option>Finnish</option><option>Swedish</option><option>Norwegian</option><option>Danish</option><option>Icelandic</option><option>Faroese</option></optgroup>
 <optgroup label="Other European"><option>German</option><option>Dutch</option><option>French</option><option>Spanish</option><option>Italian</option><option>Portuguese</option></optgroup>
 <option>Other</option></select>
-<p class="hint">Pick a language to add a translated version above the English one. Paste your own translation; nothing is translated automatically.</p>
+<p class="hint">Pick a language to add a translated version above the English one. Paste your own translation; nothing is translated automatically. Empty translation boxes show English only for that part.</p>
 <label for="subject">Subject</label><input id="subject">
 <label for="greeting">Greeting</label><input id="greeting">
 <div id="extra"></div>
@@ -128,9 +135,18 @@ const TYPES = {
   message:"Thank you for working with me. Please find the invoice details below.\n\nIf you have any questions about it, just reply to this email."}}
 };
 const COMMON=["subject","greeting","message","signoff","photo_url","l_subject","l_greeting","l_message","l_signoff"];
-const BTNS={report:[["l_view","View report"]],call:[["l_join","Join call"],["l_cal","Add to Google Calendar"]],invoice:[["l_pay","Pay now"]]};
+const ITEMS_TR=[["l_desc","Description"],["l_amount","Amount"],["l_total","Total"]];
+const BTNS={
+ report:[["l_report_title","Report title"],["l_summary","Short summary","ta"],["l_lbl_summary","Summary"],["l_view","View report"]],
+ call:[["l_hdr_call","Call details"],["l_lbl_date","Date"],["l_lbl_time","Time"],["l_lbl_len","Length"],["l_minutes","minutes"],["l_lbl_plat","Platform"],["l_platform","Platform name (e.g. Google Meet)"],["l_join","Join call"],["l_cal","Add to Google Calendar"]],
+ quote:[["l_hdr_scope","Scope"],["l_scope","Scope text","ta"],...ITEMS_TR,["l_valid","This quote is valid until"]],
+ invoice:[["l_hdr_inv","Invoice"],["l_lbl_invdate","Invoice date"],["l_lbl_due","Due date"],...ITEMS_TR,["l_hdr_pay","Payment details"],["l_pay_details","Payment details text","ta"],["l_pay","Pay now"]]};
 const GREET = "margin:0 0 14px 0;font-family:'Source Sans 3',Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#3b3b3b;";
 function divider(){ return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="border-collapse:collapse;background-color:#ffffff;margin:8px 0 22px 0;"><tr><td bgcolor="#ffffff" style="background-color:#ffffff;border-top:1px solid #e3ddd9;padding:10px 0 0 0;font-family:'Source Sans 3',Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;">In English</td></tr></table>`; }
+const REGION_LANG={"Finland":"Finnish","Sweden":"Swedish","Norway":"Norwegian","Denmark":"Danish","Iceland":"Icelandic","Faroe Islands":"Faroese","Germany":"German","Austria":"German","Switzerland":"German","Netherlands":"Dutch","Belgium":"Dutch","France":"French","Spain":"Spanish","Mexico":"Spanish","Italy":"Italian","Portugal":"Portuguese","Brazil":"Portuguese","United States":"","United Kingdom":"","Canada":"","Australia":"","Ireland":""};
+function hookRegion(onChange,storeKey){ const r=document.getElementById("region"), l=document.getElementById("lang");
+  if(storeKey){ r.value=localStorage.getItem(storeKey)||""; }
+  r.addEventListener("change",()=>{ if(r.value in REGION_LANG) l.value=REGION_LANG[r.value]; if(storeKey) localStorage.setItem(storeKey,r.value); l.dispatchEvent(new Event("change")); onChange&&onChange(); }); }
 
 let type = localStorage.getItem("ayam-studio-type")||"outreach", state={};
 const $=id=>document.getElementById(id);
@@ -148,7 +164,7 @@ function fieldHTML([k,l,kind]){
   return `<label for="f_${k}">${l}</label><input id="f_${k}" type="${kind==="date"?"date":kind==="time"?"time":kind==="num"?"number":"text"}">`;
 }
 function buildForm(){
-  $("l_btns").innerHTML=(BTNS[type]||[]).map(([k,l])=>`<label for="${k}">Button: “${l}” (translated)</label><input id="${k}">`).join("");
+  $("l_btns").innerHTML=(BTNS[type]||[]).length?`<p class="hint" style="margin-top:14px">Labels and details for this email type. Leave any box empty to keep the English.</p>`+BTNS[type].map(([k,l,kind])=>kind==="ta"?`<label for="${k}">${l} (translated)</label><textarea id="${k}" style="min-height:80px"></textarea>`:`<label for="${k}">“${l}” (translated)</label><input id="${k}">`).join(""):"";
   (BTNS[type]||[]).forEach(([k])=>{$(k).value=state[k]??""; $(k).oninput=()=>{state[k]=$(k).value;update();};});
   $("tabs").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button type="button" data-t="${k}" class="${k===type?"on":""}">${v.label}</button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{type=b.dataset.t;state=load(type);buildForm();update();});
@@ -181,7 +197,7 @@ function box(title,rows,extra=""){
 function itemsTable(){
   const td=(s,al,b)=>`<td bgcolor="#ffffff" align="${al}" style="background-color:#ffffff;padding:9px 0;border-bottom:1px solid #eeeae7;${F}font-size:14px;line-height:20px;color:#111111;${b?"font-weight:700;":""}">${s}</td>`;
   const rows=(state.items||[]).filter(r=>r[0]||r[1]).map(r=>`<tr>${td(br(r[0]),"left")}${td(r[1]===""?"":esc(money(num(r[1]))),"right")}</tr>`).join("");
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="border-collapse:collapse;background-color:#ffffff;margin:0 0 22px 0;"><tr>${td("Description","left",1)}${td("Amount ("+esc(state.currency)+")","right",1)}</tr>${rows}<tr><td bgcolor="#ffffff" style="background-color:#ffffff;padding:12px 0;${F}font-size:16px;font-weight:700;color:#111111;">Total</td><td bgcolor="#ffffff" align="right" style="background-color:#ffffff;padding:12px 0;${F}font-size:16px;font-weight:700;color:#6b0f24;">${esc(money(total()))}</td></tr></table>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="border-collapse:collapse;background-color:#ffffff;margin:0 0 22px 0;"><tr>${td(esc(LB("l_desc","Description")),"left",1)}${td(esc(LB("l_amount","Amount"))+" ("+esc(state.currency)+")","right",1)}</tr>${rows}<tr><td bgcolor="#ffffff" style="background-color:#ffffff;padding:12px 0;${F}font-size:16px;font-weight:700;color:#111111;">${esc(LB("l_total","Total"))}</td><td bgcolor="#ffffff" align="right" style="background-color:#ffffff;padding:12px 0;${F}font-size:16px;font-weight:700;color:#6b0f24;">${esc(money(total()))}</td></tr></table>`;
 }
 function calUrl(){
   if(!state.date||!state.time) return "";
@@ -192,20 +208,21 @@ function calUrl(){
   const q=new URLSearchParams({action:"TEMPLATE",text:state.subject||"Call with Akshat Singh Chauhan",dates:s+"/"+e,ctz:state.tz,details:(state.platform?state.platform+": ":"")+(state.link||""),location:state.link||""});
   return "https://calendar.google.com/calendar/render?"+q.toString();
 }
-const LB=(k,en)=>($("lang").value&&String(state[k]||"").trim())||en;
-function fullSubject(){ const l=$("lang").value&&String(state.l_subject||"").trim(); return l ? l+" / "+(state.subject||"") : (state.subject||""); }
+const BI=()=>!!($("lang").value&&String(state.l_message||"").trim());
+const LB=(k,en)=>(BI()&&String(state[k]||"").trim())||en;
+function fullSubject(){ const l=BI()&&String(state.l_subject||"").trim(); return l ? l+" / "+(state.subject||"") : (state.subject||""); }
 function blocks(){
   const msg=String(state.message||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
   const first=msg.length?para(msg[0]):"", rest=msg.slice(1).map(para).join("");
   let mid="";
-  if(type==="report"){ mid=box(state.report_title,[["Summary",state.summary]]); if(state.report_url&&state.report_url!=="https://") mid+=button(LB("l_view","View report"),state.report_url); }
-  if(type==="call"){ mid=box("Call details",[["Date",fmtDate(state.date)],["Time",[fmtTime(state.time),state.tz&&("("+state.tz.replace(/_/g," ")+")")].filter(Boolean).join(" ")],["Length",state.duration&&state.duration+" minutes"],["Platform",state.platform]]);
+  if(type==="report"){ mid=box(LB("l_report_title",state.report_title),[[LB("l_lbl_summary","Summary"),LB("l_summary",state.summary)]]); if(state.report_url&&state.report_url!=="https://") mid+=button(LB("l_view","View report"),state.report_url); }
+  if(type==="call"){ mid=box(LB("l_hdr_call","Call details"),[[LB("l_lbl_date","Date"),fmtDate(state.date)],[LB("l_lbl_time","Time"),[fmtTime(state.time),state.tz&&("("+state.tz.replace(/_/g," ")+")")].filter(Boolean).join(" ")],[LB("l_lbl_len","Length"),state.duration&&state.duration+" "+LB("l_minutes","minutes")],[LB("l_lbl_plat","Platform"),LB("l_platform",state.platform)]]);
     if(state.link&&state.link!=="https://") mid+=button(LB("l_join","Join call"),state.link);
     const c=calUrl(); if(state.cal==="1"&&c) mid+=smallLink(LB("l_cal","Add to Google Calendar"),c); }
-  if(type==="quote"){ mid=box("Scope",[["",""]],`<p style="margin:0;${F}font-size:14px;line-height:21px;color:#3b3b3b;">${br(state.scope)}</p>`)+itemsTable()+(state.valid?para("This quote is valid until "+fmtDate(state.valid)+"."):""); }
-  if(type==="invoice"){ mid=box("Invoice "+(state.inv_no||""),[["Invoice date",fmtDate(state.inv_date)],["Due date",fmtDate(state.due)]])+itemsTable()+box("Payment details",[["",""]],`<p style="margin:0;${F}font-size:14px;line-height:21px;color:#3b3b3b;">${br(state.pay_details)}</p>`);
+  if(type==="quote"){ mid=box(LB("l_hdr_scope","Scope"),[["",""]],`<p style="margin:0;${F}font-size:14px;line-height:21px;color:#3b3b3b;">${br(LB("l_scope",state.scope))}</p>`)+itemsTable()+(state.valid?para(LB("l_valid","This quote is valid until")+" "+fmtDate(state.valid)+"."):""); }
+  if(type==="invoice"){ mid=box(LB("l_hdr_inv","Invoice")+" "+(state.inv_no||""),[[LB("l_lbl_invdate","Invoice date"),fmtDate(state.inv_date)],[LB("l_lbl_due","Due date"),fmtDate(state.due)]])+itemsTable()+box(LB("l_hdr_pay","Payment details"),[["",""]],`<p style="margin:0;${F}font-size:14px;line-height:21px;color:#3b3b3b;">${br(LB("l_pay_details",state.pay_details))}</p>`);
     if(state.pay_url) mid+=button(LB("l_pay","Pay now"),state.pay_url); }
-  if(!$("lang").value) return first+mid+rest;
+  if(!BI()) return first+mid+rest;
   const lp=String(state.l_message||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
   const lfirst=lp.length?para(lp[0]):"", lrest=lp.slice(1).map(para).join("");
   return lfirst+mid+lrest+divider()+`<p style="${GREET}">${br(state.greeting)}</p>`+msg.map(para).join("");
@@ -215,8 +232,8 @@ function render(){
   if(!String(state.photo_url||"").trim()) t=t.replace(/<!--PHOTO-->[\s\S]*?<!--\/PHOTO-->/,"");
   t=t.replace(/<!--\/?(SECTION_\d|H1|PHOTO)-->/g,"");
   const L=$("lang").value;
-  const sign=(L&&String(state.l_signoff||"").trim()?br(state.l_signoff)+"<br>":"")+br(state.signoff);
-  const v={subject:esc(fullSubject()),preheader:"",greeting:br(L?state.l_greeting:state.greeting),intro_html:blocks(),signoff:sign,photo_url:esc(String(state.photo_url||"").trim())};
+  const sign=(BI()&&String(state.l_signoff||"").trim()?br(state.l_signoff)+"<br>":"")+br(state.signoff);
+  const v={subject:esc(fullSubject()),preheader:"",greeting:br(BI()?(String(state.l_greeting||"").trim()||state.greeting):state.greeting),intro_html:blocks(),signoff:sign,photo_url:esc(String(state.photo_url||"").trim())};
   return t.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]!==undefined?v[k]:"");
 }
 function update(){ const l=$("lang").value; $("localBox").style.display=l?"block":"none"; $("localTitle").textContent=(l||"Translated")+" version"; localStorage.setItem("ayam-studio-lang",l); $("frame").srcdoc=render(); if($("totalView")) $("totalView").textContent="Total: "+money(total()); save(); }
@@ -236,7 +253,7 @@ $("copySubject").onclick=async()=>{ try{await navigator.clipboard.writeText(full
 $("download").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([render()],{type:"text/html"})); a.download="ayam-"+type+".html"; a.click(); flash("Downloaded."); };
 $("reset").onclick=e=>{ e.preventDefault(); if(!confirm("Reset this email type to the starter text?")) return; state=starter(type); buildForm(); update(); };
 $("from").value=localStorage.getItem("ayam-studio-from")||$("from").value; $("from").onchange=()=>localStorage.setItem("ayam-studio-from",$("from").value);
-$("lang").value=localStorage.getItem("ayam-studio-lang")||""; $("lang").onchange=update;
+$("lang").value=localStorage.getItem("ayam-studio-lang")||""; $("lang").onchange=update; hookRegion(null,"ayam-studio-region");
 if(!TYPES[type]) type="outreach"; state=load(type); buildForm(); update();
 </script>
 </body></html>
