@@ -103,10 +103,31 @@ function FirstLookPage() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...data, hp: hp.current?.value || "", startedAt: started.current }),
       });
-      const p = (await r.json().catch(() => null)) as { ok?: boolean; errors?: FieldErrors; message?: string } | null;
-      if (r.ok && p?.ok) {
-        markLeadSuccess();
-        navigate({ to: "/thank-you" });
+      const p = (await r.json().catch(() => null)) as
+        | { ok?: boolean; errors?: FieldErrors; message?: string; relay?: { endpoint: string; payload: Record<string, string> } }
+        | null;
+      if (r.ok && p?.ok && !p.relay) {
+        // honeypot path: pretend success, no conversion
+        setStatus("Thank you.");
+        return;
+      }
+      if (r.ok && p?.ok && p.relay) {
+        const fs = await fetch(p.relay.endpoint, {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify(p.relay.payload),
+        });
+        const fp = (await fs.json().catch(() => null)) as { success?: string | boolean; message?: string } | null;
+        if (fs.ok && (fp?.success === true || fp?.success === "true")) {
+          markLeadSuccess();
+          navigate({ to: "/thank-you" });
+          return;
+        }
+        setStatus(
+          /activat/i.test(fp?.message ?? "")
+            ? "The enquiry inbox is still being set up. Please email axtsam30@gmail.com directly for now."
+            : "Your enquiry did not send. Please try again, or email axtsam30@gmail.com directly.",
+        );
         return;
       }
       if (p?.errors) setErrors(p.errors);

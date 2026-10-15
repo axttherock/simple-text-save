@@ -48,64 +48,37 @@ export const Route = createFileRoute("/api/first-look")({
         const website = normalizeUrl(d.website);
         const lead = { ...d, website, freeMail: isFreeMail(d.email), receivedAt: new Date().toISOString(), source: "first-look" };
 
-        const origin = request.headers.get("origin") || new URL(request.url).origin;
-        let delivered = false;
-        let activation = false;
-        let detail = "";
-        try {
-          const r = await fetch(`https://formsubmit.co/ajax/${INBOX}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json", Origin: origin, Referer: `${origin}/first-look` },
-            body: JSON.stringify({
-              _subject: `New First Look enquiry — ${d.company}`,
-              _replyto: d.email,
-              _template: "table",
-              _captcha: "false",
-              Name: d.name,
-              Email: d.email + (lead.freeMail ? " (free email address)" : ""),
-              Company: d.company,
-              Website: website || "Not given",
-              Country: d.country,
-              "Annual revenue": d.revenue,
-              "Decision category": d.category,
-              Timeline: d.timeline,
-              Challenge: d.challenge,
-              "Received (UTC)": lead.receivedAt,
-            }),
-          });
-          const text = await r.text();
-          let p: { success?: string | boolean; message?: string } | null = null;
-          try { p = JSON.parse(text); } catch { p = null; }
-          detail = `formsubmit ${r.status}: ${(p?.message ?? text).replace(/\s+/g, " ").slice(0, 160)}`;
-          delivered = r.ok && (p?.success === true || p?.success === "true");
-          activation = /activat/i.test(p?.message ?? "");
-        } catch (err) {
-          delivered = false;
-          detail = `formsubmit unreachable: ${String(err).slice(0, 120)}`;
-        }
+        // FormSubmit sits behind a Cloudflare bot check that blocks server-to-server calls from Vercel,
+        // so the server validates/sanitizes and returns the exact payload; the browser relays it to FormSubmit.
+        const relay = {
+          endpoint: `https://formsubmit.co/ajax/${INBOX}`,
+          payload: {
+            _subject: `New First Look enquiry — ${d.company}`,
+            _replyto: d.email,
+            _template: "table",
+            _captcha: "false",
+            Name: d.name,
+            Email: d.email + (lead.freeMail ? " (free email address)" : ""),
+            Company: d.company,
+            Website: website || "Not given",
+            Country: d.country,
+            "Annual revenue": d.revenue,
+            "Decision category": d.category,
+            Timeline: d.timeline,
+            Challenge: d.challenge,
+            "Received (UTC)": lead.receivedAt,
+          },
+        };
 
         const hook = process.env.LEADS_WEBHOOK_URL?.trim();
         if (hook) {
           try {
-            await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...lead, delivered }) });
+            await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(lead) });
           } catch {
-            /* best effort */
+            /* best effort; email remains the store of record */
           }
         }
-
-        if (!delivered) {
-          return json(
-            {
-              ok: false,
-              message: activation
-                ? "The enquiry inbox is still being set up. Please email axtsam30@gmail.com directly for now."
-                : "Your enquiry did not send. Please try again, or email axtsam30@gmail.com directly.",
-              detail,
-            },
-            502,
-          );
-        }
-        return json({ ok: true });
+        return json({ ok: true, relay });
       },
     },
   },
