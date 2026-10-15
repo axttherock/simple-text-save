@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Instruments } from "@/components/obsidian/instruments";
+import { CaseStudies } from "@/components/obsidian/cases";
 import { RISK_BUFFERS, type AyiRiskLevel } from "@/lib/ayi/defaults";
 import { shouldIBuyThis } from "@/lib/ayi/shouldIBuyThis";
 import { money } from "@/lib/ayi/validation";
@@ -47,6 +48,7 @@ export function ObsidianPage() {
         <Hero onBook={openBook} onProof={openProof} />
         <GetDont />
         <Proof />
+        <CaseStudies />
         <HowItWorks />
         <Plans />
         <Founder />
@@ -186,7 +188,7 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
 function GetDont() {
   const get = [
     "One Decision Contract you can act on",
-    "Every number labelled Verified, Estimate, or Unknown",
+    "Every number labeled Verified, Estimate, or Unknown",
     "A go, wait, or stop — with change-course points written down",
     "A small test you can run before a big bet",
   ];
@@ -227,27 +229,6 @@ function GetDont() {
   );
 }
 
-const LOCAL = [
-  {
-    label: "A UK café group (£)",
-    decision: "Open a fourth café, or improve the three we have?",
-    numbers: ["Fit-out for a new site: £150,000 (assumption)", "Extra yearly sales it might bring: £300,000 (assumption)", "Rent and staff for that site: unknown"],
-    gets: "A go, wait or stop. A 12-week test first. The sales level needed before signing a lease, written down in advance.",
-  },
-  {
-    label: "A Canadian manufacturer (CAD)",
-    decision: "Buy a second machine, or add a night shift?",
-    numbers: ["Second machine: CAD 500,000 (assumption)", "Extra output from a night shift: 40% (assumption)", "Extra units customers would order: unknown"],
-    gets: "Both options side by side. A trial night shift with a stop rule before any machine is ordered.",
-  },
-  {
-    label: "An Australian retail brand (AUD)",
-    decision: "Open a second shop, or put the money into selling online?",
-    numbers: ["Second shop: AUD 200,000 (assumption)", "Online share of sales today: 20% (assumption)", "Cost to win one online customer: unknown"],
-    gets: "A go, wait or stop. A small online test with a set budget and a clear stop point.",
-  },
-];
-
 function Proof() {
   const cards = [
     {
@@ -280,7 +261,7 @@ function Proof() {
       <p className="ob-kicker">Proof you can check</p>
       <h2>Sample analyses. Names removed.</h2>
       <p className="ob-lead ob-measure">
-        Built from public sources. Not paid engagements. Every claim stays labelled so you can see the working.
+        Built from public sources. Not paid engagements. Every claim stays labeled so you can see the working.
       </p>
       <div className="ob-proof-grid">
         {cards.map((card) => (
@@ -303,23 +284,6 @@ function Proof() {
           </article>
         ))}
       </div>
-      <h3 className="ob-local-title">How it could look in your market</h3>
-      <div className="ob-local-grid">
-        {LOCAL.map((card) => (
-          <article key={card.label} className="ob-glass ob-pad ob-local-card">
-            <p className="ob-kicker">Illustrative example</p>
-            <h3>{card.label}</h3>
-            <p className="ob-proof-q">{card.decision}</p>
-            <ul>
-              {card.numbers.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-            <p className="ob-note">{card.gets}</p>
-          </article>
-        ))}
-      </div>
-      <p className="ob-obj">Illustrative examples only. Not real clients. Numbers are hypothetical and round.</p>
       <div className="ob-glass ob-pad ob-methodology">
         <h3>Methodology</h3>
         <MethodFlow />
@@ -451,7 +415,7 @@ function Founder() {
             <p className="ob-vision-label">My vision</p>
             <p>High-level consulting, made reachable.</p>
             <p>For every small enterprise, anywhere in the world.</p>
-            <p>Delivered with full professional rigour.</p>
+            <p>Delivered with full professional rigor.</p>
           </div>
           <a className="ob-textlink" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
             LinkedIn profile

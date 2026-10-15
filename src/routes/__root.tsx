@@ -15,7 +15,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Know if your next big bet pays — before you make it. Decision Contracts for owner-led businesses. Every number labelled Verified, Estimate, or Unknown.",
+          "Know if your next big bet pays — before you make it. Decision Contracts for owner-led businesses. Every number labeled Verified, Estimate, or Unknown.",
       },
       { name: "theme-color", content: "#0B0F19" },
       { property: "og:title", content: APP_NAME },

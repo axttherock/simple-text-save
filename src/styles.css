@@ -2004,3 +2004,38 @@ html { scroll-behavior: smooth; }
 .ob-sample { flex-wrap: wrap; gap: 12px; }
 @media (max-width: 520px) { .ob-sample .ob-sample-link { flex: 1 1 100%; text-align: center; } }
 .ob-local-card ul { list-style: disc; } .ob-local-card li::marker { color: #c43a5a; }
+
+/* ——— Rev 6: case studies by market ——— */
+.ob-case-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.ob-case-tabs button { min-height: 40px; padding: 0 18px; border: 1px solid var(--color-line); border-radius: 999px; background: transparent; color: var(--color-mist); font: inherit; cursor: pointer; }
+.ob-case-tabs button.is-on { border-color: #e8b4b0; box-shadow: 0 0 18px rgb(163 38 58 / .45); }
+.ob-case-grid, .ob-method > .ob-case-grid { display: grid; gap: 12px; margin-top: 16px; align-items: start; }
+@media (min-width: 860px) { .ob-case-grid, .ob-method > .ob-case-grid { grid-template-columns: repeat(2, 1fr); } }
+.ob-case { padding: 16px 18px; }
+.ob-case summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.ob-case summary::-webkit-details-marker { display: none; }
+.ob-case-tag { grid-column: 1 / -1; font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #e8b4b0; }
+.ob-case-label { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--color-mist); }
+.ob-case-q { grid-column: 1; color: var(--color-faint); }
+.ob-case-out { grid-column: 2; grid-row: 2 / span 2; align-self: center; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border: 1px solid; }
+.ob-case-out.is-go { color: #8fd3a8; border-color: #2f7a4d; }
+.ob-case-out.is-wait { color: #f0cf8a; border-color: #8a6a1c; }
+.ob-case-out.is-stop { color: #f0a0a8; border-color: #a3263a; }
+.ob-case summary::after { content: "Show the approach +"; grid-column: 1 / -1; margin-top: 6px; font-size: .8rem; color: #c43a5a; }
+.ob-case[open] summary::after { content: "Hide −"; }
+.ob-case dl { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--color-line); font-size: .95rem; line-height: 1.5; }
+.ob-case dt { margin-top: 8px; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-cyan); }
+.ob-case dd { margin: 2px 0 0; color: var(--color-faint); }
+.ob-case dd em { font-style: normal; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; margin-right: 4px; color: #fff; }
+.ob-case dd em[data-tag="Verified"] { background: #1f5b3a; }
+.ob-case dd em[data-tag="Estimate"] { background: #7a5a12; }
+.ob-case dd em[data-tag="Assumption"] { background: #3a3f6b; }
+.ob-case dd em[data-tag="Unknown"] { background: #555; }
+.ob-method > .ob-case-tabs { display: flex; grid-template-columns: none; }
+.ob-case-tabs button { flex: 0 0 auto; }
+@media (max-width: 520px) { .ob-case-tabs { gap: 6px; } .ob-case-tabs button { padding: 0 14px; } }
+.ob-case summary, .ob-case summary span { letter-spacing: normal; text-transform: none; font-family: var(--font-sans); }
+.ob-case summary .ob-case-label { font-family: var(--font-display); font-size: 1.15rem; }
+.ob-case summary .ob-case-q { font-size: .98rem; }
+.ob-case summary .ob-case-tag { letter-spacing: .14em; text-transform: uppercase; font-size: .7rem; }
+.ob-case summary .ob-case-out { letter-spacing: .06em; text-transform: uppercase; }

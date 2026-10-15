@@ -4,7 +4,7 @@ export const KINDS: { id: DecisionKind; label: string; line: string }[] = [
   {
     id: "analysis",
     label: "Data analysis",
-    line: "A business question turned into a labelled dataset. Not a slide of guesses.",
+    line: "A business question turned into a labeled dataset. Not a slide of guesses.",
   },
   {
     id: "ai",
@@ -30,7 +30,7 @@ const GATES: Record<DecisionKind, { unknowns: string[]; gate: string }> = {
       "Whether the pattern holds outside the sample you already trust.",
       "What a wrong cut would cost before anyone acts on it.",
     ],
-    gate: "A labelled cut of the data first. No recommendation until verified, estimate, assumption, and unknown are separated.",
+    gate: "A labeled cut of the data first. No recommendation until verified, estimate, assumption, and unknown are separated.",
   },
   ai: {
     unknowns: [
