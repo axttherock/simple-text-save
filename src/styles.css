@@ -2043,3 +2043,15 @@ html { scroll-behavior: smooth; }
 .ob-case dd ul, .ob-case dd ol { margin: 4px 0 0; padding-left: 1.2rem; }
 .ob-case dd ul { list-style: disc; } .ob-case dd ol { list-style: decimal; }
 .ob-case dd li { margin: 3px 0; } .ob-case dd li::marker { color: #c43a5a; }
+
+/* Custom select chevron (all selects) */
+.ob-root select {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  padding-right: 44px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e8b4b0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 16px center !important;
+  background-size: 12px 8px !important;
+  cursor: pointer;
+}
+.ob-root select::-ms-expand { display: none; }
