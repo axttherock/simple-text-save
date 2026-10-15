@@ -11,7 +11,7 @@ export function nonNegative(name: string, input: SourcedNumber): number {
 
 export function positive(name: string, input: SourcedNumber): number {
   const value = nonNegative(name, input);
-  if (value === 0) throw new RangeError(`${name} needs to be more than zero so Ayi can compare it.`);
+  if (value === 0) throw new RangeError(`${name} needs to be more than zero so it can be compared.`);
   return value;
 }
 

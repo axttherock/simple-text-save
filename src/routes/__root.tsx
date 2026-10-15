@@ -22,13 +22,14 @@ export const Route = createRootRoute({
       {
         property: "og:description",
         content:
-          "One expensive go-or-stop decision, turned into numbers you can check. AI-crafted, shaped by a person's judgment.",
+          "Decisions you can sign. Models draft, a person signs. One expensive go-or-stop decision, turned into numbers you can check.",
       },
       { property: "og:image", content: "https://ayam-strategies.vercel.app/og.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: APP_NAME },
+      { name: "twitter:description", content: "Decisions you can sign. Models draft, a person signs." },
       { name: "twitter:image", content: "https://ayam-strategies.vercel.app/og.jpg" },
     ],
     links: [

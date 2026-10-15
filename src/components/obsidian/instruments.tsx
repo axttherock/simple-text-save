@@ -31,17 +31,17 @@ type Slug =
   | "value";
 
 const QUESTIONS: { id: Slug; title: string; note: string }[] = [
-  { id: "buy", title: "Can I afford to expand?", note: "A payback screen. The extra cash has to clear a required return." },
+  { id: "buy", title: "Can I afford to expand?", note: "Does the extra cash pay back the cost, with room for risk?" },
   {
     id: "borrow",
     title: "Can I safely borrow?",
-    note: "Powered by institutional DSCR (debt service coverage ratio) modeling.",
+    note: "Checks a slow week against the loan payment.",
   },
   { id: "take-home", title: "The true profit audit", note: "Cash left after bills, stock, the loan, and a tax reserve." },
   {
     id: "price",
     title: "What should I charge?",
-    note: "Economic value to the customer. A screen, not a price list.",
+    note: "What your work is worth to the customer. A guide, not a price list.",
   },
   {
     id: "bottleneck",
@@ -67,15 +67,15 @@ const QUESTIONS: { id: Slug; title: string; note: string }[] = [
   {
     id: "eggs",
     title: "Eggs in one basket?",
-    note: "Powered by a revenue-concentration screen.",
+    note: "How much rides on your biggest customers.",
   },
-  { id: "lucky", title: "Revenue stability check", note: "Earnings normalization. A peak day is not the year." },
+  { id: "lucky", title: "Revenue stability check", note: "Leaves out one-off good months. A peak day is not the year." },
   { id: "sell", title: "The exit readiness test", note: "Keep going, or sell, judged on the cash you can actually keep." },
   { id: "focus", title: "Where is the revenue?", note: "Which lines carry most of the book." },
   {
     id: "value",
     title: "What could it list for?",
-    note: "A screening range from cash and a multiple. Not a full discounted-cash-flow appraisal.",
+    note: "A rough range from cash profit. Not a full valuation.",
   },
 ];
 
@@ -167,8 +167,8 @@ export function Instruments() {
 
   return (
     <section className="ob-instruments" id="worth">
-      <p className="ob-kicker">For the owner</p>
-      <h2>The questions that keep you up.</h2>
+      <p className="ob-kicker">More tools</p>
+      <h2>More quick checks.</h2>
       <div className="ob-modes" role="tablist">
         {(
           [

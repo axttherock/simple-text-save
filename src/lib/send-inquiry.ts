@@ -12,6 +12,8 @@ export type InquiryInput = {
   decision: string;
   kind: DecisionKind;
   website: string;
+  decisionSize: string;
+  revenue: string;
 };
 
 function clean(value: unknown, max: number) {
@@ -26,6 +28,10 @@ export const sendInquiry = createServerFn({ method: "POST" })
     if (!kind) throw new Error("Choose the kind of work.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Add a real email so we can reply.");
     if (decision.length < 12) throw new Error("Write the decision in one sentence.");
+    const decisionSize = clean(data?.decisionSize, 40);
+    const revenue = clean(data?.revenue, 40);
+    if (!decisionSize) throw new Error("Choose the size of the decision.");
+    if (!revenue) throw new Error("Choose the company's yearly revenue.");
     return {
       name: clean(data?.name, 120),
       email,
@@ -34,6 +40,8 @@ export const sendInquiry = createServerFn({ method: "POST" })
       decision,
       kind,
       website: clean(data?.website, 200),
+      decisionSize,
+      revenue,
     };
   })
   .handler(async ({ data }) => {
@@ -54,8 +62,10 @@ export const sendInquiry = createServerFn({ method: "POST" })
         email: data.email,
         company: data.company || "Not given",
         region: data.region || "Not given",
+        decision_size: data.decisionSize,
+        yearly_revenue: data.revenue,
         _replyto: data.email,
-        _subject: `AYAM inquiry — ${data.kind} — ${data.company || data.name || data.email}`,
+        _subject: `AYAM consultation request — ${data.company || data.name || data.email}`,
         _template: "table",
         _captcha: "false",
         message: brief,

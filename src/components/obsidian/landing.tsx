@@ -48,10 +48,11 @@ export function ObsidianPage() {
         <GetDont />
         <Proof />
         <HowItWorks />
+        <Plans />
         <Founder />
+        <Ethics />
         <Desk audio={audio} />
         <Lexicon />
-        <Ethics />
         <Faq />
         <Close armed={armed} onReady={audio.chime} />
       </main>
@@ -164,8 +165,8 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
       <h1>Know if your next big bet pays — before you make it.</h1>
       <p className="ob-lead ob-measure">
         A new line, a second site, a key hire, a loan. One expensive go-or-stop decision, turned into numbers you can
-        check. Each figure is Verified, Estimate, or Unknown. AI-crafted, shaped by a person&apos;s judgment. One cut.
-        Then a signature.
+        check. Each figure is Verified, Estimate or Unknown. AI-crafted, shaped by a person&apos;s artistic judgment.
+        Models draft. A person signs.
       </p>
       <div className="ob-hero-actions">
         <button className="ob-cta" type="button" onClick={onBook}>
@@ -329,6 +330,50 @@ function HowItWorks() {
   );
 }
 
+const PLANS = [
+  {
+    id: "A",
+    name: "Focused decision",
+    body: "One decision. A quick read of your numbers and a clear go, wait or stop.",
+    time: "Usually about 3 weeks.",
+  },
+  {
+    id: "B",
+    name: "Decision and test",
+    body: "Plan A, plus a small test plan and the points where you change course.",
+    time: "Usually about 90 days, including a 13-week test.",
+  },
+  {
+    id: "C",
+    name: "Full Decision Contract",
+    body: "A staged rollout, the tests and the thresholds, written down and signed.",
+    time: "Timeline agreed on the first consultation.",
+  },
+];
+
+function Plans() {
+  return (
+    <section className="ob-method" id="plans">
+      <p className="ob-kicker">Plans</p>
+      <h2>Three ways to work together.</h2>
+      <p className="ob-lead ob-measure">
+        Every decision is different, so the fee depends on your task. Most fit one of three plans.
+      </p>
+      <div className="ob-plans">
+        {PLANS.map((plan) => (
+          <article key={plan.id} className="ob-glass ob-pad ob-plan">
+            <p className="ob-kicker">Plan {plan.id}</p>
+            <h3>{plan.name}</h3>
+            <p>{plan.body}</p>
+            <p className="ob-note">{plan.time}</p>
+          </article>
+        ))}
+      </div>
+      <p className="ob-obj">Not sure which fits? We agree it on the first consultation.</p>
+    </section>
+  );
+}
+
 function Founder() {
   const ref = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
@@ -385,25 +430,35 @@ const LEXICON = [
   {
     term: "Verified / Estimate / Unknown",
     name: "Honesty labels",
-    body: "Verified is a receipt. Estimate shows the working. Unknown stays blank — fluency is not a source.",
+    body: "Verified is a receipt. Estimate shows the working. Unknown stays blank. Good writing never fills a gap.",
   },
   {
-    term: "Discounted cash flow",
-    name: "The future wealth predictor",
-    body: "How much cash the business can generate, and what a buyer might pay for that cash today.",
+    term: "Discounted cash flow (DCF)",
+    name: "What future cash is worth today",
+    body: "Money that arrives in five years is worth less than money today. This adds up future cash and adjusts it to today's value.",
   },
   {
     term: "Debt service coverage",
-    name: "The safe borrowing limit",
-    body: "Before a loan, the screen tests a slow week and shows how much the payment can be before it squeezes cash.",
+    name: "Can the business carry the loan?",
+    body: "Cash coming in, compared with the loan payments due. Like checking your pay covers the mortgage in a slow month.",
+  },
+  {
+    term: "Haircut",
+    name: "A safety cut",
+    body: "Trimming a hopeful number before relying on it. Like planning on 8 sunny days when the forecast says 10.",
+  },
+  {
+    term: "Gated pilot",
+    name: "A small test with a stop rule",
+    body: "Try the idea small. Agree in advance what result means go on, change or stop.",
   },
 ];
 
 function Lexicon() {
   return (
     <section className="ob-method" id="lexicon">
-      <p className="ob-kicker">Plain words</p>
-      <h2>What it is. What it means for you.</h2>
+      <p className="ob-kicker">Tools and terms</p>
+      <h2>Terms, in plain words.</h2>
       <div className="ob-lex">
         {LEXICON.map((item) => (
           <article key={item.name} className="ob-glass">
@@ -420,22 +475,11 @@ function Lexicon() {
 function Desk({ audio }: { audio: DeskAudio }) {
   return (
     <section className="ob-bento-wrap" id="desk">
-      <p className="ob-kicker">Try a screen</p>
-      <h2>One question at a time.</h2>
-      <p className="ob-lead ob-measure">Optional. A quick screen with your numbers — not a Decision Contract.</p>
+      <p className="ob-kicker">Tools and terms</p>
+      <h2>Free tools to try.</h2>
+      <p className="ob-lead ob-measure">Optional. A quick check with your own numbers. It is not a Decision Contract.</p>
       <div className="ob-bento">
         <Purchase audio={audio} />
-        <article className="ob-glass ob-card-risk" onMouseEnter={audio.hum}>
-          <p className="ob-kicker">Ayo</p>
-          <img className="ob-owl-sm" src="/owl-ayo.jpg" alt="" width={72} height={72} loading="lazy" />
-          <h3>A plain question, when a number is not enough.</h3>
-          <p className="ob-note">Say what changed. The draft will not invent a figure you did not give.</p>
-        </article>
-        <article className="ob-glass">
-          <p className="ob-kicker">Gate</p>
-          <h3>One signature</h3>
-          <p className="ob-note">Unknown stays blank. Fluency is not a source.</p>
-        </article>
       </div>
       <Instruments />
     </section>
@@ -443,10 +487,11 @@ function Desk({ audio }: { audio: DeskAudio }) {
 }
 
 function Purchase({ audio }: { audio: DeskAudio }) {
-  const [cost, setCost] = useState("");
-  const [daily, setDaily] = useState("");
-  const [days, setDays] = useState("");
+  const [cost, setCost] = useState("20000");
+  const [daily, setDaily] = useState("300");
+  const [days, setDays] = useState("5");
   const [risk, setRisk] = useState<AyiRiskLevel>("a-bit-risky");
+  const isExample = cost === "20000" && daily === "300" && days === "5";
   const costN = Number(cost);
   const dailyN = Number(daily);
   const daysN = Number(days);
@@ -472,17 +517,22 @@ function Purchase({ audio }: { audio: DeskAudio }) {
   const chime = useRef(audio.chime);
   chime.current = audio.chime;
   const verdict = !reading ? "" : reading.startsWith("Nice") ? "yes" : reading.startsWith("This is a close") ? "close" : "no";
+  const firstVerdict = useRef(true);
   useEffect(() => {
+    if (firstVerdict.current) {
+      firstVerdict.current = false;
+      return;
+    }
     if (verdict) chime.current();
   }, [verdict]);
 
   return (
     <article className="ob-glass ob-card-chat" onMouseEnter={audio.hum}>
       <header className="ob-desk-head">
-        <img className="ob-owl-sm" src="/owl-ayi.jpg" alt="" width={72} height={72} loading="lazy" />
         <div>
-          <p className="ob-kicker">Ayi</p>
+          <p className="ob-kicker">Quick check</p>
           <h3>Can I afford to expand?</h3>
+          {isExample && <p className="ob-example">Example: change the numbers.</p>}
         </div>
       </header>
       <div className="ob-split">
@@ -525,26 +575,26 @@ function Purchase({ audio }: { audio: DeskAudio }) {
               <em>{yearly === null ? "Unknown" : "Estimate"}</em>
             </li>
             <li>
-              <span>Required return</span>
+              <span>Return it must beat</span>
               <b>{Math.round(rate * 1000) / 10}%</b>
               <em>Estimate</em>
             </li>
             <li>
-              <span>Bar after the haircut</span>
+              <span>Yearly amount it must clear</span>
               <b>{bar === null ? "—" : money(bar)}</b>
               <em>{bar === null ? "Unknown" : "Estimate"}</em>
             </li>
             <li>
-              <span>Surplus against that bar</span>
+              <span>Left over after that</span>
               <b>{yearly === null || bar === null ? "—" : money(yearly - bar)}</b>
               <em>{yearly === null || bar === null ? "Unknown" : "Estimate"}</em>
             </li>
           </ol>
           <p className="ob-result">
             {reading ||
-              "Enter the three figures. You will see, in plain words, whether the expansion clears the screen. A blank stays blank."}
+              "Enter the three figures. You will see, in plain words, whether the expansion pays. A blank stays blank."}
           </p>
-          <p className="ob-note">A screening cut — not an appraisal, and not a signed value.</p>
+          <p className="ob-note">A quick check. Not a valuation, and not signed advice.</p>
         </div>
       </div>
     </article>
@@ -558,9 +608,9 @@ function Ethics() {
       <h2>Data stays yours. Unknown stays blank.</h2>
       <article className="ob-glass ob-pad ob-measure-wide">
         <p>
-          You send only what the decision needs. I do not ask for full books on the first call. Drafts may be
-          machine-assisted. Nothing that can move money goes out without my signature. Your margins and files are not
-          training fodder and not a public case study unless you say so in writing.
+          You send only what the decision needs. I do not ask for full books on the first call. Models draft. I sign.
+          Nothing that can move money goes out without my signature. Your data is never used to train AI models. It is
+          never a public case study unless you agree in writing. An NDA can be signed on request.
         </p>
         <p className="ob-note">
           Full notice: <Link to="/privacy">Privacy</Link>.
@@ -610,7 +660,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [kind, setKind] = useState<DecisionKind>("analysis");
+  const kind: DecisionKind = "contract";
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -620,8 +670,10 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
     const email = String(data.get("email") || "").trim();
     const decision = String(data.get("decision") || "").trim();
     const website = String(data.get("website") || "").trim();
-    if (!name || !email || decision.length < 12) {
-      setError("Name, email, and a one-sentence decision are required.");
+    const decisionSize = String(data.get("decisionSize") || "").trim();
+    const revenue = String(data.get("revenue") || "").trim();
+    if (!name || !email || decision.length < 12 || !decisionSize || !revenue) {
+      setError("Name, email, a one-sentence decision, the size of the decision and yearly revenue are required.");
       return;
     }
     setBusy(true);
@@ -635,6 +687,8 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
           decision,
           kind,
           website,
+          decisionSize,
+          revenue,
         },
       });
       setSent(true);
@@ -644,7 +698,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
       setError(message);
       // Fallback: open mail if the hosted inbox is not ready
       if (/activat|did not send|Write directly/i.test(message)) {
-        const body = [`Name: ${name}`, `Email: ${email}`, `Decision: ${decision}`, `Kind: ${kind}`].join("\n");
+        const body = [`Name: ${name}`, `Email: ${email}`, `Decision: ${decision}`, `Size of the decision: ${decisionSize}`, `Company yearly revenue: ${revenue}`].join("\n");
         window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision call")}&body=${encodeURIComponent(body)}`;
         setSent(true);
       }
@@ -672,27 +726,6 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
             autoComplete="off"
             aria-hidden="true"
           />
-          <fieldset className="ob-aims">
-            <legend>What kind of work? (optional)</legend>
-            {(
-              [
-                ["analysis", "Data analysis"],
-                ["ai", "AI intelligence"],
-                ["pilot", "Gated pilot"],
-                ["contract", "Decision Contract"],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                className={kind === id ? "is-on" : undefined}
-                aria-pressed={kind === id}
-                onClick={() => setKind(id)}
-              >
-                {label}
-              </button>
-            ))}
-          </fieldset>
           <label>
             Name
             <input name="name" required autoComplete="name" />
@@ -705,6 +738,28 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
             The decision, in one sentence
             <textarea name="decision" required rows={3} minLength={12} placeholder="e.g. Should we open a second site this year?" />
           </label>
+          <div className="ob-form-row">
+            <label>
+              Size of the decision (in your currency)
+              <select name="decisionSize" required defaultValue="">
+                <option value="" disabled>Choose one</option>
+                <option>Under 10k</option>
+                <option>10k–50k</option>
+                <option>50k–250k</option>
+                <option>250k+</option>
+              </select>
+            </label>
+            <label>
+              Company yearly revenue (in your currency)
+              <select name="revenue" required defaultValue="">
+                <option value="" disabled>Choose one</option>
+                <option>Under 250k</option>
+                <option>250k–1M</option>
+                <option>1M–10M</option>
+                <option>10M+</option>
+              </select>
+            </label>
+          </div>
           <button type="submit" disabled={busy}>
             {busy ? "Sending…" : "Request the call"}
           </button>
@@ -712,7 +767,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
         <ol className="ob-after">
           <li><b>1</b> I reply within one working day to confirm a time.</li>
           <li><b>2</b> At the consultation: you describe the decision; I name the number that decides it.</li>
-          <li><b>3</b> If a Decision Contract would help, you get a written scope. If not, I say so.</li>
+          <li><b>3</b> If a Decision Contract would help, you get a written scope and a plan. If not, I say so.</li>
         </ol>
         {error && <p className="ob-note ob-error">{error}</p>}
         {sent && (

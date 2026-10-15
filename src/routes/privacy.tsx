@@ -36,29 +36,47 @@ function PrivacyPage() {
         </h1>
         <div className="ob-glass" style={{ padding: 28, marginTop: 28, maxWidth: 640 }}>
           <p>
-            AYAM Strategies is a solo desk run by Akshat Singh Chauhan. This page is a short, honest notice — not a
-            lawyer’s wall of text.
+            AYAM Strategies is run by Akshat Singh Chauhan. This is a short, plain notice about your details and your
+            numbers.
           </p>
+          <div className="ob-privacy-key">
+            <p>
+              <strong>Your data is never used to train AI models.</strong>
+            </p>
+            <p>
+              <strong>Models draft. I sign.</strong> Nothing that can move money goes out without my signature.
+            </p>
+            <p>An NDA or a data processing agreement can be signed on request.</p>
+          </div>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>What I collect</h2>
           <p>
-            When you book a call or write in, I keep your name, email, and the decision you describe, so I can reply.
-            I do not ask for full books, passwords, or payment details on the first contact.
+            When you book a consultation or write in, I keep your name, email, the decision you describe, and the two
+            ranges you choose. I do not ask for full books, passwords or payment details on first contact.
           </p>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>What I do with it</h2>
           <p>
-            I use that information only to answer you and, if we work together, to deliver the Decision Contract. I do
-            not sell lists. I do not use your numbers to train a public model. I do not publish your work as a case study
-            unless you ask me to in writing.
+            I use it only to reply to you and, if we work together, to deliver the Decision Contract. I do not sell
+            lists. I do not publish your work as a case study unless you agree in writing.
+          </p>
+          <h2 style={{ fontSize: 22, marginTop: 28 }}>Where your files are kept, and for how long</h2>
+          <p>
+            Client files are stored only on my own laptop. They are deleted once all related documents have been
+            delivered to you.
+          </p>
+          <p>
+            Booking messages stay in my inbox while they are useful for the conversation. You can ask me to delete a
+            message thread at any time by writing to either address below.
           </p>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>Analytics</h2>
           <p>
-            The site uses privacy-friendly analytics (Vercel Analytics) without advertising cookies, so I can see which
-            pages help owners book a call. It does not build an ad profile of you.
+            The site uses privacy-friendly analytics (Vercel Analytics) without advertising cookies. It shows which pages
+            help owners book a consultation. It does not build an advertising profile of you.
           </p>
-          <h2 style={{ fontSize: 22, marginTop: 28 }}>How long I keep it</h2>
+          <h2 style={{ fontSize: 22, marginTop: 28 }}>Your rights, wherever you are</h2>
           <p>
-            Booking messages stay in my inbox while they are useful for the conversation. You can ask me to delete a
-            message thread by writing to either address below.
+            I aim to respect the main privacy laws for the places I work with: the GDPR (European Union), the UK GDPR,
+            PIPEDA (Canada), the Australian Privacy Act and the CCPA (California). You can ask to see, correct or delete
+            the details I hold about you. Write to either address below.
           </p>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>Contact</h2>
           <p>
@@ -71,7 +89,7 @@ function PrivacyPage() {
             </a>
           </p>
           <p className="ob-note" style={{ marginTop: 24 }}>
-            Last updated: 14 October 2026.
+            Last updated: 15 October 2026.
           </p>
         </div>
       </main>

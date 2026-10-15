@@ -29,7 +29,7 @@ export function calculateValuation(
     throw new Error("Annual revenue needs to be more than zero.");
   }
   if (!Number.isFinite(input.annualEbitda) || input.annualEbitda < 0) {
-    throw new Error("Annual EBITDA cannot be negative.");
+    throw new Error("Yearly cash profit cannot be negative.");
   }
   if (!Number.isFinite(input.yearsInOperation) || input.yearsInOperation < 0) {
     throw new Error("Years in operation cannot be negative.");
@@ -47,7 +47,7 @@ export function calculateValuation(
     high: Math.round(base * multiple.high * historyFactor),
     method: useEbitda ? "ebitda" : "revenue",
     methodLabel: useEbitda
-      ? `${multiple.low}x–${multiple.high}x annual EBITDA (EV/EBITDA)`
+      ? `${multiple.low}x–${multiple.high}x yearly cash profit`
       : `${multiple.low}x–${multiple.high}x annual revenue (revenue multiple)`,
     operatingHistoryNote:
       historyFactor < 1

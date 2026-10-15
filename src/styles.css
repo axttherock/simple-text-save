@@ -1980,3 +1980,17 @@ html { scroll-behavior: smooth; }
 .ob-hero-actions .ob-cta-ghost:hover, .ob-hero-actions .ob-cta-ghost:focus-visible { background: #000; border-color: rgb(232 180 176 / .7); box-shadow: 0 0 22px rgb(163 38 58 / .45); }
 .ob-hero-actions .ob-cta { border: 1px solid transparent; }
 @media (max-width: 520px) { .ob-hero-actions .ob-cta, .ob-hero-actions .ob-cta-ghost { padding: .85rem .6rem; } }
+
+/* ——— Rev 4: plans, example tag, form row, privacy key points ——— */
+.ob-plans { display: grid; gap: 14px; margin-top: 22px; }
+@media (min-width: 860px) { .ob-plans { grid-template-columns: repeat(3, 1fr); } }
+.ob-plan h3 { margin: 6px 0 8px; }
+.ob-plan .ob-note { margin-top: 12px; color: #e8b4b0; }
+.ob-method > .ob-plans { display: grid; }
+@media (min-width: 860px) { .ob-method > .ob-plans { grid-template-columns: repeat(3, 1fr); } }
+.ob-example { margin: 6px 0 0; font-size: 13px; color: #e8b4b0; letter-spacing: .02em; }
+.ob-form-row { display: grid; gap: 16px; }
+@media (min-width: 721px) { .ob-form-row { grid-template-columns: 1fr 1fr; } }
+.ob-brief select { width: 100%; padding: 12px 14px; border: 1px solid var(--color-line); border-radius: 12px; background: color-mix(in srgb, var(--color-obsidian) 72%, transparent); color: var(--color-mist); font: inherit; }
+.ob-privacy-key { margin-top: 20px; padding: 14px 18px; border-left: 2px solid #a3263a; background: rgb(107 15 36 / .18); border-radius: 8px; }
+.ob-privacy-key p { margin: 6px 0; }
