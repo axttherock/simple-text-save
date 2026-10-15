@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequest } from "@tanstack/react-start/server";
 import { buildBrief, isKind, type DecisionKind } from "@/lib/brief";
 
 const INBOX = "axtsam30@gmail.com";
@@ -45,41 +44,50 @@ export const sendInquiry = createServerFn({ method: "POST" })
     };
   })
   .handler(async ({ data }) => {
-    if (data.website) return { ok: true as const };
-    const request = getRequest();
-    const origin = request.headers.get("origin") || new URL(request.url).origin;
+    if (data.website) return { ok: true as const, relay: null };
     const brief = buildBrief(data);
-    const response = await fetch(`https://formsubmit.co/ajax/${INBOX}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Origin: origin,
-        Referer: `${origin}/`,
+    // FormSubmit's Cloudflare check blocks server-to-server calls from Vercel, so the server only
+    // validates and builds the message; the browser relays it (see relayInquiry below).
+    return {
+      ok: true as const,
+      relay: {
+        endpoint: `https://formsubmit.co/ajax/${INBOX}`,
+        payload: {
+          name: data.name || "Not given",
+          email: data.email,
+          company: data.company || "Not given",
+          region: data.region || "Not given",
+          decision_size: data.decisionSize,
+          yearly_revenue: data.revenue,
+          _replyto: data.email,
+          _subject: `AYAM consultation request — ${data.company || data.name || data.email}`,
+          _template: "table",
+          _captcha: "false",
+          message: brief,
+        } as Record<string, string>,
       },
-      body: JSON.stringify({
-        name: data.name || "Not given",
-        email: data.email,
-        company: data.company || "Not given",
-        region: data.region || "Not given",
-        decision_size: data.decisionSize,
-        yearly_revenue: data.revenue,
-        _replyto: data.email,
-        _subject: `AYAM consultation request — ${data.company || data.name || data.email}`,
-        _template: "table",
-        _captcha: "false",
-        message: brief,
-      }),
-    });
-    const payload = (await response.json().catch(() => null)) as { success?: string | boolean; message?: string } | null;
-    const accepted = payload?.success === true || payload?.success === "true";
-    if (!accepted && /activat/i.test(payload?.message ?? "")) {
-      throw new Error(
-        "The inbox has not been confirmed yet. Open the activation email FormSubmit just sent to axtsam30@gmail.com, including spam, and click the link once. After that, briefs arrive.",
-      );
-    }
-    if (!response.ok || !accepted) {
-      throw new Error("The message did not send. Write directly to axtsam30@gmail.com.");
-    }
-    return { ok: true as const };
+    };
   });
+
+/** Browser side: send the server-built message to FormSubmit. Resolves only on a confirmed send. */
+export async function relayInquiry(relay: { endpoint: string; payload: Record<string, string> } | null) {
+  if (!relay) return;
+  let response: Response;
+  try {
+    response = await fetch(relay.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(relay.payload),
+    });
+  } catch {
+    throw new Error(`The message did not send. Write directly to ${INBOX}.`);
+  }
+  const payload = (await response.json().catch(() => null)) as { success?: string | boolean; message?: string } | null;
+  const accepted = payload?.success === true || payload?.success === "true";
+  if (!accepted && /activat/i.test(payload?.message ?? "")) {
+    throw new Error(
+      `The inbox has not been confirmed yet. Open the activation email FormSubmit just sent to ${INBOX}, including spam, and click the link once. After that, briefs arrive.`,
+    );
+  }
+  if (!response.ok || !accepted) throw new Error(`The message did not send. Write directly to ${INBOX}.`);
+}

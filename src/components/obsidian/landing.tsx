@@ -5,7 +5,7 @@ import { CaseStudies } from "@/components/obsidian/cases";
 import { RISK_BUFFERS, type AyiRiskLevel } from "@/lib/ayi/defaults";
 import { shouldIBuyThis } from "@/lib/ayi/shouldIBuyThis";
 import { money } from "@/lib/ayi/validation";
-import { sendInquiry } from "@/lib/send-inquiry";
+import { relayInquiry, sendInquiry } from "@/lib/send-inquiry";
 import type { DecisionKind } from "@/lib/brief";
 
 const MAIL = "axtsam30@gmail.com";
@@ -683,7 +683,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
     }
     setBusy(true);
     try {
-      await sendInquiry({
+      const result = await sendInquiry({
         data: {
           name,
           email,
@@ -696,6 +696,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
           revenue,
         },
       });
+      await relayInquiry(result.relay);
       setSent(true);
       onReady();
     } catch (caught) {
@@ -705,7 +706,6 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
       if (/activat|did not send|Write directly/i.test(message)) {
         const body = [`Name: ${name}`, `Email: ${email}`, `Decision: ${decision}`, `Size of the decision: ${decisionSize}`, `Company yearly revenue: ${revenue}`].join("\n");
         window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision call")}&body=${encodeURIComponent(body)}`;
-        setSent(true);
       }
     } finally {
       setBusy(false);
