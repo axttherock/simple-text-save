@@ -64,6 +64,12 @@ iframe{min-height:70vh}
 <section class="form">
 <label>Email type</label>
 <div class="tabs" id="tabs"></div>
+<label for="lang">Recipient language</label><select id="lang">
+<option value="">English only</option>
+<optgroup label="Nordic"><option>Finnish</option><option>Swedish</option><option>Norwegian</option><option>Danish</option><option>Icelandic</option><option>Faroese</option></optgroup>
+<optgroup label="Other European"><option>German</option><option>Dutch</option><option>French</option><option>Spanish</option><option>Italian</option><option>Portuguese</option></optgroup>
+<option>Other</option></select>
+<p class="hint">Pick a language to add a translated version above the English one. Paste your own translation; nothing is translated automatically.</p>
 <label for="subject">Subject</label><input id="subject">
 <label for="greeting">Greeting</label><input id="greeting">
 <div id="extra"></div>
@@ -72,6 +78,13 @@ iframe{min-height:70vh}
 <label for="signoff">Sign-off</label><input id="signoff">
 <label for="photo_url">Photo URL (optional)</label><input id="photo_url">
 <p class="hint">Delete it to hide the photo.</p>
+<div class="send" id="localBox" style="display:none"><h2 id="localTitle">Translated version</h2>
+<label for="l_subject">Subject (translated)</label><input id="l_subject">
+<p class="hint">Gmail subject becomes: translated / English.</p>
+<label for="l_greeting">Greeting (translated)</label><input id="l_greeting">
+<label for="l_message">Message (translated)</label><textarea id="l_message" style="min-height:140px"></textarea>
+<label for="l_signoff">Sign-off (translated)</label><input id="l_signoff">
+<div id="l_btns"></div></div>
 <div class="send"><h2>Send from Gmail</h2>
 <label for="from">From</label><select id="from"><option>akshatsinghchauhan38@gmail.com</option><option>axtsam30@gmail.com</option></select>
 <label for="to">To</label><input id="to" type="email" placeholder="name@business.com">
@@ -114,7 +127,11 @@ const TYPES = {
   d:{subject:"Invoice [number] from AYAM Strategies", greeting:"Hi [Name],", inv_no:"AYAM-001", inv_date:"", due:"", currency:"USD", items:[["Decision report: [the decision]",""]], pay_details:"Bank transfer to: [account name, bank, account number / IBAN, reference: invoice number]", pay_url:"",
   message:"Thank you for working with me. Please find the invoice details below.\n\nIf you have any questions about it, just reply to this email."}}
 };
-const COMMON=["subject","greeting","message","signoff","photo_url"];
+const COMMON=["subject","greeting","message","signoff","photo_url","l_subject","l_greeting","l_message","l_signoff"];
+const BTNS={report:[["l_view","View report"]],call:[["l_join","Join call"],["l_cal","Add to Google Calendar"]],invoice:[["l_pay","Pay now"]]};
+const GREET = "margin:0 0 14px 0;font-family:'Source Sans 3',Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#3b3b3b;";
+function divider(){ return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="border-collapse:collapse;background-color:#ffffff;margin:8px 0 22px 0;"><tr><td bgcolor="#ffffff" style="background-color:#ffffff;border-top:1px solid #e3ddd9;padding:10px 0 0 0;font-family:'Source Sans 3',Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;">In English</td></tr></table>`; }
+
 let type = localStorage.getItem("ayam-studio-type")||"outreach", state={};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -131,6 +148,8 @@ function fieldHTML([k,l,kind]){
   return `<label for="f_${k}">${l}</label><input id="f_${k}" type="${kind==="date"?"date":kind==="time"?"time":kind==="num"?"number":"text"}">`;
 }
 function buildForm(){
+  $("l_btns").innerHTML=(BTNS[type]||[]).map(([k,l])=>`<label for="${k}">Button: “${l}” (translated)</label><input id="${k}">`).join("");
+  (BTNS[type]||[]).forEach(([k])=>{$(k).value=state[k]??""; $(k).oninput=()=>{state[k]=$(k).value;update();};});
   $("tabs").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button type="button" data-t="${k}" class="${k===type?"on":""}">${v.label}</button>`).join("");
   $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{type=b.dataset.t;state=load(type);buildForm();update();});
   $("extra").innerHTML=TYPES[type].fields.map(fieldHTML).join("");
@@ -173,27 +192,34 @@ function calUrl(){
   const q=new URLSearchParams({action:"TEMPLATE",text:state.subject||"Call with Akshat Singh Chauhan",dates:s+"/"+e,ctz:state.tz,details:(state.platform?state.platform+": ":"")+(state.link||""),location:state.link||""});
   return "https://calendar.google.com/calendar/render?"+q.toString();
 }
+const LB=(k,en)=>($("lang").value&&String(state[k]||"").trim())||en;
+function fullSubject(){ const l=$("lang").value&&String(state.l_subject||"").trim(); return l ? l+" / "+(state.subject||"") : (state.subject||""); }
 function blocks(){
   const msg=String(state.message||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
   const first=msg.length?para(msg[0]):"", rest=msg.slice(1).map(para).join("");
   let mid="";
-  if(type==="report"){ mid=box(state.report_title,[["Summary",state.summary]]); if(state.report_url&&state.report_url!=="https://") mid+=button("View report",state.report_url); }
+  if(type==="report"){ mid=box(state.report_title,[["Summary",state.summary]]); if(state.report_url&&state.report_url!=="https://") mid+=button(LB("l_view","View report"),state.report_url); }
   if(type==="call"){ mid=box("Call details",[["Date",fmtDate(state.date)],["Time",[fmtTime(state.time),state.tz&&("("+state.tz.replace(/_/g," ")+")")].filter(Boolean).join(" ")],["Length",state.duration&&state.duration+" minutes"],["Platform",state.platform]]);
-    if(state.link&&state.link!=="https://") mid+=button("Join call",state.link);
-    const c=calUrl(); if(state.cal==="1"&&c) mid+=smallLink("Add to Google Calendar",c); }
+    if(state.link&&state.link!=="https://") mid+=button(LB("l_join","Join call"),state.link);
+    const c=calUrl(); if(state.cal==="1"&&c) mid+=smallLink(LB("l_cal","Add to Google Calendar"),c); }
   if(type==="quote"){ mid=box("Scope",[["",""]],`<p style="margin:0;${F}font-size:14px;line-height:21px;color:#3b3b3b;">${br(state.scope)}</p>`)+itemsTable()+(state.valid?para("This quote is valid until "+fmtDate(state.valid)+"."):""); }
   if(type==="invoice"){ mid=box("Invoice "+(state.inv_no||""),[["Invoice date",fmtDate(state.inv_date)],["Due date",fmtDate(state.due)]])+itemsTable()+box("Payment details",[["",""]],`<p style="margin:0;${F}font-size:14px;line-height:21px;color:#3b3b3b;">${br(state.pay_details)}</p>`);
-    if(state.pay_url) mid+=button("Pay now",state.pay_url); }
-  return first+mid+rest;
+    if(state.pay_url) mid+=button(LB("l_pay","Pay now"),state.pay_url); }
+  if(!$("lang").value) return first+mid+rest;
+  const lp=String(state.l_message||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  const lfirst=lp.length?para(lp[0]):"", lrest=lp.slice(1).map(para).join("");
+  return lfirst+mid+lrest+divider()+`<p style="${GREET}">${br(state.greeting)}</p>`+msg.map(para).join("");
 }
 function render(){
   let t=TEMPLATE.replace(/<!--H1-->[\s\S]*?<!--\/H1-->/,"").replace(/<!--SECTION_\d-->[\s\S]*?<!--\/SECTION_\d-->/g,"");
   if(!String(state.photo_url||"").trim()) t=t.replace(/<!--PHOTO-->[\s\S]*?<!--\/PHOTO-->/,"");
   t=t.replace(/<!--\/?(SECTION_\d|H1|PHOTO)-->/g,"");
-  const v={subject:esc(state.subject),preheader:"",greeting:br(state.greeting),intro_html:blocks(),signoff:br(state.signoff),photo_url:esc(String(state.photo_url||"").trim())};
+  const L=$("lang").value;
+  const sign=(L&&String(state.l_signoff||"").trim()?br(state.l_signoff)+"<br>":"")+br(state.signoff);
+  const v={subject:esc(fullSubject()),preheader:"",greeting:br(L?state.l_greeting:state.greeting),intro_html:blocks(),signoff:sign,photo_url:esc(String(state.photo_url||"").trim())};
   return t.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]!==undefined?v[k]:"");
 }
-function update(){ $("frame").srcdoc=render(); if($("totalView")) $("totalView").textContent="Total: "+money(total()); save(); }
+function update(){ const l=$("lang").value; $("localBox").style.display=l?"block":"none"; $("localTitle").textContent=(l||"Translated")+" version"; localStorage.setItem("ayam-studio-lang",l); $("frame").srcdoc=render(); if($("totalView")) $("totalView").textContent="Total: "+money(total()); save(); }
 function flash(m){ $("status").textContent=m; clearTimeout(flash.t); flash.t=setTimeout(()=>$("status").textContent="",4000); }
 function emailBody(){ const m=render().match(/<body[^>]*>([\s\S]*)<\/body>/i); return m?m[1]:render(); }
 async function copyHtml(){
@@ -203,13 +229,14 @@ async function copyHtml(){
 }
 $("copy").onclick=async()=>flash(await copyHtml()?"Copied. Paste into a new Gmail message.":"Copy was blocked. Click into the preview, press Ctrl+A / Cmd+A, then Ctrl+C / Cmd+C.");
 $("sendGmail").onclick=async()=>{ const ok=await copyHtml();
-  const url="https://mail.google.com/mail/?authuser="+encodeURIComponent($("from").value)+"&view=cm&fs=1&to="+encodeURIComponent($("to").value.trim())+"&su="+encodeURIComponent(state.subject||"");
+  const url="https://mail.google.com/mail/?authuser="+encodeURIComponent($("from").value)+"&view=cm&fs=1&to="+encodeURIComponent($("to").value.trim())+"&su="+encodeURIComponent(fullSubject());
   const w=window.open(url,"_blank","noopener");
   flash((ok?"Email copied. ":"Copy was blocked: use Copy email first. ")+(w===null?"Pop-up blocked: allow pop-ups for this page.":"Paste with Ctrl+V / Cmd+V in Gmail, then press Send.")); };
-$("copySubject").onclick=async()=>{ try{await navigator.clipboard.writeText(state.subject||"");}catch(e){} flash("Subject copied."); };
+$("copySubject").onclick=async()=>{ try{await navigator.clipboard.writeText(fullSubject());}catch(e){} flash("Subject copied."); };
 $("download").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([render()],{type:"text/html"})); a.download="ayam-"+type+".html"; a.click(); flash("Downloaded."); };
 $("reset").onclick=e=>{ e.preventDefault(); if(!confirm("Reset this email type to the starter text?")) return; state=starter(type); buildForm(); update(); };
 $("from").value=localStorage.getItem("ayam-studio-from")||$("from").value; $("from").onchange=()=>localStorage.setItem("ayam-studio-from",$("from").value);
+$("lang").value=localStorage.getItem("ayam-studio-lang")||""; $("lang").onchange=update;
 if(!TYPES[type]) type="outreach"; state=load(type); buildForm(); update();
 </script>
 </body></html>
