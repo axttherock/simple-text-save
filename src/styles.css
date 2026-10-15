@@ -2055,3 +2055,9 @@ html { scroll-behavior: smooth; }
   cursor: pointer;
 }
 .ob-root select::-ms-expand { display: none; }
+
+/* Header logo image (Akshat's artwork) */
+.ob-mark { display: inline-flex; align-items: center; line-height: 0; }
+.ob-mark img { display: block; height: 40px; width: auto; }
+@media (max-width: 720px) { .ob-mark img { height: 32px; } }
+.ob-mark img { mix-blend-mode: lighten; }

@@ -22,7 +22,7 @@ function PrivacyPage() {
     <div className="ob-root">
       <header className="ob-nav">
         <Link className="ob-mark" to="/">
-          AYAM
+          <img src="/ayam-logo.png" alt="AYAM Strategies" width={110} height={44} />
         </Link>
         <nav className="ob-nav-links">
           <Link to="/">Home</Link>

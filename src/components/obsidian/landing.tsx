@@ -31,7 +31,7 @@ export function ObsidianPage() {
     <div className="ob-root">
       <header className="ob-nav">
         <a className="ob-mark" href="#top">
-          AYAM
+          <img src="/ayam-logo.png" alt="AYAM Strategies" width={110} height={44} />
         </a>
         <nav className="ob-nav-links" aria-label="Primary">
           <a href="#proof">Sample analyses</a>
