@@ -2096,3 +2096,8 @@ html { scroll-behavior: smooth; }
   .fl-sample-img { max-width: 220px; }
   .fl-section { padding-top: 40px; }
 }
+
+/* First Look header pill */
+.ob-nav-links a.ob-nav-pill { height: 32px; padding: 0 14px; border: 1px solid rgb(232 180 176 / .45); border-radius: 999px; font-size: 14px; white-space: nowrap; }
+.ob-nav-links a.ob-nav-pill:hover, .ob-nav-links a.ob-nav-pill:focus-visible { text-decoration: none; border-color: var(--color-cyan); box-shadow: 0 0 14px rgb(163 38 58 / .4); }
+@media (max-width: 400px) { .ob-nav-links { gap: 12px; } .ob-nav-links a.ob-nav-pill { padding: 0 11px; font-size: 13px; } }

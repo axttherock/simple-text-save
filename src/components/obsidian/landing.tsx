@@ -41,6 +41,7 @@ export function ObsidianPage() {
           <a href="#founder" className="ob-nav-hide-sm">
             About
           </a>
+          <Link to="/first-look" className="ob-nav-pill">First Look</Link>
         </nav>
       </header>
 

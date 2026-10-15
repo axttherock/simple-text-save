@@ -24,6 +24,7 @@ function ThankYouPage() {
         </Link>
         <nav className="ob-nav-links" aria-label="Primary">
           <Link to="/">Home</Link>
+          <Link to="/first-look" className="ob-nav-pill">First Look</Link>
         </nav>
       </header>
       <main className="ob-method fl-section" style={{ paddingBottom: 80 }}>

@@ -26,6 +26,7 @@ function PrivacyPage() {
         </Link>
         <nav className="ob-nav-links">
           <Link to="/">Home</Link>
+          <Link to="/first-look" className="ob-nav-pill">First Look</Link>
           <a href="/#book">Book consultation</a>
         </nav>
       </header>
