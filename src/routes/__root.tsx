@@ -21,6 +21,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_NAME },
+      { name: "google-site-verification", content: "O8_rJahcFxkr-dfEem5-7qaapq8W964CtW6yd4VoYFM" },
       {
         name: "description",
         content:
