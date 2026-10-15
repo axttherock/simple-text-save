@@ -26,7 +26,7 @@ function PrivacyPage() {
         </Link>
         <nav className="ob-nav-links">
           <Link to="/">Home</Link>
-          <a href="/#book">Book a 20-minute call</a>
+          <a href="/#book">Book appointment</a>
         </nav>
       </header>
       <main className="ob-method" style={{ paddingBottom: 80 }}>

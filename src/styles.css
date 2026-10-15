@@ -1941,3 +1941,15 @@ html { scroll-behavior: smooth; }
 @media (min-width: 721px) { .ob-mobile-book { display: none; } }
 @media (max-width: 720px) { .ob-mobile-book { padding: .8rem 1.6rem; } }
 @media (max-width: 720px) { .ob-aims button { white-space: nowrap; font-size: 14px; padding: 0 8px; } }
+
+/* ——— Oct 15: new logo mark, About roles, scroll glow ——— */
+.ob-mark { font-family: "Playfair Display", var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: 0.08em; color: #fff; }
+.ob-founder-role { margin: 10px 0 0; color: var(--color-mist); font-size: 1.2rem; font-weight: 600; letter-spacing: .02em; }
+.ob-founder-text .ob-founder-name { margin-top: 4px; color: var(--color-faint); letter-spacing: .08em; }
+.ob-scroll-glow {
+  position: fixed; inset: 0; z-index: 15; pointer-events: none; opacity: 0;
+  box-shadow: inset 0 0 90px 10px rgb(107 15 36 / .55), inset 0 0 220px 30px rgb(196 58 90 / .12);
+  transition: opacity .6s ease; will-change: opacity;
+}
+.ob-scroll-glow.is-on { opacity: 1; transition-duration: .25s; }
+@media (prefers-reduced-motion: reduce) { .ob-scroll-glow { display: none; } }

@@ -15,14 +15,7 @@ export function ObsidianPage() {
   const [armed, setArmed] = useState(false);
   const audio = useDeskAudio();
   useScrollReveal();
-  const [bookInView, setBookInView] = useState(false);
-  useEffect(() => {
-    const node = document.getElementById("book");
-    if (!node || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([entry]) => setBookInView(entry.isIntersecting), { threshold: 0 });
-    io.observe(node);
-    return () => io.disconnect();
-  }, []);
+  const scrolling = useScrollGlow();
 
   function openProof() {
     document.getElementById("proof")?.scrollIntoView({ behavior: "smooth" });
@@ -47,16 +40,13 @@ export function ObsidianPage() {
           <a href="#founder" className="ob-nav-hide-sm">
             About
           </a>
-          <button type="button" className="ob-nav-book" onClick={openBook}>
-            Book a 20-minute call
-          </button>
         </nav>
       </header>
 
       <main id="top">
         <Hero onBook={openBook} onProof={openProof} />
         <GetDont />
-        <Proof onBook={openBook} />
+        <Proof />
         <HowItWorks />
         <Founder />
         <Desk audio={audio} />
@@ -66,11 +56,35 @@ export function ObsidianPage() {
         <Close armed={armed} onReady={audio.chime} />
       </main>
 
-      <a className={`ob-mobile-book${bookInView ? " is-hidden" : ""}`} href="#book">
-        Book a 20-minute call
-      </a>
+      <div className={`ob-scroll-glow${scrolling ? " is-on" : ""}`} aria-hidden="true" />
     </div>
   );
+}
+
+function useScrollGlow() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: number | undefined;
+    let active = false;
+    const onScroll = () => {
+      if (!active) {
+        active = true;
+        setOn(true);
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        active = false;
+        setOn(false);
+      }, 180);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+  }, []);
+  return on;
 }
 
 function useScrollReveal() {
@@ -155,7 +169,7 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
       </p>
       <div className="ob-hero-actions">
         <button className="ob-cta" type="button" onClick={onBook}>
-          Book a 20-minute call
+          Book appointment
         </button>
         <button className="ob-textlink" type="button" onClick={onProof}>
           See a real analysis first
@@ -212,7 +226,7 @@ function GetDont() {
   );
 }
 
-function Proof({ onBook }: { onBook: () => void }) {
+function Proof() {
   const cards = [
     {
       label: "A US seed-cracker brand",
@@ -281,12 +295,6 @@ function Proof({ onBook }: { onBook: () => void }) {
           Every business is different. We meet challenges as they come and adapt the method to your situation.
         </p>
       </div>
-      <div className="ob-cta-row">
-        <button className="ob-cta" type="button" onClick={onBook}>
-          Book a 20-minute call
-        </button>
-        <p className="ob-obj">No books needed for the call. If I cannot help, I say so.</p>
-      </div>
     </section>
   );
 }
@@ -344,14 +352,15 @@ function Founder() {
         <img
           className="ob-founder-photo"
           src="/akshat-founder.webp"
-          alt="Akshat Singh Chauhan, Founder, AYAM Strategies"
+          alt="Akshat Singh Chauhan, Consultant, AYAM Strategies"
           width={240}
           height={357}
           loading="lazy"
         />
         <div className="ob-founder-text">
-          <h2>MBA. Engineer.</h2>
-          <p className="ob-founder-name">Akshat Singh Chauhan · Founder</p>
+          <h2>Akshat Singh Chauhan</h2>
+          <p className="ob-founder-role">Consultant</p>
+          <p className="ob-founder-name">M.B.A.</p>
           <p className="ob-lead">
             A die-hard believer that what you can&apos;t do and what I can&apos;t do, we can do together.
           </p>
@@ -633,7 +642,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
       // Fallback: open mail if the hosted inbox is not ready
       if (/activat|did not send|Write directly/i.test(message)) {
         const body = [`Name: ${name}`, `Email: ${email}`, `Decision: ${decision}`, `Kind: ${kind}`].join("\n");
-        window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("A 20-minute decision call")}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Appointment request: a decision call")}&body=${encodeURIComponent(body)}`;
         setSent(true);
       }
     } finally {
@@ -645,7 +654,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
     <footer className="ob-close" id="book">
       <p className="ob-quiet">A named person. A written result. A direct line.</p>
       <div className={`ob-glass ob-brief ${armed ? "is-building" : ""}`}>
-        <p className="ob-kicker">Book a 20-minute decision call</p>
+        <p className="ob-kicker">Book appointment</p>
         <Scramble text="You tell me the decision. I tell you which number decides it." play={armed} />
         <p className="ob-lead">
           About 40 seconds. No slides. Nothing is held until I confirm.{" "}
@@ -699,7 +708,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
         </form>
         <ol className="ob-after">
           <li><b>1</b> I reply within one working day to confirm a time.</li>
-          <li><b>2</b> 20 minutes: you describe the decision; I name the number that decides it.</li>
+          <li><b>2</b> At the appointment: you describe the decision; I name the number that decides it.</li>
           <li><b>3</b> If a Decision Contract would help, you get a written scope. If not, I say so.</li>
         </ol>
         {error && <p className="ob-note ob-error">{error}</p>}
