@@ -1953,3 +1953,25 @@ html { scroll-behavior: smooth; }
 }
 .ob-scroll-glow.is-on { opacity: 1; transition-duration: .25s; }
 @media (prefers-reduced-motion: reduce) { .ob-scroll-glow { display: none; } }
+
+/* ——— Oct 15b: vision lines, hero buttons on one row ——— */
+.ob-vision { margin-top: 18px; padding-left: 16px; border-left: 2px solid #6b0f24; }
+.ob-vision p { margin: 4px 0; color: var(--color-mist); font-size: 1.125rem; line-height: 1.45; }
+.ob-vision .ob-vision-label { margin: 0 0 6px; font-family: var(--font-sans); font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--color-cyan); }
+.ob-hero-actions { flex-wrap: nowrap; gap: 14px; }
+.ob-cta-ghost {
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  padding: 1rem 2.2rem; line-height: 1.2; font: inherit; font-weight: 600; border-radius: 999px;
+  border: 1px solid #a3263a; background: transparent; color: var(--color-mist); cursor: pointer;
+  transition: background .2s, box-shadow .2s;
+}
+.ob-cta-ghost:hover, .ob-cta-ghost:focus-visible { background: rgb(163 38 58 / .15); box-shadow: 0 0 18px rgb(163 38 58 / .35); }
+@media (max-width: 520px) {
+  .ob-hero-actions { width: 100%; gap: 10px; }
+  .ob-hero-actions .ob-cta, .ob-hero-actions .ob-cta-ghost { flex: 1 1 0; min-width: 0; padding: .85rem .6rem; font-size: 14px; }
+}
+@media (max-width: 860px) { .ob-founder-grid .ob-vision { display: inline-block; text-align: left; } }
+.ob-hero-actions > * { margin: 0; align-self: stretch; }
+@media (max-width: 520px) { .ob-hero-actions .ob-cta, .ob-hero-actions .ob-cta-ghost { white-space: normal; font-size: 13.5px; line-height: 1.25; } }
+@media (max-width: 859px) { .ob-founder-grid .ob-vision { display: block; text-align: center; border-left: 0; padding-left: 0; } }
+.ob-hero-actions { margin-top: 26px; } .ob-hero-actions + .ob-obj { margin-top: 18px; }

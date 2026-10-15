@@ -171,7 +171,7 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
         <button className="ob-cta" type="button" onClick={onBook}>
           Book appointment
         </button>
-        <button className="ob-textlink" type="button" onClick={onProof}>
+        <button className="ob-cta-ghost" type="button" onClick={onProof}>
           See a real analysis first
         </button>
       </div>
@@ -361,9 +361,12 @@ function Founder() {
           <h2>Akshat Singh Chauhan</h2>
           <p className="ob-founder-role">Consultant</p>
           <p className="ob-founder-name">M.B.A.</p>
-          <p className="ob-lead">
-            A die-hard believer that what you can&apos;t do and what I can&apos;t do, we can do together.
-          </p>
+          <div className="ob-vision">
+            <p className="ob-vision-label">My vision</p>
+            <p>High-level consulting, made reachable.</p>
+            <p>For every small enterprise, anywhere in the world.</p>
+            <p>Delivered with full professional rigour.</p>
+          </div>
           <a className="ob-textlink" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
             LinkedIn profile
           </a>
