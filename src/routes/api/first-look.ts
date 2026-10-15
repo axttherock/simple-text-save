@@ -28,7 +28,8 @@ export const Route = createFileRoute("/api/first-look")({
         // Spam checks: honeypot + minimum time to fill. Pretend success so bots learn nothing.
         if (clean(raw.hp, 200)) return json({ ok: true });
         const startedAt = Number(raw.startedAt);
-        if (!Number.isFinite(startedAt) || Date.now() - startedAt < MIN_FILL_MS) {
+        const elapsed = Date.now() - startedAt;
+        if (!Number.isFinite(startedAt) || startedAt <= 0 || elapsed < MIN_FILL_MS || elapsed > 24 * 60 * 60 * 1000) {
           return json({ ok: false, message: "That was very fast. Please check your details and send again." }, 429);
         }
         const d: FirstLookInput = {
