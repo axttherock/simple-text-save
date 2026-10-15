@@ -172,7 +172,7 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
           Book appointment
         </button>
         <button className="ob-cta-ghost" type="button" onClick={onProof}>
-          See a real analysis first
+          See real analysis
         </button>
       </div>
       <p className="ob-obj">
