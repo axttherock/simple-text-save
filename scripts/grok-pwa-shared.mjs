@@ -82,7 +82,11 @@ export function appNameFromHost(hostHeader) {
 }
 
 /** True for Vercel system domains. Envoy rewrites origin Host to these; they SSO-protect `/og.jpg`. */
+/** Public production aliases on vercel.app that are not SSO-protected, so og:image can point at them. */
+const PUBLIC_VERCEL_ALIASES = new Set(["ayam-strategies.vercel.app"]);
+
 function isVercelSystemHost(host) {
+  if (PUBLIC_VERCEL_ALIASES.has(host)) return false;
   return (
     host === "vercel.app" ||
     host.endsWith(".vercel.app") ||
