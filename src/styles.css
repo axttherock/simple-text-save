@@ -1975,7 +1975,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 520px) { .ob-hero-actions .ob-cta, .ob-hero-actions .ob-cta-ghost { white-space: normal; font-size: 13.5px; line-height: 1.25; } }
 @media (max-width: 859px) { .ob-founder-grid .ob-vision { display: block; text-align: center; border-left: 0; padding-left: 0; } }
 .ob-hero-actions { margin-top: 26px; } .ob-hero-actions + .ob-obj { margin-top: 18px; }
-/* Hero secondary: solid black reverse of Book appointment */
+/* Hero secondary: solid black reverse of Book consultation */
 .ob-hero-actions .ob-cta-ghost { background: #000; color: #fff; border: 1px solid rgb(255 255 255 / .28); padding: 1rem 2.5rem; }
 .ob-hero-actions .ob-cta-ghost:hover, .ob-hero-actions .ob-cta-ghost:focus-visible { background: #000; border-color: rgb(232 180 176 / .7); box-shadow: 0 0 22px rgb(163 38 58 / .45); }
 .ob-hero-actions .ob-cta { border: 1px solid transparent; }

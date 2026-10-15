@@ -169,7 +169,7 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
       </p>
       <div className="ob-hero-actions">
         <button className="ob-cta" type="button" onClick={onBook}>
-          Book appointment
+          Book consultation
         </button>
         <button className="ob-cta-ghost" type="button" onClick={onProof}>
           See real analysis
@@ -645,7 +645,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
       // Fallback: open mail if the hosted inbox is not ready
       if (/activat|did not send|Write directly/i.test(message)) {
         const body = [`Name: ${name}`, `Email: ${email}`, `Decision: ${decision}`, `Kind: ${kind}`].join("\n");
-        window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Appointment request: a decision call")}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision call")}&body=${encodeURIComponent(body)}`;
         setSent(true);
       }
     } finally {
@@ -657,7 +657,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
     <footer className="ob-close" id="book">
       <p className="ob-quiet">A named person. A written result. A direct line.</p>
       <div className={`ob-glass ob-brief ${armed ? "is-building" : ""}`}>
-        <p className="ob-kicker">Book appointment</p>
+        <p className="ob-kicker">Book consultation</p>
         <Scramble text="You tell me the decision. I tell you which number decides it." play={armed} />
         <p className="ob-lead">
           About 40 seconds. No slides. Nothing is held until I confirm.{" "}
@@ -711,7 +711,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
         </form>
         <ol className="ob-after">
           <li><b>1</b> I reply within one working day to confirm a time.</li>
-          <li><b>2</b> At the appointment: you describe the decision; I name the number that decides it.</li>
+          <li><b>2</b> At the consultation: you describe the decision; I name the number that decides it.</li>
           <li><b>3</b> If a Decision Contract would help, you get a written scope. If not, I say so.</li>
         </ol>
         {error && <p className="ob-note ob-error">{error}</p>}
