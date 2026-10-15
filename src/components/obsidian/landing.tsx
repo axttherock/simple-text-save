@@ -227,6 +227,27 @@ function GetDont() {
   );
 }
 
+const LOCAL = [
+  {
+    label: "A UK café group (£)",
+    decision: "Open a fourth café, or improve the three we have?",
+    numbers: ["Fit-out for a new site: £150,000 (assumption)", "Extra yearly sales it might bring: £300,000 (assumption)", "Rent and staff for that site: unknown"],
+    gets: "A go, wait or stop. A 12-week test first. The sales level needed before signing a lease, written down in advance.",
+  },
+  {
+    label: "A Canadian manufacturer (CAD)",
+    decision: "Buy a second machine, or add a night shift?",
+    numbers: ["Second machine: CAD 500,000 (assumption)", "Extra output from a night shift: 40% (assumption)", "Extra units customers would order: unknown"],
+    gets: "Both options side by side. A trial night shift with a stop rule before any machine is ordered.",
+  },
+  {
+    label: "An Australian retail brand (AUD)",
+    decision: "Open a second shop, or put the money into selling online?",
+    numbers: ["Second shop: AUD 200,000 (assumption)", "Online share of sales today: 20% (assumption)", "Cost to win one online customer: unknown"],
+    gets: "A go, wait or stop. A small online test with a set budget and a clear stop point.",
+  },
+];
+
 function Proof() {
   const cards = [
     {
@@ -282,6 +303,23 @@ function Proof() {
           </article>
         ))}
       </div>
+      <h3 className="ob-local-title">How it could look in your market</h3>
+      <div className="ob-local-grid">
+        {LOCAL.map((card) => (
+          <article key={card.label} className="ob-glass ob-pad ob-local-card">
+            <p className="ob-kicker">Illustrative example</p>
+            <h3>{card.label}</h3>
+            <p className="ob-proof-q">{card.decision}</p>
+            <ul>
+              {card.numbers.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+            <p className="ob-note">{card.gets}</p>
+          </article>
+        ))}
+      </div>
+      <p className="ob-obj">Illustrative examples only. Not real clients. Numbers are hypothetical and round.</p>
       <div className="ob-glass ob-pad ob-methodology">
         <h3>Methodology</h3>
         <MethodFlow />
@@ -324,7 +362,10 @@ function HowItWorks() {
         <a className="ob-sample-link" href="/AYAM-Sample-Decision-Report.pdf" target="_blank" rel="noopener" download>
           See a sample Decision Report
         </a>
-        <p className="ob-obj">Two pages. One real-world question, answered in plain words. Names removed.</p>
+        <a className="ob-sample-link" href="/AYAM-Sample-Decision-Contract.pdf" target="_blank" rel="noopener" download>
+          See a sample Decision Contract
+        </a>
+        <p className="ob-obj">A two-page report and a one-page contract. Plain words. Names removed.</p>
       </div>
     </section>
   );
