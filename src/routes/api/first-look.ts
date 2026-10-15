@@ -51,6 +51,7 @@ export const Route = createFileRoute("/api/first-look")({
         const origin = request.headers.get("origin") || new URL(request.url).origin;
         let delivered = false;
         let activation = false;
+        let detail = "";
         try {
           const r = await fetch(`https://formsubmit.co/ajax/${INBOX}`, {
             method: "POST",
@@ -72,11 +73,15 @@ export const Route = createFileRoute("/api/first-look")({
               "Received (UTC)": lead.receivedAt,
             }),
           });
-          const p = (await r.json().catch(() => null)) as { success?: string | boolean; message?: string } | null;
+          const text = await r.text();
+          let p: { success?: string | boolean; message?: string } | null = null;
+          try { p = JSON.parse(text); } catch { p = null; }
+          detail = `formsubmit ${r.status}: ${(p?.message ?? text).replace(/\s+/g, " ").slice(0, 160)}`;
           delivered = r.ok && (p?.success === true || p?.success === "true");
           activation = /activat/i.test(p?.message ?? "");
-        } catch {
+        } catch (err) {
           delivered = false;
+          detail = `formsubmit unreachable: ${String(err).slice(0, 120)}`;
         }
 
         const hook = process.env.LEADS_WEBHOOK_URL?.trim();
@@ -95,6 +100,7 @@ export const Route = createFileRoute("/api/first-look")({
               message: activation
                 ? "The enquiry inbox is still being set up. Please email axtsam30@gmail.com directly for now."
                 : "Your enquiry did not send. Please try again, or email axtsam30@gmail.com directly.",
+              detail,
             },
             502,
           );
