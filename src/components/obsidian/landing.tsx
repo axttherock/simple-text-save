@@ -296,6 +296,12 @@ function HowItWorks() {
           </article>
         ))}
       </div>
+      <div className="ob-cta-row ob-sample">
+        <a className="ob-sample-link" href="/AYAM-Sample-Decision-Report.pdf" target="_blank" rel="noopener" download>
+          See a sample Decision Report
+        </a>
+        <p className="ob-obj">Two pages. One real-world question, answered in plain words. Names removed.</p>
+      </div>
     </section>
   );
 }
