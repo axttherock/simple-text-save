@@ -31,7 +31,6 @@ type Slug =
   | "value";
 
 const QUESTIONS: { id: Slug; title: string; note: string }[] = [
-  { id: "buy", title: "Can I afford to expand?", note: "Does the extra cash pay back the cost, with room for risk?" },
   {
     id: "borrow",
     title: "Can I safely borrow?",
@@ -147,7 +146,7 @@ function run(work: () => string): string {
 
 export function Instruments() {
   const [mode, setMode] = useState<Mode>("calculate");
-  const [slug, setSlug] = useState<Slug>("buy");
+  const [slug, setSlug] = useState<Slug>("borrow");
 
   useEffect(() => {
     const apply = () => {
