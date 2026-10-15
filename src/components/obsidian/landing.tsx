@@ -15,6 +15,14 @@ export function ObsidianPage() {
   const [armed, setArmed] = useState(false);
   const audio = useDeskAudio();
   useScrollReveal();
+  const [bookInView, setBookInView] = useState(false);
+  useEffect(() => {
+    const node = document.getElementById("book");
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setBookInView(entry.isIntersecting), { threshold: 0 });
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
 
   function openProof() {
     document.getElementById("proof")?.scrollIntoView({ behavior: "smooth" });
@@ -58,7 +66,7 @@ export function ObsidianPage() {
         <Close armed={armed} onReady={audio.chime} />
       </main>
 
-      <a className="ob-mobile-book" href="#book">
+      <a className={`ob-mobile-book${bookInView ? " is-hidden" : ""}`} href="#book">
         Book a 20-minute call
       </a>
     </div>
@@ -89,7 +97,7 @@ function CostFigure() {
     <figure className="ob-figure ob-glass ob-pad">
       <p className="ob-eyebrow">Figure 1 · Illustrative</p>
       <h3>Decide before you spend.</h3>
-      <svg viewBox="0 0 520 220" role="img" aria-label="Illustrative chart: money at risk rises steadily when you spend first and learn later; with a small test first it stays low until the go decision.">
+      <div className="ob-figure-scroll"><svg viewBox="0 0 520 220" role="img" aria-label="Illustrative chart: money at risk rises steadily when you spend first and learn later; with a small test first it stays low until the go decision.">
         <line x1="50" y1="180" x2="500" y2="180" stroke="currentColor" strokeOpacity=".35" />
         <line x1="50" y1="20" x2="50" y2="180" stroke="currentColor" strokeOpacity=".35" />
         <path d="M50 175 C 160 150, 260 90, 490 30" fill="none" stroke="#e8b4b0" strokeWidth="3" strokeDasharray="7 6" />
@@ -97,11 +105,13 @@ function CostFigure() {
         <path d="M260 165 C 340 140, 420 110, 490 95" fill="none" stroke="#c43a5a" strokeWidth="3" />
         <line x1="260" y1="40" x2="260" y2="180" stroke="currentColor" strokeOpacity=".4" strokeDasharray="3 4" />
         <text x="266" y="52" fontSize="12" fill="currentColor">Go / stop point</text>
-        <text x="330" y="40" fontSize="12" fill="#e8b4b0">Spend first, learn later</text>
-        <text x="330" y="128" fontSize="12" fill="#c43a5a">Small test, then decide</text>
+        <line x1="66" y1="22" x2="94" y2="22" stroke="#e8b4b0" strokeWidth="3" strokeDasharray="7 6" />
+        <text x="102" y="26" fontSize="12" fill="#e8b4b0">Spend first, learn later</text>
+        <line x1="66" y1="42" x2="94" y2="42" stroke="#c43a5a" strokeWidth="3" />
+        <text x="102" y="46" fontSize="12" fill="#c43a5a">Small test, then decide</text>
         <text x="275" y="205" fontSize="11" fill="currentColor" textAnchor="middle">Time →</text>
         <text x="20" y="100" fontSize="11" fill="currentColor" transform="rotate(-90 20 100)" textAnchor="middle">Money at risk</text>
-      </svg>
+      </svg></div>
       <figcaption className="ob-note">
         <strong>What this means:</strong> a small test keeps the money at risk low until the numbers say go. Shape is
         illustrative, not data.
@@ -124,6 +134,11 @@ function MethodFlow() {
           </g>
         ))}
       </svg>
+      <ol className="ob-flow-sm" aria-hidden="true">
+        {steps.map((label) => (
+          <li key={label}>{label}</li>
+        ))}
+      </ol>
     </figure>
   );
 }
