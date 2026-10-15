@@ -3,6 +3,15 @@ import { Analytics } from "@vercel/analytics/react";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
+import { useEffect } from "react";
+import { loadAnalytics } from "@/lib/analytics";
+
+function AnalyticsLoader() {
+  useEffect(() => {
+    loadAnalytics();
+  }, []);
+  return null;
+}
 
 const APP_NAME = "AYAM Strategies";
 
@@ -62,6 +71,7 @@ export const Route = createRootRoute({
           <Outlet />
         </AuthProvider>
         <Analytics />
+        <AnalyticsLoader />
         <Scripts />
       </body>
     </html>

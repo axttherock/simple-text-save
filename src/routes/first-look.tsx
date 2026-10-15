@@ -1,0 +1,278 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { markLeadSuccess } from "@/lib/analytics";
+import {
+  CATEGORY, COUNTRIES, DESC_MAX, DESC_MIN, REVENUE, TIMELINE,
+  isFreeMail, validate, type FieldErrors, type FirstLookInput,
+} from "@/lib/first-look";
+
+export const Route = createFileRoute("/first-look")({
+  component: FirstLookPage,
+  head: () => ({
+    meta: [
+      { title: "First Look · AYAM Strategies" },
+      {
+        name: "description",
+        content:
+          "A First Look for founders and owners facing an expensive or hard-to-reverse decision. A short, independent view with clear assumptions and a point to change course.",
+      },
+      { property: "og:title", content: "First Look · AYAM Strategies" },
+      { property: "og:url", content: "https://ayam-strategies.vercel.app/first-look" },
+    ],
+  }),
+});
+
+const PROBLEMS = [
+  {
+    q: "A second location looks ready. Is it?",
+    lines: [
+      "Check first: is the first site full at peak times every week, or only on some days?",
+      "What decides it: how many customers would really travel to the new site, and what it costs to staff.",
+      "Likely risk: the new site pulls customers from the old one instead of adding new ones.",
+      "Small test first: a pop-up, extended hours, or a shared space before signing a long lease.",
+    ],
+    change: "Change course if the test does not bring in customers who are new to you.",
+  },
+  {
+    q: "Prices have to go up. By how much, and for whom?",
+    lines: [
+      "Check first: which products or customers carry most of the margin today.",
+      "What decides it: how many customers stay after a rise, by group, not on average.",
+      "Likely risk: the best customers leave quietly while the busiest ones stay.",
+      "Small test first: raise prices for new customers or one product line before everyone.",
+    ],
+    change: "Change course if the customers you most want to keep start to leave.",
+  },
+  {
+    q: "A senior hire that costs a lot and takes months to pay back.",
+    lines: [
+      "Check first: what work is waiting today, and who is doing it now.",
+      "What decides it: how soon the hire frees up the owner or brings in work that pays for the role.",
+      "Likely risk: the role is hard to fill, and the gap lasts longer than planned.",
+      "Small test first: a part-time or project-based arrangement for a set period.",
+    ],
+    change: "Change course if the freed-up time is not turning into paid work.",
+  },
+];
+
+const STEPS = [
+  ["Share the decision", "Use the form below. A few minutes. No documents needed yet."],
+  ["I review it", "I read what you sent and the public evidence. I reply within one working day to say whether a First Look fits."],
+  ["Your First Look", "A short written view: the question, what decides it, assumptions labeled Verified, Estimate or Unknown, a small test, and a point to change course."],
+  ["Talk it through", "Book consultation to go through it together and decide the next step. If the answer is to wait or stop, I say so."],
+];
+
+const EMPTY: FirstLookInput = { name: "", email: "", company: "", website: "", country: "", revenue: "", category: "", timeline: "", challenge: "" };
+const LABEL: Record<string, string> = {
+  name: "Name", email: "Business email", company: "Company", website: "Website", country: "Country",
+  revenue: "Annual revenue", category: "Decision category", timeline: "Decision timeline", challenge: "Your decision",
+};
+
+function FirstLookPage() {
+  const navigate = useNavigate();
+  const [data, setData] = useState<FirstLookInput>(EMPTY);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  const started = useRef<number>(0);
+  const hp = useRef<HTMLInputElement>(null);
+  useEffect(() => { started.current = Date.now(); }, []);
+
+  const set = (k: keyof FirstLookInput) => (e: { target: { value: string } }) => {
+    const v = e.target.value;
+    setData((d) => ({ ...d, [k]: v }));
+    if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
+  };
+  const freeMail = data.email.includes("@") && isFreeMail(data.email);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    const errs = validate(data);
+    setErrors(errs);
+    const keys = Object.keys(errs);
+    if (keys.length) {
+      setStatus(`Please fix ${keys.length === 1 ? "1 field" : `${keys.length} fields`}: ${keys.map((k) => LABEL[k]).join(", ")}.`);
+      document.getElementById(`fl-${keys[0]}`)?.focus();
+      return;
+    }
+    setBusy(true);
+    setStatus("Sending…");
+    try {
+      const r = await fetch("/api/first-look", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...data, hp: hp.current?.value || "", startedAt: started.current }),
+      });
+      const p = (await r.json().catch(() => null)) as { ok?: boolean; errors?: FieldErrors; message?: string } | null;
+      if (r.ok && p?.ok) {
+        markLeadSuccess();
+        navigate({ to: "/thank-you" });
+        return;
+      }
+      if (p?.errors) setErrors(p.errors);
+      setStatus(p?.message || "Something went wrong. Please try again.");
+    } catch {
+      setStatus("Network problem. Please try again, or email axtsam30@gmail.com.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const err = (k: keyof FirstLookInput) =>
+    errors[k] ? <span className="fl-err" id={`fl-${k}-err`}>{errors[k]}</span> : null;
+  const aria = (k: keyof FirstLookInput, extra?: string) => ({
+    id: `fl-${k}`,
+    name: k,
+    "aria-invalid": errors[k] ? true : undefined,
+    "aria-describedby": [errors[k] ? `fl-${k}-err` : "", extra || ""].filter(Boolean).join(" ") || undefined,
+  });
+
+  return (
+    <div className="ob-root fl-root">
+      <header className="ob-nav">
+        <Link className="ob-mark" to="/">
+          <img src="/ayam-logo.png" alt="AYAM Strategies" width={110} height={44} />
+        </Link>
+        <nav className="ob-nav-links" aria-label="Primary">
+          <Link to="/">Home</Link>
+          <a href="#enquire">Book consultation</a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="ob-hero fl-hero">
+          <p className="ob-kicker">First Look · AYAM Strategies</p>
+          <h1>A big decision deserves a clear first look before you commit.</h1>
+          <p className="ob-lead ob-measure">
+            For founders and owners weighing an expensive or hard-to-reverse move: a new location, a price change, a key
+            hire, a new channel. You get a short, independent view of what decides it, with clear assumptions and a point
+            to change course.
+          </p>
+          <div className="ob-hero-actions">
+            <a className="ob-cta" href="#enquire">Book consultation</a>
+            <a className="ob-cta-ghost" href="#sample">See a sample report</a>
+          </div>
+        </section>
+
+        <section className="ob-method fl-section" aria-labelledby="fl-problems">
+          <p className="ob-kicker">Decisions I look at</p>
+          <h2 id="fl-problems">How I approach it</h2>
+          <div className="fl-cards">
+            {PROBLEMS.map((p) => (
+              <article className="ob-glass fl-card" key={p.q}>
+                <h3>{p.q}</h3>
+                <ul>{p.lines.map((l) => <li key={l}>{l}</li>)}</ul>
+                <p className="fl-change">{p.change}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="ob-method fl-section" aria-labelledby="fl-process">
+          <p className="ob-kicker">The process</p>
+          <h2 id="fl-process">How a First Look works</h2>
+          <ol className="fl-steps">
+            {STEPS.map(([t, d], i) => (
+              <li key={t}><b aria-hidden="true">{i + 1}</b><div><h3>{t}</h3><p>{d}</p></div></li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="ob-method fl-section" id="sample" aria-labelledby="fl-sample">
+          <p className="ob-kicker">Sample deliverable</p>
+          <h2 id="fl-sample">What the written view looks like</h2>
+          <div className="ob-glass fl-sample">
+            <a href="/AYAM-Sample-Decision-Report.pdf" target="_blank" rel="noopener" className="fl-sample-img">
+              <img src="/first-look/sample-report-page1.jpg" width={280} height={396} loading="lazy"
+                alt="First page of the sample Decision Report" />
+            </a>
+            <div>
+              <p>A sample report shows the format: the question in one line, the numbers that decide it, each assumption labeled Verified, Estimate or Unknown, a small test, and the point at which to change course.</p>
+              <p>It is a sample of the format, not a real client&apos;s work.</p>
+              <p><a className="ob-cta-ghost fl-inline-btn" href="/AYAM-Sample-Decision-Report.pdf" target="_blank" rel="noopener">Open the sample report (PDF)</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section className="ob-close fl-section" id="enquire" aria-labelledby="fl-form-title">
+          <div className="ob-glass ob-brief fl-form">
+            <p className="ob-kicker">Book consultation</p>
+            <h2 id="fl-form-title">Tell me about the decision.</h2>
+            <p className="ob-lead">I reply within one working day. Fields marked * are required.</p>
+            <form onSubmit={onSubmit} noValidate aria-describedby="fl-privacy">
+              <div className="ob-hp" aria-hidden="true">
+                <label>Leave this empty<input ref={hp} name="company_url" tabIndex={-1} autoComplete="off" /></label>
+              </div>
+              <div className="ob-form-row">
+                <label htmlFor="fl-name">Name *
+                  <input {...aria("name")} required autoComplete="name" maxLength={120} value={data.name} onChange={set("name")} />
+                  {err("name")}
+                </label>
+                <label htmlFor="fl-email">Business email *
+                  <input {...aria("email", freeMail ? "fl-email-hint" : "")} type="email" required autoComplete="email" maxLength={160} value={data.email} onChange={set("email")} />
+                  {freeMail && !errors.email ? <span className="fl-hint" id="fl-email-hint">A company email helps me check fit faster, but this is fine.</span> : null}
+                  {err("email")}
+                </label>
+              </div>
+              <div className="ob-form-row">
+                <label htmlFor="fl-company">Company *
+                  <input {...aria("company")} required autoComplete="organization" maxLength={160} value={data.company} onChange={set("company")} />
+                  {err("company")}
+                </label>
+                <label htmlFor="fl-website">Website
+                  <input {...aria("website")} type="url" inputMode="url" autoComplete="url" placeholder="example.com" maxLength={200} value={data.website} onChange={set("website")} />
+                  {err("website")}
+                </label>
+              </div>
+              <div className="ob-form-row">
+                <label htmlFor="fl-country">Country *
+                  <select {...aria("country")} required value={data.country} onChange={set("country")}>
+                    <option value="" disabled>Choose one</option>
+                    {COUNTRIES.map((c) => <option key={c}>{c}</option>)}
+                  </select>
+                  {err("country")}
+                </label>
+                <label htmlFor="fl-revenue">Annual revenue (your currency) *
+                  <select {...aria("revenue")} required value={data.revenue} onChange={set("revenue")}>
+                    <option value="" disabled>Choose one</option>
+                    {REVENUE.map((c) => <option key={c}>{c}</option>)}
+                  </select>
+                  {err("revenue")}
+                </label>
+              </div>
+              <div className="ob-form-row">
+                <label htmlFor="fl-category">Decision category *
+                  <select {...aria("category")} required value={data.category} onChange={set("category")}>
+                    <option value="" disabled>Choose one</option>
+                    {CATEGORY.map((c) => <option key={c}>{c}</option>)}
+                  </select>
+                  {err("category")}
+                </label>
+                <label htmlFor="fl-timeline">Decision timeline *
+                  <select {...aria("timeline")} required value={data.timeline} onChange={set("timeline")}>
+                    <option value="" disabled>Choose one</option>
+                    {TIMELINE.map((c) => <option key={c}>{c}</option>)}
+                  </select>
+                  {err("timeline")}
+                </label>
+              </div>
+              <label htmlFor="fl-challenge">The decision you are weighing *
+                <textarea {...aria("challenge", "fl-count")} required rows={6} minLength={DESC_MIN} maxLength={DESC_MAX}
+                  placeholder="e.g. We are deciding whether to open a second location next year or extend hours at the first one."
+                  value={data.challenge} onChange={set("challenge")} />
+                <span className="fl-hint" id="fl-count">{data.challenge.trim().length} / {DESC_MAX} characters (at least {DESC_MIN})</span>
+                {err("challenge")}
+              </label>
+              <p className="fl-privacy" id="fl-privacy">
+                I use these details only to reply to you about this decision. Your data is never used to train AI models.
+                Read the <Link to="/privacy">Privacy notice</Link>.
+              </p>
+              <button type="submit" disabled={busy}>{busy ? "Sending…" : "Book consultation"}</button>
+              <p className="fl-status" role="status" aria-live="polite">{status}</p>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}

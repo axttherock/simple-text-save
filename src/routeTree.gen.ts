@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ChecklistRouteImport } from './routes/checklist'
+import { Route as FirstLookRouteImport } from './routes/first-look'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as ApiFirstLookRouteImport } from './routes/api/first-look'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +26,86 @@ const ChecklistRoute = ChecklistRouteImport.update({
   path: '/checklist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FirstLookRoute = FirstLookRouteImport.update({
+  id: '/first-look',
+  path: '/first-look',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiFirstLookRoute = ApiFirstLookRouteImport.update({
+  id: '/api/first-look',
+  path: '/api/first-look',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checklist': typeof ChecklistRoute
+  '/first-look': typeof FirstLookRoute
   '/privacy': typeof PrivacyRoute
+  '/thank-you': typeof ThankYouRoute
+  '/api/first-look': typeof ApiFirstLookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checklist': typeof ChecklistRoute
+  '/first-look': typeof FirstLookRoute
   '/privacy': typeof PrivacyRoute
+  '/thank-you': typeof ThankYouRoute
+  '/api/first-look': typeof ApiFirstLookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/checklist': typeof ChecklistRoute
+  '/first-look': typeof FirstLookRoute
   '/privacy': typeof PrivacyRoute
+  '/thank-you': typeof ThankYouRoute
+  '/api/first-look': typeof ApiFirstLookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/checklist' | '/privacy'
+  fullPaths:
+    | '/'
+    | '/checklist'
+    | '/first-look'
+    | '/privacy'
+    | '/thank-you'
+    | '/api/first-look'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/checklist' | '/privacy'
-  id: '__root__' | '/' | '/checklist' | '/privacy'
+  to:
+    | '/'
+    | '/checklist'
+    | '/first-look'
+    | '/privacy'
+    | '/thank-you'
+    | '/api/first-look'
+  id:
+    | '__root__'
+    | '/'
+    | '/checklist'
+    | '/first-look'
+    | '/privacy'
+    | '/thank-you'
+    | '/api/first-look'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ChecklistRoute: typeof ChecklistRoute
+  FirstLookRoute: typeof FirstLookRoute
   PrivacyRoute: typeof PrivacyRoute
+  ThankYouRoute: typeof ThankYouRoute
+  ApiFirstLookRoute: typeof ApiFirstLookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +124,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChecklistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/first-look': {
+      id: '/first-look'
+      path: '/first-look'
+      fullPath: '/first-look'
+      preLoaderRoute: typeof FirstLookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/first-look': {
+      id: '/api/first-look'
+      path: '/api/first-look'
+      fullPath: '/api/first-look'
+      preLoaderRoute: typeof ApiFirstLookRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -88,7 +158,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChecklistRoute: ChecklistRoute,
+  FirstLookRoute: FirstLookRoute,
   PrivacyRoute: PrivacyRoute,
+  ThankYouRoute: ThankYouRoute,
+  ApiFirstLookRoute: ApiFirstLookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
