@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AYAM Email Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0d;color:#ece7e3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid #2a2326;background:#000}
+header img{height:36px}
+header h1{font-family:Georgia,serif;font-size:18px;margin:0;font-weight:700;letter-spacing:.02em}
+.steps{margin-left:auto;color:#b9aea8;font-size:13px}
+.steps b{color:#e8b4b0}
+main{display:grid;grid-template-columns:400px 1fr;gap:0;min-height:calc(100vh - 65px)}
+@media(max-width:900px){main{grid-template-columns:1fr}.steps{display:none}}
+.form{padding:18px 20px 40px;border-right:1px solid #2a2326;background:#111014;overflow:auto}
+label{display:block;margin:12px 0 4px;color:#cfc5bf;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+input,textarea{width:100%;padding:10px 12px;border:1px solid #3a2c30;border-radius:8px;background:#0b0b0d;color:#fff;font:inherit;font-size:14px}
+textarea{min-height:200px;resize:vertical;line-height:1.45}
+.small textarea{min-height:70px}
+input:focus,textarea:focus{outline:none;border-color:#a3263a;box-shadow:0 0 0 3px rgba(163,38,58,.25)}
+details{margin-top:14px;border:1px solid #2a2326;border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;color:#e8b4b0}
+.actions{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#0b0b0d;border-bottom:1px solid #2a2326}
+button{border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:#6b0f24;color:#fff;font-size:16px;padding:13px 26px;box-shadow:0 0 18px rgba(163,38,58,.45)}
+.primary:hover{background:#86132d}
+.ghost{background:#000;color:#fff;border:1px solid #4a3a3e}
+.ghost:hover{border-color:#e8b4b0}
+#status{align-self:center;color:#9fd5b0;font-size:13px;min-height:1em}
+.preview{background:#1a1719;display:flex;flex-direction:column}
+iframe{flex:1;width:100%;min-height:80vh;border:0;background:#eeeae7}
+.hint{color:#9a918a;font-size:12px;margin-top:4px}
+</style></head><body>
+<header><img src="https://ayam-strategies.vercel.app/email/ayam-logo.png" alt="AYAM Strategies"><h1>Email Builder</h1>
+<div class="steps"><b>1</b> Type on the left &nbsp; <b>2</b> Click “Copy email” &nbsp; <b>3</b> Paste into a new Gmail message, add the subject, send.</div></header>
+<main>
+<section class="form">
+<label for="subject">Subject</label><input id="subject">
+<label for="greeting">Greeting</label><input id="greeting" placeholder="Hi Anna,">
+<label for="headline">Headline (optional)</label><input id="headline">
+<label for="message">Message</label><textarea id="message" placeholder="Write your message. Leave an empty line between paragraphs."></textarea>
+<p class="hint">An empty line starts a new paragraph.</p>
+<details><summary>Optional boxes (1–3)</summary>
+<div class="small">
+<label for="b1t">Box 1 title</label><input id="b1t"><label for="b1b">Box 1 text</label><textarea id="b1b"></textarea>
+<label for="b2t">Box 2 title</label><input id="b2t"><label for="b2b">Box 2 text</label><textarea id="b2b"></textarea>
+<label for="b3t">Box 3 title</label><input id="b3t"><label for="b3b">Box 3 text</label><textarea id="b3b"></textarea>
+</div></details>
+<label for="cta_text">Button text</label><input id="cta_text">
+<label for="cta_url">Button link</label><input id="cta_url">
+<label for="signoff">Sign-off</label><input id="signoff">
+<p class="hint">Your text is saved in this browser automatically.</p>
+</section>
+<section class="preview">
+<div class="actions">
+<button class="primary" id="copy">Copy email</button>
+<button class="ghost" id="copySubject">Copy subject</button>
+<button class="ghost" id="download">Download .html</button>
+<button class="ghost" id="clear">Clear</button>
+<span id="status"></span>
+</div>
+<iframe id="frame" title="Email preview"></iframe>
+</section>
+</main>
+<script>
+const TEMPLATE = "<!DOCTYPE html>\n<html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"x-apple-disable-message-reformatting\">\n<meta name=\"color-scheme\" content=\"light\">\n<title>{{subject}}</title>\n<style>\n@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');\n@media only screen and (max-width:620px){ .container{width:100% !important;} .px{padding-left:22px !important;padding-right:22px !important;} .h1{font-size:26px !important;line-height:32px !important;} }\n</style>\n</head>\n<body style=\"margin:0;padding:0;background:#eeeae7;\">\n<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#eeeae7;opacity:0;\">{{preheader}}&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;</div>\n<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background:#eeeae7;border-collapse:collapse;\">\n<tr><td align=\"center\" style=\"padding:24px 12px;\">\n<table role=\"presentation\" class=\"container\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:600px;max-width:600px;border-collapse:collapse;background:#ffffff;\">\n<tr><td align=\"center\" style=\"background:#000000;padding:22px 20px;\">\n<a href=\"https://ayam-strategies.vercel.app/\" style=\"text-decoration:none;\"><img src=\"https://ayam-strategies.vercel.app/email/ayam-logo.png\" width=\"260\" alt=\"AYAM Strategies\" style=\"display:block;width:260px;max-width:70%;height:auto;border:0;outline:none;color:#ffffff;font-family:Georgia,serif;font-size:22px;\"></a>\n</td></tr>\n<tr><td style=\"height:4px;background:#6b0f24;font-size:0;line-height:0;\">&nbsp;</td></tr>\n<tr><td class=\"px\" style=\"padding:36px 40px 8px 40px;\">\n<p style=\"margin:0 0 14px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#3b3b3b;\">{{greeting}}</p>\n<!--H1--><h1 class=\"h1\" style=\"margin:0 0 16px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:30px;line-height:37px;font-weight:700;color:#111111;\">{{headline}}</h1><!--/H1-->\n{{intro_html}}\n</td></tr>\n<!--SECTION_1--><tr><td style=\"padding:0 40px 16px 40px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\"><tr><td style=\"background:#f7f3f1;border-left:3px solid #6b0f24;border-radius:6px;padding:18px 20px;\">\n<p style=\"margin:0 0 6px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:18px;line-height:24px;font-weight:700;color:#141414;\">{{section_1_title}}</p>\n<p style=\"margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#3b3b3b;\">{{section_1_body}}</p>\n</td></tr></table></td></tr><!--/SECTION_1-->\n<!--SECTION_2--><tr><td style=\"padding:0 40px 16px 40px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\"><tr><td style=\"background:#f7f3f1;border-left:3px solid #6b0f24;border-radius:6px;padding:18px 20px;\">\n<p style=\"margin:0 0 6px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:18px;line-height:24px;font-weight:700;color:#141414;\">{{section_2_title}}</p>\n<p style=\"margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#3b3b3b;\">{{section_2_body}}</p>\n</td></tr></table></td></tr><!--/SECTION_2-->\n<!--SECTION_3--><tr><td style=\"padding:0 40px 16px 40px;\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;\"><tr><td style=\"background:#f7f3f1;border-left:3px solid #6b0f24;border-radius:6px;padding:18px 20px;\">\n<p style=\"margin:0 0 6px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:18px;line-height:24px;font-weight:700;color:#141414;\">{{section_3_title}}</p>\n<p style=\"margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#3b3b3b;\">{{section_3_body}}</p>\n</td></tr></table></td></tr><!--/SECTION_3-->\n<tr><td align=\"center\" style=\"padding:16px 40px 8px 40px;\">\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:separate;\"><tr>\n<td align=\"center\" bgcolor=\"#6b0f24\" style=\"border-radius:999px;background:#6b0f24;\">\n<a href=\"{{cta_url}}\" style=\"display:inline-block;padding:15px 36px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;\">{{cta_text}}</a>\n</td></tr></table>\n</td></tr>\n<tr><td class=\"px\" style=\"padding:22px 40px 34px 40px;\">\n<p style=\"margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#3b3b3b;\">{{signoff}}</p>\n<p style=\"margin:14px 0 0 0;font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:700;color:#111111;\">Akshat Singh Chauhan</p>\n<p style=\"margin:2px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#6b6b6b;\">Founder, AYAM Strategies</p>\n</td></tr>\n<tr><td class=\"px\" style=\"background:#f4f1ef;border-top:1px solid #e3ddd9;padding:26px 40px 30px 40px;\">\n<p style=\"font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#8a8a8a;margin:0 0 10px 0;color:#5f5f5f;font-weight:bold;\">AYAM Strategies \u00b7 Akshat Singh Chauhan, Consultant</p>\n<p style=\"font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#8a8a8a;margin:0 0 10px 0;\"><a href=\"mailto:axtsam30@gmail.com\" style=\"color:#8a8a8a;text-decoration:underline;\">axtsam30@gmail.com</a> \u00b7 <a href=\"mailto:akshatsinghchauhan38@gmail.com\" style=\"color:#8a8a8a;text-decoration:underline;\">akshatsinghchauhan38@gmail.com</a><br><a href=\"https://www.linkedin.com/in/akshatsinghchauhan\" style=\"color:#8a8a8a;text-decoration:underline;\">www.linkedin.com/in/akshatsinghchauhan</a> \u00b7 <a href=\"https://ayam-strategies.vercel.app/\" style=\"color:#8a8a8a;text-decoration:underline;\">ayam-strategies.vercel.app</a></p>\n<p style=\"font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#8a8a8a;margin:0 0 10px 0;\">You're receiving this email because you contacted AYAM Strategies or we believe this may be useful to your business. Reply \"unsubscribe\" and we won't email you again.</p>\n<p style=\"font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#8a8a8a;margin:0 0 10px 0;\"><strong>Confidentiality:</strong> this email and any attachments are intended only for the named recipient. Please do not forward or circulate it. If you received it in error, let us know and delete it.</p>\n<p style=\"font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#8a8a8a;margin:0 0 10px 0;\"><strong>Disclaimer:</strong> this email contains general information only. It is not financial, legal or tax advice. Decisions and their outcomes rest with your business. Any estimates are labeled as estimates.</p>\n<p style=\"font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#8a8a8a;margin:0 0 10px 0;margin-bottom:0;\"><strong>Privacy:</strong> client data is never used to train AI models. Client files are deleted once all related documents have been delivered. Read the full <a href=\"https://ayam-strategies.vercel.app/privacy\" style=\"color:#8a8a8a;text-decoration:underline;\">privacy notice</a>.</p>\n</td></tr>\n</table>\n</td></tr>\n</table>\n</body>\n</html>\n";
+const INTRO_STYLE = "margin:0 0 22px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:25px;color:#3b3b3b;";
+const DEFAULTS = {cta_text:"Visit AYAM Strategies", cta_url:"https://ayam-strategies.vercel.app/", signoff:"Kind regards,"};
+const IDS = ["subject","greeting","headline","message","b1t","b1b","b2t","b2b","b3t","b3b","cta_text","cta_url","signoff"];
+const KEY = "ayam-email-builder-v1";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const br = (s) => esc(s).replace(/\r?\n/g,"<br>");
+function val(id){ const v=$(id).value; return v.trim()==="" && DEFAULTS[id]!==undefined ? DEFAULTS[id] : v; }
+function render(){
+  let t = TEMPLATE;
+  const paras = $("message").value.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+  const intro = paras.map(p=>`<p style="${INTRO_STYLE}">${br(p)}</p>`).join("\n");
+  if(!$("headline").value.trim()) t = t.replace(/<!--H1-->[\s\S]*?<!--\/H1-->/,"");
+  for(const n of [1,2,3]){
+    if(!$("b"+n+"t").value.trim() && !$("b"+n+"b").value.trim()) t = t.replace(new RegExp("<!--SECTION_"+n+"-->[\\s\\S]*?<!--\\/SECTION_"+n+"-->"),"");
+  }
+  t = t.replace(/<!--\/?(SECTION_\d|H1)-->/g,"");
+  const vals = {subject:esc(val("subject")), preheader:"", greeting:br(val("greeting")), headline:br(val("headline")), intro_html:intro,
+    cta_text:esc(val("cta_text")), cta_url:esc(val("cta_url")), signoff:br(val("signoff"))};
+  for(const n of [1,2,3]){ vals["section_"+n+"_title"]=br($("b"+n+"t").value); vals["section_"+n+"_body"]=br($("b"+n+"b").value); }
+  return t.replace(/\{\{(\w+)\}\}/g,(m,k)=> vals[k]!==undefined ? vals[k] : "");
+}
+function update(){
+  const html = render();
+  $("frame").srcdoc = html;
+  const data = {}; IDS.forEach(id=>data[id]=$(id).value); localStorage.setItem(KEY, JSON.stringify(data));
+}
+function flash(msg){ $("status").textContent = msg; clearTimeout(flash.t); flash.t=setTimeout(()=>$("status").textContent="",3500); }
+function emailBody(){ // the part Gmail keeps: everything inside <body>
+  const m = render().match(/<body[^>]*>([\s\S]*)<\/body>/i); return m ? m[1] : render();
+}
+async function copyEmail(){
+  const html = emailBody();
+  const text = $("frame").contentDocument ? $("frame").contentDocument.body.innerText : "";
+  try{
+    if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);
+      flash("Copied. Now paste into a new Gmail message."); return;
+    }
+    throw new Error("no ClipboardItem");
+  }catch(e){
+    const doc = $("frame").contentDocument; const win = $("frame").contentWindow;
+    const range = doc.createRange(); range.selectNodeContents(doc.body);
+    const sel = win.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    const ok = doc.execCommand("copy"); sel.removeAllRanges();
+    flash(ok ? "Copied. Now paste into a new Gmail message." : "Copy was blocked. Click into the preview, press Cmd+A, then Cmd+C.");
+  }
+}
+async function copySubject(){
+  const s = $("subject").value;
+  try{ await navigator.clipboard.writeText(s); }catch(e){ const ta=document.createElement("textarea"); ta.value=s; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  flash("Subject copied.");
+}
+function download(){
+  const name = ($("subject").value || "ayam-email").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase() || "ayam-email";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([render()],{type:"text/html"})); a.download = name + ".html"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000); flash("Downloaded.");
+}
+function clearAll(){
+  if(!confirm("Clear all fields?")) return;
+  IDS.forEach(id=>$(id).value=""); setDefaults(); update(); flash("Cleared.");
+}
+function setDefaults(){ for(const k in DEFAULTS) if(!$(k).value) $(k).value = DEFAULTS[k]; }
+try{ const saved = JSON.parse(localStorage.getItem(KEY)||"{}"); IDS.forEach(id=>{ if(saved[id]!==undefined) $(id).value = saved[id]; }); }catch(e){}
+setDefaults();
+IDS.forEach(id=>$(id).addEventListener("input", update));
+$("copy").onclick = copyEmail; $("copySubject").onclick = copySubject; $("download").onclick = download; $("clear").onclick = clearAll;
+update();
+</script>
+</body></html>
