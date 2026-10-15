@@ -15,7 +15,11 @@ main{display:grid;grid-template-columns:400px 1fr;gap:0;min-height:calc(100vh - 
 @media(max-width:900px){main{grid-template-columns:1fr}.steps{display:none}}
 .form{padding:18px 20px 40px;border-right:1px solid #2a2326;background:#111014;overflow:auto}
 label{display:block;margin:12px 0 4px;color:#cfc5bf;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
-input,textarea{width:100%;padding:10px 12px;border:1px solid #3a2c30;border-radius:8px;background:#0b0b0d;color:#fff;font:inherit;font-size:14px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #3a2c30;border-radius:8px;background:#0b0b0d;color:#fff;font:inherit;font-size:14px}
+.send{margin-top:26px;padding:16px;border:1px solid #3a2c30;border-radius:10px;background:#0b0b0d}
+.send h2{font-family:'Playfair Display',Georgia,serif;font-size:16px;margin:0 0 4px;color:#fff}
+.send .hint{color:#b9aea8;font-size:13px;line-height:1.45;margin:10px 0 0}
+.send button{margin-top:14px;width:100%}
 textarea{min-height:200px;resize:vertical;line-height:1.45}
 .small textarea{min-height:70px}
 input:focus,textarea:focus{outline:none;border-color:#a3263a;box-shadow:0 0 0 3px rgba(163,38,58,.25)}
@@ -50,6 +54,13 @@ iframe{flex:1;width:100%;min-height:80vh;border:0;background:#eeeae7}
 <label for="cta_text">Button text</label><input id="cta_text">
 <label for="cta_url">Button link</label><input id="cta_url">
 <label for="signoff">Sign-off</label><input id="signoff">
+<div class="send"><h2>Send from Gmail</h2>
+<label for="from">From</label><select id="from"><option>akshatsinghchauhan38@gmail.com</option><option>axtsam30@gmail.com</option></select>
+<label for="to">To</label><input id="to" type="email" placeholder="name@business.com">
+<p class="hint">Uses the Subject above.</p>
+<button class="primary" id="sendGmail">Copy &amp; open in Gmail</button>
+<p class="hint">A new Gmail message opens with the To and Subject filled in. Click in the message body, paste with Ctrl+V (Cmd+V on Mac), check it, then press Send. Nothing is sent until you press Send.</p></div>
+
 <p class="hint">Your text is saved in this browser automatically.</p>
 </section>
 <section class="preview">
@@ -97,21 +108,34 @@ function emailBody(){ // the part Gmail keeps: everything inside <body>
   const m = render().match(/<body[^>]*>([\s\S]*)<\/body>/i); return m ? m[1] : render();
 }
 async function copyEmail(){
+  const ok = await copyHtml();
+  flash(ok ? "Copied. Now paste into a new Gmail message." : "Copy was blocked. Click into the preview, press Ctrl+A / Cmd+A, then Ctrl+C / Cmd+C.");
+  return ok;
+}
+async function copyHtml(){
   const html = emailBody();
   const text = $("frame").contentDocument ? $("frame").contentDocument.body.innerText : "";
   try{
     if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
       await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);
-      flash("Copied. Now paste into a new Gmail message."); return;
+      return true;
     }
     throw new Error("no ClipboardItem");
   }catch(e){
-    const doc = $("frame").contentDocument; const win = $("frame").contentWindow;
-    const range = doc.createRange(); range.selectNodeContents(doc.body);
-    const sel = win.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-    const ok = doc.execCommand("copy"); sel.removeAllRanges();
-    flash(ok ? "Copied. Now paste into a new Gmail message." : "Copy was blocked. Click into the preview, press Cmd+A, then Cmd+C.");
+    try{
+      const doc = $("frame").contentDocument; const win = $("frame").contentWindow;
+      const range = doc.createRange(); range.selectNodeContents(doc.body);
+      const sel = win.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      const ok = doc.execCommand("copy"); sel.removeAllRanges(); return ok;
+    }catch(e2){ return false; }
   }
+}
+async function sendGmail(){
+  const from=$("from").value, to=$("to").value.trim(), su=$("subject").value;
+  const ok = await copyHtml();
+  const url="https://mail.google.com/mail/?authuser="+encodeURIComponent(from)+"&view=cm&fs=1&to="+encodeURIComponent(to)+"&su="+encodeURIComponent(su);
+  const w = window.open(url,"_blank","noopener");
+  flash((ok?"Email copied. ":"Copy was blocked: use Copy email first. ")+(w===null?"Pop-up blocked: allow pop-ups for this page.":"Paste with Ctrl+V / Cmd+V in Gmail, then press Send."));
 }
 async function copySubject(){
   const s = $("subject").value;
@@ -131,7 +155,7 @@ function setDefaults(){ for(const k in DEFAULTS) if(!$(k).value) $(k).value = DE
 try{ const saved = JSON.parse(localStorage.getItem(KEY)||"{}"); IDS.forEach(id=>{ if(saved[id]!==undefined) $(id).value = saved[id]; }); }catch(e){}
 setDefaults();
 IDS.forEach(id=>$(id).addEventListener("input", update));
-$("copy").onclick = copyEmail; $("copySubject").onclick = copySubject; $("download").onclick = download; $("clear").onclick = clearAll;
+$("copy").onclick = copyEmail; $("sendGmail").onclick = sendGmail; $("copySubject").onclick = copySubject; $("download").onclick = download; $("clear").onclick = clearAll;
 update();
 </script>
 </body></html>
