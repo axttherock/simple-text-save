@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ObsidianPage } from "@/components/obsidian/landing";
+import { AssurancePage } from "@/components/assurance/page";
 
-export const Route = createFileRoute("/")({ component: ObsidianPage });
+export const Route = createFileRoute("/")({ component: AssurancePage });

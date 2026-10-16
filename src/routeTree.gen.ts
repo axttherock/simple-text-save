@@ -15,6 +15,7 @@ import { Route as FirstLookRouteImport } from './routes/first-look'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as ApiFirstLookRouteImport } from './routes/api/first-look'
+import { Route as ApiGeoRouteImport } from './routes/api/geo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const ApiFirstLookRoute = ApiFirstLookRouteImport.update({
   path: '/api/first-look',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGeoRoute = ApiGeoRouteImport.update({
+  id: '/api/geo',
+  path: '/api/geo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
+  '/api/geo': typeof ApiGeoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
+  '/api/geo': typeof ApiGeoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
+  '/api/geo': typeof ApiGeoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,6 +90,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/thank-you'
     | '/api/first-look'
+    | '/api/geo'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/thank-you'
     | '/api/first-look'
+    | '/api/geo'
   id:
     | '__root__'
     | '/'
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/thank-you'
     | '/api/first-look'
+    | '/api/geo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +118,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ThankYouRoute: typeof ThankYouRoute
   ApiFirstLookRoute: typeof ApiFirstLookRoute
+  ApiGeoRoute: typeof ApiGeoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiFirstLookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/geo': {
+      id: '/api/geo'
+      path: '/api/geo'
+      fullPath: '/api/geo'
+      preLoaderRoute: typeof ApiGeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -162,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ThankYouRoute: ThankYouRoute,
   ApiFirstLookRoute: ApiFirstLookRoute,
+  ApiGeoRoute: ApiGeoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

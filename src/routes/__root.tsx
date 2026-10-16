@@ -20,26 +20,27 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
+      { title: "AYAM Strategies · Decision Assurance for owners" },
       { name: "google-site-verification", content: "O8_rJahcFxkr-dfEem5-7qaapq8W964CtW6yd4VoYFM" },
       {
         name: "description",
         content:
-          "Know if your next big bet pays — before you make it. Decision Contracts for owner-led businesses. Every number labeled Verified, Estimate, or Unknown.",
+          "Decision Assurance for owners. A second opinion before you sign a lease, a loan, a key hire, or an expansion. Fixed fee, written go, wait, or stop.",
       },
-      { name: "theme-color", content: "#0B0F19" },
+      { name: "theme-color", content: "#F3EDE2" },
+      { name: "color-scheme", content: "light" },
       { property: "og:title", content: APP_NAME },
       {
         property: "og:description",
         content:
-          "One expensive go-or-stop decision, turned into numbers you can check.",
+          "Before you sign it, have it checked. A second opinion on the decision, with every number labeled.",
       },
       { property: "og:image", content: "https://ayam-strategies.vercel.app/og.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: APP_NAME },
-      { name: "twitter:description", content: "Clear go-or-stop answers for one big business decision." },
+      { name: "twitter:description", content: "Decision Assurance for owners. A second opinion before you sign." },
       { name: "twitter:image", content: "https://ayam-strategies.vercel.app/og.jpg" },
     ],
     links: [
@@ -49,7 +50,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
       },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
@@ -64,7 +65,7 @@ export const Route = createRootRoute({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduce){document.documentElement.classList.add('motion');document.documentElement.style.setProperty('--p','0')}}catch(e){}",
+              "",
           }}
         />
         <PreviewHostBridge />
