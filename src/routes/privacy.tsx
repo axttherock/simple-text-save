@@ -51,7 +51,7 @@ function PrivacyPage() {
           </div>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>What I collect</h2>
           <p>
-            When you book a consultation or write in, I keep your name, email, the decision you describe, and the two
+            When you request a consultation or write in, I keep your name, email, the decision you describe, and the two
             ranges you choose. I do not ask for full books, passwords or payment details on first contact.
           </p>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>What I do with it</h2>
@@ -71,7 +71,7 @@ function PrivacyPage() {
           <h2 style={{ fontSize: 22, marginTop: 28 }}>Analytics</h2>
           <p>
             The site uses privacy-friendly analytics (Vercel Analytics) without advertising cookies. It shows which pages
-            help owners book a consultation. It does not build an advertising profile of you.
+            help owners request a consultation. It does not build an advertising profile of you.
           </p>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>Your rights, wherever you are</h2>
           <p>

@@ -174,14 +174,14 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
       </p>
       <div className="ob-hero-actions">
         <button className="ob-cta" type="button" onClick={onBook}>
-          Book consultation
+          Request a private consultation
         </button>
         <button className="ob-cta-ghost" type="button" onClick={onProof}>
           See real analysis
         </button>
       </div>
       <p className="ob-offer-tease">
-        Limited-time offer: your first Decision Report, <s>$2,000</s> <strong>FREE</strong>. Ends November 30, 2026.
+        Limited-time offer: your first Decision Report, <s>$2,000</s> <strong>complimentary</strong>. Through November 30, 2026.
       </p>
       <p className="ob-obj">
         Do you need my books? Not for the call. What if the answer is stop? Then it worked.
@@ -374,20 +374,20 @@ function Offer({ onBook }: { onBook: () => void }) {
   return (
     <section className="ob-method" id="offer">
       <article className="ob-glass ob-pad ob-offer">
-        <p className="ob-kicker">Limited-time offer</p>
+        <p className="ob-kicker">Introductory offer · Limited time</p>
         <h2>
           Your first Decision Report: <s className="ob-offer-was">$2,000</s>{" "}
-          <span className="ob-offer-free">FREE</span>
+          <span className="ob-offer-free">Complimentary</span>
         </h2>
         <p className="ob-lead">
-          For a limited time, your first report is on me. One decision, your numbers, a clear go, wait, or stop. No card
-          needed.
+          For a limited time, your first Decision Report is complimentary. One decision, your numbers, and a clear go, wait,
+          or stop. No card needed.
         </p>
-        <p className="ob-offer-deadline">Offer ends November 30, 2026.</p>
+        <p className="ob-offer-deadline">Offer available through November 30, 2026.</p>
         <button className="ob-cta" type="button" onClick={onBook}>
-          Book consultation
+          Request a private consultation
         </button>
-        <p className="ob-note">One free report per business. Paid plans are optional afterward.</p>
+        <p className="ob-note">One complimentary report per business. Paid engagements are optional afterward.</p>
       </article>
     </section>
   );
@@ -397,7 +397,7 @@ function Plans() {
   return (
     <section className="ob-method" id="plans">
       <p className="ob-kicker">Plans</p>
-      <h2>Three ways to work together.</h2>
+      <h2>Three ways to engage.</h2>
       <p className="ob-lead ob-measure">
         One fixed fee, agreed before work starts. No hourly billing.
       </p>
@@ -415,14 +415,14 @@ function Plans() {
               ))}
             </ul>
             <p className="ob-note">{plan.time}</p>
-            <p className="ob-plan-terms"><strong>Payment:</strong> {plan.terms}</p>
+            <p className="ob-plan-terms"><strong>Payment terms:</strong> {plan.terms}</p>
           </article>
         ))}
       </div>
       <p className="ob-lead ob-measure">
-        Pay by bank transfer, PayPal, or card. Invoice in USD. Nothing is due until we agree on the scope in writing.
+        Payment by bank transfer, PayPal, or card, invoiced in USD. Nothing is due until we agree on the scope in writing.
       </p>
-      <p className="ob-obj">Not sure which fits? We agree it on the first consultation.</p>
+      <p className="ob-obj">Not sure which fits? We decide together in your first consultation.</p>
     </section>
   );
 }
@@ -695,7 +695,7 @@ const FAQ = [
 function Faq() {
   return (
     <section className="ob-method" id="faq">
-      <p className="ob-kicker">Before you book</p>
+      <p className="ob-kicker">Before you request a consultation</p>
       <h2>Short answers.</h2>
       <div className="ob-faq">
         {FAQ.map((item) => (
@@ -764,7 +764,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
     <footer className="ob-close" id="book">
       <p className="ob-quiet">A named person. A written result. A direct line.</p>
       <div className={`ob-glass ob-brief ${armed ? "is-building" : ""}`}>
-        <p className="ob-kicker">Book consultation</p>
+        <p className="ob-kicker">Request a private consultation</p>
         <Scramble text="You tell me the decision. I tell you which number decides it." play={armed} />
         <p className="ob-lead">
           About 40 seconds. No slides. Nothing is held until I confirm.{" "}

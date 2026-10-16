@@ -59,7 +59,7 @@ const STEPS = [
   ["Share the decision", "Use the form below. A few minutes. No documents needed yet."],
   ["I review it", "I read what you sent and the public evidence. I reply within one working day to say whether a First Look fits."],
   ["Your First Look", "A short written view: the question, what decides it, assumptions labeled Verified, Estimate or Unknown, a small test, and a point to change course."],
-  ["Talk it through", "Book consultation to go through it together and decide the next step. If the answer is to wait or stop, I say so."],
+  ["Talk it through", "Request a private consultation to walk through it together and decide the next step. If the answer is to wait or stop, I say so."],
 ];
 
 const EMPTY: FirstLookInput = { name: "", email: "", company: "", website: "", country: "", revenue: "", category: "", timeline: "", challenge: "" };
@@ -156,7 +156,7 @@ function FirstLookPage() {
         </Link>
         <nav className="ob-nav-links" aria-label="Primary">
           <Link to="/">Home</Link>
-          <a href="#enquire">Book consultation</a>
+          <a href="#enquire">Request a private consultation</a>
         </nav>
       </header>
 
@@ -170,7 +170,7 @@ function FirstLookPage() {
             to change course.
           </p>
           <div className="ob-hero-actions">
-            <a className="ob-cta" href="#enquire">Book consultation</a>
+            <a className="ob-cta" href="#enquire">Request a private consultation</a>
             <a className="ob-cta-ghost" href="#sample">See a sample report</a>
           </div>
         </section>
@@ -217,7 +217,7 @@ function FirstLookPage() {
 
         <section className="ob-close fl-section" id="enquire" aria-labelledby="fl-form-title">
           <div className="ob-glass ob-brief fl-form">
-            <p className="ob-kicker">Book consultation</p>
+            <p className="ob-kicker">Request a private consultation</p>
             <h2 id="fl-form-title">Tell me about the decision.</h2>
             <p className="ob-lead">I reply within one working day. Fields marked * are required.</p>
             <form onSubmit={onSubmit} noValidate aria-describedby="fl-privacy">
@@ -288,7 +288,7 @@ function FirstLookPage() {
                 I use these details only to reply to you about this decision. Your data is never used to train AI models.
                 Read the <Link to="/privacy">Privacy notice</Link>.
               </p>
-              <button type="submit" disabled={busy}>{busy ? "Sending…" : "Book consultation"}</button>
+              <button type="submit" disabled={busy}>{busy ? "Sending…" : "Request a private consultation"}</button>
               <p className="fl-status" role="status" aria-live="polite">{status}</p>
             </form>
           </div>
