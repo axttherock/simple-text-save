@@ -2125,3 +2125,18 @@ html { scroll-behavior: smooth; }
 .ob-sample-table em { font-style: normal; font-weight: 700; }
 .ob-promises p + p { margin-top: 10px; }
 #inside { margin-top: 16px; }
+
+/* Offer card alignment */
+.ob-offer { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 760px; margin-inline: auto; }
+.ob-offer > * { max-width: 600px; margin-inline: auto; text-align: center; }
+.ob-offer .ob-lead { text-wrap: balance; max-width: 560px; }
+.ob-offer-title { margin: 8px 0 6px; text-wrap: balance; }
+.ob-offer-price { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.5em; margin: 0 0 14px; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.1; font-weight: 800; }
+.ob-offer-price .ob-offer-was, .ob-offer-price .ob-offer-free { font-size: 1em; line-height: inherit; }
+.ob-offer-price .ob-offer-was { opacity: 0.55; font-weight: 500; }
+.ob-offer-price .ob-offer-free { color: #e8b4b0; font-weight: 800; }
+.ob-offer .ob-cta { align-self: center; }
+@media (max-width: 600px) {
+  .ob-offer { padding: 24px 18px; }
+  .ob-offer .ob-cta { width: 100%; }
+}

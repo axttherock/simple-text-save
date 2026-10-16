@@ -406,10 +406,11 @@ function Offer({ onBook }: { onBook: () => void }) {
     <section className="ob-method" id="offer">
       <article className="ob-glass ob-pad ob-offer">
         <p className="ob-kicker">Introductory offer · Limited time</p>
-        <h2>
-          Your first Decision Report: <s className="ob-offer-was">$2,000</s>{" "}
+        <h2 className="ob-offer-title">Your first Decision Report</h2>
+        <p className="ob-offer-price">
+          <s className="ob-offer-was">$2,000</s>
           <span className="ob-offer-free">Complimentary</span>
-        </h2>
+        </p>
         <p className="ob-lead">
           For a limited time, your first Decision Report is complimentary. One decision, your numbers, and a clear go, wait,
           or stop. No card needed.
