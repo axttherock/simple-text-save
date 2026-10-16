@@ -225,7 +225,7 @@ function ExampleCards() {
       }}
     >
       <div className="a-ex-top">
-        <p className="a-ledger-h">Example {i + 1} of {n}</p>
+        <p className="a-ledger-h"><span data-no-i18n>{i + 1} / {n}</span></p>
         <div className="a-ex-arrows">
           <button type="button" aria-label="Previous example" onClick={() => go(i - 1)}>&#8249;</button>
           <button type="button" aria-label="Next example" onClick={() => go(i + 1)}>&#8250;</button>
@@ -293,7 +293,7 @@ function Hero({ country }: { country: CountryPrice }) {
             <a className="a-btn a-btn-ghost" href="#pricing">See fixed prices</a>
           </div>
           <p className="a-tease">
-            Through {OFFER_END}: your first Decision Report <s>{country.anchor}</s> <strong>complimentary</strong>.
+            {`Through ${OFFER_END}: your first Decision Report`} <s>{country.anchor}</s> <strong>complimentary</strong>.
           </p>
         </div>
         <ExampleCards />
@@ -349,11 +349,10 @@ function WhoChecks() {
 }
 
 const STATS = [
-  ["97%", "offer no small test before the big spend"],
-  ["94%", "don't label how certain their numbers are"],
-  ["94%", "set no written stop rule"],
-  ["94%", "publish no refund policy"],
-];
+  ["97%", "Advisory firms in my review of 31 that offer no small test before the big spend", "AYAM: Review + Test and Assured Rollout include a small test with its own budget and stop rule.", 1],
+  ["23%", "US clients who say management consulting firms charge more in fees than they add in value", "AYAM: one fixed fee, agreed up front, the same whatever the answer.", 2],
+  ["22%", "UK small business owners surveyed who said consultants’ advice was too complicated", "AYAM: a 2-3 page report in plain English that ends with go, wait, or stop.", 3],
+] as const;
 
 const USPS = [
   ["Test small before the big spend", "Review + Test and Assured Rollout include a small test with its own budget, timeline, and success numbers."],
@@ -370,15 +369,23 @@ function Why() {
     <section className="a-sec a-sec-alt" id="why" aria-labelledby="why-h">
       <div className="a-wrap">
         <div className="a-stats">
-          <p className="a-eyebrow">Independent market review · October 2026</p>
+          <p className="a-eyebrow">What the research says</p>
           <h2 id="why-h">What most advisory firms leave out.</h2>
           <p className="a-body">I reviewed the published pricing and service pages of 31 advisory firms across 10 countries.</p>
           <ul className="a-stat-row">
-            {STATS.map(([n, c]) => (
-              <li key={c}><b>{n}</b><span>{c}</span></li>
+            {STATS.map(([n, c, us, ref]) => (
+              <li key={c}><b data-no-i18n>{n}<sup>{ref}</sup></b><span>{c}</span><em className="a-stat-us">{us}</em></li>
             ))}
           </ul>
-          <p className="a-stats-close">Every one of these is included at AYAM, in writing.</p>
+          <p className="a-stats-close">Every one of these is included at AYAM, up front.</p>
+          <details className="a-sources">
+            <summary>Sources</summary>
+            <ol>
+              <li>AYAM review of the published pricing and service pages of 31 advisory firms in 10 countries, October 2026 (30 of 31).</li>
+              <li><span>Source Global Research, “Measuring value”: 23% of US clients think management consulting firms charge more in fees than they add in value.</span> <a href="https://sourceglobalresearch.com/market-update/measuring-value" target="_blank" rel="noopener" data-no-i18n>sourceglobalresearch.com</a></li>
+              <li><span>Zeqr survey of UK small businesses, reported by Business Matters, April 20, 2017: 22% said the advice was too complicated.</span> <a href="https://bmmagazine.co.uk/news/small-businesses-spend-over-60-billion-year-accessing-expert-consultants/" target="_blank" rel="noopener" data-no-i18n>bmmagazine.co.uk</a></li>
+            </ol>
+          </details>
         </div>
         <p className="a-eyebrow a-mt">Why AYAM is different</p>
         <ol className="a-usps">
@@ -588,9 +595,9 @@ function Pricing({
         </div>
 
         <div className="a-price-notes">
-          <p><b>Why this price in {country.name}:</b> {country.why}</p>
+          <p><b>Why this price:</b> <span data-no-i18n>{country.name}.</span> {country.why}</p>
           {country.dental && (
-            <p><b>Dental and healthcare practices:</b> Review {country.dental}. Review + Test and Assured Rollout stay at the standard fees above.</p>
+            <p><b>Dental and healthcare practices:</b> <span>Review</span> <span data-no-i18n>{country.dental}</span>. <span>Review + Test and Assured Rollout stay at the standard fees above.</span></p>
           )}
           <p><b>What affects the fee:</b> Fees are fixed for owner-led businesses. Larger enterprises or projects needing extensive data analysis are quoted separately after the first consultation, before any work begins.</p>
           <p><b>Upgrade credit:</b> Your Review fee counts toward Review + Test if you upgrade within 60 days.</p>
@@ -804,7 +811,7 @@ function Book() {
           </div>
           <button type="submit" className="a-btn" disabled={busy}>{busy ? "Sending…" : "Request a private consultation"}</button>
           <p className="a-small">About 40 seconds. No slides. <Link to="/privacy">Privacy</Link>.</p>
-          <p className="a-form-alt">Prefer email? <a href={`mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision call")}&body=${encodeURIComponent("Up to three decisions I am weighing:\n1.\n2.\n3.")}`}>Write to {MAIL}</a> with up to three decisions, one line each.</p>
+          <p className="a-form-alt"><span>Prefer email? Send up to three decisions, one line each:</span> <a data-no-i18n href={`mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision call")}&body=${encodeURIComponent("Up to three decisions I am weighing:\n1.\n2.\n3.")}`}>{MAIL}</a></p>
           {error && <p className="a-small a-error" role="alert">{error}</p>}
           {sent && <p className="a-small a-ok" role="status">Request received. I will write back to confirm a time. If nothing arrives, email {MAIL}.</p>}
         </form>

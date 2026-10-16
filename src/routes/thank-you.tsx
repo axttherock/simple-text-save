@@ -38,8 +38,8 @@ function ThankYouPage() {
           <li><b aria-hidden="true">3</b><div><h3>We talk it through</h3><p>If a written view would help, you get a clear scope first. If not, I say so.</p></div></li>
         </ol>
         <div className="ob-glass" style={{ padding: 24, marginTop: 28, maxWidth: 640 }}>
-          <p style={{ marginTop: 0 }}>While you wait, see the format of a written view in the <a href="/AYAM-Sample-Decision-Report.pdf" target="_blank" rel="noopener">sample report (PDF)</a>.</p>
-          <p style={{ marginBottom: 0 }}>Nothing arrived after a working day? Check your spam folder, or write to <a href="mailto:axtsam30@gmail.com">axtsam30@gmail.com</a>.</p>
+          <p style={{ marginTop: 0 }}>While you wait, see the format of a written view: <a href="/AYAM-Sample-Decision-Report.pdf" target="_blank" rel="noopener">sample report (PDF)</a>.</p>
+          <p style={{ marginBottom: 0 }}>Nothing arrived after a working day? Check your spam folder, or write to me: <a href="mailto:axtsam30@gmail.com">axtsam30@gmail.com</a>.</p>
         </div>
         <p style={{ marginTop: 28 }}><Link to="/">Back to AYAM Strategies</Link></p>
       </main>

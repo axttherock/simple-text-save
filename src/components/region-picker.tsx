@@ -48,7 +48,7 @@ export function RegionPicker() {
         <span aria-hidden="true">{flag}</span>
         <span className="a-region-code">{entry.country}</span>
         <span className="a-region-lang">{SHORT[entry.lang] ?? "EN"}</span>
-        <span className="a-sr">{entry.label} – {entry.langName}. Choose your country or region</span>
+        <span className="a-sr"><span data-no-i18n>{entry.label} – {entry.langName}.</span> <span>Choose your country/region</span></span>
       </button>
       {open && (
         <div className="a-rp" role="dialog" aria-modal="true" aria-labelledby="rp-title" onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
