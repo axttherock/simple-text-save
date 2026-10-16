@@ -374,3 +374,12 @@ html { scroll-padding-top: 76px; }
 .a-form-row { align-items: end; }
 .a-foot { border-top: 0; padding-top: 0; }
 .a-foot > .a-disclaimer { padding-top: 20px; border-top: 1px solid var(--color-ink); max-width: none; }
+.ob-nav-links a { white-space: nowrap; }
+.ob-nav-links a[href="#enquire"] { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; background: var(--color-ox); color: var(--color-paper); border-radius: 2px; }
+@media (max-width: 640px) {
+  .ob-nav { height: 60px; }
+  .ob-mark img { height: 30px; }
+  .ob-nav-links { gap: 12px; }
+  .ob-nav-links a { font-size: 14px; }
+  .fl-root .ob-nav-links a[href="/"] { display: none; }
+}
