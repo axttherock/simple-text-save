@@ -542,3 +542,15 @@ html { scrollbar-gutter: stable; }
 @media (max-width: 640px) { .a-head-l { gap: 8px; } .a-region { padding: 0 7px; gap: 4px; } }
 @media (max-width: 400px) { .a-region-lang { display: none; } }
 .a-hp, .ob-hp { position: absolute !important; inset-inline-start: 0; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+
+/* ---------- Brand mark + tagline (mark always left of the wordmark, also in RTL) ---------- */
+.a-logo { flex-direction: row !important; align-items: center; gap: 10px; direction: ltr; }
+.a-mark { color: var(--color-ink); flex: none; display: block; }
+.a-logo-word { display: flex; flex-direction: column; font: 600 22px/1 var(--font-display); letter-spacing: .06em; }
+.a-logo-word small { font: 500 9px/1 var(--font-mono); letter-spacing: .32em; text-transform: uppercase; color: var(--color-muted); margin-top: 4px; }
+.a-tagline { font: italic 400 14px/1 "Fraunces", Georgia, serif; color: var(--color-ox); letter-spacing: .01em; padding-inline-start: 12px; border-inline-start: 1px solid var(--color-line); white-space: nowrap; align-self: center; }
+html[lang] .a-logo-word, html[lang] .a-tagline { font-family: "Fraunces", Georgia, serif; letter-spacing: .06em !important; }
+html[lang] .a-tagline { letter-spacing: .01em !important; }
+html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-spacing: .32em !important; }
+@media (max-width: 1180px) { .a-tagline { display: none; } }
+@media (max-width: 640px) { .a-mark { width: 22px; height: 29px; } .a-logo { gap: 7px; } .a-logo-word { font-size: 19px; } }

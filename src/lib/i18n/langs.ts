@@ -112,12 +112,14 @@ export function detectEntry(country: string | null | undefined, acceptLanguage: 
   const tags = typeof acceptLanguage === "string" || acceptLanguage == null ? parseAccept(acceptLanguage as string) : [...acceptLanguage];
   const options = ENTRIES.filter((e) => e.country === c);
   if (!options.length) return findEntry(DEFAULT_ENTRY)!;
+  // No browser-language match: prefer that country's English entry if it has one.
+  const fallback = options.find((e) => e.lang === "en") ?? options[0];
   for (const t of tags) {
     const l = tagToLang(t, c);
     const hit = options.find((e) => e.lang === l);
     if (hit) return hit;
   }
-  return options[0];
+  return fallback;
 }
 
 export const RTL = new Set<string>(["ar"]);

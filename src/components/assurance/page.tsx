@@ -100,8 +100,9 @@ export function AssurancePage() {
       <header className="a-head">
         <div className="a-wrap a-head-in">
           <div className="a-head-l">
-            <a className="a-logo" href="#top" aria-label="AYAM Strategies, home">
-              AYAM<small>Strategies</small>
+            <a className="a-logo" href="#top" aria-label="AYAM Strategies, home" data-no-i18n>
+              <span className="a-logo-word">AYAM<small>Strategies</small></span>
+              <span className="a-tagline">It&apos;s Within You</span>
             </a>
             <RegionPicker />
           </div>
