@@ -2118,3 +2118,10 @@ html { scroll-behavior: smooth; }
 .ob-plan-facts { margin: 14px 0 0; font-size: 0.95em; }
 .ob-plan-facts dt { font-weight: 700; margin-top: 10px; color: #e8b4b0; }
 .ob-plan-facts dd { margin: 2px 0 0; }
+
+.ob-sample-table { margin: 0 0 20px; overflow-x: auto; }
+.ob-sample-table table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+.ob-sample-table th, .ob-sample-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.ob-sample-table em { font-style: normal; font-weight: 700; }
+.ob-promises p + p { margin-top: 10px; }
+#inside { margin-top: 16px; }

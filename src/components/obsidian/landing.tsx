@@ -166,9 +166,9 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
   return (
     <section className="ob-hero">
       <p className="ob-kicker">Decision Contracts · AYAM Strategies</p>
-      <h1>Know if your next big bet pays — before you make it.</h1>
+      <h1>Test it small before you spend big.</h1>
       <p className="ob-lead ob-measure">
-        A new line, a second site, a key hire, a loan. One expensive go-or-stop decision, turned into numbers you can
+        Know if your next big bet pays before you make it. A new line, a second site, a key hire, a loan. One expensive go-or-stop decision, turned into numbers you can
         check. Each figure is labeled Verified, Estimate or Unknown. AI-crafted with a person&apos;s artistic approach: I
         check every number and sign off before anything reaches you.
       </p>
@@ -344,38 +344,60 @@ const PLANS = [
   {
     id: "A",
     name: "Focused decision",
-    body: "One decision. A quick read of your numbers and a clear go, wait or stop.",
+    body: "One decision, tested on paper: the numbers, the risks, and a clear go, wait, or stop.",
     price: "$4,000",
     terms: "50% to start, 50% when the report is delivered.",
-    gets: ["A consultation to frame your one decision", "A review of your numbers plus public data", "Every figure labeled Verified, Estimate, or Unknown", "A two-page report with a clear go, wait, or stop", "The one number that decides it"],
+    gets: [
+      "A scoping call to frame your one decision",
+      "Every number labeled Verified, Estimate, or Unknown",
+      "A base case and a downside case",
+      "The case against: the strongest reasons not to go ahead",
+      "A 2-3 page go, wait, or stop report plus the Excel model",
+      "A results call and two rounds of review",
+      "Signed by me",
+    ],
     time: "Usually about 3 weeks.",
     provide: "The decision you are weighing and the figures you already trust. Full books are not needed.",
-    receive: "A two-page Decision Report with a clear go, wait, or stop.",
-    excludes: "Test plans, ongoing marketing work, and open-ended retainers.",
+    receive: "A signed 2-3 page Decision Report, the Excel model, and a results call.",
+    excludes: "Running the test, implementation, lender packages, and legal, tax, or accounting advice.",
   },
   {
     id: "B",
     name: "Decision and test",
-    body: "Plan A, plus a small test plan and the points where you change course.",
+    body: "Everything in Focused decision, plus one small test before the big spend.",
     price: "$8,000",
     terms: "50% to start, 50% when the test plan is delivered.",
-    gets: ["Everything in Focused decision", "A 13-week small test plan before the big spend", "Written change-course points: when to continue, adjust, or stop", "Check-ins during the test", "A final go or stop after the results"],
-    time: "Usually about 90 days, including a 13-week test.",
+    gets: [
+      "Everything in Focused decision",
+      "One small test design: budget, length, and the numbers that count as success",
+      "Written points for stopping or changing course",
+      "Six check-ins, one every two weeks",
+      "Email replies within 2 business days",
+      "An end-of-test update",
+    ],
+    time: "Usually about 90 days, including the test.",
     provide: "Your figures, plus the results of the small test as you run it.",
-    receive: "The Decision Report, a 13-week test plan with written change-course points, and a final go or stop.",
-    excludes: "A staged rollout plan, ongoing marketing work, and open-ended retainers.",
+    receive: "The Decision Report and model, a written test plan with stop points, and an end-of-test update.",
+    excludes: "The cost of the test itself, running the test, managing staff or vendors, implementation, and legal or tax advice.",
   },
   {
     id: "C",
     name: "Full Decision Contract",
-    body: "A staged rollout, the tests and the thresholds, written down and signed.",
+    body: "Everything in Decision and test, plus a staged rollout written down and signed.",
     price: "$14,000",
     terms: "40% to start, 30% at the midpoint review, 30% on the signed contract.",
-    gets: ["Everything in Decision and test", "A staged rollout plan", "The tests and thresholds for each stage", "A signed one-page Decision Contract", "A timeline agreed on the first consultation"],
+    gets: [
+      "Everything in Decision and test",
+      "A staged rollout with a threshold for each stage",
+      "A one-page summary for lenders or partners",
+      "Up to three scenarios",
+      "Monthly check-ins during the rollout",
+      "A signed one-page Decision Contract",
+    ],
     time: "Timeline agreed on the first consultation.",
     provide: "Your figures and test results at each stage of the rollout.",
-    receive: "A staged rollout plan with tests and thresholds, and a signed one-page Decision Contract.",
-    excludes: "Ongoing marketing work and open-ended retainers.",
+    receive: "A staged rollout plan with thresholds, a summary page for lenders or partners, and a signed one-page Decision Contract.",
+    excludes: "Running the test, implementation, raising money, guaranteeing results, and legal or tax advice. Multi-site or heavy-data projects are quoted separately.",
   },
 ];
 
@@ -410,6 +432,20 @@ function Plans() {
       <p className="ob-lead ob-measure">
         One fixed fee, agreed before work starts. No hourly billing.
       </p>
+      <div className="ob-glass ob-pad ob-sample-table">
+        <p className="ob-kicker">Example only · not a real client</p>
+        <h3>How labeled numbers look</h3>
+        <table>
+          <thead>
+            <tr><th>Figure</th><th>Value</th><th>Label</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cost of the new equipment</td><td>$20,000</td><td><em data-tag="Verified">Verified</em></td><td>Supplier quote on file</td></tr>
+            <tr><td>Extra sales per working day</td><td>$300</td><td><em data-tag="Estimate">Estimate</em></td><td>Worked out from last year&apos;s busy days</td></tr>
+            <tr><td>Customer payment delay</td><td>—</td><td><em data-tag="Unknown">Unknown</em></td><td>No records yet, so it stays blank</td></tr>
+          </tbody>
+        </table>
+      </div>
       <div className="ob-plans">
         {PLANS.map((plan) => (
           <article key={plan.id} className="ob-glass ob-pad ob-plan">
@@ -445,6 +481,29 @@ function Plans() {
         <strong>What affects the fee:</strong> Fees are fixed for owner-led businesses. Larger enterprises or projects
         needing extensive data analysis are quoted separately after the first consultation, before any work begins.
       </p>
+      <p className="ob-note ob-measure"><strong>Upgrade credit:</strong> Your Focused decision fee counts toward an upgrade within 60 days.</p>
+      <div className="ob-glass ob-pad ob-promises">
+        <p>
+          <strong>Independence.</strong> My fee is the same whether the answer is go, wait, or stop. I take no commissions
+          from lenders, landlords, or vendors.
+        </p>
+        <p>
+          <strong>Guarantee.</strong> If you don&apos;t get a clear go, wait, or stop with the numbers behind it, I keep
+          working at no extra charge. Full refund if you cancel before kickoff.
+        </p>
+      </div>
+      <div className="ob-glass ob-pad" id="inside">
+        <h3>What&apos;s inside your report</h3>
+        <ul className="ob-checklist">
+          <li>The one decision, in a sentence</li>
+          <li>Every number labeled Verified, Estimate, or Unknown</li>
+          <li>A base case and a downside case</li>
+          <li>The case against going ahead</li>
+          <li>The one number that decides it</li>
+          <li>A clear go, wait, or stop, with the next step</li>
+        </ul>
+        <p className="ob-note">Every report is personally checked and signed by Akshat Singh Chauhan, MBA.</p>
+      </div>
       <p className="ob-obj">Not sure which fits? We decide together in your first consultation.</p>
     </section>
   );
