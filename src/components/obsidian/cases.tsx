@@ -150,6 +150,18 @@ const MARKETS: { id: string; name: string; cases: Case[] }[] = [
         ],
         "test": "Subcontract the route for a few months before buying trucks.",
         "change": "If volume falls below the agreed weekly loads, do not buy."
+      },
+      {
+        "label": "A bookkeeping firm",
+        "q": "Open a second office in another province?",
+        "diagnosis": [
+          "Check first: how many clients you already serve in that province.",
+          "Numbers that matter: fees per client, staff cost, time to win local clients.",
+          "Likely risk: provincial rules and payroll setup take longer than planned.",
+          "Hidden cost: lease, GST/HST setup and local hiring time."
+        ],
+        "test": "Serve a small group of clients there remotely for a few months first.",
+        "change": "If local enquiries stay under the agreed level, keep one office."
       }
     ]
   },
@@ -180,6 +192,18 @@ const MARKETS: { id: string; name: string; cases: Case[] }[] = [
         ],
         "test": "Run pop-up classes in the area for a set number of weeks.",
         "change": "If pop-up classes stay under half full, stop."
+      },
+      {
+        "label": "A dental practice",
+        "q": "Add a second surgery room, or extend opening hours?",
+        "diagnosis": [
+          "Check first: how full the current room is, by hour and day.",
+          "Numbers that matter: waiting list, cancellations, time per appointment.",
+          "Likely risk: hiring a second dentist takes longer than planned.",
+          "Hidden cost: fit-out, equipment and staff for longer hours."
+        ],
+        "test": "Open extra evening or Saturday sessions for a set number of weeks first.",
+        "change": "If the extra sessions stay well under half full, keep one room."
       }
     ]
   },

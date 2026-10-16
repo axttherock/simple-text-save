@@ -411,3 +411,16 @@ em.t-v, em.t-e, em.t-u { font: 500 10px/1 var(--font-mono); letter-spacing: .1em
 .a-cs-flag { font-size: 17px; line-height: 1; }
 @media (max-width: 640px) { .a-cs-list { max-height: 60vh; } }
 @media (prefers-reduced-motion: reduce) { .a-reveal { opacity: 1; transform: none; } }
+
+/* Equal-height use-case cards */
+.ob-case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+@media (max-width: 960px) { .ob-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ob-case-grid { grid-template-columns: 1fr; gap: 12px; } }
+.ob-case { display: flex; flex-direction: column; background: var(--color-panel); border: 1px solid var(--color-line); padding: 18px 18px 16px; }
+.ob-case summary { min-height: 120px; align-content: start; grid-template-rows: auto auto 1fr; }
+.ob-case summary::after { top: 0; line-height: 22px; }
+@media (max-width: 640px) { .ob-case summary { min-height: 100px; } }
+/* Equal heights elsewhere */
+.a-usps li, .a-stat-row li, .a-plan, .a-steps li, .a-reviews li { height: 100%; }
+.a-stat-row, .a-usps, .a-plans, .a-steps, .a-reviews { align-items: stretch; }
+#cases.ob-method { max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
