@@ -243,8 +243,13 @@ function ExampleCards() {
             inert={k === i ? undefined : true}
             aria-live={k === i && paused ? "polite" : "off"}
           >
-            <p className="a-ledger-t">{ex.q}</p>
-            <p className="a-ledger-key"><em className="t-v">Verified</em> checked · <em className="t-e">Estimate</em> best guess · <em className="t-u">Unknown</em> needs testing</p>
+            <p className="a-ledger-key">
+              <span><em className="t-v">Verified</em> checked</span>
+              <span aria-hidden="true">·</span>
+              <span><em className="t-e">Estimate</em> best guess</span>
+              <span aria-hidden="true">·</span>
+              <span><em className="t-u">Unknown</em> needs testing</span>
+            </p>
             <dl>
               {ex.rows.map((r) => (
                 <div key={r.label}>
@@ -276,7 +281,8 @@ function Hero({ country }: { country: CountryPrice }) {
         <div>
           <p className="a-eyebrow">Business consulting for owner-led businesses</p>
           <h1>
-            Grow your business with <em>clear advice.</em>
+            Grow your business with{" "}
+            <em>clear advice.</em>
           </h1>
           <p className="a-lede">
             I&apos;m a business consultant. Before you spend on a lease, a loan, a key hire or a new location, I check
