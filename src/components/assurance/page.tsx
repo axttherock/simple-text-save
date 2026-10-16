@@ -177,14 +177,16 @@ function Hero({ country }: { country: CountryPrice }) {
           </p>
         </div>
         <aside className="a-ledger" aria-label="Example of a labeled review">
-          <p className="a-ledger-h">Example only · Second location</p>
+          <p className="a-ledger-h">Example only</p>
+          <p className="a-ledger-t">Should I open a second location?</p>
+          <p className="a-ledger-key"><em className="t-v">Verified</em> checked · <em className="t-e">Estimate</em> best guess · <em className="t-u">Unknown</em> needs testing</p>
           <dl>
-            <div><dt>Monthly rent</dt><dd><span className="a-num">4,200 / month</span><em className="t-v">Verified</em></dd></div>
-            <div><dt>Break-even month</dt><dd><span className="a-num">Month 9</span><em className="t-e">Estimate</em></dd></div>
-            <div><dt>Local demand</dt><dd><span className="a-num">—</span><em className="t-u">Unknown</em></dd></div>
-            <div><dt>Stop rule</dt><dd><span className="a-num">Under 60 bookings by week 8</span></dd></div>
+            <div><dt>Monthly rent</dt><dd><span className="a-num">4,200 / month</span><em className="t-v">Verified</em></dd><p className="a-ledger-x">Confirmed from the lease.</p></div>
+            <div><dt>Break-even month</dt><dd><span className="a-num">Month 9</span><em className="t-e">Estimate</em></dd><p className="a-ledger-x">The month the new place starts paying for itself. This is our best guess.</p></div>
+            <div><dt>Local demand</dt><dd><span className="a-num">—</span><em className="t-u">Unknown</em></dd><p className="a-ledger-x">Not proven yet, so we test it first.</p></div>
+            <div><dt>Stop rule</dt><dd><span className="a-num">Under 60 customers by week 8</span></dd><p className="a-ledger-x">If fewer than 60 customers by week 8, stop and save your money.</p></div>
           </dl>
-          <p className="a-sig">Go, with a small test first<span>Reviewed by Akshat</span></p>
+          <p className="a-sig">Answer: Go, but start with a small test.<span>Reviewed by Akshat</span></p>
           <p className="a-ledger-note">Illustrative figures, not a client.</p>
         </aside>
       </div>
