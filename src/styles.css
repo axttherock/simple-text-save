@@ -2104,3 +2104,13 @@ html { scroll-behavior: smooth; }
 .ob-nav-links a.ob-nav-pill:hover, .ob-nav-links a.ob-nav-pill:focus-visible { text-decoration: none; border-color: var(--color-cyan); box-shadow: 0 0 14px rgb(163 38 58 / .4); }
 @media (max-width: 400px) { .ob-nav-links { gap: 12px; } .ob-nav-links a.ob-nav-pill { padding: 0 11px; font-size: 13px; } }
 @media (max-width: 720px) { .ob-nav-links a.ob-nav-pill { display: inline-flex; height: 32px; padding: 0 12px; font-size: 13px; } }
+
+.ob-offer { text-align: center; border: 1px solid #e8b4b0; }
+.ob-offer h2 { margin: 8px 0 12px; }
+.ob-offer-was { opacity: 0.6; font-weight: 400; }
+.ob-offer-free { color: #e8b4b0; font-weight: 800; }
+.ob-offer-deadline { font-weight: 700; margin: 12px 0 16px; }
+.ob-offer .ob-note { margin-top: 12px; }
+.ob-offer-tease { margin-top: 14px; }
+.ob-offer-tease strong { color: #e8b4b0; }
+.ob-plan-terms { margin-top: 8px; font-size: 0.95em; }

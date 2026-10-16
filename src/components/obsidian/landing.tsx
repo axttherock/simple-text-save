@@ -51,6 +51,7 @@ export function ObsidianPage() {
         <Proof />
         <CaseStudies />
         <HowItWorks />
+        <Offer onBook={openBook} />
         <Plans />
         <Founder />
         <Ethics />
@@ -179,6 +180,9 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
           See real analysis
         </button>
       </div>
+      <p className="ob-offer-tease">
+        Limited-time offer: your first Decision Report, <s>$2,000</s> <strong>FREE</strong>. Ends November 30, 2026.
+      </p>
       <p className="ob-obj">
         Do you need my books? Not for the call. What if the answer is stop? Then it worked.
       </p>
@@ -342,6 +346,7 @@ const PLANS = [
     name: "Focused decision",
     body: "One decision. A quick read of your numbers and a clear go, wait or stop.",
     price: "$4,000",
+    terms: "50% to start, 50% when the report is delivered.",
     gets: ["A consultation to frame your one decision", "A review of your numbers plus public data", "Every figure labeled Verified, Estimate, or Unknown", "A two-page report with a clear go, wait, or stop", "The one number that decides it"],
     time: "Usually about 3 weeks.",
   },
@@ -350,6 +355,7 @@ const PLANS = [
     name: "Decision and test",
     body: "Plan A, plus a small test plan and the points where you change course.",
     price: "$8,000",
+    terms: "50% to start, 50% when the test plan is delivered.",
     gets: ["Everything in Focused decision", "A 13-week small test plan before the big spend", "Written change-course points: when to continue, adjust, or stop", "Check-ins during the test", "A final go or stop after the results"],
     time: "Usually about 90 days, including a 13-week test.",
   },
@@ -358,10 +364,34 @@ const PLANS = [
     name: "Full Decision Contract",
     body: "A staged rollout, the tests and the thresholds, written down and signed.",
     price: "$14,000",
+    terms: "40% to start, 30% at the midpoint review, 30% on the signed contract.",
     gets: ["Everything in Decision and test", "A staged rollout plan", "The tests and thresholds for each stage", "A signed one-page Decision Contract", "A timeline agreed on the first consultation"],
     time: "Timeline agreed on the first consultation.",
   },
 ];
+
+function Offer({ onBook }: { onBook: () => void }) {
+  return (
+    <section className="ob-method" id="offer">
+      <article className="ob-glass ob-pad ob-offer">
+        <p className="ob-kicker">Limited-time offer</p>
+        <h2>
+          Your first Decision Report: <s className="ob-offer-was">$2,000</s>{" "}
+          <span className="ob-offer-free">FREE</span>
+        </h2>
+        <p className="ob-lead">
+          For a limited time, your first report is on me. One decision, your numbers, a clear go, wait, or stop. No card
+          needed.
+        </p>
+        <p className="ob-offer-deadline">Offer ends November 30, 2026.</p>
+        <button className="ob-cta" type="button" onClick={onBook}>
+          Book consultation
+        </button>
+        <p className="ob-note">One free report per business. Paid plans are optional afterward.</p>
+      </article>
+    </section>
+  );
+}
 
 function Plans() {
   return (
@@ -385,9 +415,13 @@ function Plans() {
               ))}
             </ul>
             <p className="ob-note">{plan.time}</p>
+            <p className="ob-plan-terms"><strong>Payment:</strong> {plan.terms}</p>
           </article>
         ))}
       </div>
+      <p className="ob-lead ob-measure">
+        Pay by bank transfer, PayPal, or card. Invoice in USD. Nothing is due until we agree on the scope in writing.
+      </p>
       <p className="ob-obj">Not sure which fits? We agree it on the first consultation.</p>
     </section>
   );
