@@ -47,8 +47,8 @@ export function SampleReport() {
           </div>
           <div className="a-report-row a-report-call">
             <h3><span className="a-num">05</span> Recommendation</h3>
-            <p><b>Wait, with a test.</b> Take option B. Move to a full-time hire only if the conditions below are met.</p>
-            <p className="a-small">What would prove this wrong: both prospects sign before December 15, or owner hours stay above 50 a week after the part-time hire starts.</p>
+            <div><p><b>Wait, with a test.</b> Take option B. Move to a full-time hire only if the conditions below are met.</p>
+            <p className="a-small">What would prove this wrong: both prospects sign before December 15, or owner hours stay above 50 a week after the part-time hire starts.</p></div>
           </div>
           <div className="a-report-row">
             <h3><span className="a-num">06</span> Test plan</h3>
