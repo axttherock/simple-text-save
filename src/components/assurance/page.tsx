@@ -1,3 +1,4 @@
+import { SampleReport } from "./sample-report";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { CaseStudies } from "@/components/obsidian/cases";
@@ -121,7 +122,7 @@ export function AssurancePage() {
           <nav className="a-nav" aria-label="Primary">
             <a href="#how">How it works</a>
             <a href="#pricing">Pricing</a>
-            <a href="#proof">Samples</a>
+            <a href="#sample-report">Sample report</a>
             <a href="#faq">FAQ</a>
           </nav>
           <button type="button" className="a-btn a-btn-sm" onClick={goBook}>
@@ -138,6 +139,7 @@ export function AssurancePage() {
         <How />
         <Pricing country={country} source={source} onChoose={choose} />
         <Proof />
+        <SampleReport />
         <CaseStudies />
         <About />
         <Faq />
@@ -693,6 +695,7 @@ function Book() {
           </div>
           <button type="submit" className="a-btn" disabled={busy}>{busy ? "Sending…" : "Request a private consultation"}</button>
           <p className="a-small">About 40 seconds. No slides. <Link to="/privacy">Privacy</Link>.</p>
+          <p className="a-form-alt">Prefer email? <a href={`mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision call")}&body=${encodeURIComponent("Up to three decisions I am weighing:\n1.\n2.\n3.")}`}>Write to {MAIL}</a> with up to three decisions, one line each.</p>
           {error && <p className="a-small a-error" role="alert">{error}</p>}
           {sent && <p className="a-small a-ok" role="status">Request received. I will write back to confirm a time. If nothing arrives, email {MAIL}.</p>}
         </form>
