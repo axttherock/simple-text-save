@@ -342,6 +342,7 @@ const PLANS = [
     name: "Focused decision",
     body: "One decision. A quick read of your numbers and a clear go, wait or stop.",
     price: "$4,000",
+    gets: ["A consultation to frame your one decision", "A review of your numbers plus public data", "Every figure labeled Verified, Estimate, or Unknown", "A two-page report with a clear go, wait, or stop", "The one number that decides it"],
     time: "Usually about 3 weeks.",
   },
   {
@@ -349,6 +350,7 @@ const PLANS = [
     name: "Decision and test",
     body: "Plan A, plus a small test plan and the points where you change course.",
     price: "$8,000",
+    gets: ["Everything in Focused decision", "A 13-week small test plan before the big spend", "Written change-course points: when to continue, adjust, or stop", "Check-ins during the test", "A final go or stop after the results"],
     time: "Usually about 90 days, including a 13-week test.",
   },
   {
@@ -356,6 +358,7 @@ const PLANS = [
     name: "Full Decision Contract",
     body: "A staged rollout, the tests and the thresholds, written down and signed.",
     price: "$14,000",
+    gets: ["Everything in Decision and test", "A staged rollout plan", "The tests and thresholds for each stage", "A signed one-page Decision Contract", "A timeline agreed on the first consultation"],
     time: "Timeline agreed on the first consultation.",
   },
 ];
@@ -375,6 +378,12 @@ function Plans() {
             <h3>{plan.name}</h3>
             <p className="ob-plan-price"><strong>{plan.price}</strong> USD</p>
             <p>{plan.body}</p>
+            <p className="ob-plan-gets-label"><strong>What you get</strong></p>
+            <ul className="ob-checklist">
+              {plan.gets.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
             <p className="ob-note">{plan.time}</p>
           </article>
         ))}
