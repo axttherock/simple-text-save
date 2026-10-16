@@ -78,6 +78,7 @@ export const ENTRIES: Entry[] = [
   E("TW", "zht", "台灣", "繁體中文"),
   E("JP", "ja", "日本", "日本語"),
   E("KR", "ko", "대한민국", "한국어"),
+  E("IN", "en", "India", "English"),
 ];
 export const DEFAULT_ENTRY = "US-en";
 export const findEntry = (id: string | null | undefined) => ENTRIES.find((e) => e.id === id);

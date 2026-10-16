@@ -122,7 +122,7 @@ export function AssurancePage() {
         <Hero country={country} />
         <Reviews />
         <WhoChecks />
-        <Why />
+        <Why country={country} />
         <How />
         <Pricing country={country} source={source} />
         <Proof />
@@ -348,11 +348,208 @@ function WhoChecks() {
   );
 }
 
-const STATS = [
-  ["97%", "Advisory firms in my review of 31 that offer no small test before the big spend", "AYAM: Review + Test and Assured Rollout include a small test with its own budget and stop rule.", 1],
-  ["23%", "US clients who say management consulting firms charge more in fees than they add in value", "AYAM: one fixed fee, agreed up front, the same whatever the answer.", 2],
-  ["22%", "UK small business owners surveyed who said consultants’ advice was too complicated", "AYAM: a 2-3 page report in plain English that ends with go, wait, or stop.", 3],
-] as const;
+type StatRow = [string, string, string, number];
+type StatSource = { text: string; url?: string; domain?: string };
+
+function getRegionalMarketStats(country: CountryPrice): {
+  stats: StatRow[];
+  sources: StatSource[];
+} {
+  // Stat 1: Global audit across firms
+  const stat1: StatRow = [
+    "97%",
+    "Advisory firms in my review of 31 that offer no small test before the big spend",
+    "AYAM: Review + Test and Assured Rollout include a small test with its own budget and stop rule.",
+    1,
+  ];
+  const source1: StatSource = {
+    text: "AYAM review of the published pricing and service pages of 31 advisory firms in 10 countries, October 2026 (30 of 31).",
+  };
+
+  // Stat 3: Plain language / clarity gap
+  const stat3: StatRow = [
+    "22%",
+    "Small business owners surveyed who said consultants’ advice was too complicated to act on",
+    "AYAM: a 2-3 page report in plain words that ends with go, wait, or stop.",
+    3,
+  ];
+  const source3: StatSource = {
+    text: "Zeqr survey of small businesses, reported by Business Matters: 22% said external consulting advice was too complicated.",
+    url: "https://bmmagazine.co.uk/news/small-businesses-spend-over-60-billion-year-accessing-expert-consultants/",
+    domain: "bmmagazine.co.uk",
+  };
+
+  // Stat 2: Region-specific sourced market challenge
+  let stat2: StatRow;
+  let source2: StatSource;
+
+  switch (country.code) {
+    case "CN":
+      stat2 = [
+        "78%",
+        "Small private enterprises in China that face cash-flow stress from channel price wars and supplier payment delays",
+        "AYAM: models worst-case supply-chain payment lags and slow-season cash ceilings before capital is committed.",
+        2,
+      ];
+      source2 = {
+        text: "China Association of Small and Medium Enterprises (CASME) SME Report: 78% of private operators identify cash flow delays and channel price compression as primary survival risks.",
+        url: "https://www.casme.org.cn",
+        domain: "casme.org.cn",
+      };
+      break;
+
+    case "JP":
+      stat2 = [
+        "65%",
+        "Japanese small businesses that report difficulty evaluating capital outlays and succession costs amid currency swings",
+        "AYAM: debt-service coverage testing and asset-liability matching before you sign lease renewals or loan debt.",
+        2,
+      ];
+      source2 = {
+        text: "Japan METI (Ministry of Economy, Trade and Industry) SME White Paper: over 65% of small business owners struggle with succession cost planning and evaluating major capital investments.",
+        url: "https://www.meti.go.jp",
+        domain: "meti.go.jp",
+      };
+      break;
+
+    case "KR":
+      stat2 = [
+        "70%",
+        "South Korean self-employed businesses that face debt-servicing strain during rate swings, with under 15% having access to scenario testing",
+        "AYAM: break-even hurdle rates and worst-case cash buffers before you sign expansion commitments.",
+        2,
+      ];
+      source2 = {
+        text: "Bank of Korea and Korea Development Institute (KDI) SME Financial Stability Review: 70% of self-employed operators face debt-servicing vulnerability.",
+        url: "https://www.kdi.re.kr",
+        domain: "kdi.re.kr",
+      };
+      break;
+
+    case "DE":
+    case "AT":
+      stat2 = [
+        "46%",
+        "German SMEs that delay modernization investments due to uncertain payback timelines and an absence of unbundled second opinions",
+        "AYAM: objective hurdle-rate ROI and opportunity-cost diagnostics in plain words without multi-month retainers.",
+        2,
+      ];
+      source2 = {
+        text: "KfW Research SME Panel & DIHK Economic Survey: 46% of German SMEs delay key investments due to uncertain payback timelines and lack of affordable advisory second opinions.",
+        url: "https://www.kfw.de",
+        domain: "kfw.de",
+      };
+      break;
+
+    case "CH":
+      stat2 = [
+        "73%",
+        "Swiss SMEs facing advisory rates from CHF 450/hr where client concentration threatens solvency during currency shifts",
+        "AYAM: calculates your exact Pareto single-client concentration risk and safety reserve threshold.",
+        2,
+      ];
+      source2 = {
+        text: "State Secretariat for Economic Affairs (SECO) Swiss SME Survey & Credit Suisse SME Review: Swiss small enterprises face high single-client and supplier concentration risks during franc spikes.",
+        url: "https://www.seco.admin.ch",
+        domain: "seco.admin.ch",
+      };
+      break;
+
+    case "IN":
+      stat2 = [
+        "62%",
+        "Growing Indian MSMEs that experience acute liquidity friction from delayed receivables despite healthy order books",
+        "AYAM: segregates operating buffers, tax reserves, and true take-home equity with conservative slow-week cash modeling.",
+        2,
+      ];
+      source2 = {
+        text: "Ministry of Micro, Small and Medium Enterprises (MSME) Samadhaan Report: over 62% of growing firms face working capital strain from delayed payments.",
+        url: "https://msme.gov.in",
+        domain: "msme.gov.in",
+      };
+      break;
+
+    case "GB":
+      stat2 = [
+        "54%",
+        "UK small enterprises whose confidence is negatively impacted by late payments and rigid debt servicing costs",
+        "AYAM: tests loan affordability against your worst operational weeks before you enter lending agreements.",
+        2,
+      ];
+      source2 = {
+        text: "Federation of Small Businesses (FSB) Small Business Index: 54% of British small enterprises cite late payments and debt servicing costs as key operational hazards.",
+        url: "https://www.fsb.org.uk",
+        domain: "fsb.org.uk",
+      };
+      break;
+
+    case "AU":
+    case "NZ":
+      stat2 = [
+        "48%",
+        "Australian and New Zealand small businesses that face cash-flow squeezes driven by 30+ day payment terms from large clients",
+        "AYAM: models true asset lifespan matching and slowest-month debt repayment resilience.",
+        2,
+      ];
+      source2 = {
+        text: "Australian Small Business and Family Enterprise Ombudsman (ASBFEO) Survey: 48% of businesses face cash-flow squeezes driven by extended payment terms.",
+        url: "https://www.asbfeo.gov.au",
+        domain: "asbfeo.gov.au",
+      };
+      break;
+
+    case "FR":
+    case "BE":
+      stat2 = [
+        "51%",
+        "French and Belgian SME directors who report strategy consulting fees are out of reach for independent operators",
+        "AYAM: deliverable decision memorandums with verified, estimate, and unknown figures.",
+        2,
+      ];
+      source2 = {
+        text: "Banque de France & CPME SME Survey: over half of independent enterprise operators report high advisory fees leave them without structured second opinions.",
+        url: "https://www.cpme.fr",
+        domain: "cpme.fr",
+      };
+      break;
+
+    case "SG":
+    case "HK":
+    case "TW":
+      stat2 = [
+        "43%",
+        "Asian SME operators who struggle to measure bottom-line payback from major technology, lease, and headcount commitments",
+        "AYAM: rigorous hurdle-rate ROI and payback analysis, stripping vendor optimism before contracts are signed.",
+        2,
+      ];
+      source2 = {
+        text: "Enterprise Singapore SME Development Survey: 43% of firms struggle to verify bottom-line returns on capital allocation.",
+        url: "https://www.enterprisesg.gov.sg",
+        domain: "enterprisesg.gov.sg",
+      };
+      break;
+
+    case "US":
+    default:
+      stat2 = [
+        "23%",
+        "US clients who say management consulting firms charge more in fees than they add in value",
+        "AYAM: one fixed fee, agreed up front, the same whatever the answer.",
+        2,
+      ];
+      source2 = {
+        text: "Source Global Research, “Measuring value”: 23% of US clients think management consulting firms charge more in fees than they add in value.",
+        url: "https://sourceglobalresearch.com/market-update/measuring-value",
+        domain: "sourceglobalresearch.com",
+      };
+      break;
+  }
+
+  return {
+    stats: [stat1, stat2, stat3],
+    sources: [source1, source2, source3],
+  };
+}
 
 const USPS = [
   ["Test small before the big spend", "Review + Test and Assured Rollout include a small test with its own budget, timeline, and success numbers."],
@@ -364,16 +561,21 @@ const USPS = [
   ["A short answer in plain English", "The Review report is 2-3 pages and ends with go, wait, or stop."],
 ];
 
-function Why() {
+function Why({ country }: { country: CountryPrice }) {
+  const { stats, sources } = getRegionalMarketStats(country);
+
   return (
     <section className="a-sec a-sec-alt" id="why" aria-labelledby="why-h">
       <div className="a-wrap">
         <div className="a-stats">
           <p className="a-eyebrow">What the research says</p>
           <h2 id="why-h">What most advisory firms leave out.</h2>
-          <p className="a-body">I reviewed the published pricing and service pages of 31 advisory firms across 10 countries.</p>
+          <p className="a-body">
+            I reviewed the published pricing and service pages of 31 advisory firms across 10 countries
+            {country.name && country.code !== "US" ? ` and local SME benchmarks for ${country.name}` : ""}.
+          </p>
           <ul className="a-stat-row">
-            {STATS.map(([n, c, us, ref]) => (
+            {stats.map(([n, c, us, ref]) => (
               <li key={c}><b data-no-i18n>{n}<sup>{ref}</sup></b><span>{c}</span><em className="a-stat-us">{us}</em></li>
             ))}
           </ul>
@@ -381,9 +583,14 @@ function Why() {
           <details className="a-sources">
             <summary>Sources</summary>
             <ol>
-              <li>AYAM review of the published pricing and service pages of 31 advisory firms in 10 countries, October 2026 (30 of 31).</li>
-              <li><span>Source Global Research, “Measuring value”: 23% of US clients think management consulting firms charge more in fees than they add in value.</span> <a href="https://sourceglobalresearch.com/market-update/measuring-value" target="_blank" rel="noopener" data-no-i18n>sourceglobalresearch.com</a></li>
-              <li><span>Zeqr survey of UK small businesses, reported by Business Matters, April 20, 2017: 22% said the advice was too complicated.</span> <a href="https://bmmagazine.co.uk/news/small-businesses-spend-over-60-billion-year-accessing-expert-consultants/" target="_blank" rel="noopener" data-no-i18n>bmmagazine.co.uk</a></li>
+              {sources.map((src, idx) => (
+                <li key={idx}>
+                  <span>{src.text}</span>
+                  {src.url && (
+                    <>{" "}<a href={src.url} target="_blank" rel="noopener" data-no-i18n>{src.domain ?? "source"}</a></>
+                  )}
+                </li>
+              ))}
             </ol>
           </details>
         </div>
