@@ -149,6 +149,126 @@ export function AssurancePage() {
   );
 }
 
+type Tag = "v" | "e" | "u";
+type ExRow = { label: string; value: string; tag: Tag; note: string };
+type Example = { q: string; rows: ExRow[]; stop: string; stopNote: string; answer: string };
+const TAG_NAME: Record<Tag, string> = { v: "Verified", e: "Estimate", u: "Unknown" };
+
+const EXAMPLES: Example[] = [
+  {
+    q: "Should I open a second location?",
+    rows: [
+      { label: "Monthly rent", value: "4,200 / month", tag: "v", note: "Confirmed from the lease." },
+      { label: "Break-even month", value: "Month 9", tag: "e", note: "The month the new place starts paying for itself. This is our best guess." },
+      { label: "Local demand", value: "—", tag: "u", note: "Not proven yet, so we test it first." },
+    ],
+    stop: "Under 60 customers by week 8",
+    stopNote: "If fewer than 60 customers by week 8, stop and save your money.",
+    answer: "Answer: Go, but start with a small test.",
+  },
+  {
+    q: "Should I raise my prices by 8%?",
+    rows: [
+      { label: "Supplier costs", value: "Up 11% this year", tag: "v", note: "Checked against your last 12 months of invoices." },
+      { label: "Customers who may leave", value: "About 1 in 20", tag: "e", note: "Our best guess from your past price changes." },
+      { label: "Profit per sale", value: "Up about 6%", tag: "e", note: "What you keep after costs, even if a few customers leave." },
+    ],
+    stop: "Repeat orders fall by more than 10%",
+    stopNote: "If repeat orders drop by more than 10% in 6 weeks, roll part of the increase back.",
+    answer: "Answer: Go. Raise prices in two steps.",
+  },
+  {
+    q: "Should I hire another full-time person?",
+    rows: [
+      { label: "Owner overtime", value: "15 hours / week", tag: "v", note: "Counted from your own time records." },
+      { label: "Yearly cost of the hire", value: "48,000", tag: "v", note: "Pay plus taxes and benefits, from real quotes." },
+      { label: "Extra sales they bring", value: "—", tag: "u", note: "Not known yet. A part-time trial will show it." },
+    ],
+    stop: "Trial does not cover its cost by month 3",
+    stopNote: "If the part-time trial does not pay for itself in 3 months, do not hire full time.",
+    answer: "Answer: Wait. Try part-time help first.",
+  },
+  {
+    q: "Should I switch to a new supplier because of import costs?",
+    rows: [
+      { label: "Current price rise", value: "Up 18%", tag: "v", note: "Taken from your supplier's latest price list." },
+      { label: "New supplier's price", value: "9% cheaper", tag: "e", note: "From one written quote, before shipping changes." },
+      { label: "Quality and on-time delivery", value: "—", tag: "u", note: "Not proven yet. A small trial order will tell us." },
+    ],
+    stop: "More than 1 late or faulty order in the trial",
+    stopNote: "If the trial order arrives late or faulty more than once, stay with your current supplier.",
+    answer: "Answer: Wait. Place one small trial order first.",
+  },
+  {
+    q: "Should I take a loan to buy new equipment?",
+    rows: [
+      { label: "Loan payment", value: "2,900 / month", tag: "v", note: "From the lender's written offer at today's rate." },
+      { label: "Monthly savings", value: "1,700 / month", tag: "e", note: "Lower running costs and less waste. Our best guess." },
+      { label: "Cash in a slow month", value: "Short by 1,200", tag: "e", note: "In your slowest month, the payment would leave you short." },
+    ],
+    stop: "Savings must cover the payment",
+    stopNote: "If savings cannot cover the monthly payment, do not sign up for the loan.",
+    answer: "Answer: Stop. Not at this loan size.",
+  },
+];
+
+function ExampleCards() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = EXAMPLES.length;
+  useEffect(() => {
+    if (paused || reduced()) return;
+    const t = window.setInterval(() => setI((x) => (x + 1) % n), 7000);
+    return () => window.clearInterval(t);
+  }, [paused, n]);
+  const go = (k: number) => setI(((k % n) + n) % n);
+  const ex = EXAMPLES[i];
+  return (
+    <aside
+      className="a-ledger"
+      aria-roledescription="carousel"
+      aria-label="Example decisions"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+      }}
+    >
+      <div className="a-ex-top">
+        <p className="a-ledger-h">Example {i + 1} of {n}</p>
+        <div className="a-ex-arrows">
+          <button type="button" aria-label="Previous example" onClick={() => go(i - 1)}>&#8249;</button>
+          <button type="button" aria-label="Next example" onClick={() => go(i + 1)}>&#8250;</button>
+        </div>
+      </div>
+      <div className="a-ex-slide" key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`} aria-live={paused ? "polite" : "off"}>
+        <p className="a-ledger-t">{ex.q}</p>
+        <p className="a-ledger-key"><em className="t-v">Verified</em> checked · <em className="t-e">Estimate</em> best guess · <em className="t-u">Unknown</em> needs testing</p>
+        <dl>
+          {ex.rows.map((r) => (
+            <div key={r.label}>
+              <dt>{r.label}</dt>
+              <dd><span className="a-num">{r.value}</span><em className={`t-${r.tag}`}>{TAG_NAME[r.tag]}</em></dd>
+              <p className="a-ledger-x">{r.note}</p>
+            </div>
+          ))}
+          <div><dt>Stop rule</dt><dd><span className="a-num">{ex.stop}</span></dd><p className="a-ledger-x">{ex.stopNote}</p></div>
+        </dl>
+        <p className="a-sig">{ex.answer}<span>Reviewed by Akshat</span></p>
+      </div>
+      <div className="a-ex-dots" role="group" aria-label="Choose an example">
+        {EXAMPLES.map((e, k) => (
+          <button key={k} type="button" className={k === i ? "is-on" : ""} aria-label={`Example ${k + 1}: ${e.q}`} aria-current={k === i ? "true" : undefined} onClick={() => go(k)} />
+        ))}
+      </div>
+      <p className="a-ledger-note">Illustrative figures, not a client.</p>
+    </aside>
+  );
+}
+
 function Hero({ country }: { country: CountryPrice }) {
   return (
     <section className="a-hero" id="top">
@@ -176,19 +296,7 @@ function Hero({ country }: { country: CountryPrice }) {
             Through {OFFER_END}: your first Decision Report <s>{country.anchor}</s> <strong>complimentary</strong>.
           </p>
         </div>
-        <aside className="a-ledger" aria-label="Example of a labeled review">
-          <p className="a-ledger-h">Example only</p>
-          <p className="a-ledger-t">Should I open a second location?</p>
-          <p className="a-ledger-key"><em className="t-v">Verified</em> checked · <em className="t-e">Estimate</em> best guess · <em className="t-u">Unknown</em> needs testing</p>
-          <dl>
-            <div><dt>Monthly rent</dt><dd><span className="a-num">4,200 / month</span><em className="t-v">Verified</em></dd><p className="a-ledger-x">Confirmed from the lease.</p></div>
-            <div><dt>Break-even month</dt><dd><span className="a-num">Month 9</span><em className="t-e">Estimate</em></dd><p className="a-ledger-x">The month the new place starts paying for itself. This is our best guess.</p></div>
-            <div><dt>Local demand</dt><dd><span className="a-num">—</span><em className="t-u">Unknown</em></dd><p className="a-ledger-x">Not proven yet, so we test it first.</p></div>
-            <div><dt>Stop rule</dt><dd><span className="a-num">Under 60 customers by week 8</span></dd><p className="a-ledger-x">If fewer than 60 customers by week 8, stop and save your money.</p></div>
-          </dl>
-          <p className="a-sig">Answer: Go, but start with a small test.<span>Reviewed by Akshat</span></p>
-          <p className="a-ledger-note">Illustrative figures, not a client.</p>
-        </aside>
+        <ExampleCards />
       </div>
     </section>
   );
