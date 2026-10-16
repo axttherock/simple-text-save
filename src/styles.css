@@ -2167,3 +2167,5 @@ html { scroll-behavior: smooth; }
 @media (max-width: 760px) { .ob-stats-strip > .ob-stat-tiles { grid-template-columns: repeat(2, 1fr) !important; } }
 .ob-stat-tile span { letter-spacing: normal; text-transform: none; color: inherit; }
 .ob-stats-strip h2 { max-width: 720px; }
+.ob-stats-strip > * { margin-left: auto !important; margin-right: auto !important; text-align: center; }
+.ob-stats-strip > .ob-stat-tiles { width: 100%; }
