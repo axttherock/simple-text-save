@@ -2114,3 +2114,7 @@ html { scroll-behavior: smooth; }
 .ob-offer-tease { margin-top: 14px; }
 .ob-offer-tease strong { color: #e8b4b0; }
 .ob-plan-terms { margin-top: 8px; font-size: 0.95em; }
+
+.ob-plan-facts { margin: 14px 0 0; font-size: 0.95em; }
+.ob-plan-facts dt { font-weight: 700; margin-top: 10px; color: #e8b4b0; }
+.ob-plan-facts dd { margin: 2px 0 0; }

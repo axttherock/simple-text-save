@@ -349,6 +349,9 @@ const PLANS = [
     terms: "50% to start, 50% when the report is delivered.",
     gets: ["A consultation to frame your one decision", "A review of your numbers plus public data", "Every figure labeled Verified, Estimate, or Unknown", "A two-page report with a clear go, wait, or stop", "The one number that decides it"],
     time: "Usually about 3 weeks.",
+    provide: "The decision you are weighing and the figures you already trust. Full books are not needed.",
+    receive: "A two-page Decision Report with a clear go, wait, or stop.",
+    excludes: "Test plans, ongoing marketing work, and open-ended retainers.",
   },
   {
     id: "B",
@@ -358,6 +361,9 @@ const PLANS = [
     terms: "50% to start, 50% when the test plan is delivered.",
     gets: ["Everything in Focused decision", "A 13-week small test plan before the big spend", "Written change-course points: when to continue, adjust, or stop", "Check-ins during the test", "A final go or stop after the results"],
     time: "Usually about 90 days, including a 13-week test.",
+    provide: "Your figures, plus the results of the small test as you run it.",
+    receive: "The Decision Report, a 13-week test plan with written change-course points, and a final go or stop.",
+    excludes: "A staged rollout plan, ongoing marketing work, and open-ended retainers.",
   },
   {
     id: "C",
@@ -367,6 +373,9 @@ const PLANS = [
     terms: "40% to start, 30% at the midpoint review, 30% on the signed contract.",
     gets: ["Everything in Decision and test", "A staged rollout plan", "The tests and thresholds for each stage", "A signed one-page Decision Contract", "A timeline agreed on the first consultation"],
     time: "Timeline agreed on the first consultation.",
+    provide: "Your figures and test results at each stage of the rollout.",
+    receive: "A staged rollout plan with tests and thresholds, and a signed one-page Decision Contract.",
+    excludes: "Ongoing marketing work and open-ended retainers.",
   },
 ];
 
@@ -408,19 +417,33 @@ function Plans() {
             <h3>{plan.name}</h3>
             <p className="ob-plan-price"><strong>{plan.price}</strong> USD</p>
             <p>{plan.body}</p>
-            <p className="ob-plan-gets-label"><strong>What you get</strong></p>
+            <p className="ob-plan-gets-label"><strong>What&apos;s included</strong></p>
             <ul className="ob-checklist">
               {plan.gets.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="ob-note">{plan.time}</p>
-            <p className="ob-plan-terms"><strong>Payment terms:</strong> {plan.terms}</p>
+            <dl className="ob-plan-facts">
+              <dt>Timeline</dt>
+              <dd>{plan.time}</dd>
+              <dt>What you provide</dt>
+              <dd>{plan.provide}</dd>
+              <dt>What you receive</dt>
+              <dd>{plan.receive}</dd>
+              <dt>Payment terms</dt>
+              <dd>{plan.terms}</dd>
+              <dt>Not included</dt>
+              <dd>{plan.excludes}</dd>
+            </dl>
           </article>
         ))}
       </div>
       <p className="ob-lead ob-measure">
         Payment by bank transfer, PayPal, or card, invoiced in USD. Nothing is due until we agree on the scope in writing.
+      </p>
+      <p className="ob-note ob-measure">
+        <strong>What affects the fee:</strong> Fees are fixed for owner-led businesses. Larger enterprises or projects
+        needing extensive data analysis are quoted separately after the first consultation, before any work begins.
       </p>
       <p className="ob-obj">Not sure which fits? We decide together in your first consultation.</p>
     </section>
