@@ -288,7 +288,7 @@ function Why() {
 const STEPS = [
   ["01", "Frame one decision", "Name the commitment you are about to sign. Your fee and delivery date are set in writing."],
   ["02", "Label every number", "Each figure is marked Verified, Estimate, or Unknown. If we don't know a number, we say so."],
-  ["03", "Check, then sign off", "AI helps with the first draft. I check every number and sign off before anything goes to you."],
+  ["03", "Check, then sign off", "AI-crafted with a person's artistic approach. I check every number and sign off before anything goes to you."],
   ["04", "Test, stop rule, follow-up", "A written go, wait, or stop, a small test if the answer is \u201cnot yet,\u201d and a 90-day follow-up to score the call."],
 ];
 
@@ -588,7 +588,7 @@ const FAQ = [
   ["Do you have any conflicts of interest?", "No. My fee is fixed before work starts and is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors."],
   ["What happens after the decision?", "Every plan includes a 90-day follow-up to score the call. With Review + Test, we check in every two weeks during the test. With Assured Rollout, we check in monthly during the rollout. All of it is part of the fixed fee, with no retainer."],
   ["Which currency will I pay in?", "The currency shown for your country in the pricing section. Pick your country from the list if it was not detected correctly."],
-  ["Do you use AI?", "Yes, AI helps with the first draft. I check every number myself and sign off before you get anything."],
+  ["Do you use AI?", "Yes. The work is AI-crafted with a person's artistic approach. I check every number myself and sign off before you get anything."],
 ];
 
 function Faq() {

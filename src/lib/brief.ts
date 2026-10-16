@@ -102,7 +102,7 @@ export function buildBrief(input: BriefInput) {
     "First gate",
     frame.gate,
     "",
-    "AI drafts. A person approves anything a client sees.",
+    "AI-crafted with a person's artistic approach. A person approves anything a client sees.",
   ];
   return lines.join("\n");
 }

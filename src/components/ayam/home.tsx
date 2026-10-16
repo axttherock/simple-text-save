@@ -20,7 +20,7 @@ const LABELS = [
 const STEPS = [
   { n: "01", title: "Frame the decision", body: "One sentence. The choice the data has to inform, not a tour of the tools." },
   { n: "02", title: "Cut the data and label it", body: "Every claim is verified, an estimate, an assumption, or unknown. The model does not get to blur them." },
-  { n: "03", title: "Let AI draft. A person signs.", body: "Interpretation by hand is slow and easy to misread. AI intelligence drafts that reading in seconds. A person still signs what you see." },
+  { n: "03", title: "AI-crafted. A person signs.", body: "Interpretation by hand is slow and easy to misread. AI-crafted with a person's artistic approach, the reading comes together in seconds. A person still signs what you see." },
   { n: "04", title: "One gate, then a call", body: "Scale, change, or stop. No second system until the first one has earned it." },
 ];
 

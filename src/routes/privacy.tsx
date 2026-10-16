@@ -65,7 +65,7 @@ function PrivacyPage() {
             delivered to you.
           </p>
           <p>
-            Booking messages stay in my inbox while they are useful for the conversation. You can ask me to delete a
+            Consultation requests stay in my inbox while they are useful for the conversation. You can ask me to delete a
             message thread at any time by writing to either address below.
           </p>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>Analytics</h2>
