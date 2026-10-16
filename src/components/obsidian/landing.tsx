@@ -546,6 +546,10 @@ function Plans() {
         <strong>What affects the fee:</strong> Fees are fixed for owner-led businesses. Larger enterprises or projects
         needing extensive data analysis are quoted separately after the first consultation, before any work begins.
       </p>
+      <p className="ob-note ob-measure">
+        <strong>Industry pricing:</strong> Dental and healthcare practices: Focused decision $4,500. Decision and test and the Full plan stay at the standard
+        fees above.
+      </p>
       <p className="ob-note ob-measure"><strong>Upgrade credit:</strong> Your Focused decision fee counts toward Decision and test if you upgrade within 60 days.</p>
       <div className="ob-glass ob-pad ob-promises">
         <p>
