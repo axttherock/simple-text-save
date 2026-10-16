@@ -20,12 +20,12 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AYAM Strategies · Decision Assurance for owners" },
+      { title: "AYAM Strategies · Business advice for small business owners" },
       { name: "google-site-verification", content: "O8_rJahcFxkr-dfEem5-7qaapq8W964CtW6yd4VoYFM" },
       {
         name: "description",
         content:
-          "Decision Assurance for owners. A second opinion before you sign a lease, a loan, a key hire, or an expansion. Fixed fee, written go, wait, or stop.",
+          "Business advice for small business owners. A second opinion before you commit to a lease, a loan, a key hire, or an expansion. Fixed fee, written go, wait, or stop.",
       },
       { name: "theme-color", content: "#F3EDE2" },
       { name: "color-scheme", content: "light" },
@@ -33,14 +33,14 @@ export const Route = createRootRoute({
       {
         property: "og:description",
         content:
-          "Before you sign it, have it checked. A second opinion on the decision, with every number labeled.",
+          "Business advice for small business owners. Clear go, wait, or stop advice before you spend, with every number labeled.",
       },
       { property: "og:image", content: "https://ayam-strategies.vercel.app/og.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: APP_NAME },
-      { name: "twitter:description", content: "Decision Assurance for owners. A second opinion before you sign." },
+      { name: "twitter:description", content: "Business advice for small business owners. Clear advice before you spend." },
       { name: "twitter:image", content: "https://ayam-strategies.vercel.app/og.jpg" },
     ],
     links: [

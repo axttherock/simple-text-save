@@ -18,8 +18,8 @@ export const KINDS: { id: DecisionKind; label: string; line: string }[] = [
   },
   {
     id: "contract",
-    label: "Decision Contract",
-    line: "One go-or-stop question, the numbers that decide it, and a signed answer with change-course points.",
+    label: "Decision Plan",
+    line: "One go-or-stop question, the numbers that decide it, and a written answer with change-course points.",
   },
 ];
 
@@ -54,7 +54,7 @@ const GATES: Record<DecisionKind, { unknowns: string[]; gate: string }> = {
       "What a “go” must clear, written down before the numbers come in.",
       "Which figures are Verified, which are Estimates, and which stay Unknown.",
     ],
-    gate: "Frame the decision, label every figure, find the number that decides it. A person signs the go, wait, or stop.",
+    gate: "Frame the decision, label every figure, find the number that decides it. A person approves the go, wait, or stop.",
   },
 };
 

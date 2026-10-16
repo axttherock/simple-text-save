@@ -45,7 +45,7 @@ function PrivacyPage() {
               <strong>Your data is never used to train AI models.</strong>
             </p>
             <p>
-              <strong>I check and sign off on everything.</strong> AI may help with drafts, but nothing goes out without my review.
+              <strong>I check and approve everything.</strong> AI may help with drafts, but nothing goes out without my review.
             </p>
             <p>An NDA or a data processing agreement can be signed on request.</p>
           </div>
@@ -56,7 +56,7 @@ function PrivacyPage() {
           </p>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>What I do with it</h2>
           <p>
-            I use it only to reply to you and, if we work together, to deliver the Decision Contract. I do not sell
+            I use it only to reply to you and, if we work together, to deliver the Decision Plan. I do not sell
             lists. I do not publish your work as a case study unless you agree in writing.
           </p>
           <h2 style={{ fontSize: 22, marginTop: 28 }}>Where your files are kept, and for how long</h2>

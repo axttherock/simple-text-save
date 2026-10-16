@@ -12,7 +12,7 @@ const MAIL_ALT = "akshatsinghchauhan38@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
 const OFFER_END = "November 30, 2026";
 const DISCLAIMER =
-  "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit or a regulated assurance engagement. Final decisions stay with you.";
+  "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit or a formal financial review. Final decisions stay with you.";
 
 function reduced() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -154,16 +154,16 @@ function Hero({ country }: { country: CountryPrice }) {
     <section className="a-hero" id="top">
       <div className="a-wrap a-hero-grid">
         <div>
-          <p className="a-eyebrow">Decision Assurance for owners. A second opinion before you sign.</p>
+          <p className="a-eyebrow">Business consulting for owner-led businesses</p>
           <h1>
-            Before you sign it, <em>have it checked.</em>
+            Grow your business with <em>clear advice.</em>
           </h1>
           <p className="a-lede">
-            A lease, a loan, a key hire, a new location: your lawyer checks the contract, but nobody independent checks
-            whether the decision is right. I do.
+            I&apos;m a business consultant. Before you spend on a lease, a loan, a key hire or a new location, I check
+            the numbers and tell you in writing whether to go, wait or stop.
           </p>
           <p className="a-body">
-            For a fixed fee, by a date set in writing, you get a written go, wait, or stop. Every number is labeled
+            For a fixed fee, by a date we agree up front, you get a written go, wait, or stop. Every number is labeled
             Verified, Estimate, or Unknown. You also get the conditions that would prove the call wrong, and a small test
             if the answer is &ldquo;not yet.&rdquo; I&apos;m paid the same whatever the answer, and I take no
             commissions. I come back at 90 days to score the call with you.
@@ -184,7 +184,7 @@ function Hero({ country }: { country: CountryPrice }) {
             <div><dt>Local demand</dt><dd><span className="a-num">—</span><em className="t-u">Unknown</em></dd></div>
             <div><dt>Stop rule</dt><dd><span className="a-num">Under 60 bookings by week 8</span></dd></div>
           </dl>
-          <p className="a-sig">Go, with a small test first<span>Signed · Akshat</span></p>
+          <p className="a-sig">Go, with a small test first<span>Reviewed by Akshat</span></p>
           <p className="a-ledger-note">Illustrative figures, not a client.</p>
         </aside>
       </div>
@@ -222,15 +222,14 @@ function WhoChecks() {
       <div className="a-wrap a-split">
         <div>
           <p className="a-eyebrow">Who checks what</p>
-          <h2 id="who-h">Your lawyer checks the contract. Who checks the decision?</h2>
+          <h2 id="who-h">Your business consultant for big decisions.</h2>
         </div>
         <table className="a-table">
           <thead>
             <tr><th scope="col">Who</th><th scope="col">What they check</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Your lawyer</th><td>The legal terms: what you are bound to, and your way out.</td></tr>
-            <tr><th scope="row">Your accountant</th><td>Tax, the books, and how the deal is recorded.</td></tr>
+                        <tr><th scope="row">Your accountant</th><td>Tax, the books, and how the deal is recorded.</td></tr>
             <tr className="is-us"><th scope="row">AYAM</th><td>Whether the decision itself makes sense: the numbers, the risks, a small test, and a written stop rule.</td></tr>
           </tbody>
         </table>
@@ -243,14 +242,14 @@ const STATS = [
   ["97%", "offer no small test before the big spend"],
   ["94%", "don't label how certain their numbers are"],
   ["94%", "set no written stop rule"],
-  ["94%", "publish no refund terms"],
+  ["94%", "publish no refund policy"],
 ];
 
 const USPS = [
   ["Test small before the big spend", "Review + Test and Assured Rollout include a small test with its own budget, timeline, and success numbers."],
   ["Every number is labeled", "Every figure in every plan is marked Verified, Estimate, or Unknown."],
   ["A written stop rule", "Review + Test and Assured Rollout include written stop and change-course points. Assured Rollout sets a threshold for each stage."],
-  ["One exact price", "One fixed fee per plan, agreed in writing. No ranges, no hourly billing."],
+  ["One exact price", "One fixed fee per plan, agreed up front. No ranges, no hourly billing."],
   ["The same fee whatever the answer", "The fee is fixed before work starts. I take no commissions or referral fees from lenders, landlords, or vendors."],
   ["Help after the decision, without a retainer", "Check-ins during the test and the rollout are part of the fixed fee."],
   ["A short answer in plain English", "The Review report is 2-3 pages and ends with go, wait, or stop."],
@@ -297,7 +296,7 @@ function How() {
     <section className="a-sec" id="how" aria-labelledby="how-h">
       <div className="a-wrap">
         <p className="a-eyebrow">How it works</p>
-        <h2 id="how-h">Four steps, in writing.</h2>
+        <h2 id="how-h">Four clear steps.</h2>
         <ol className="a-steps">
           {STEPS.map(([n, t, b]) => (
             <li key={n}><span className="a-num">{n}</span><h3>{t}</h3><p>{b}</p></li>
@@ -305,7 +304,7 @@ function How() {
         </ol>
         <p className="a-links">
           <a href="/AYAM-Sample-Decision-Report.pdf" target="_blank" rel="noopener">Sample Decision Report (PDF)</a>
-          <a href="/AYAM-Sample-Decision-Contract.pdf" target="_blank" rel="noopener">Sample Decision Contract (PDF)</a>
+          <a href="/AYAM-Sample-Decision-Plan.pdf" target="_blank" rel="noopener">Sample Decision Plan (PDF)</a>
         </p>
       </div>
     </section>
@@ -342,7 +341,7 @@ const PLANS: Plan[] = [
       "A 2-3 page go, wait, or stop report plus the Excel model",
       "A results call and two rounds of review",
       "A 90-day follow-up call to score the decision",
-      "Signed by me",
+      "Reviewed and approved by me",
     ],
     gaps: [
       ["Every number is labeled.", "Most firms hand you projections without saying which numbers are solid."],
@@ -351,7 +350,7 @@ const PLANS: Plan[] = [
       ["One exact price.", "Most firms show a range or a starting price. Here, one fixed fee with no hourly billing."],
     ],
     provide: "The decision you are weighing and the figures you already trust. Full books are not needed.",
-    receive: "A signed 2-3 page Decision Report, the Excel model, a results call, and a 90-day follow-up.",
+    receive: "A 2-3 page Decision Report, personally reviewed by me, the Excel model, a results call, and a 90-day follow-up.",
     excludes: "Running the test, implementation, lender packages, and legal, tax, or accounting advice.",
   },
   {
@@ -383,26 +382,26 @@ const PLANS: Plan[] = [
     id: "III",
     name: "Assured Rollout",
     key: "rollout",
-    body: "Everything in Review + Test, plus a staged rollout written down and signed.",
+    body: "Everything in Review + Test, plus a staged rollout written out step by step.",
     time: "Timeline agreed on the first consultation.",
-    terms: "40% to start, 30% at the midpoint review, 30% on the signed contract.",
+    terms: "40% to start, 30% at the midpoint review, 30% when the final plan is delivered.",
     gets: [
       "Everything in Review + Test",
       "A staged rollout with a threshold for each stage",
       "A one-page summary for lenders or partners",
       "Up to three scenarios",
       "Monthly check-ins during the rollout",
-      "A signed one-page Decision Contract: what we agreed, the numbers that matter, and when to stop",
+      "A one-page Decision Plan: what we agreed, the numbers that matter, and when to stop",
     ],
     gaps: [
       ["A summary for your lender, included.", "Most firms leave this out or charge extra for it."],
       ["A threshold for each stage.", "You commit money one stage at a time, only after the previous stage hits its number."],
       ["Monthly check-ins during rollout.", "Most firms leave after the report or move you onto a retainer. Here, they are part of the fixed fee."],
-      ["A signed Decision Contract.", "It records what we agreed, the numbers that matter, and when to stop. I sign it myself."],
+      ["A one-page Decision Plan.", "It records what we agreed, the numbers that matter, and when to stop. I review and approve it myself."],
     ],
     provide: "Your figures and test results at each stage of the rollout.",
-    receive: "A staged rollout plan with thresholds, a summary page for lenders or partners, and a signed one-page Decision Contract.",
-    excludes: "Running the test, implementation, raising money, guaranteeing results, and legal or tax advice. Multi-site or heavy-data projects are quoted separately.",
+    receive: "A staged rollout plan with thresholds, a summary page for lenders or partners, and a one-page Decision Plan.",
+    excludes: "Running the test, implementation, raising money, promising results, and legal or tax advice. Multi-site or heavy-data projects are quoted separately.",
   },
 ];
 
@@ -434,8 +433,8 @@ function Pricing({
 
         <div className="a-price-head">
           <div>
-            <p className="a-eyebrow">Fixed fees · agreed in writing</p>
-            <h2 id="pricing-h">Three ways to decide.</h2>
+            <p className="a-eyebrow">Fixed fees · agreed up front</p>
+            <h2 id="pricing-h">Smart business advice before you spend.</h2>
             <p className="a-body">One fixed fee, agreed before work starts. No hourly billing.</p>
           </div>
           <div className="a-country">
@@ -458,7 +457,7 @@ function Pricing({
               </p>
               <p>{plan.body}</p>
               <p className="a-small"><b>Timeline:</b> {plan.time}</p>
-              <p className="a-small"><b>Payment:</b> {plan.terms}</p>
+              <p className="a-small"><b>How you pay:</b> {plan.terms}</p>
               <details className="a-acc">
                 <summary>What&apos;s included</summary>
                 <ul className="a-list">
@@ -485,16 +484,16 @@ function Pricing({
           )}
           <p><b>What affects the fee:</b> Fees are fixed for owner-led businesses. Larger enterprises or projects needing extensive data analysis are quoted separately after the first consultation, before any work begins.</p>
           <p><b>Upgrade credit:</b> Your Review fee counts toward Review + Test if you upgrade within 60 days.</p>
-          <p><b>Payment:</b> Bank transfer, PayPal, or card, invoiced in the currency shown. Nothing is due until we agree on the scope in writing.</p>
+          <p><b>How you pay:</b> Bank transfer, PayPal, or card, invoiced in the currency shown. Nothing is due until we agree on the scope up front.</p>
         </div>
 
         <div className="a-promises">
           <div>
-            <h3>Independence</h3>
+            <h3>No hidden interests</h3>
             <p>My fee is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors.</p>
           </div>
           <div>
-            <h3>Guarantee</h3>
+            <h3>My promise</h3>
             <p>If you don&apos;t get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge. Full refund if you cancel before work starts.</p>
           </div>
         </div>
@@ -560,10 +559,10 @@ function About() {
       <div className="a-wrap a-about">
         <img src="/akshat-founder.webp" alt="Akshat Singh Chauhan" width={160} height={238} loading="lazy" />
         <div>
-          <p className="a-eyebrow">Who signs your report</p>
+          <p className="a-eyebrow">Who reviews your report</p>
           <h2 id="about-h">Akshat Singh Chauhan, MBA</h2>
           <p className="a-body">
-            Consultant and founder of AYAM Strategies. Every report is personally checked and signed by me. Your data is
+            Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is
             never used to train AI models and is never a public case study unless you agree in writing. An NDA can be
             signed on request.
           </p>
@@ -578,17 +577,17 @@ function About() {
 }
 
 const FAQ = [
-  ["What is Decision Assurance?", "An independent second opinion on a big commitment before you sign it: a lease, a loan, a key hire, an expansion, a large purchase, or a pricing change. You get a written go, wait, or stop with labeled numbers."],
+  ["What does AYAM do?", "Business consulting for big decisions: an independent second opinion on a big commitment before you sign it: a lease, a loan, a key hire, an expansion, a large purchase, or a pricing change. You get a written go, wait, or stop with labeled numbers."],
   ["Is this legal, tax, or financial advice?", DISCLAIMER],
   ["Do you need my books for the call?", "No. Bring the decision and any figures you already trust. Books come later, only if we agree to work."],
   ["What if the answer is stop?", "Then the review did its job. A clear stop is worth more than a polite maybe."],
   ["Can I get a refund?", "Yes. Full refund if you cancel before work starts. After that, if you don't get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge."],
   ["What is not included?", "Running the test, implementation, lender packages, and legal, tax, or accounting advice. The cost of the test itself is yours. Each plan lists what is left out."],
-  ["When will I get my report?", "The delivery date is set in writing before work starts. For the Review plan, that is usually about 3 weeks out."],
-  ["Do you have any conflicts of interest?", "No. My fee is fixed before work starts and is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors."],
+  ["When will I get my report?", "The delivery date is agreed up front, before work starts. For the Review plan, that is usually about 3 weeks out."],
+  ["Do you earn anything from the options you recommend?", "No. My fee is fixed before work starts and is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors."],
   ["What happens after the decision?", "Every plan includes a 90-day follow-up to score the call. With Review + Test, we check in every two weeks during the test. With Assured Rollout, we check in monthly during the rollout. All of it is part of the fixed fee, with no retainer."],
   ["Which currency will I pay in?", "The currency shown for your country in the pricing section. Pick your country from the list if it was not detected correctly."],
-  ["Do you use AI?", "Yes. The work is AI-crafted with a person's artistic approach. I check every number myself and sign off before you get anything."],
+  ["Do you use AI?", "Yes. The work is AI-crafted with a person's artistic approach. I check and approve every number myself before you get anything."],
 ];
 
 function Faq() {

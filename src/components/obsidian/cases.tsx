@@ -299,7 +299,7 @@ export function CaseStudies() {
                     <em data-tag="Assumption">Assumption</em> <em data-tag="Unknown">Unknown</em>
                   </li>
                   <li>Small test before spending big: {c.test.charAt(0).toLowerCase() + c.test.slice(1)}</li>
-                  <li>Signed change-course point: {c.change.charAt(0).toLowerCase() + c.change.slice(1)}</li>
+                  <li>Written change-course point: {c.change.charAt(0).toLowerCase() + c.change.slice(1)}</li>
                 </ol>
               </dd>
             </dl>
