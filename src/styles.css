@@ -2162,3 +2162,8 @@ html { scroll-behavior: smooth; }
 .ob-stat-tile span { font-size: 0.95em; line-height: 1.35; max-width: 18ch; text-wrap: balance; }
 .ob-stats-close { font-weight: 700; margin-top: 4px; }
 @media (max-width: 760px) { .ob-stat-tiles { grid-template-columns: repeat(2, 1fr); gap: 12px; } .ob-stat-tile { padding: 18px 8px; } }
+.ob-method > .ob-stats-strip, .ob-stats-strip { display: block !important; grid-template-columns: none !important; }
+.ob-stats-strip > .ob-stat-tiles { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; max-width: 960px; }
+@media (max-width: 760px) { .ob-stats-strip > .ob-stat-tiles { grid-template-columns: repeat(2, 1fr) !important; } }
+.ob-stat-tile span { letter-spacing: normal; text-transform: none; color: inherit; }
+.ob-stats-strip h2 { max-width: 720px; }
