@@ -1986,6 +1986,8 @@ html { scroll-behavior: smooth; }
 @media (min-width: 860px) { .ob-plans { grid-template-columns: repeat(3, 1fr); } }
 .ob-plan h3 { margin: 6px 0 8px; }
 .ob-plan .ob-note { margin-top: 12px; color: #e8b4b0; }
+.ob-plan .ob-plan-price { margin: 0 0 8px; font-size: 1.5rem; }
+.ob-plan .ob-plan-price strong { font-weight: 700; }
 .ob-method > .ob-plans { display: grid; }
 @media (min-width: 860px) { .ob-method > .ob-plans { grid-template-columns: repeat(3, 1fr); } }
 .ob-example { margin: 6px 0 0; font-size: 13px; color: #e8b4b0; letter-spacing: .02em; }

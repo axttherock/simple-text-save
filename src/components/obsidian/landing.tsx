@@ -168,8 +168,8 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
       <h1>Know if your next big bet pays — before you make it.</h1>
       <p className="ob-lead ob-measure">
         A new line, a second site, a key hire, a loan. One expensive go-or-stop decision, turned into numbers you can
-        check. Each figure is Verified, Estimate or Unknown. AI-crafted, shaped by a person&apos;s artistic judgment.
-        Models draft. A person signs.
+        check. Each figure is labeled Verified, Estimate or Unknown. AI-crafted with a person&apos;s artistic approach: I
+        check every number and sign off before anything reaches you.
       </p>
       <div className="ob-hero-actions">
         <button className="ob-cta" type="button" onClick={onBook}>
@@ -180,7 +180,7 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
         </button>
       </div>
       <p className="ob-obj">
-        Do you need my books? Not for the call. What if the answer is stop? Then it worked. Models draft. I sign.
+        Do you need my books? Not for the call. What if the answer is stop? Then it worked.
       </p>
     </section>
   );
@@ -188,7 +188,7 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
 
 function GetDont() {
   const get = [
-    "One Decision Contract you can act on",
+    "One Decision Contract: a short written plan for your decision that you can act on",
     "Every number labeled Verified, Estimate, or Unknown",
     "A go, wait, or stop — with change-course points written down",
     "A small test you can run before a big bet",
@@ -262,7 +262,7 @@ function Proof() {
       <p className="ob-kicker">Proof you can check</p>
       <h2>Sample analyses. Names removed.</h2>
       <p className="ob-lead ob-measure">
-        Built from public sources. Not paid engagements. Every claim stays labeled so you can see the working.
+        Sample analyses built from public data, to show the method. Every claim is labeled so you can see the working.
       </p>
       <div className="ob-proof-grid">
         {cards.map((card) => (
@@ -306,14 +306,14 @@ function Proof() {
 function HowItWorks() {
   const steps = [
     ["01", "Frame one decision", "Name the money question. Not the whole business — one bet."],
-    ["02", "Cut the data and label it", "Each figure is Verified, Estimate, or Unknown. Unknown stays blank."],
-    ["03", "Draft, then a person signs", "AI-crafted reading in minutes. Nothing that can move money goes out unsigned."],
+    ["02", "Cut the data and label it", "Each figure is labeled Verified, Estimate, or Unknown. If we don't know a number, we say so."],
+    ["03", "Draft, then I check it", "AI helps with the first draft. I check it and sign off before anything goes to you."],
     ["04", "A small test first", "A written go, wait, or stop — and a checkpoint before a bigger bet."],
   ];
   return (
     <section className="ob-method" id="how">
       <p className="ob-kicker">Method</p>
-      <h2>One cut. Then a signature.</h2>
+      <h2>How it works</h2>
       <div className="ob-steps ob-steps-4">
         {steps.map(([n, title, body]) => (
           <article key={n} className="ob-glass">
@@ -341,18 +341,21 @@ const PLANS = [
     id: "A",
     name: "Focused decision",
     body: "One decision. A quick read of your numbers and a clear go, wait or stop.",
+    price: "$750",
     time: "Usually about 3 weeks.",
   },
   {
     id: "B",
     name: "Decision and test",
     body: "Plan A, plus a small test plan and the points where you change course.",
+    price: "$1,950",
     time: "Usually about 90 days, including a 13-week test.",
   },
   {
     id: "C",
     name: "Full Decision Contract",
     body: "A staged rollout, the tests and the thresholds, written down and signed.",
+    price: "$3,900",
     time: "Timeline agreed on the first consultation.",
   },
 ];
@@ -363,13 +366,14 @@ function Plans() {
       <p className="ob-kicker">Plans</p>
       <h2>Three ways to work together.</h2>
       <p className="ob-lead ob-measure">
-        Every decision is different, so the fee depends on your task. Most fit one of three plans.
+        One fixed fee, agreed before work starts. No hourly billing.
       </p>
       <div className="ob-plans">
         {PLANS.map((plan) => (
           <article key={plan.id} className="ob-glass ob-pad ob-plan">
             <p className="ob-kicker">Plan {plan.id}</p>
             <h3>{plan.name}</h3>
+            <p className="ob-plan-price"><strong>{plan.price}</strong> USD</p>
             <p>{plan.body}</p>
             <p className="ob-note">{plan.time}</p>
           </article>
@@ -436,7 +440,7 @@ const LEXICON = [
   {
     term: "Verified / Estimate / Unknown",
     name: "Honesty labels",
-    body: "Verified is a receipt. Estimate shows the working. Unknown stays blank. Good writing never fills a gap.",
+    body: "Verified has a source. Estimate shows how it was worked out. Unknown means we don't have the number yet, and we never fill the gap with a guess.",
   },
   {
     term: "Discounted cash flow (DCF)",
@@ -611,11 +615,11 @@ function Ethics() {
   return (
     <section className="ob-method" id="ethics">
       <p className="ob-kicker">How I handle your numbers</p>
-      <h2>Data stays yours. Unknown stays blank.</h2>
+      <h2>Your data stays yours.</h2>
       <article className="ob-glass ob-pad ob-measure-wide">
         <p>
-          You send only what the decision needs. I do not ask for full books on the first call. Models draft. I sign.
-          Nothing that can move money goes out without my signature. Your data is never used to train AI models. It is
+          You send only what the decision needs. I do not ask for full books on the first call.
+          I check and sign off on everything before it reaches you. Your data is never used to train AI models. It is
           never a public case study unless you agree in writing. An NDA can be signed on request.
         </p>
         <p className="ob-note">
@@ -636,8 +640,8 @@ const FAQ = [
     a: "Then the Decision Contract did its job. A clear stop is worth more than a polite maybe.",
   },
   {
-    q: "Is a model writing this?",
-    a: "Models may draft. I check the numbers and I sign what can move money. Unknown stays blank.",
+    q: "Do you use AI?",
+    a: "Yes, AI helps with the first draft. I check every number myself and sign off before you get anything.",
   },
   {
     q: "Do you take every decision?",
@@ -723,7 +727,7 @@ function Close({ armed, onReady }: { armed: boolean; onReady: () => void }) {
           About 40 seconds. No slides. Nothing is held until I confirm.{" "}
           <Link to="/privacy">Privacy</Link>.
         </p>
-        <p className="ob-obj">Do you need my books? Not for the call. Models draft. I sign.</p>
+        <p className="ob-obj">Do you need my books? Not for the call.</p>
         <form onSubmit={onSubmit} noValidate>
           <input
             className="ob-hp"

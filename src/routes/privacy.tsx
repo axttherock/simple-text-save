@@ -45,7 +45,7 @@ function PrivacyPage() {
               <strong>Your data is never used to train AI models.</strong>
             </p>
             <p>
-              <strong>Models draft. I sign.</strong> Nothing that can move money goes out without my signature.
+              <strong>I check and sign off on everything.</strong> AI may help with drafts, but nothing goes out without my review.
             </p>
             <p>An NDA or a data processing agreement can be signed on request.</p>
           </div>
