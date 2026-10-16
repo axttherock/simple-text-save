@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { CaseStudies } from "@/components/obsidian/cases";
 import { relayInquiry, sendInquiry } from "@/lib/send-inquiry";
 import type { DecisionKind } from "@/lib/brief";
+import { CountrySelect } from "@/components/assurance/country-select";
 import { COUNTRIES, COUNTRY_KEY, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
 
 const MAIL = "axtsam30@gmail.com";
@@ -12,8 +13,56 @@ const OFFER_END = "November 30, 2026";
 const DISCLAIMER =
   "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit or a regulated assurance engagement. Final decisions stay with you.";
 
+function reduced() {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function goTo(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  history.replaceState(null, "", `#${id}`);
+}
+
 function goBook() {
-  document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
+  goTo("book");
+}
+
+function useAnchorScroll() {
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.("a[href^='#']") as HTMLAnchorElement | null;
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const id = a.getAttribute("href")!.slice(1);
+      if (!id || !document.getElementById(id)) return;
+      e.preventDefault();
+      goTo(id);
+    };
+    document.addEventListener("click", onClick);
+    if (location.hash.length > 1) window.setTimeout(() => goTo(location.hash.slice(1)), 60);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+}
+
+function useReveal() {
+  useEffect(() => {
+    if (reduced() || typeof IntersectionObserver === "undefined") return;
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("#main > section:not(.a-hero), #main > footer"));
+    const vh = window.innerHeight;
+    const pending = nodes.filter((n) => n.getBoundingClientRect().top > vh);
+    pending.forEach((n) => n.classList.add("a-reveal"));
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-in");
+          io.unobserve(en.target);
+        }
+      }),
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.04 },
+    );
+    pending.forEach((n) => io.observe(n));
+    return () => io.disconnect();
+  }, []);
 }
 
 function useCountry() {
@@ -59,6 +108,8 @@ function useCountry() {
 
 export function AssurancePage() {
   const { country, source, choose } = useCountry();
+  useAnchorScroll();
+  useReveal();
   return (
     <div className="a-root">
       <a className="a-skip" href="#main">Skip to content</a>
@@ -386,14 +437,7 @@ function Pricing({
             <p className="a-body">One fixed fee, agreed before work starts. No hourly billing.</p>
           </div>
           <div className="a-country">
-            <label htmlFor="country">Prices for</label>
-            <select id="country" value={country.code} onChange={(e) => onChoose(e.target.value)}>
-              {COUNTRIES.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.flag} {c.name} · {c.currency}
-                </option>
-              ))}
-            </select>
+            <CountrySelect value={country} onChange={onChoose} />
             <p className="a-small">
               {source === "location" ? "Set from your location. " : ""}
               {country.tax}
