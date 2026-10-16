@@ -1,3 +1,4 @@
+import { useI18nStart } from "@/lib/i18n/use";
 import { useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { fireLeadConversionOnce } from "@/lib/analytics";
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/thank-you")({
 });
 
 function ThankYouPage() {
+  useI18nStart();
   useEffect(() => {
     fireLeadConversionOnce();
   }, []);

@@ -1,3 +1,4 @@
+import { useI18nStart } from "@/lib/i18n/use";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { markLeadSuccess } from "@/lib/analytics";
@@ -69,6 +70,7 @@ const LABEL: Record<string, string> = {
 };
 
 function FirstLookPage() {
+  useI18nStart();
   const navigate = useNavigate();
   const [data, setData] = useState<FirstLookInput>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});

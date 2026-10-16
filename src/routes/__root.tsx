@@ -5,6 +5,13 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 import { useEffect } from "react";
 import { loadAnalytics } from "@/lib/analytics";
+import { LANGS } from "@/lib/i18n/langs";
+
+const SITE = "https://ayam-strategies.vercel.app";
+
+
+// Runs before paint: hide text briefly only when a non-English language is likely, so visitors never see English flash.
+const LANG_BOOT = `(function(){try{var h=document.documentElement,l=null,e=localStorage.getItem("ayam_entry");if(e&&e.indexOf("-")>0)l=e.split("-")[1];else{var q=new URLSearchParams(location.search);if(q.get("lang")||q.get("country"))l="x";else{var a=(navigator.languages||[navigator.language])[0]||"";if(!/^en/i.test(a))l="x"}}if(l&&l!=="en"){if(l==="ar")h.dir="rtl";h.classList.add("i18n-wait");setTimeout(function(){h.classList.remove("i18n-wait")},1800)}}catch(e){}})();`;
 
 function AnalyticsLoader() {
   useEffect(() => {
@@ -44,6 +51,8 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: "https://ayam-strategies.vercel.app/og.jpg" },
     ],
     links: [
+      ...LANGS.map((l) => ({ rel: "alternate", hrefLang: l.html, href: `${SITE}/?lang=${l.html}` })),
+      { rel: "alternate", hrefLang: "x-default", href: `${SITE}/` },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -59,6 +68,7 @@ export const Route = createRootRoute({
   component: () => (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_BOOT }} />
         <HeadContent />
       </head>
       <body>

@@ -1,3 +1,4 @@
+import { useI18nStart } from "@/lib/i18n/use";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 const ITEMS = [
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/checklist")({
 });
 
 function ChecklistPage() {
+  useI18nStart();
   return (
     <main className="ob-root">
       <article className="ob-check">

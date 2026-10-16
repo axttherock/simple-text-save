@@ -1,11 +1,13 @@
+import { useI18nStart } from "@/lib/i18n/use";
 import { SampleReport } from "./sample-report";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { CaseStudies } from "@/components/obsidian/cases";
 import { relayInquiry, sendInquiry } from "@/lib/send-inquiry";
 import type { DecisionKind } from "@/lib/brief";
-import { CountrySelect } from "@/components/assurance/country-select";
-import { COUNTRIES, COUNTRY_KEY, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
+import { RegionPicker, OPEN_REGION_EVENT } from "@/components/region-picker";
+import { getEntry, onEntry } from "@/lib/i18n/runtime";
+import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
 
 const MAIL = "axtsam30@gmail.com";
 const MAIL_ALT = "akshatsinghchauhan38@gmail.com";
@@ -21,8 +23,14 @@ function reduced() {
 function goTo(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  el.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  // Offset for the sticky header so the section title stays visible.
+  const head = document.querySelector<HTMLElement>(".a-head");
+  const offset = (head?.offsetHeight ?? 0) + 12;
+  const top = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduced() ? "auto" : "smooth" });
   history.replaceState(null, "", `#${id}`);
+  if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+  el.focus({ preventScroll: true });
 }
 
 function goBook() {
@@ -31,17 +39,22 @@ function goBook() {
 
 function useAnchorScroll() {
   useEffect(() => {
+    // Glide to any in-page target: "#id" links and "/#id" links while already on this page.
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest?.("a[href^='#']") as HTMLAnchorElement | null;
-      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      const id = a.getAttribute("href")!.slice(1);
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as HTMLElement).closest?.("a[href*='#']") as HTMLAnchorElement | null;
+      if (!a || a.target === "_blank") return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+      const id = decodeURIComponent(url.hash.slice(1));
       if (!id || !document.getElementById(id)) return;
       e.preventDefault();
+      e.stopPropagation();
       goTo(id);
     };
-    document.addEventListener("click", onClick);
+    document.addEventListener("click", onClick, true);
     if (location.hash.length > 1) window.setTimeout(() => goTo(location.hash.slice(1)), 60);
-    return () => document.removeEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
 }
 
@@ -68,47 +81,17 @@ function useReveal() {
 
 function useCountry() {
   const [code, setCode] = useState(DEFAULT_COUNTRY);
-  const [source, setSource] = useState<"default" | "link" | "saved" | "location" | "manual">("default");
   useEffect(() => {
-    const fromLink = findCountry(new URLSearchParams(window.location.search).get("country"));
-    if (fromLink) {
-      setCode(fromLink.code);
-      setSource("link");
-      try { localStorage.setItem(COUNTRY_KEY, fromLink.code); } catch { /* ignore */ }
-      return;
-    }
-    let saved: string | null = null;
-    try { saved = localStorage.getItem(COUNTRY_KEY); } catch { /* ignore */ }
-    const fromSaved = findCountry(saved);
-    if (fromSaved) {
-      setCode(fromSaved.code);
-      setSource("saved");
-      return;
-    }
-    let live = true;
-    fetch("/api/geo")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { country?: string } | null) => {
-        const found = findCountry(d?.country);
-        if (live && found) {
-          setCode(found.code);
-          setSource("location");
-        }
-      })
-      .catch(() => undefined);
-    return () => { live = false; };
+    setCode(getEntry().country);
+    return onEntry((e) => setCode(e.country));
   }, []);
-  function choose(next: string) {
-    setCode(next);
-    setSource("manual");
-    try { localStorage.setItem(COUNTRY_KEY, next); } catch { /* ignore */ }
-  }
   const country = findCountry(code) ?? COUNTRIES[0];
-  return { country, source, choose };
+  return { country, source: "picker" };
 }
 
 export function AssurancePage() {
-  const { country, source, choose } = useCountry();
+  useI18nStart();
+  const { country, source } = useCountry();
   useAnchorScroll();
   useReveal();
   return (
@@ -116,9 +99,12 @@ export function AssurancePage() {
       <a className="a-skip" href="#main">Skip to content</a>
       <header className="a-head">
         <div className="a-wrap a-head-in">
-          <a className="a-logo" href="#top" aria-label="AYAM Strategies, home">
-            AYAM<small>Strategies</small>
-          </a>
+          <div className="a-head-l">
+            <a className="a-logo" href="#top" aria-label="AYAM Strategies, home">
+              AYAM<small>Strategies</small>
+            </a>
+            <RegionPicker />
+          </div>
           <nav className="a-nav" aria-label="Primary">
             <a href="#how">How it works</a>
             <a href="#pricing">Pricing</a>
@@ -137,7 +123,7 @@ export function AssurancePage() {
         <WhoChecks />
         <Why />
         <How />
-        <Pricing country={country} source={source} onChoose={choose} />
+        <Pricing country={country} source={source} />
         <Proof />
         <SampleReport />
         <CaseStudies />
@@ -222,7 +208,6 @@ function ExampleCards() {
     return () => window.clearInterval(t);
   }, [paused, n]);
   const go = (k: number) => setI(((k % n) + n) % n);
-  const ex = EXAMPLES[i];
   return (
     <aside
       className="a-ledger"
@@ -233,8 +218,9 @@ function ExampleCards() {
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
-        if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
-        if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+        const step = document.documentElement.dir === "rtl" ? -1 : 1;
+        if (e.key === "ArrowRight") { e.preventDefault(); go(i + step); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(i - step); }
       }}
     >
       <div className="a-ex-top">
@@ -244,20 +230,33 @@ function ExampleCards() {
           <button type="button" aria-label="Next example" onClick={() => go(i + 1)}>&#8250;</button>
         </div>
       </div>
-      <div className="a-ex-slide" key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`} aria-live={paused ? "polite" : "off"}>
-        <p className="a-ledger-t">{ex.q}</p>
-        <p className="a-ledger-key"><em className="t-v">Verified</em> checked · <em className="t-e">Estimate</em> best guess · <em className="t-u">Unknown</em> needs testing</p>
-        <dl>
-          {ex.rows.map((r) => (
-            <div key={r.label}>
-              <dt>{r.label}</dt>
-              <dd><span className="a-num">{r.value}</span><em className={`t-${r.tag}`}>{TAG_NAME[r.tag]}</em></dd>
-              <p className="a-ledger-x">{r.note}</p>
-            </div>
-          ))}
-          <div><dt>Stop rule</dt><dd><span className="a-num">{ex.stop}</span></dd><p className="a-ledger-x">{ex.stopNote}</p></div>
-        </dl>
-        <p className="a-sig">{ex.answer}<span>Reviewed by Akshat</span></p>
+      <div className="a-ex-stack">
+        {EXAMPLES.map((ex, k) => (
+          <div
+            className={`a-ex-slide${k === i ? " is-on" : ""}`}
+            key={k}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${k + 1} of ${n}`}
+            aria-hidden={k === i ? undefined : true}
+            inert={k === i ? undefined : true}
+            aria-live={k === i && paused ? "polite" : "off"}
+          >
+            <p className="a-ledger-t">{ex.q}</p>
+            <p className="a-ledger-key"><em className="t-v">Verified</em> checked · <em className="t-e">Estimate</em> best guess · <em className="t-u">Unknown</em> needs testing</p>
+            <dl>
+              {ex.rows.map((r) => (
+                <div key={r.label}>
+                  <dt>{r.label}</dt>
+                  <dd><span className="a-num">{r.value}</span><em className={`t-${r.tag}`}>{TAG_NAME[r.tag]}</em></dd>
+                  <p className="a-ledger-x">{r.note}</p>
+                </div>
+              ))}
+              <div><dt>Stop rule</dt><dd><span className="a-num">{ex.stop}</span></dd><p className="a-ledger-x">{ex.stopNote}</p></div>
+            </dl>
+            <p className="a-sig">{ex.answer}<span>Reviewed by Akshat</span></p>
+          </div>
+        ))}
       </div>
       <div className="a-ex-dots" role="group" aria-label="Choose an example">
         {EXAMPLES.map((e, k) => (
@@ -518,11 +517,9 @@ const PLANS: Plan[] = [
 function Pricing({
   country,
   source,
-  onChoose,
 }: {
   country: CountryPrice;
   source: string;
-  onChoose: (code: string) => void;
 }) {
   return (
     <section className="a-sec" id="pricing" aria-labelledby="pricing-h">
@@ -548,10 +545,12 @@ function Pricing({
             <p className="a-body">One fixed fee, agreed before work starts. No hourly billing.</p>
           </div>
           <div className="a-country">
-            <CountrySelect value={country} onChange={onChoose} />
+            <p className="a-small a-country-now">
+              <span>Prices shown for</span> <span aria-hidden="true">{country.flag}</span> <b data-no-i18n>{country.name}</b> <code data-no-i18n>{country.currency}</code> ·{" "}
+              <button type="button" className="a-linkbtn" onClick={() => window.dispatchEvent(new Event(OPEN_REGION_EVENT))}>change</button>
+            </p>
             <p className="a-small">
-              {source === "location" ? "Set from your location. " : ""}
-              {country.tax}
+                            {country.tax}
             </p>
           </div>
         </div>

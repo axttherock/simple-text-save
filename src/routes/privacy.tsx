@@ -1,3 +1,4 @@
+import { useI18nStart } from "@/lib/i18n/use";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 const MAIL = "axtsam30@gmail.com";
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/privacy")({
 });
 
 function PrivacyPage() {
+  useI18nStart();
   return (
     <div className="ob-root">
       <header className="ob-nav">
