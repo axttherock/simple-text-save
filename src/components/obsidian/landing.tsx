@@ -47,6 +47,7 @@ export function ObsidianPage() {
 
       <main id="top">
         <Hero onBook={openBook} onProof={openProof} />
+        <WhyDifferent />
         <GetDont />
         <Proof />
         <CaseStudies />
@@ -168,7 +169,8 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
       <p className="ob-kicker">Decision Contracts · AYAM Strategies</p>
       <h1>Test it small before you spend big.</h1>
       <p className="ob-lead ob-measure">
-        Know if your next big bet pays before you make it. A new line, a second site, a key hire, a loan. One expensive go-or-stop decision, turned into numbers you can
+        Know if your next big bet pays before you make it. A small test first, every number labeled, a written stop
+        rule, and one exact fee that stays the same whatever the answer. A new line, a second site, a key hire, a loan. One expensive go-or-stop decision, turned into numbers you can
         check. Each figure is labeled Verified, Estimate or Unknown. AI-crafted with a person&apos;s artistic approach: I
         check every number and sign off before anything reaches you.
       </p>
@@ -186,6 +188,34 @@ function Hero({ onBook, onProof }: { onBook: () => void; onProof: () => void }) 
       <p className="ob-obj">
         Do you need my books? Not for the call. What if the answer is stop? Then it worked.
       </p>
+    </section>
+  );
+}
+
+const USPS = [
+  ["Test small before the big spend", "Decision and test and the Full plan include a small test with its own budget, timeline, and success numbers."],
+  ["Every number is labeled", "Every figure in every plan is marked Verified, Estimate, or Unknown."],
+  ["A written stop rule", "The 90-day and Full plans include written stop and change-course points. The Full plan sets a threshold for each stage."],
+  ["One exact price", "$4,000, $8,000, or $14,000, agreed in writing. No ranges, no hourly billing."],
+  ["The same fee whatever the answer", "The fee is fixed before work starts. I take no commissions or referral fees from lenders, landlords, or vendors."],
+  ["Help after the decision, without a retainer", "Check-ins during the test and the rollout are part of the fixed fee."],
+  ["A short answer in plain English", "The Focused report is 2-3 pages and ends with go, wait, or stop."],
+];
+
+function WhyDifferent() {
+  return (
+    <section className="ob-method" id="why">
+      <p className="ob-kicker">Why AYAM is different</p>
+      <h2>Seven things you get here.</h2>
+      <div className="ob-usps">
+        {USPS.map(([title, proof], i) => (
+          <article key={title} className="ob-glass ob-pad ob-usp">
+            <p className="ob-kicker">{String(i + 1).padStart(2, "0")}</p>
+            <h3>{title}</h3>
+            <p>{proof}</p>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
@@ -266,7 +296,7 @@ function Proof() {
       <p className="ob-kicker">Proof you can check</p>
       <h2>Sample analyses. Names removed.</h2>
       <p className="ob-lead ob-measure">
-        Sample analyses built from public data, to show the method. Every claim is labeled so you can see the working.
+        Sample analyses built from public data, to show the method. Every claim is labeled Verified, Estimate, or Unknown, and each ends with a short, plain answer.
       </p>
       <div className="ob-proof-grid">
         {cards.map((card) => (
@@ -309,10 +339,10 @@ function Proof() {
 
 function HowItWorks() {
   const steps = [
-    ["01", "Frame one decision", "Name the money question. Not the whole business — one bet."],
+    ["01", "Frame one decision", "Name the money question. Not the whole business, one bet. Your fee and delivery date are set in writing."],
     ["02", "Cut the data and label it", "Each figure is labeled Verified, Estimate, or Unknown. If we don't know a number, we say so."],
     ["03", "Draft, then I check it", "AI helps with the first draft. I check it and sign off before anything goes to you."],
-    ["04", "A small test first", "A written go, wait, or stop — and a checkpoint before a bigger bet."],
+    ["04", "A small test, then the stop rule", "A short, written go, wait, or stop. Then a small test and the point where you stop or change course."],
   ];
   return (
     <section className="ob-method" id="how">
@@ -346,6 +376,7 @@ const PLANS = [
     name: "Focused decision",
     body: "One decision, tested on paper: the numbers, the risks, and a clear go, wait, or stop.",
     price: "$4,000",
+    gaps: [["Every number is labeled.", "Most firms hand you projections without saying which numbers are solid. Here, every figure is marked Verified, Estimate, or Unknown."], ["A short answer in plain English.", "Most firms deliver a long report or slide deck. Here, you get a 2-3 page go, wait, or stop report you can read in ten minutes."], ["A set delivery date.", "Most firms say the timeline is custom. Here, the date for your report is set in writing before work starts, about 3 weeks out."], ["One exact price.", "Most firms show a range or a starting price. Here, the price is $4,000. No hourly billing."]],
     terms: "50% to start, 50% when the report is delivered.",
     gets: [
       "A scoping call to frame your one decision",
@@ -366,6 +397,7 @@ const PLANS = [
     name: "Decision and test",
     body: "Everything in Focused decision, plus one small test before the big spend.",
     price: "$8,000",
+    gaps: [["Test it small before you spend big.", "Most firms stop at a report. Here, we design a small test with its own budget, timeline, and success numbers, so you can try it before you commit the full amount."], ["A written stop rule.", "Most firms never say when to pull back. Here, you get written points that tell you when to stop or change course."], ["Check-ins during the test.", "Most firms end the work at delivery. Here, we check in every two weeks throughout the test."], ["The answer doesn't change the fee.", "Here, the fee is the same whether the answer is go, wait, or stop."]],
     terms: "50% to start, 50% when the test plan is delivered.",
     gets: [
       "Everything in Focused decision",
@@ -385,6 +417,7 @@ const PLANS = [
     name: "Full Decision Contract",
     body: "Everything in Decision and test, plus a staged rollout written down and signed.",
     price: "$14,000",
+    gaps: [["A summary for your lender, included.", "Most firms leave this out or charge extra for it. Here, you get a one-page summary for your lender or partner at no extra cost."], ["A staged rollout with a threshold for each stage.", "You commit money one stage at a time, and only after the previous stage hits its number."], ["Monthly check-ins during rollout.", "Most firms leave after the report or move you onto a monthly retainer. Here, monthly check-ins through rollout are part of the fixed fee."], ["A signed one-page Decision Contract.", "It records what we agreed, the numbers that matter, and when to stop. I sign it myself."]],
     terms: "40% to start, 30% at the midpoint review, 30% on the signed contract.",
     gets: [
       "Everything in Decision and test",
@@ -460,6 +493,16 @@ function Plans() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            <div className="ob-plan-gaps">
+              <p className="ob-plan-gets-label"><strong>What you get here that&apos;s usually missing</strong></p>
+              <ul>
+                {plan.gaps.map(([title, body]) => (
+                  <li key={title}>
+                    <strong>{title}</strong> {body}
+                  </li>
+                ))}
+              </ul>
+            </div>
             <dl className="ob-plan-facts">
               <dt>Timeline</dt>
               <dd>{plan.time}</dd>
@@ -482,15 +525,15 @@ function Plans() {
         <strong>What affects the fee:</strong> Fees are fixed for owner-led businesses. Larger enterprises or projects
         needing extensive data analysis are quoted separately after the first consultation, before any work begins.
       </p>
-      <p className="ob-note ob-measure"><strong>Upgrade credit:</strong> Your Focused decision fee counts toward an upgrade within 60 days.</p>
+      <p className="ob-note ob-measure"><strong>Upgrade credit:</strong> Your Focused decision fee counts toward Decision and test if you upgrade within 60 days.</p>
       <div className="ob-glass ob-pad ob-promises">
         <p>
           <strong>Independence.</strong> My fee is the same whether the answer is go, wait, or stop. I take no commissions
-          from lenders, landlords, or vendors.
+          or referral fees from lenders, landlords, or vendors.
         </p>
         <p>
           <strong>Guarantee.</strong> If you don&apos;t get a clear go, wait, or stop with the numbers behind it, I keep
-          working at no extra charge. Full refund if you cancel before kickoff.
+          working at no extra charge. Full refund if you cancel before work starts.
         </p>
       </div>
       <div className="ob-glass ob-pad" id="inside">
@@ -768,6 +811,26 @@ const FAQ = [
   {
     q: "Do you use AI?",
     a: "Yes, AI helps with the first draft. I check every number myself and sign off before you get anything.",
+  },
+  {
+    q: "Can I get a refund?",
+    a: "Yes. Full refund if you cancel before work starts. After that, if you don't get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge.",
+  },
+  {
+    q: "What is not included?",
+    a: "Running the test, implementation, lender packages, and legal, tax, or accounting advice. The cost of the test itself is yours. Each plan lists what is left out.",
+  },
+  {
+    q: "When will I get my report?",
+    a: "The delivery date is set in writing before work starts. For the Focused plan, that is usually about 3 weeks out.",
+  },
+  {
+    q: "Do you have any conflicts of interest?",
+    a: "No. My fee is fixed before work starts and is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors.",
+  },
+  {
+    q: "What happens after the decision?",
+    a: "With Decision and test, we check in every two weeks during the test. With the Full plan, we check in monthly during the rollout. Both are part of the fixed fee, with no retainer. Your Focused fee counts toward Decision and test if you upgrade within 60 days.",
   },
   {
     q: "Do you take every decision?",

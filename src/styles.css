@@ -2142,3 +2142,12 @@ html { scroll-behavior: smooth; }
 }
 .ob-offer-price, .ob-offer-price .ob-offer-free, .ob-offer-price .ob-offer-was { letter-spacing: normal; text-transform: none; }
 @media (max-width: 600px) { .ob-offer-price { gap: 0.15em 0.5em; } }
+
+/* USPs */
+.ob-usps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.ob-usp h3 { margin: 4px 0 8px; }
+.ob-usp p:last-child { margin: 0; }
+/* Plan gaps */
+.ob-plan-gaps { margin-top: 14px; }
+.ob-plan-gaps ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 10px; font-size: 0.95em; }
+.ob-plan-gaps li strong { display: block; color: #e8b4b0; }

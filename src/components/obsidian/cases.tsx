@@ -66,6 +66,18 @@ const MARKETS: { id: string; name: string; cases: Case[] }[] = [
         ],
         "test": "Price it with a written cash plan, and a partner for the riskiest part.",
         "change": "If the cash gap is bigger than the credit line, do not bid alone."
+      },
+      {
+        "label": "A bookkeeping firm",
+        "q": "Hire a second full-time bookkeeper to take on more clients?",
+        "diagnosis": [
+          "Check first: hours per client each month, and the clients turned away.",
+          "Numbers that matter: fee per client, hours per client, time to train a hire.",
+          "Likely risk: new clients arrive slower than the salary starts.",
+          "Hidden cost: software seats, training time and review hours."
+        ],
+        "test": "Take on a small batch of new clients with contract help for a few months.",
+        "change": "If the new clients do not cover the contract cost by the agreed date, do not hire."
       }
     ]
   },
@@ -96,6 +108,18 @@ const MARKETS: { id: string; name: string; cases: Case[] }[] = [
         ],
         "test": "Offer it to a small group of existing clients for one quarter.",
         "change": "If hours per package run over plan for two months, reprice."
+      },
+      {
+        "label": "A bookkeeping practice",
+        "q": "Add payroll services for existing clients?",
+        "diagnosis": [
+          "Check first: how many current clients already ask about payroll.",
+          "Numbers that matter: fee per payroll client, hours per pay run, error risk.",
+          "Likely risk: deadlines cluster and stretch a small team.",
+          "Hidden cost: payroll software, training and professional cover."
+        ],
+        "test": "Offer payroll to a small group of existing clients for one quarter.",
+        "change": "If too few take it up, or the hours run over, stop at the pilot."
       }
     ]
   },
@@ -174,6 +198,30 @@ const MARKETS: { id: string; name: string; cases: Case[] }[] = [
         ],
         "test": "Renovate a few rooms first and price them higher for one season.",
         "change": "If those rooms do not hold the higher rate, pause the rest."
+      },
+      {
+        "label": "An accounting practice",
+        "q": "Open a second office in a nearby city?",
+        "diagnosis": [
+          "Check first: where today's clients are, and how many meet in person.",
+          "Numbers that matter: fees from clients near the new city, rent, staff cost.",
+          "Likely risk: the new office pulls clients from the first.",
+          "Hidden cost: lease terms, fit-out and local hiring time."
+        ],
+        "test": "Rent a shared desk in the new city a few days a month first.",
+        "change": "If new client enquiries stay under the agreed level, keep one office."
+      },
+      {
+        "label": "A dental clinic",
+        "q": "Buy new imaging equipment, or keep referring patients out?",
+        "diagnosis": [
+          "Check first: how many patients are referred out each month.",
+          "Numbers that matter: fee per scan, use per week, financing cost.",
+          "Likely risk: fewer scans than expected once the machine is in.",
+          "Hidden cost: training, maintenance, VAT and room changes."
+        ],
+        "test": "Lease or share equipment for a set period before buying.",
+        "change": "If weekly use stays under the agreed number, keep referring."
       }
     ]
   }
@@ -186,7 +234,7 @@ export function CaseStudies() {
     <section className="ob-method" id="cases">
       <p className="ob-kicker">How I approach it</p>
       <h2>How I approach common decisions.</h2>
-      <p className="ob-lead ob-measure">Pick your market. Open a card to see what I check first and how I would test it.</p>
+      <p className="ob-lead ob-measure">Examples of how I would approach common decisions, not past clients. Pick your market and open a card to see what I check first, the small test, and the stop rule.</p>
       <div className="ob-case-tabs" role="tablist" aria-label="Markets">
         {MARKETS.map((m) => (
           <button
