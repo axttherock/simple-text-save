@@ -54,7 +54,6 @@ export const COUNTRIES: CountryPrice[] = [
   { code: "PE", name: "Peru", flag: "🇵🇪", currency: "PEN", review: "S/ 9,200", reviewTest: "S/ 18,400", rollout: "S/ 32,200", anchor: "S/ 4,600", tax: "Prices exclude VAT. Invoiced in PEN.", why: "Grouped with Spain's price level (about two thirds of the US price at today's exchange rate). No local benchmark yet." },
   { code: "AR", name: "Argentina", flag: "🇦🇷", currency: "USD", review: "US$2,700", reviewTest: "US$5,400", rollout: "US$9,400", anchor: "US$1,400", tax: "Invoiced in USD.", why: "Grouped with Spain's price level (about two thirds of the US price at today's exchange rate). No local benchmark yet. Priced in USD because the local currency moves quickly." },
   { code: "TR", name: "Türkiye", flag: "🇹🇷", currency: "USD", review: "US$2,700", reviewTest: "US$5,400", rollout: "US$9,400", anchor: "US$1,400", tax: "Invoiced in USD.", why: "Grouped with Spain's price level (about two thirds of the US price at today's exchange rate). No local benchmark yet. Priced in USD because the local currency moves quickly." },
-  { code: "IN", name: "India", flag: "🇮🇳", currency: "INR", review: "₹85,000", reviewTest: "₹170,000", rollout: "₹297,500", anchor: "₹42,500", tax: "Plus GST where applicable. Invoiced in INR.", why: "Calibrated against published Indian management consulting and virtual CFO advisory benchmarks." },
 ];
 
 export const DEFAULT_COUNTRY = "US";

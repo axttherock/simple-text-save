@@ -455,20 +455,6 @@ function getRegionalMarketStats(country: CountryPrice): {
       };
       break;
 
-    case "IN":
-      stat2 = [
-        "62%",
-        "Growing Indian MSMEs that experience acute liquidity friction from delayed receivables despite healthy order books",
-        "AYAM: segregates operating buffers, tax reserves, and true take-home equity with conservative slow-week cash modeling.",
-        2,
-      ];
-      source2 = {
-        text: "Ministry of Micro, Small and Medium Enterprises (MSME) Samadhaan Report: over 62% of growing firms face working capital strain from delayed payments.",
-        url: "https://msme.gov.in",
-        domain: "msme.gov.in",
-      };
-      break;
-
     case "GB":
       stat2 = [
         "54%",
