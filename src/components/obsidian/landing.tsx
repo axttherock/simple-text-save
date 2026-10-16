@@ -348,14 +348,14 @@ const PLANS = [
     id: "B",
     name: "Decision and test",
     body: "Plan A, plus a small test plan and the points where you change course.",
-    price: "$6,500",
+    price: "$7,000",
     time: "Usually about 90 days, including a 13-week test.",
   },
   {
     id: "C",
     name: "Full Decision Contract",
     body: "A staged rollout, the tests and the thresholds, written down and signed.",
-    price: "$9,500",
+    price: "$11,000",
     time: "Timeline agreed on the first consultation.",
   },
 ];
