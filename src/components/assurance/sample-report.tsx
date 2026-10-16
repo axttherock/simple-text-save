@@ -59,7 +59,7 @@ export function SampleReport() {
             </ol>
           </div>
         </article>
-        <p className="a-small">Through Nov 30: list up to three decisions and I answer one, free, in a report like this.</p>
+        <p className="a-small">Through Nov 30: list up to three decisions and I answer one, complimentary, in a report like this.</p>
       </div>
     </section>
   );
