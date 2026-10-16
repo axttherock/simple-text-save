@@ -202,9 +202,30 @@ const USPS = [
   ["A short answer in plain English", "The Focused report is 2-3 pages and ends with go, wait, or stop."],
 ];
 
+const STATS = [
+  ["97%", "offer no small test before the big spend"],
+  ["94%", "don't label how certain their numbers are"],
+  ["94%", "set no written stop rule"],
+  ["94%", "publish no refund terms"],
+];
+
 function WhyDifferent() {
   return (
     <section className="ob-method" id="why">
+      <div className="ob-glass ob-pad ob-stats-strip">
+        <p className="ob-kicker">Independent market review · October 2026</p>
+        <h2>What most advisory firms leave out.</h2>
+        <p className="ob-lead">I reviewed the published pricing and service pages of 31 advisory firms across 10 countries.</p>
+        <div className="ob-stat-tiles">
+          {STATS.map(([n, cap]) => (
+            <div key={cap} className="ob-stat-tile">
+              <b>{n}</b>
+              <span>{cap}</span>
+            </div>
+          ))}
+        </div>
+        <p className="ob-stats-close">Every one of these is included at AYAM, in writing.</p>
+      </div>
       <p className="ob-kicker">Why AYAM is different</p>
       <h2>Seven things you get here.</h2>
       <div className="ob-usps">

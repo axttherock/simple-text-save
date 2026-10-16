@@ -2151,3 +2151,14 @@ html { scroll-behavior: smooth; }
 .ob-plan-gaps { margin-top: 14px; }
 .ob-plan-gaps ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 10px; font-size: 0.95em; }
 .ob-plan-gaps li strong { display: block; color: #e8b4b0; }
+
+/* Research stat strip */
+.ob-stats-strip { text-align: center; margin-bottom: 40px; }
+.ob-stats-strip > * { margin-inline: auto; max-width: 720px; }
+.ob-stats-strip .ob-lead { text-wrap: balance; }
+.ob-stat-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: none; margin: 24px 0; }
+.ob-stat-tile { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 22px 12px; border: 1px solid rgba(232,180,176,0.25); border-radius: 16px; background: rgba(255,255,255,0.03); }
+.ob-stat-tile b { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; color: #e8b4b0; font-weight: 700; }
+.ob-stat-tile span { font-size: 0.95em; line-height: 1.35; max-width: 18ch; text-wrap: balance; }
+.ob-stats-close { font-weight: 700; margin-top: 4px; }
+@media (max-width: 760px) { .ob-stat-tiles { grid-template-columns: repeat(2, 1fr); gap: 12px; } .ob-stat-tile { padding: 18px 8px; } }
