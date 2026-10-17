@@ -29,6 +29,7 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "AYAM Strategies · Business advice for small business owners" },
       { name: "google-site-verification", content: "O8_rJahcFxkr-dfEem5-7qaapq8W964CtW6yd4VoYFM" },
+      { name: "msvalidate.01", content: "3ADF0C3FD2299B36AB8E50033EA7B2F7" },
       {
         name: "description",
         content:
