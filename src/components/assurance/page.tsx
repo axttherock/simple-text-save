@@ -7,6 +7,7 @@ import { relayInquiry, sendInquiry } from "@/lib/send-inquiry";
 import type { DecisionKind } from "@/lib/brief";
 import { RegionPicker, OPEN_REGION_EVENT } from "@/components/region-picker";
 import { getEntry, onEntry } from "@/lib/i18n/runtime";
+import { AsMark } from "@/components/assurance/as-mark";
 import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
 
 const MAIL = "axtsam30@gmail.com";
@@ -101,6 +102,7 @@ export function AssurancePage() {
         <div className="a-wrap a-head-in">
           <div className="a-head-l">
             <a className="a-logo" href="#top" aria-label="AYAM Strategies, home" data-no-i18n>
+              <AsMark />
               <span className="a-logo-word">AYAM<small>Strategies</small></span>
               <span className="a-tagline">It&apos;s Within You</span>
             </a>
