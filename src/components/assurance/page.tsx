@@ -8,12 +8,13 @@ import type { DecisionKind } from "@/lib/brief";
 import { RegionPicker, OPEN_REGION_EVENT } from "@/components/region-picker";
 import { getEntry, onEntry } from "@/lib/i18n/runtime";
 import { AsMark } from "@/components/assurance/as-mark";
+import { OFFER_END, offerActive } from "@/lib/offer";
+import { StructuredData } from "@/components/assurance/structured-data";
 import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
 
 const MAIL = "axtsam30@gmail.com";
 const MAIL_ALT = "akshatsinghchauhan38@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
-const OFFER_END = "November 30, 2026";
 const DISCLAIMER =
   "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit or a formal financial review. Final decisions stay with you.";
 
@@ -97,6 +98,7 @@ export function AssurancePage() {
   useReveal();
   return (
     <div className="a-root">
+      <StructuredData faq={FAQ} />
       <div className="a-watermark" aria-hidden="true">
         <AsMark className="a-watermark-mark" />
       </div>
@@ -303,9 +305,11 @@ function Hero({ country }: { country: CountryPrice }) {
             <button type="button" className="a-btn" onClick={goBook}>Request a private consultation</button>
             <a className="a-btn a-btn-ghost" href="#pricing">See fixed prices</a>
           </div>
-          <p className="a-tease">
-            {`Through ${OFFER_END}: your first Decision Report`} <s>{country.anchor}</s> <strong>complimentary</strong>.
-          </p>
+          {offerActive() && (
+            <p className="a-tease">
+              {`Through ${OFFER_END}: your first Decision Report`} <s>{country.anchor}</s> <strong>complimentary</strong>.
+            </p>
+          )}
         </div>
         <ExampleCards />
       </div>
@@ -608,7 +612,7 @@ function Why({ country }: { country: CountryPrice }) {
 const STEPS = [
   ["01", "Frame one decision", "Name the commitment you are about to sign. Your fee and delivery date are set in writing."],
   ["02", "Label every number", "Each figure is marked Verified, Estimate, or Unknown. If we don't know a number, we say so."],
-  ["03", "Check, then sign off", "AI-crafted with a person's artistic approach. I check every number and sign off before anything goes to you."],
+  ["03", "Check, then sign off", "AI helps with drafts and checks. I verify every number myself and sign off before anything goes to you."],
   ["04", "Test, stop rule, follow-up", "A written go, wait, or stop, a small test if the answer is \u201cnot yet,\u201d and a 90-day follow-up to score the call."],
 ];
 
@@ -736,19 +740,22 @@ function Pricing({
   return (
     <section className="a-sec" id="pricing" aria-labelledby="pricing-h">
       <div className="a-wrap">
-        <div className="a-offer" id="offer">
-          <p className="a-eyebrow">Introductory offer · through {OFFER_END}</p>
-          <p className="a-offer-title">Your first Decision Report</p>
-          <p className="a-offer-price">
-            <s>{country.anchor}</s> <strong>Complimentary</strong>
-          </p>
-          <p className="a-body">
-            For a limited time, your first Decision Report is complimentary. One decision, your numbers, and a clear go,
-            wait, or stop. No card needed.
-          </p>
-          <button type="button" className="a-btn" onClick={goBook}>Request a private consultation</button>
-          <p className="a-small">One complimentary report per business. Paid engagements are optional afterward.</p>
-        </div>
+        {offerActive() && (
+          <div className="a-offer" id="offer">
+            <p className="a-eyebrow">Introductory offer · through {OFFER_END}</p>
+            <p className="a-offer-title">Your first Decision Report</p>
+            <p className="a-offer-price">
+              <s>{country.anchor}</s> <strong>Complimentary</strong>
+            </p>
+            <p className="a-body">
+              For a limited time, your first Decision Report is complimentary. One decision, your numbers, and a clear go,
+              wait, or stop. No card needed.
+            </p>
+            <p className="a-small">A shorter version of the Review plan below: one decision, a brief written answer.</p>
+            <button type="button" className="a-btn" onClick={goBook}>Request a private consultation</button>
+            <p className="a-small">One complimentary report per business. Paid engagements are optional afterward.</p>
+          </div>
+        )}
 
         <div className="a-price-head">
           <div>
@@ -908,7 +915,7 @@ const FAQ = [
   ["Do you earn anything from the options you recommend?", "No. My fee is fixed before work starts and is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors."],
   ["What happens after the decision?", "Every plan includes a 90-day follow-up to score the call. With Review + Test, we check in every two weeks during the test. With Assured Rollout, we check in monthly during the rollout. All of it is part of the fixed fee, with no retainer."],
   ["Which currency will I pay in?", "The currency shown for your country in the pricing section. Pick your country from the list if it was not detected correctly."],
-  ["Do you use AI?", "Yes. The work is AI-crafted with a person's artistic approach. I check and approve every number myself before you get anything."],
+  ["Do you use AI?", "Yes. AI helps with drafts and checks. I verify and approve every number myself before you get anything."],
 ];
 
 function Faq() {
@@ -1027,6 +1034,7 @@ function Book() {
           <a href={`mailto:${MAIL}`}>{MAIL}</a>
           <a href={`mailto:${MAIL_ALT}`}>{MAIL_ALT}</a>
           <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <Link to="/checklist">Free checklist: 10 things to fix before you sell</Link>
           <Link to="/privacy">Privacy</Link>
         </p>
       </div>

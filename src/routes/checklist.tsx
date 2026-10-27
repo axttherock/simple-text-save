@@ -16,6 +16,15 @@ const ITEMS = [
 
 export const Route = createFileRoute("/checklist")({
   component: ChecklistPage,
+  head: () => ({
+    meta: [
+      { title: "10 things to fix before you sell · AYAM Strategies" },
+      {
+        name: "description",
+        content: "A free checklist for owners: ten things a buyer will ask about before you sell your business.",
+      },
+    ],
+  }),
 });
 
 function ChecklistPage() {
@@ -34,7 +43,7 @@ function ChecklistPage() {
           ))}
         </ol>
         <p className="ob-note">
-          <Link to="/">Back to the desk</Link>
+          <Link to="/">Back to AYAM Strategies</Link>
         </p>
       </article>
     </main>
