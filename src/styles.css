@@ -551,7 +551,8 @@ html { scrollbar-gutter: stable; }
 
 /* ---------- Brand mark + tagline (mark always left of the wordmark, also in RTL) ---------- */
 .a-logo { flex-direction: row !important; align-items: center; gap: 10px; direction: ltr; }
-.a-mark { color: var(--color-brass-dark); flex: none; display: block; width: 87px; height: 42px; }
+.a-mark { color: var(--color-brass-dark); flex: none; display: block; width: 78px; height: 52px; }
+.a-mark-wreath { fill: var(--color-ox); stroke: var(--color-ox); }
 .a-logo-word { display: flex; flex-direction: column; font: 600 22px/1 var(--font-display); letter-spacing: .06em; }
 .a-logo-word small { font: 500 9px/1 var(--font-mono); letter-spacing: .32em; text-transform: uppercase; color: var(--color-muted); margin-top: 4px; }
 .a-tagline { font: italic 400 14px/1 "Fraunces", Georgia, serif; color: var(--color-ox); letter-spacing: .01em; padding-inline-start: 12px; border-inline-start: 1px solid var(--color-line); white-space: nowrap; align-self: center; }
@@ -559,10 +560,10 @@ html[lang] .a-logo-word, html[lang] .a-tagline { font-family: "Fraunces", Georgi
 html[lang] .a-tagline { letter-spacing: .01em !important; }
 html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-spacing: .32em !important; }
 @media (max-width: 1180px) { .a-tagline { display: none; } }
-@media (max-width: 640px) { .a-mark { width: 62px; height: 30px; } .a-logo { gap: 7px; } .a-logo-word { font-size: 19px; } }
-/* Small phones: keep the letters, fade the swash ends so the header row still fits */
-@media (max-width: 460px) { .a-mark { width: 34px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); } .a-logo { gap: 6px; } .a-head-l { gap: 6px; } }
-@media (max-width: 370px) { .a-mark { width: 25px; height: 24px; } .a-logo { gap: 4px; } }
+@media (max-width: 640px) { .a-mark { width: 60px; height: 40px; } .a-logo { gap: 7px; } .a-logo-word { font-size: 19px; } }
+/* Small phones: crop to the wreath and fade the swash ends so the header row still fits */
+@media (max-width: 460px) { .a-mark { width: 34px; height: 34px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); } .a-logo { gap: 6px; } .a-head-l { gap: 6px; } }
+@media (max-width: 370px) { .a-mark { width: 25px; height: 25px; } .a-logo { gap: 4px; } }
 @media (max-width: 359px) { .a-mark { display: none; } }
 
 /* ===== i18n layout tokens (per script) ===== */
