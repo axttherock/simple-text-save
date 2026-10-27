@@ -344,12 +344,14 @@ em.t-v, em.t-e, em.t-u { font: 500 9.5px/1 var(--font-mono); letter-spacing: .05
 /* ---------- Other pages (privacy, first look, thank you, checklist) ---------- */
 .ob-root { min-height: 100vh; background: var(--color-paper); color: var(--color-ink); }
 .ob-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 max(20px, calc((100% - 1120px) / 2 + 28px)); background: var(--color-paper); border-bottom: 1px solid var(--color-ink); }
+.ob-mark { flex: none; }
 .ob-mark img { height: 36px; width: auto; filter: brightness(0); }
 .ob-nav-links { display: flex; align-items: center; gap: 20px; }
 .ob-nav-links a { color: var(--color-ink); text-decoration: none; font-size: 15px; }
 .ob-nav-links a.ob-nav-pill { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid var(--color-ink); border-radius: 2px; }
 .ob-hero, .ob-method, .ob-close { max-width: 1120px; margin: 0 auto; padding: 56px 28px; }
 @media (max-width: 640px) { .ob-hero, .ob-method, .ob-close { padding: 40px 20px; } .ob-nav-links .ob-nav-hide-sm { display: none; } }
+@media (max-width: 359px) { .ob-nav-links a.ob-nav-hide-xs { display: none; } }
 .ob-root h1 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1.04; margin: 8px 0 16px; }
 .ob-root h2 { margin: 0 0 12px; }
 .ob-kicker { font: 500 12px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--color-ox); margin: 0 0 10px; }

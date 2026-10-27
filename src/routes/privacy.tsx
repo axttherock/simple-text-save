@@ -27,9 +27,12 @@ function PrivacyPage() {
           <img src="/ayam-logo.png" alt="AYAM Strategies" width={110} height={44} />
         </Link>
         <nav className="ob-nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/first-look" className="ob-nav-pill">First Look</Link>
-          <a href="/#book">Request a private consultation</a>
+          <Link to="/" className="ob-nav-hide-sm">Home</Link>
+          <Link to="/first-look" className="ob-nav-pill ob-nav-hide-xs">First Look</Link>
+          <a href="/#book">
+            <span className="a-long">Request a private consultation</span>
+            <span className="a-short">Request a consultation</span>
+          </a>
         </nav>
       </header>
       <main className="ob-method" style={{ paddingBottom: 80 }}>

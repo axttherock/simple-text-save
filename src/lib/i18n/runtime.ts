@@ -62,9 +62,12 @@ function walk(root: Node) {
   while ((n = w.nextNode())) n.nodeType === 3 ? doText(n as Text) : doEl(n as Element);
 }
 
+// The dictionaries only carry the home page's title/description; other routes keep their own.
+const onHome = () => location.pathname === "/";
+
 function applyMeta() {
   const m = META[current];
-  if (!m) return;
+  if (!m || !onHome()) return;
   document.title = m.title;
   document.querySelector('meta[name="description"]')?.setAttribute("content", m.description);
 }
@@ -106,7 +109,7 @@ async function applyLang(lang: Lang) {
   }
   observer?.disconnect(); observer = null;
   walk(document.body);
-  if (lang === "en") document.title = "AYAM Strategies · Business advice for small business owners";
+  if (lang === "en" && onHome()) document.title = "AYAM Strategies · Business advice for small business owners";
   applyMeta();
   observe();
   html.classList.remove("i18n-wait");

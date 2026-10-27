@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /tools/
+Disallow: /__grok/
+Disallow: /thank-you
+
+Sitemap: https://ayam-strategies.vercel.app/sitemap.xml
