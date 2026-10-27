@@ -10,6 +10,7 @@ import { getEntry, onEntry } from "@/lib/i18n/runtime";
 import { AsMark } from "@/components/assurance/as-mark";
 import { OFFER_END, offerActive } from "@/lib/offer";
 import { StructuredData } from "@/components/assurance/structured-data";
+import { MysteryGift } from "@/components/assurance/mystery-gift";
 import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
 
 const MAIL = "axtsam30@gmail.com";
@@ -801,6 +802,7 @@ function Pricing({
                   <dt>Not included</dt><dd>{plan.excludes}</dd>
                 </dl>
               </details>
+              {plan.id === "I" && <MysteryGift />}
             </article>
           ))}
         </div>
