@@ -624,6 +624,82 @@ html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-
 .a-watermark-mark .a-mark-letters { opacity: .035; }
 @media print { .a-watermark { display: none; } }
 
+.a-review-link { display: inline-block; margin-top: 6px; font: 500 13px var(--font-mono); letter-spacing: .04em; color: var(--color-ox); text-decoration: none; }
+.a-review-link:hover { text-decoration: underline; }
+
+/* ---------- Standalone pages: calculator, decision guides, accountants ---------- */
+.sp-main { max-width: 1120px; margin: 0 auto; }
+.sp-h1 { max-width: 20ch; }
+.sp-lead { max-width: 64ch; }
+.sp-section { margin-top: 44px; max-width: 760px; }
+.sp-section h2, .sp-box h2 { font-size: clamp(22px, 2.6vw, 28px); }
+.sp-list { margin: 0; padding-inline-start: 22px; display: grid; gap: 10px; line-height: 1.55; list-style: disc; }
+.sp-list li { display: list-item; }
+.sp-list.sp-num { list-style: decimal; }
+.sp-list li::marker { color: var(--color-ox); }
+.sp-num li::marker { color: var(--color-ox); font-family: var(--font-mono); }
+.sp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 36px; max-width: 980px; }
+.sp-section .sp-pair { margin-top: 0; }
+.sp-box h2, .sp-box h3 { margin: 0 0 8px; }
+.sp-box h3 { font: 500 13px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--color-ox); }
+.sp-box p { margin: 0; line-height: 1.55; }
+.sp-small { font-size: 14px; color: var(--color-muted); }
+.sp-calc { margin-top: 28px; max-width: 760px; padding: 14px 18px; border-inline-start: 3px solid var(--color-ox); background: var(--color-panel); }
+.sp-example { max-width: 640px; }
+.sp-example-q { font: 400 22px/1.25 var(--font-display); margin: 0 0 12px; }
+.sp-example dl { margin: 0 0 12px; display: grid; gap: 10px; }
+.sp-example-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; padding-top: 10px; border-top: 1px dashed var(--color-line); }
+.sp-example dt { font-weight: 500; }
+.sp-example dd { margin: 0; }
+.sp-example dd small { display: block; color: var(--color-muted); font-size: 13px; margin-top: 2px; }
+.sp-example em { font: 500 11px var(--font-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; padding: 1px 6px; border: 1px solid currentColor; margin-inline-start: 4px; }
+.sp-example em[data-tag="Verified"] { color: var(--color-green); }
+.sp-example em[data-tag="Estimate"] { color: var(--color-brass-dark); }
+.sp-example em[data-tag="Unknown"] { color: var(--color-ox); }
+.sp-example p { margin: 0 0 6px; }
+.sp-example-a { font: italic 400 18px var(--font-display); color: var(--color-ox); }
+.sp-cards { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.sp-card { display: flex; flex-direction: column; gap: 10px; height: 100%; box-sizing: border-box; color: var(--color-ink); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.sp-card:hover { border-color: var(--color-ox); transform: translateY(-2px); }
+.sp-card-q { font: 400 22px/1.2 var(--font-display); }
+.sp-card-body { color: var(--color-muted); line-height: 1.5; }
+.sp-card-more { margin-top: auto; font: 500 13px var(--font-mono); letter-spacing: .06em; color: var(--color-ox); }
+.sp-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sp-links a, .sp-calc a, .sp-section p a, .sp-cta a:not(.ob-cta):not(.ob-cta-ghost), .ob-kicker a { color: var(--color-ox); }
+.sp-note p { margin: 0 0 14px; font: 400 17px/1.6 var(--font-display); }
+.sp-note .sp-small { margin-inline-start: 12px; }
+.sp-cta { margin-top: 48px; max-width: 760px; padding: 24px; background: var(--color-panel); border: 1px solid var(--color-ox); }
+.sp-cta-h { font: 400 24px/1.25 var(--font-display); margin: 0 0 8px; }
+.sp-cta p { margin: 0 0 12px; line-height: 1.55; }
+.sp-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+/* Break-even calculator */
+.be-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; margin-top: 32px; align-items: start; }
+.be-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.be-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; min-width: 0; }
+.be-label { font-weight: 500; }
+.be-input { display: flex; align-items: center; gap: 8px; }
+.be-input input { flex: 1; min-width: 0; font: 400 18px var(--font-mono); padding: 10px 12px; border: 1px solid #8f8576; border-radius: 2px; background: #fff; color: var(--color-ink); }
+.be-input input:focus-visible { outline: 2px solid var(--color-ox); outline-offset: 1px; }
+.be-field.is-bad input { border-color: var(--color-ox); background: rgb(110 31 42 / .05); }
+.be-suffix { font: 400 14px var(--font-mono); color: var(--color-muted); }
+.be-hint, .be-small { font-size: 13px; color: var(--color-muted); }
+.be-small { margin: 0; }
+.be-result { position: sticky; top: 84px; padding: 24px; background: var(--color-surface); border: 1px solid var(--color-ink); box-shadow: 6px 6px 0 var(--color-paper2); }
+.be-verdict { display: inline-block; margin: 0 0 10px; padding: 6px 12px; font: 500 13px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--color-surface); background: var(--color-ox); }
+.be-verdict.is-go { background: var(--color-green); }
+.be-verdict.is-wait { background: var(--color-brass-dark); }
+.be-reason { font: 400 19px/1.4 var(--font-display); margin: 0 0 16px; }
+.be-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 16px; }
+.be-stats div { padding-top: 10px; border-top: 1px solid var(--color-line); }
+.be-stats dt { font-size: 13px; color: var(--color-muted); }
+.be-stats dd { margin: 4px 0 0; font: 400 22px var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.be-stop { margin: 0 0 14px; padding: 12px 14px; background: var(--color-panel); border-inline-start: 3px solid var(--color-ox); line-height: 1.5; }
+@media (max-width: 860px) {
+  .be-grid, .sp-pair { grid-template-columns: minmax(0, 1fr); }
+  .be-result { position: static; }
+}
+@media (max-width: 400px) { .be-stats { grid-template-columns: minmax(0, 1fr); } .be-form, .be-result { padding: 18px 16px; } }
+
 /* ===== i18n layout tokens (per script) ===== */
 :root { --lh-body: 1.6; --lh-head: 1.08; --h-scale: 1; }
 h1, h2, h3, .a-hero h1 { text-wrap: balance; overflow-wrap: break-word; }

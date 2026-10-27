@@ -4,4 +4,13 @@
   <url><loc>https://ayam-strategies.vercel.app/first-look</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ayam-strategies.vercel.app/checklist</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ayam-strategies.vercel.app/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://ayam-strategies.vercel.app/break-even</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ayam-strategies.vercel.app/decisions</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ayam-strategies.vercel.app/decisions/should-i-sign-this-lease</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ayam-strategies.vercel.app/decisions/should-i-open-a-second-location</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ayam-strategies.vercel.app/decisions/should-i-hire-full-time</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ayam-strategies.vercel.app/decisions/should-i-take-a-business-loan</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ayam-strategies.vercel.app/decisions/should-i-raise-my-prices</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ayam-strategies.vercel.app/decisions/should-i-switch-suppliers</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ayam-strategies.vercel.app/for-accountants</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

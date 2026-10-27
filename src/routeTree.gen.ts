@@ -10,17 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BreakEvenRouteImport } from './routes/break-even'
 import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as FirstLookRouteImport } from './routes/first-look'
+import { Route as ForAccountantsRouteImport } from './routes/for-accountants'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as ApiFirstLookRouteImport } from './routes/api/first-look'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiLangRouteImport } from './routes/api/lang'
+import { Route as DecisionsIndexRouteImport } from './routes/decisions/index'
+import { Route as DecisionsSlugRouteImport } from './routes/decisions/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BreakEvenRoute = BreakEvenRouteImport.update({
+  id: '/break-even',
+  path: '/break-even',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChecklistRoute = ChecklistRouteImport.update({
@@ -31,6 +40,11 @@ const ChecklistRoute = ChecklistRouteImport.update({
 const FirstLookRoute = FirstLookRouteImport.update({
   id: '/first-look',
   path: '/first-look',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForAccountantsRoute = ForAccountantsRouteImport.update({
+  id: '/for-accountants',
+  path: '/for-accountants',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -58,80 +72,118 @@ const ApiLangRoute = ApiLangRouteImport.update({
   path: '/api/lang',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DecisionsIndexRoute = DecisionsIndexRouteImport.update({
+  id: '/decisions/',
+  path: '/decisions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionsSlugRoute = DecisionsSlugRouteImport.update({
+  id: '/decisions/$slug',
+  path: '/decisions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/break-even': typeof BreakEvenRoute
   '/checklist': typeof ChecklistRoute
   '/first-look': typeof FirstLookRoute
+  '/for-accountants': typeof ForAccountantsRoute
   '/privacy': typeof PrivacyRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lang': typeof ApiLangRoute
+  '/decisions/$slug': typeof DecisionsSlugRoute
+  '/decisions/': typeof DecisionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/break-even': typeof BreakEvenRoute
   '/checklist': typeof ChecklistRoute
   '/first-look': typeof FirstLookRoute
+  '/for-accountants': typeof ForAccountantsRoute
   '/privacy': typeof PrivacyRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lang': typeof ApiLangRoute
+  '/decisions/$slug': typeof DecisionsSlugRoute
+  '/decisions': typeof DecisionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/break-even': typeof BreakEvenRoute
   '/checklist': typeof ChecklistRoute
   '/first-look': typeof FirstLookRoute
+  '/for-accountants': typeof ForAccountantsRoute
   '/privacy': typeof PrivacyRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lang': typeof ApiLangRoute
+  '/decisions/$slug': typeof DecisionsSlugRoute
+  '/decisions/': typeof DecisionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/break-even'
     | '/checklist'
     | '/first-look'
+    | '/for-accountants'
     | '/privacy'
     | '/thank-you'
     | '/api/first-look'
     | '/api/geo'
     | '/api/lang'
+    | '/decisions/$slug'
+    | '/decisions/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/break-even'
     | '/checklist'
     | '/first-look'
+    | '/for-accountants'
     | '/privacy'
     | '/thank-you'
     | '/api/first-look'
     | '/api/geo'
     | '/api/lang'
+    | '/decisions/$slug'
+    | '/decisions'
   id:
     | '__root__'
     | '/'
+    | '/break-even'
     | '/checklist'
     | '/first-look'
+    | '/for-accountants'
     | '/privacy'
     | '/thank-you'
     | '/api/first-look'
     | '/api/geo'
     | '/api/lang'
+    | '/decisions/$slug'
+    | '/decisions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BreakEvenRoute: typeof BreakEvenRoute
   ChecklistRoute: typeof ChecklistRoute
   FirstLookRoute: typeof FirstLookRoute
+  ForAccountantsRoute: typeof ForAccountantsRoute
   PrivacyRoute: typeof PrivacyRoute
   ThankYouRoute: typeof ThankYouRoute
   ApiFirstLookRoute: typeof ApiFirstLookRoute
   ApiGeoRoute: typeof ApiGeoRoute
   ApiLangRoute: typeof ApiLangRoute
+  DecisionsSlugRoute: typeof DecisionsSlugRoute
+  DecisionsIndexRoute: typeof DecisionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -141,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/break-even': {
+      id: '/break-even'
+      path: '/break-even'
+      fullPath: '/break-even'
+      preLoaderRoute: typeof BreakEvenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checklist': {
@@ -155,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/first-look'
       fullPath: '/first-look'
       preLoaderRoute: typeof FirstLookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-accountants': {
+      id: '/for-accountants'
+      path: '/for-accountants'
+      fullPath: '/for-accountants'
+      preLoaderRoute: typeof ForAccountantsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -192,18 +258,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiLangRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/decisions/': {
+      id: '/decisions/'
+      path: '/decisions'
+      fullPath: '/decisions/'
+      preLoaderRoute: typeof DecisionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decisions/$slug': {
+      id: '/decisions/$slug'
+      path: '/decisions/$slug'
+      fullPath: '/decisions/$slug'
+      preLoaderRoute: typeof DecisionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BreakEvenRoute: BreakEvenRoute,
   ChecklistRoute: ChecklistRoute,
   FirstLookRoute: FirstLookRoute,
+  ForAccountantsRoute: ForAccountantsRoute,
   PrivacyRoute: PrivacyRoute,
   ThankYouRoute: ThankYouRoute,
   ApiFirstLookRoute: ApiFirstLookRoute,
   ApiGeoRoute: ApiGeoRoute,
   ApiLangRoute: ApiLangRoute,
+  DecisionsSlugRoute: DecisionsSlugRoute,
+  DecisionsIndexRoute: DecisionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
