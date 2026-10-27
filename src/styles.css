@@ -566,6 +566,14 @@ html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-
 @media (max-width: 370px) { .a-mark { width: 25px; height: 25px; } .a-logo { gap: 4px; } }
 @media (max-width: 359px) { .a-mark { display: none; } }
 
+/* Faint brand watermark fixed behind the page: wreath a little stronger than the letters */
+.a-root { position: relative; isolation: isolate; }
+.a-watermark { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; }
+.a-watermark-mark { width: min(86vw, 820px); height: auto; aspect-ratio: 1400 / 934; color: var(--color-brass-dark); }
+.a-watermark-mark .a-mark-wreath { fill: var(--color-ox); stroke: var(--color-ox); opacity: .11; }
+.a-watermark-mark .a-mark-letters { opacity: .06; }
+@media print { .a-watermark { display: none; } }
+
 /* ===== i18n layout tokens (per script) ===== */
 :root { --lh-body: 1.6; --lh-head: 1.08; --h-scale: 1; }
 h1, h2, h3, .a-hero h1 { text-wrap: balance; overflow-wrap: break-word; }

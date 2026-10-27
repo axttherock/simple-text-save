@@ -97,6 +97,9 @@ export function AssurancePage() {
   useReveal();
   return (
     <div className="a-root">
+      <div className="a-watermark" aria-hidden="true">
+        <AsMark className="a-watermark-mark" />
+      </div>
       <a className="a-skip" href="#main">Skip to content</a>
       <header className="a-head">
         <div className="a-wrap a-head-in">

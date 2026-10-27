@@ -10,7 +10,7 @@ export function AsMark({ className = "a-mark" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 1400 934" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <path className="a-mark-wreath" fillRule="evenodd" strokeWidth="6" strokeLinejoin="round" d={WREATH_PATH} />
-      <path fill="currentColor" fillRule="evenodd" stroke="currentColor" strokeWidth="9" strokeLinejoin="round" d={AS_PATH} />
+      <path className="a-mark-letters" fill="currentColor" fillRule="evenodd" stroke="currentColor" strokeWidth="9" strokeLinejoin="round" d={AS_PATH} />
     </svg>
   );
 }
