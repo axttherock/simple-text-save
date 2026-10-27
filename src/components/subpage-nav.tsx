@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 export function SubpageNav() {
   return (
     <header className="ob-nav">
-      <Link className="ob-mark" to="/">
+      <Link className="ob-mark" to="/" data-no-i18n>
         <img src="/ayam-logo.png" alt="AYAM Strategies" width={110} height={44} />
       </Link>
       <nav className="ob-nav-links" aria-label="Primary">

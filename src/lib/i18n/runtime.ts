@@ -113,6 +113,7 @@ async function applyLang(lang: Lang) {
   applyMeta();
   observe();
   html.classList.remove("i18n-wait");
+  langListeners.forEach((f) => f(lang));
 }
 
 let entry: Entry = findEntry(DEFAULT_ENTRY)!;
@@ -120,6 +121,17 @@ const listeners = new Set<(e: Entry) => void>();
 export function getEntry() { return entry; }
 export function getLang() { return current; }
 export function onEntry(f: (e: Entry) => void) { listeners.add(f); return () => { listeners.delete(f); }; }
+
+const langListeners = new Set<(l: Lang) => void>();
+/** Called once a language's dictionary has loaded and the page has been translated. */
+export function onLang(f: (l: Lang) => void) { langListeners.add(f); return () => { langListeners.delete(f); }; }
+
+/** Translate a sentence with {placeholders}, for text the page walker cannot match because it contains live numbers.
+ *  Render the result inside [data-no-i18n] so the walker leaves it alone. */
+export function t(en: string, vars: Record<string, string | number> = {}): string {
+  const s = current === "en" ? en : dict[en] ?? en;
+  return s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}
 
 /** Choose a picker entry: sets prices (country) and language together. */
 export async function setEntry(id: string, remember = true) {

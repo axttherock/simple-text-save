@@ -64,8 +64,9 @@ function GuidePage() {
 
         {g.calculator && (
           <p className="sp-calc">
-            <b>Check your own numbers:</b> the <Link to="/break-even">free break-even calculator</Link> shows the month this
-            pays for itself, the cash it needs, and what happens if sales come in 30% lower.
+            <b>Check your own numbers.</b>{" "}
+            <span>The free break-even calculator shows the month this pays for itself, the cash it needs, and what happens if sales come in 30% lower.</span>{" "}
+            <Link to="/break-even">Try the calculator →</Link>
           </p>
         )}
 

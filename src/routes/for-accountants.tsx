@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useI18nStart } from "@/lib/i18n/use";
+import { useI18nStart, useLang } from "@/lib/i18n/use";
+import { t } from "@/lib/i18n/runtime";
 import { OFFER_END, offerActive } from "@/lib/offer";
 import { SubpageNav } from "@/components/subpage-nav";
 
@@ -22,16 +23,17 @@ export const Route = createFileRoute("/for-accountants")({
 });
 
 function clientNote() {
-  const offer = offerActive() ? ` Your first Decision Report is complimentary until ${OFFER_END}.` : "";
+  const offer = offerActive() ? " " + t("Your first Decision Report is complimentary until {date}.", { date: t(OFFER_END) }) : "";
   return (
-    "Hi [name], before you sign [the lease / the loan / the new hire], it may be worth a second opinion on the decision itself. " +
-    "AYAM Strategies gives owners a short written go, wait, or stop, with every number labelled and a small test before the big spend. " +
-    `Fixed fee, agreed up front.${offer} ${SITE}`
+    t(
+      "Hi [name], before you sign [the lease / the loan / the new hire], it may be worth a second opinion on the decision itself. AYAM Strategies gives owners a short written go, wait, or stop, with every number labelled and a small test before the big spend. Fixed fee, agreed up front.",
+    ) + `${offer} ${SITE}`
   );
 }
 
 function AccountantsPage() {
   useI18nStart();
+  useLang(); // re-render the note in the visitor's language
   const [status, setStatus] = useState<"" | "copied" | "manual">("");
   const noteRef = useRef<HTMLParagraphElement>(null);
   const note = clientNote();
@@ -112,7 +114,7 @@ function AccountantsPage() {
         <section className="sp-section">
           <h2>A note you can send a client</h2>
           <div className="ob-glass sp-note">
-            <p ref={noteRef}>{note}</p>
+            <p ref={noteRef} data-no-i18n>{note}</p>
             <button type="button" className="ob-cta" onClick={copy}>
               {status === "copied" ? "Copied" : "Copy the note"}
             </button>
@@ -125,13 +127,13 @@ function AccountantsPage() {
         <aside className="sp-cta">
           <p className="sp-cta-h">Introduce a client, or just say hello.</p>
           <p>
-            Email me at <a href={`mailto:${MAIL}?subject=${encodeURIComponent("Accountant introduction")}`}>{MAIL}</a>. You can
-            also point clients to the <Link to="/break-even">free break-even calculator</Link> or the{" "}
-            <Link to="/decisions">decision guides</Link> first.
+            <span>Email me at</span> <a data-no-i18n href={`mailto:${MAIL}?subject=${encodeURIComponent("Accountant introduction")}`}>{MAIL}</a>
           </p>
+          <p>You can also point clients to the free break-even calculator or the decision guides first.</p>
           <div className="sp-cta-row">
             <a className="ob-cta" href={`mailto:${MAIL}?subject=${encodeURIComponent("Accountant introduction")}`}>Email me</a>
-            <Link className="ob-cta-ghost" to="/">See how it works</Link>
+            <Link className="ob-cta-ghost" to="/break-even">Free break-even calculator</Link>
+            <Link className="ob-cta-ghost" to="/decisions">Decision guides</Link>
           </div>
         </aside>
       </main>

@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useI18nStart } from "@/lib/i18n/use";
+import { useI18nStart, useLang } from "@/lib/i18n/use";
+import { t } from "@/lib/i18n/runtime";
 import { breakEven, HORIZON, type Verdict } from "@/lib/break-even";
 import { SubpageCta, SubpageNav } from "@/components/subpage-nav";
+import { GUIDES } from "@/lib/decision-guides";
 
 export const Route = createFileRoute("/break-even")({
   component: BreakEvenPage,
@@ -49,10 +51,11 @@ const num = (s: string) => {
   return Number.isFinite(n) ? n : NaN;
 };
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
-const monthText = (m: number | null) => (m === null ? `Not within ${HORIZON / 12} years` : `Month ${m}`);
+const monthText = (m: number | null) => (m === null ? t("Not within {years} years", { years: HORIZON / 12 }) : t("Month {n}", { n: m }));
 
 function BreakEvenPage() {
   useI18nStart();
+  useLang(); // re-render the templated results when the language changes
   const [values, setValues] = useState(DEFAULTS);
 
   const parsed = useMemo(() => {
@@ -118,11 +121,11 @@ function BreakEvenPage() {
                 <dl className="be-stats">
                   <div>
                     <dt>Pays for itself</dt>
-                    <dd>{monthText(result.base.breakEvenMonth)}</dd>
+                    <dd data-no-i18n>{monthText(result.base.breakEvenMonth)}</dd>
                   </div>
                   <div>
                     <dt>If sales are 30% lower</dt>
-                    <dd>{monthText(result.slow.breakEvenMonth)}</dd>
+                    <dd data-no-i18n>{monthText(result.slow.breakEvenMonth)}</dd>
                   </div>
                   <div>
                     <dt>Cash it needs before it pays back</dt>
@@ -135,8 +138,13 @@ function BreakEvenPage() {
                 </dl>
                 {Number.isFinite(result.salesToCover) && (
                   <p className="be-stop">
-                    <b>Stop rule to write down:</b> if sales are below {fmt(result.salesToCover)} a month by month{" "}
-                    {Math.round(parsed.v.rampMonths)}, stop. That is the level that just covers the new monthly cost.
+                    <b>Stop rule to write down:</b>{" "}
+                    <span data-no-i18n>
+                      {t("If sales are below {amount} a month by month {month}, stop. That is the level that just covers the new monthly cost.", {
+                        amount: fmt(result.salesToCover),
+                        month: Math.round(parsed.v.rampMonths),
+                      })}
+                    </span>
                   </p>
                 )}
               </>
@@ -152,17 +160,20 @@ function BreakEvenPage() {
         <section className="sp-section">
           <h2>How to read the result</h2>
           <ul className="sp-list">
-            <li><b>Pays for itself</b> is the first month when everything you have put in has come back, and that month is not losing money.</li>
-            <li><b>If sales are 30% lower</b> runs the same numbers with slower sales. If this says “not within 3 years”, the plan depends on your sales guess being right.</li>
-            <li><b>Cash it needs</b> is the deepest the running total goes before it turns around. You need at least this much available.</li>
-            <li><b>The stop rule</b> gives you a number to watch, so you know early if the plan is not working.</li>
+            <li><b>Pays for itself:</b> <span>the first month when everything you have put in has come back, and that month is not losing money.</span></li>
+            <li><b>If sales are 30% lower:</b> <span>the same numbers with slower sales. If this never pays back, the plan depends on your sales guess being right.</span></li>
+            <li><b>Cash it needs:</b> <span>the deepest the running total goes before it turns around. You need at least this much available.</span></li>
+            <li><b>Stop rule:</b> <span>a number to watch, so you know early if the plan is not working.</span></li>
           </ul>
-          <p>
-            Facing a specific decision? Read the guides: <Link to="/decisions/$slug" params={{ slug: "should-i-sign-this-lease" }}>signing a lease</Link>,{" "}
-            <Link to="/decisions/$slug" params={{ slug: "should-i-hire-full-time" }}>hiring</Link>,{" "}
-            <Link to="/decisions/$slug" params={{ slug: "should-i-take-a-business-loan" }}>taking a loan</Link>, or{" "}
-            <Link to="/decisions/$slug" params={{ slug: "should-i-open-a-second-location" }}>opening a second location</Link>.
-          </p>
+        </section>
+
+        <section className="sp-section">
+          <h2>Facing a specific decision?</h2>
+          <ul className="sp-links">
+            {GUIDES.filter((g) => g.calculator).map((g) => (
+              <li key={g.slug}><Link to="/decisions/$slug" params={{ slug: g.slug }}>{g.q}</Link></li>
+            ))}
+          </ul>
         </section>
 
         <SubpageCta />
