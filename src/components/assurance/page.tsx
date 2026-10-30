@@ -560,7 +560,7 @@ function Why({ country }: { country: CountryPrice }) {
 const STEPS = [
   ["01", "Frame one decision", "Name the commitment you are about to sign. Your fee and delivery date are set in writing."],
   ["02", "Label every number", "Each figure is marked Verified, Estimate, or Unknown. If we don't know a number, we say so."],
-  ["03", "Check, then sign off", "AI helps with drafts and checks. I verify every number myself and sign off before anything goes to you."],
+  ["03", "Check, then sign off", "I check every number against its source and sign off personally before anything goes to you."],
   ["04", "Test, stop rule, follow-up", "A written go, wait, or stop, a small test if the answer is \u201cnot yet,\u201d and a 90-day follow-up to score the call."],
 ];
 
@@ -840,7 +840,7 @@ function About() {
           <h2 id="about-h">Akshat Singh Chauhan, MBA</h2>
           <p className="a-body">
             Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is
-            never used to train AI models and is never a public case study unless you agree in writing. An NDA can be
+            used only for your decision and is never a public case study unless you agree in writing. An NDA can be
             signed on request.
           </p>
           <p className="a-links">
@@ -864,7 +864,7 @@ const FAQ = [
   ["Do you earn anything from the options you recommend?", "No. My fee is fixed before work starts and is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors."],
   ["What happens after the decision?", "Every plan includes a 90-day follow-up to score the call. With Review + Test, we check in every two weeks during the test. With Assured Rollout, we check in monthly during the rollout. All of it is part of the fixed fee, with no retainer."],
   ["Which currency will I pay in?", "The currency shown for your country in the pricing section. Pick your country from the list if it was not detected correctly."],
-  ["Do you use AI?", "Yes. AI helps with drafts and checks. I verify and approve every number myself before you get anything."],
+  ["Who checks the numbers?", "I do. I check and approve every number myself before you get anything."],
 ];
 
 function Faq() {

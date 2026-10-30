@@ -8,8 +8,8 @@ export const KINDS: { id: DecisionKind; label: string; line: string }[] = [
   },
   {
     id: "ai",
-    label: "AI intelligence",
-    line: "Interpretation is slow by hand. The model drafts it in seconds. A person approves what you see.",
+    label: "Data interpretation",
+    line: "The numbers read in plain words, checked and approved by a person.",
   },
   {
     id: "pilot",
@@ -102,7 +102,7 @@ export function buildBrief(input: BriefInput) {
     "First gate",
     frame.gate,
     "",
-    "AI-crafted with a person's artistic approach. A person approves anything a client sees.",
+    "Every number is checked and approved by a person before a client sees it.",
   ];
   return lines.join("\n");
 }

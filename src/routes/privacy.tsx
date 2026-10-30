@@ -47,10 +47,10 @@ function PrivacyPage() {
           </p>
           <div className="ob-privacy-key">
             <p>
-              <strong>Your data is never used to train AI models.</strong>
+              <strong>Your data is used only for your decision.</strong>
             </p>
             <p>
-              <strong>I check and approve everything.</strong> AI may help with drafts, but nothing goes out without my review.
+              <strong>I check and approve everything.</strong> Nothing reaches you until I have reviewed it.
             </p>
             <p>An NDA or a data processing agreement can be signed on request.</p>
           </div>

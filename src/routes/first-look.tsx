@@ -287,7 +287,7 @@ function FirstLookPage() {
                 {err("challenge")}
               </label>
               <p className="fl-privacy" id="fl-privacy">
-                I use these details only to reply to you about this decision. Your data is never used to train AI models.
+                I use these details only to reply to you about this decision.
                 Read the <Link to="/privacy">Privacy notice</Link>.
               </p>
               <button type="submit" disabled={busy}>{busy ? "Sending…" : "Request a private consultation"}</button>
