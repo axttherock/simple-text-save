@@ -233,7 +233,7 @@
 "Hire a sales team, or keep growing through the product alone?": "Bir satış ekibi kiralayın veya tek başına ürün aracılığıyla büyümeye devam edin?",
 "Hire a second full-time bookkeeper to take on more clients?": "Daha fazla müşteri almak için ikinci tam zamanlı bir kitapçı kiralayın?",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "Yeni çalışmadan önce tam zamanlı konuşmak, belirsiz gelire sabit bir maliyet getiriyor. İşe alım sahibi en yoğun aylar boyunca şişenck olarak tutmaz.",
-"Home": "Home Home Home Home",
+"Home": "Ana sayfa",
 "Hong Kong": "Hong Kong",
 "Hours a new hire saves after 3 months of training": "Saatler yeni bir kira 3 aylık eğitimden sonra tasarruf sağlar",
 "How I approach common decisions.": "Ortak kararlara nasıl yaklaştığım.",
@@ -892,5 +892,15 @@
 "I do. I check and approve every number myself before you get anything.": "Ben. Siz bir şey almadan önce her rakamı bizzat kontrol eder ve onaylarım.",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "AYAM Strategies'in danışmanı ve kurucusuyum. Her raporu bizzat kontrol eder ve onaylarım. Verileriniz yalnızca kararınız için kullanılır ve yazılı onayınız olmadan asla kamuya açık bir örnek olay olmaz. İsterseniz gizlilik sözleşmesi (NDA) imzalanabilir.",
 "Your data is used only for your decision.": "Verileriniz yalnızca kararınız için kullanılır.",
-"Nothing reaches you until I have reviewed it.": "Ben incelemeden size hiçbir şey ulaşmaz."
+"Nothing reaches you until I have reviewed it.": "Ben incelemeden size hiçbir şey ulaşmaz.",
+"Services": "Hizmetler",
+"Free tools": "Ücretsiz araçlar",
+"Company": "Şirket",
+"About": "Hakkında",
+"Terms": "Koşullar",
+"Menu": "Menü",
+"Close menu": "Menüyü kapat",
+"Page not found.": "Sayfa bulunamadı.",
+"This page does not exist or has moved. These will get you back on track:": "Bu sayfa yok ya da taşınmış. Şuradan devam edebilirsiniz:",
+"Primary": "Ana gezinme"
 }

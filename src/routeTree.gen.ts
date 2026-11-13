@@ -15,6 +15,7 @@ import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as FirstLookRouteImport } from './routes/first-look'
 import { Route as ForAccountantsRouteImport } from './routes/for-accountants'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as ApiFirstLookRouteImport } from './routes/api/first-look'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
@@ -50,6 +51,11 @@ const ForAccountantsRoute = ForAccountantsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThankYouRoute = ThankYouRouteImport.update({
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/first-look': typeof FirstLookRoute
   '/for-accountants': typeof ForAccountantsRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
   '/api/geo': typeof ApiGeoRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/first-look': typeof FirstLookRoute
   '/for-accountants': typeof ForAccountantsRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
   '/api/geo': typeof ApiGeoRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/first-look': typeof FirstLookRoute
   '/for-accountants': typeof ForAccountantsRoute
   '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
   '/api/geo': typeof ApiGeoRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/first-look'
     | '/for-accountants'
     | '/privacy'
+    | '/terms'
     | '/thank-you'
     | '/api/first-look'
     | '/api/geo'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/first-look'
     | '/for-accountants'
     | '/privacy'
+    | '/terms'
     | '/thank-you'
     | '/api/first-look'
     | '/api/geo'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/first-look'
     | '/for-accountants'
     | '/privacy'
+    | '/terms'
     | '/thank-you'
     | '/api/first-look'
     | '/api/geo'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   FirstLookRoute: typeof FirstLookRoute
   ForAccountantsRoute: typeof ForAccountantsRoute
   PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
   ApiFirstLookRoute: typeof ApiFirstLookRoute
   ApiGeoRoute: typeof ApiGeoRoute
@@ -228,6 +241,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thank-you': {
@@ -282,6 +302,7 @@ const rootRouteChildren: RootRouteChildren = {
   FirstLookRoute: FirstLookRoute,
   ForAccountantsRoute: ForAccountantsRoute,
   PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,
   ApiFirstLookRoute: ApiFirstLookRoute,
   ApiGeoRoute: ApiGeoRoute,

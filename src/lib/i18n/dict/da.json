@@ -233,7 +233,7 @@
 "Hire a sales team, or keep growing through the product alone?": "Leje et salgshold, eller fortsætte med at vokse gennem produktet alene?",
 "Hire a second full-time bookkeeper to take on more clients?": "Ansætte en anden fuld tid bogholder til at tage på flere kunder?",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "Leje fuld tid, før nyt arbejde underskrives, sætter en fast pris på usikre indtægter. Ikke at ansætte holder ejeren som flaskehals gennem de travleste måneder.",
-"Home": "Hjem",
+"Home": "Forside",
 "Hong Kong": "Hongkong",
 "Hours a new hire saves after 3 months of training": "Timer en ny leje sparer efter 3 måneders uddannelse",
 "How I approach common decisions.": "Hvordan jeg griber fælles beslutninger an.",
@@ -427,7 +427,7 @@
 "Prices shown for": "Priser for",
 "Pricing": "Priser",
 "Pricing change": "Prisændringer",
-"Primary": "Primær",
+"Primary": "Hovednavigation",
 "Privacy": "Privatliv",
 "Profit per sale": "Resultat pr. salg",
 "Proof you can check.": "Bevis du kan tjekke.",
@@ -894,5 +894,14 @@
 "I do. I check and approve every number myself before you get anything.": "Det gør jeg. Jeg tjekker og godkender selv hvert tal, før du får noget.",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "Konsulent og grundlægger af AYAM Strategies. Jeg tjekker og godkender selv hver rapport. Dine data bruges kun til din beslutning og bliver aldrig en offentlig case, medmindre du skriftligt giver lov. En fortrolighedsaftale (NDA) kan underskrives efter ønske.",
 "Your data is used only for your decision.": "Dine data bruges kun til din beslutning.",
-"Nothing reaches you until I have reviewed it.": "Intet når frem til dig, før jeg har gennemgået det."
+"Nothing reaches you until I have reviewed it.": "Intet når frem til dig, før jeg har gennemgået det.",
+"Services": "Ydelser",
+"Free tools": "Gratis værktøjer",
+"Company": "Virksomhed",
+"About": "Om",
+"Terms": "Vilkår",
+"Menu": "Menu",
+"Close menu": "Luk menu",
+"Page not found.": "Siden blev ikke fundet.",
+"This page does not exist or has moved. These will get you back on track:": "Denne side findes ikke eller er flyttet. Her kommer du videre:"
 }

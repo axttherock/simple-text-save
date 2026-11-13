@@ -1,20 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/site";
 import { useI18nStart } from "@/lib/i18n/use";
 import { GUIDES } from "@/lib/decision-guides";
-import { SubpageCta, SubpageNav } from "@/components/subpage-nav";
+import { SiteFooter, SubpageCta, SubpageNav } from "@/components/subpage-nav";
 
 export const Route = createFileRoute("/decisions/")({
   component: DecisionsIndex,
-  head: () => ({
-    meta: [
-      { title: "Guides for big business decisions · AYAM Strategies" },
-      {
-        name: "description",
-        content:
-          "Plain-English guides for owners: signing a lease, opening a second location, hiring, taking a loan, raising prices and switching suppliers.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Guides for big business decisions · AYAM Strategies",
+      description:
+        "Plain-English guides for owners: signing a lease, opening a second location, hiring, taking a loan, raising prices and switching suppliers.",
+      path: "/decisions",
+    }),
 });
 
 function DecisionsIndex() {
@@ -42,6 +40,7 @@ function DecisionsIndex() {
         </ul>
         <SubpageCta />
       </main>
+      <SiteFooter />
     </div>
   );
 }

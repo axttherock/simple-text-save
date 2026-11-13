@@ -3,23 +3,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18nStart, useLang } from "@/lib/i18n/use";
 import { t } from "@/lib/i18n/runtime";
 import { OFFER_END, offerActive } from "@/lib/offer";
-import { SubpageNav } from "@/components/subpage-nav";
+import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
 
-const MAIL = "axtsam30@gmail.com";
-const SITE = "https://ayam-strategies.vercel.app";
+import { MAIL, SITE, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/for-accountants")({
   component: AccountantsPage,
-  head: () => ({
-    meta: [
-      { title: "For accountants and bookkeepers · AYAM Strategies" },
-      {
-        name: "description",
-        content:
-          "A second opinion on your clients' big decisions. You keep the tax and the books; I check the decision itself and give a written go, wait, or stop.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "For accountants and bookkeepers · AYAM Strategies",
+      description:
+        "A second opinion on your clients' big decisions. You keep the tax and the books; I check the decision itself and give a written go, wait, or stop.",
+      path: "/for-accountants",
+    }),
 });
 
 function clientNote() {
@@ -137,6 +133,7 @@ function AccountantsPage() {
           </div>
         </aside>
       </main>
+      <SiteFooter />
     </div>
   );
 }

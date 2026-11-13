@@ -1,40 +1,27 @@
 import { useI18nStart } from "@/lib/i18n/use";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-const MAIL = "axtsam30@gmail.com";
+import { LINKEDIN, MAIL, pageHead } from "@/lib/site";
+import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
+
 const MAIL_ALT = "akshatsinghchauhan38@gmail.com";
-const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
 
 export const Route = createFileRoute("/privacy")({
   component: PrivacyPage,
-  head: () => ({
-    meta: [
-      { title: "Privacy · AYAM Strategies" },
-      {
-        name: "description",
-        content: "How AYAM Strategies handles contact details and business numbers you share.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Privacy · AYAM Strategies",
+      description:
+        "How AYAM Strategies handles contact details and business numbers you share.",
+      path: "/privacy",
+    }),
 });
 
 function PrivacyPage() {
   useI18nStart();
   return (
     <div className="ob-root">
-      <header className="ob-nav">
-        <Link className="ob-mark" to="/">
-          <img src="/ayam-logo.png" alt="AYAM Strategies" width={110} height={44} />
-        </Link>
-        <nav className="ob-nav-links">
-          <Link to="/" className="ob-nav-hide-sm">Home</Link>
-          <Link to="/first-look" className="ob-nav-pill ob-nav-hide-xs">First Look</Link>
-          <a href="/#book">
-            <span className="a-long">Request a private consultation</span>
-            <span className="a-short">Request a consultation</span>
-          </a>
-        </nav>
-      </header>
+      <SubpageNav />
       <main className="ob-method" style={{ paddingBottom: 80 }}>
         <p className="ob-kicker">Privacy</p>
         <h1 style={{ fontSize: "clamp(36px, 5vw, 56px)", margin: 0, maxWidth: "18ch" }}>
@@ -99,6 +86,7 @@ function PrivacyPage() {
           </p>
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

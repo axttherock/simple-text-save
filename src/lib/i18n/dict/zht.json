@@ -232,7 +232,7 @@
 "Hire a sales team, or keep growing through the product alone?": "雇一個銷售團隊 還是獨自在產品上種植?",
 "Hire a second full-time bookkeeper to take on more clients?": "雇了第二位全職簿記員來接待更多的客戶?",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "在新工作簽署前全職工作, 不是雇人把主人當成最繁忙的月份的瓶颈",
-"Home": "內容",
+"Home": "首頁",
 "Hong Kong": "香港",
 "Hours a new hire saves after 3 months of training": "3個月後,",
 "How I approach common decisions.": "我如何處理共同的決定",
@@ -425,7 +425,7 @@
 "Prices shown for": "價格適用於",
 "Pricing": "價格",
 "Pricing change": "定价",
-"Primary": "初等教育",
+"Primary": "主要導覽",
 "Privacy": "隱私",
 "Proof you can check.": "你可以查證一下",
 "Published French strategy day rates run about 30% below Germany's.": "已公布的法國戰略日率比德國低30%左右.",
@@ -892,5 +892,14 @@
 "I do. I check and approve every number myself before you get anything.": "我。每個數字我都親自核對並核准後，您才會收到。",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "AYAM Strategies 顧問暨創辦人。每份報告都由我親自檢查與核准。您的資料只用於您的決策，未經您書面同意，絕不會成為公開案例。如有需要，可簽署保密協議（NDA）。",
 "Your data is used only for your decision.": "您的資料只用於您的決策。",
-"Nothing reaches you until I have reviewed it.": "未經我審閱，任何內容都不會交給您。"
+"Nothing reaches you until I have reviewed it.": "未經我審閱，任何內容都不會交給您。",
+"Services": "服務",
+"Free tools": "免費工具",
+"Company": "公司",
+"About": "關於",
+"Terms": "條款",
+"Menu": "選單",
+"Close menu": "關閉選單",
+"Page not found.": "找不到頁面。",
+"This page does not exist or has moved. These will get you back on track:": "此頁面不存在或已移動。您可以從這裡繼續："
 }

@@ -7,7 +7,30 @@ import { useEffect } from "react";
 import { loadAnalytics } from "@/lib/analytics";
 import { LANGS } from "@/lib/i18n/langs";
 
-const SITE = "https://ayam-strategies.vercel.app";
+import { Link } from "@tanstack/react-router";
+import { SITE } from "@/lib/site";
+import { useI18nStart } from "@/lib/i18n/use";
+import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
+
+function NotFoundPage() {
+  useI18nStart();
+  return (
+    <div className="ob-root">
+      <SubpageNav />
+      <main className="ob-method sp-main sp-404">
+        <p className="ob-kicker">404</p>
+        <h1 className="sp-h1">Page not found.</h1>
+        <p className="ob-lead sp-lead">This page does not exist or has moved. These will get you back on track:</p>
+        <div className="sp-cta-row">
+          <Link className="ob-cta" to="/">Back to AYAM Strategies</Link>
+          <Link className="ob-cta-ghost" to="/break-even">Free break-even calculator</Link>
+          <Link className="ob-cta-ghost" to="/decisions">Decision guides</Link>
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
 
 
 // Runs before paint: hide text briefly only when a non-English language is likely, so visitors never see English flash.
@@ -37,6 +60,8 @@ export const Route = createRootRoute({
       },
       { name: "theme-color", content: "#F3EDE2" },
       { name: "color-scheme", content: "light" },
+      { property: "og:site_name", content: APP_NAME },
+      { property: "og:type", content: "website" },
       { property: "og:title", content: APP_NAME },
       {
         property: "og:description",
@@ -62,10 +87,11 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
       },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ],
   }),
+  notFoundComponent: NotFoundPage,
   component: () => (
     <html lang="en" suppressHydrationWarning>
       <head>

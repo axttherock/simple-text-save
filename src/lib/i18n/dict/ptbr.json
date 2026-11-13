@@ -233,7 +233,7 @@
 "Hire a sales team, or keep growing through the product alone?": "Contratar uma equipe de vendas, ou continuar crescendo através do produto sozinho?",
 "Hire a second full-time bookkeeper to take on more clients?": "Contratar um segundo contador em tempo integral para aceitar mais clientes?",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "Contratar em tempo integral antes da assinatura do novo trabalho coloca um custo fixo em receitas incertas. Não contratar mantém o dono como gargalo nos meses mais movimentados.",
-"Home": "Casa",
+"Home": "Início",
 "Hong Kong": "Hong Kong.",
 "Hours a new hire saves after 3 months of training": "Horas que uma nova contratação economiza após 3 meses de treinamento",
 "How I approach common decisions.": "Como me aproximo de decisões comuns.",
@@ -425,7 +425,7 @@
 "Prices shown for": "Preços para",
 "Pricing": "Preços",
 "Pricing change": "Os preços mudam.",
-"Primary": "Primário.",
+"Primary": "Navegação principal",
 "Privacy": "Privacidade",
 "Profit per sale": "Lucro por venda",
 "Proof you can check.": "Prova que pode verificar.",
@@ -892,5 +892,14 @@
 "I do. I check and approve every number myself before you get anything.": "Eu. Confiro e aprovo pessoalmente cada número antes de você receber qualquer coisa.",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "Consultor e fundador da AYAM Strategies. Confiro e aprovo pessoalmente cada relatório. Seus dados são usados apenas para a sua decisão e nunca viram um caso público sem sua autorização por escrito. Um acordo de confidencialidade (NDA) pode ser assinado a pedido.",
 "Your data is used only for your decision.": "Seus dados são usados apenas para a sua decisão.",
-"Nothing reaches you until I have reviewed it.": "Nada chega até você antes de eu revisar."
+"Nothing reaches you until I have reviewed it.": "Nada chega até você antes de eu revisar.",
+"Services": "Serviços",
+"Free tools": "Ferramentas gratuitas",
+"Company": "Empresa",
+"About": "Sobre",
+"Terms": "Termos",
+"Menu": "Menu",
+"Close menu": "Fechar menu",
+"Page not found.": "Página não encontrada.",
+"This page does not exist or has moved. These will get you back on track:": "Esta página não existe ou foi movida. Estes links ajudam você a continuar:"
 }

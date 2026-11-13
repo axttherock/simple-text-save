@@ -11,11 +11,11 @@ import { AsMark } from "@/components/assurance/as-mark";
 import { OFFER_END, offerActive } from "@/lib/offer";
 import { StructuredData } from "@/components/assurance/structured-data";
 import { MysteryGift } from "@/components/assurance/mystery-gift";
+import { SiteFooter } from "@/components/subpage-nav";
 import { EXAMPLES, TAG_NAME } from "@/lib/examples";
 import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
 
 const MAIL = "axtsam30@gmail.com";
-const MAIL_ALT = "akshatsinghchauhan38@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
 const DISCLAIMER =
   "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit or a formal financial review. Final decisions stay with you.";
@@ -98,6 +98,13 @@ export function AssurancePage() {
   const { country, source } = useCountry();
   useAnchorScroll();
   useReveal();
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
   return (
     <div className="a-root">
       <StructuredData faq={FAQ} />
@@ -125,7 +132,28 @@ export function AssurancePage() {
             <span className="a-long">Request a private consultation</span>
             <span className="a-short">Request a consultation</span>
           </button>
+          <button
+            type="button"
+            className="a-menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="a-menu"
+            aria-label={menuOpen ? "Close menu" : "Menu"}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span aria-hidden="true" className={menuOpen ? "a-menu-icon is-open" : "a-menu-icon"} />
+          </button>
         </div>
+        <nav id="a-menu" className="a-menu" aria-label="Menu" hidden={!menuOpen} onClick={() => setMenuOpen(false)}>
+          <a href="#how">How it works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#sample-report">Sample report</a>
+          <a href="#faq">FAQ</a>
+          <Link to="/break-even">Free break-even calculator</Link>
+          <Link to="/decisions">Decision guides</Link>
+          <button type="button" className="a-menu-region" onClick={() => window.dispatchEvent(new Event(OPEN_REGION_EVENT))}>
+            Choose your country/region
+          </button>
+        </nav>
       </header>
       <main id="main">
         <Hero country={country} />
@@ -141,6 +169,7 @@ export function AssurancePage() {
         <Faq />
         <Book />
       </main>
+      <SiteFooter />
     </div>
   );
 }
@@ -975,20 +1004,6 @@ function Book() {
           {error && <p className="a-small a-error" role="alert">{error}</p>}
           {sent && <p className="a-small a-ok" role="status">Request received. I will write back to confirm a time. If nothing arrives, email {MAIL}.</p>}
         </form>
-      </div>
-      <div className="a-wrap a-foot">
-        <p className="a-disclaimer">{DISCLAIMER}</p>
-        <p className="a-foot-links">
-          <span>© 2026 AYAM Strategies</span>
-          <a href={`mailto:${MAIL}`}>{MAIL}</a>
-          <a href={`mailto:${MAIL_ALT}`}>{MAIL_ALT}</a>
-          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <Link to="/break-even">Free break-even calculator</Link>
-          <Link to="/decisions">Decision guides</Link>
-          <Link to="/for-accountants">For accountants</Link>
-          <Link to="/checklist">Free checklist: 10 things to fix before you sell</Link>
-          <Link to="/privacy">Privacy</Link>
-        </p>
       </div>
     </footer>
   );

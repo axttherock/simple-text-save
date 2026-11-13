@@ -1,23 +1,21 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/site";
 import { useI18nStart, useLang } from "@/lib/i18n/use";
 import { t } from "@/lib/i18n/runtime";
 import { breakEven, HORIZON, type Verdict } from "@/lib/break-even";
-import { SubpageCta, SubpageNav } from "@/components/subpage-nav";
+import { SiteFooter, SubpageCta, SubpageNav } from "@/components/subpage-nav";
 import { GUIDES } from "@/lib/decision-guides";
 
 export const Route = createFileRoute("/break-even")({
   component: BreakEvenPage,
-  head: () => ({
-    meta: [
-      { title: "Free break-even calculator: can I afford this? · AYAM Strategies" },
-      {
-        name: "description",
-        content:
-          "Free calculator for owners: see the month a lease, hire, loan, purchase or new location pays for itself, how much cash it needs, and what happens if sales come in 30% lower.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Free break-even calculator: can I afford this? · AYAM Strategies",
+      description:
+        "Free calculator for owners: see the month a lease, hire, loan, purchase or new location pays for itself, how much cash it needs, and what happens if sales come in 30% lower.",
+      path: "/break-even",
+    }),
 });
 
 type Field = "upfront" | "monthlyCost" | "monthlySales" | "margin" | "rampMonths" | "cushion";
@@ -178,6 +176,7 @@ function BreakEvenPage() {
 
         <SubpageCta />
       </main>
+      <SiteFooter />
     </div>
   );
 }

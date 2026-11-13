@@ -2,6 +2,8 @@ import { useI18nStart } from "@/lib/i18n/use";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { markLeadSuccess } from "@/lib/analytics";
+import { pageHead } from "@/lib/site";
+import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
 import {
   CATEGORY, COUNTRIES, DESC_MAX, DESC_MIN, REVENUE, TIMELINE,
   isFreeMail, validate, type FieldErrors, type FirstLookInput,
@@ -9,18 +11,13 @@ import {
 
 export const Route = createFileRoute("/first-look")({
   component: FirstLookPage,
-  head: () => ({
-    meta: [
-      { title: "First Look · AYAM Strategies" },
-      {
-        name: "description",
-        content:
-          "A First Look for founders and owners facing an expensive or hard-to-reverse decision. A short, independent view with clear assumptions and a point to change course.",
-      },
-      { property: "og:title", content: "First Look · AYAM Strategies" },
-      { property: "og:url", content: "https://ayam-strategies.vercel.app/first-look" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "First Look · AYAM Strategies",
+      description:
+        "A First Look for founders and owners facing an expensive or hard-to-reverse decision. A short, independent view with clear assumptions and a point to change course.",
+      path: "/first-look",
+    }),
 });
 
 const PROBLEMS = [
@@ -152,15 +149,7 @@ function FirstLookPage() {
 
   return (
     <div className="ob-root fl-root">
-      <header className="ob-nav">
-        <Link className="ob-mark" to="/">
-          <img src="/ayam-logo.png" alt="AYAM Strategies" width={110} height={44} />
-        </Link>
-        <nav className="ob-nav-links" aria-label="Primary">
-          <Link to="/">Home</Link>
-          <a href="#enquire">Request a private consultation</a>
-        </nav>
-      </header>
+      <SubpageNav ctaHref="#enquire" />
 
       <main>
         <section className="ob-hero fl-hero">
@@ -296,6 +285,7 @@ function FirstLookPage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -233,7 +233,7 @@
 "Hire a sales team, or keep growing through the product alone?": "Hyr ett säljteam eller fortsätt växa genom produkten ensam?",
 "Hire a second full-time bookkeeper to take on more clients?": "Hyr en andra heltidsbokhållare för att ta på sig fler kunder?",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "Att anställa heltid innan nytt arbete undertecknas sätter en fast kostnad på osäkra intäkter. Att inte anställa håller ägaren som flaskhalsen genom de mest trafikerade månaderna.",
-"Home": "Hemsidan",
+"Home": "Hem",
 "Hong Kong": "Hong Kong",
 "Hours a new hire saves after 3 months of training": "Timmar en ny hyra sparar efter 3 månaders träning",
 "How I approach common decisions.": "Hur jag närmar mig gemensamma beslut.",
@@ -427,7 +427,7 @@
 "Prices shown for": "Priser för",
 "Pricing": "Priser",
 "Pricing change": "Prissättning förändring",
-"Primary": "Primär",
+"Primary": "Huvudnavigering",
 "Privacy": "Sekretess",
 "Profit per sale": "Resultat per försäljning",
 "Proof you can check.": "Bevis du kan kontrollera.",
@@ -894,5 +894,14 @@
 "I do. I check and approve every number myself before you get anything.": "Jag. Jag kontrollerar och godkänner själv varje siffra innan du får något.",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "Konsult och grundare av AYAM Strategies. Jag kontrollerar och godkänner varje rapport personligen. Dina uppgifter används bara för ditt beslut och blir aldrig ett offentligt fall utan ditt skriftliga medgivande. Ett sekretessavtal (NDA) kan skrivas under på begäran.",
 "Your data is used only for your decision.": "Dina uppgifter används bara för ditt beslut.",
-"Nothing reaches you until I have reviewed it.": "Inget når dig innan jag har gått igenom det."
+"Nothing reaches you until I have reviewed it.": "Inget når dig innan jag har gått igenom det.",
+"Services": "Tjänster",
+"Free tools": "Gratis verktyg",
+"Company": "Företag",
+"About": "Om",
+"Terms": "Villkor",
+"Menu": "Meny",
+"Close menu": "Stäng meny",
+"Page not found.": "Sidan hittades inte.",
+"This page does not exist or has moved. These will get you back on track:": "Den här sidan finns inte eller har flyttats. Här kommer du vidare:"
 }

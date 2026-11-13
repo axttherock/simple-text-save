@@ -233,7 +233,7 @@
 "Hire a sales team, or keep growing through the product alone?": "Palkkaatko myyntitiimin vai jatkatko kasvamista yksin?",
 "Hire a second full-time bookkeeper to take on more clients?": "Palkkaa toinen kokoaikainen kirjanpitäjä ottamaan lisää asiakkaita?",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "Kokopäivätyön palkkaaminen ennen uuden työn allekirjoittamista aiheuttaa kiinteät kustannukset epävarmoille tuloille. Vuokraamatta jättäminen pitää omistajan pullonkaulana kiireisimpien kuukausien ajan.",
-"Home": "Alkuun",
+"Home": "Etusivu",
 "Hong Kong": "Hongkong",
 "Hours a new hire saves after 3 months of training": "Tunnit uusi palkka säästää 3 kuukauden koulutuksen jälkeen",
 "How I approach common decisions.": "Miten lähestyn yhteisiä päätöksiä.",
@@ -427,7 +427,7 @@
 "Prices shown for": "Hinnat:",
 "Pricing": "Hinnat",
 "Pricing change": "Hinnoittelun muutos",
-"Primary": "Ensisijainen",
+"Primary": "Päävalikko",
 "Privacy": "Yksityisyys",
 "Profit per sale": "Myyntitulos",
 "Proof you can check.": "Todisteet, jotka voit tarkistaa.",
@@ -894,5 +894,14 @@
 "I do. I check and approve every number myself before you get anything.": "Minä. Tarkistan ja hyväksyn jokaisen luvun itse ennen kuin saat mitään.",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "AYAM Strategiesin konsultti ja perustaja. Tarkistan ja hyväksyn jokaisen raportin henkilökohtaisesti. Tietojasi käytetään vain päätöstäsi varten, eikä niistä tehdä julkista esimerkkitapausta ilman kirjallista lupaasi. Salassapitosopimus (NDA) voidaan allekirjoittaa pyynnöstä.",
 "Your data is used only for your decision.": "Tietojasi käytetään vain päätöstäsi varten.",
-"Nothing reaches you until I have reviewed it.": "Mitään ei lähetetä sinulle ennen kuin olen käynyt sen läpi."
+"Nothing reaches you until I have reviewed it.": "Mitään ei lähetetä sinulle ennen kuin olen käynyt sen läpi.",
+"Services": "Palvelut",
+"Free tools": "Ilmaiset työkalut",
+"Company": "Yritys",
+"About": "Tietoa",
+"Terms": "Ehdot",
+"Menu": "Valikko",
+"Close menu": "Sulje valikko",
+"Page not found.": "Sivua ei löytynyt.",
+"This page does not exist or has moved. These will get you back on track:": "Tätä sivua ei ole tai se on siirretty. Näistä pääset eteenpäin:"
 }

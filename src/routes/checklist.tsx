@@ -1,5 +1,7 @@
 import { useI18nStart } from "@/lib/i18n/use";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/site";
+import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
 
 const ITEMS = [
   "Separate what you pay yourself from the profit of the business.",
@@ -16,21 +18,21 @@ const ITEMS = [
 
 export const Route = createFileRoute("/checklist")({
   component: ChecklistPage,
-  head: () => ({
-    meta: [
-      { title: "10 things to fix before you sell · AYAM Strategies" },
-      {
-        name: "description",
-        content: "A free checklist for owners: ten things a buyer will ask about before you sell your business.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "10 things to fix before you sell · AYAM Strategies",
+      description:
+        "A free checklist for owners: ten things a buyer will ask about before you sell your business.",
+      path: "/checklist",
+    }),
 });
 
 function ChecklistPage() {
   useI18nStart();
   return (
-    <main className="ob-root">
+    <div className="ob-root">
+      <SubpageNav />
+      <main>
       <article className="ob-check">
         <p className="ob-kicker">AYAM Strategies</p>
         <h1>10 things to fix before you sell.</h1>
@@ -46,6 +48,8 @@ function ChecklistPage() {
           <Link to="/">Back to AYAM Strategies</Link>
         </p>
       </article>
-    </main>
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

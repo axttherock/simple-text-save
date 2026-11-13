@@ -233,7 +233,7 @@
 "Hire a sales team, or keep growing through the product alone?": "استأجر فريق مبيعات أو استمر بالنمو من خلال المنتج وحده؟",
 "Hire a second full-time bookkeeper to take on more clients?": "هل أستأجرت محاسباً متفرغاً ليأخذ المزيد من العملاء؟",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "فالاستهلال بدوام كامل قبل توقيع العمل الجديد يضع تكلفة ثابتة على إيرادات غير مؤكدة. عدم التوظيف يبقي المالك كزجاجة خلال الأشهر الأصعب",
-"Home": "البيت",
+"Home": "الرئيسية",
 "Hong Kong": "هونغ كونغ",
 "Hours a new hire saves after 3 months of training": "توفير إيجار جديد بعد 3 أشهر من التدريب",
 "How I approach common decisions.": "كيف أقترب من القرارات المشتركة",
@@ -428,7 +428,7 @@
 "Prices shown for": "الأسعار المعروضة لـ",
 "Pricing": "الأسعار",
 "Pricing change": "تغيير الأسعار",
-"Primary": "الابتدائي",
+"Primary": "التنقل الرئيسي",
 "Privacy": "الخصوصية",
 "Profit per sale": "Profit per sale",
 "Proof you can check.": "دليل يمكنك التحقق منه",
@@ -895,5 +895,14 @@
 "I do. I check and approve every number myself before you get anything.": "أنا. أتحقق من كل رقم وأوافق عليه بنفسي قبل أن تحصل على أي شيء.",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "مستشار ومؤسس AYAM Strategies. أراجع كل تقرير وأوافق عليه بنفسي. تُستخدم بياناتك لقرارك فقط، ولا تصبح دراسة حالة علنية إلا بموافقتك الكتابية. يمكن توقيع اتفاقية عدم إفصاح عند الطلب.",
 "Your data is used only for your decision.": "تُستخدم بياناتك لقرارك فقط.",
-"Nothing reaches you until I have reviewed it.": "لا يصلك شيء قبل أن أراجعه."
+"Nothing reaches you until I have reviewed it.": "لا يصلك شيء قبل أن أراجعه.",
+"Services": "الخدمات",
+"Free tools": "أدوات مجانية",
+"Company": "الشركة",
+"About": "من نحن",
+"Terms": "الشروط",
+"Menu": "القائمة",
+"Close menu": "إغلاق القائمة",
+"Page not found.": "الصفحة غير موجودة.",
+"This page does not exist or has moved. These will get you back on track:": "هذه الصفحة غير موجودة أو تم نقلها. هذه الروابط تعيدك إلى المسار الصحيح:"
 }

@@ -232,7 +232,7 @@
 "Hire a sales team, or keep growing through the product alone?": "Zatrudnić zespół handlowy, czy rozwijać się tylko przez produkt?",
 "Hire a second full-time bookkeeper to take on more clients?": "Wynająć drugiego księgowego w pełnym wymiarze czasu pracy, aby przejąć więcej klientów?",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "Zatrudnianie w pełnym wymiarze godzin przed podpisaniem nowej pracy oznacza stały koszt niepewnych przychodów. Nie zatrudnianie utrzymuje właściciela jako wąskie gardło przez najruchliwsze miesiące.",
-"Home": "Spis treści",
+"Home": "Strona główna",
 "Hong Kong": "Hongkong",
 "Hours a new hire saves after 3 months of training": "Godziny nowy wynajem oszczędza po 3 miesiącach szkolenia",
 "How I approach common decisions.": "Jak podchodzę do wspólnych decyzji.",
@@ -426,7 +426,7 @@
 "Prices shown for": "Ceny dla",
 "Pricing": "Ceny",
 "Pricing change": "Zmiana cen",
-"Primary": "Pierwotne",
+"Primary": "Nawigacja główna",
 "Privacy": "Prywatność",
 "Profit per sale": "Zysk przypadający na sprzedaż",
 "Proof you can check.": "Dowód możesz sprawdzić.",
@@ -893,5 +893,14 @@
 "I do. I check and approve every number myself before you get anything.": "Ja. Każdą liczbę osobiście sprawdzam i zatwierdzam, zanim cokolwiek otrzymasz.",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "Konsultant i założyciel AYAM Strategies. Każdy raport osobiście sprawdzam i zatwierdzam. Twoje dane służą wyłącznie Twojej decyzji i nigdy nie stają się publicznym studium przypadku bez Twojej pisemnej zgody. Na życzenie można podpisać umowę o zachowaniu poufności (NDA).",
 "Your data is used only for your decision.": "Twoje dane służą wyłącznie Twojej decyzji.",
-"Nothing reaches you until I have reviewed it.": "Nic do Ciebie nie trafi, zanim tego nie sprawdzę."
+"Nothing reaches you until I have reviewed it.": "Nic do Ciebie nie trafi, zanim tego nie sprawdzę.",
+"Services": "Usługi",
+"Free tools": "Darmowe narzędzia",
+"Company": "Firma",
+"About": "O mnie",
+"Terms": "Warunki",
+"Menu": "Menu",
+"Close menu": "Zamknij menu",
+"Page not found.": "Nie znaleziono strony.",
+"This page does not exist or has moved. These will get you back on track:": "Ta strona nie istnieje lub została przeniesiona. Tędy wrócisz na właściwą drogę:"
 }

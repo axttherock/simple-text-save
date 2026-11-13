@@ -2,15 +2,13 @@ import { useI18nStart } from "@/lib/i18n/use";
 import { useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { fireLeadConversionOnce } from "@/lib/analytics";
+import { pageHead } from "@/lib/site";
+import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
 
 export const Route = createFileRoute("/thank-you")({
   component: ThankYouPage,
-  head: () => ({
-    meta: [
-      { title: "Thank you · AYAM Strategies" },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
-  }),
+  head: () =>
+    pageHead({ title: "Thank you · AYAM Strategies", description: "Your enquiry is in. Here is what happens next.", path: "/thank-you", noindex: true }),
 });
 
 function ThankYouPage() {
@@ -20,15 +18,7 @@ function ThankYouPage() {
   }, []);
   return (
     <div className="ob-root fl-root">
-      <header className="ob-nav">
-        <Link className="ob-mark" to="/">
-          <img src="/ayam-logo.png" alt="AYAM Strategies" width={110} height={44} />
-        </Link>
-        <nav className="ob-nav-links" aria-label="Primary">
-          <Link to="/">Home</Link>
-          <Link to="/first-look" className="ob-nav-pill">First Look</Link>
-        </nav>
-      </header>
+      <SubpageNav />
       <main className="ob-method fl-section" style={{ paddingBottom: 80 }}>
         <p className="ob-kicker">Thank you</p>
         <h1 style={{ fontSize: "clamp(34px, 5vw, 54px)", margin: 0, maxWidth: "20ch" }}>Your enquiry is in. Here is what happens next.</h1>
@@ -43,6 +33,7 @@ function ThankYouPage() {
         </div>
         <p style={{ marginTop: 28 }}><Link to="/">Back to AYAM Strategies</Link></p>
       </main>
+      <SiteFooter />
     </div>
   );
 }

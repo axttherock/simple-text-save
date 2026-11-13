@@ -233,7 +233,7 @@
 "Hire a sales team, or keep growing through the product alone?": "セールスチームを雇うか、製品だけで成長し続けるか?",
 "Hire a second full-time bookkeeper to take on more clients?": "より多くのクライアントを取るために第二のフルタイムブックキーパーを雇う?",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "新規作業が署名される前にフルタイムを雇うと、不確定な収益に固定された費用がかかっています。 雇用していないと、所有者は繁忙期を通してボトルネックとして保持します。",
-"Home": "ホーム >",
+"Home": "ホーム",
 "Hong Kong": "香港",
 "Hours a new hire saves after 3 months of training": "3ヶ月のトレーニング後に新しい雇用が保存される時間",
 "How I approach common decisions.": "一般的な決定にどのように対応するか",
@@ -426,7 +426,7 @@
 "Prices shown for": "料金の表示：",
 "Pricing": "料金",
 "Pricing change": "価格変更",
-"Primary": "プライマー",
+"Primary": "メインナビゲーション",
 "Privacy": "プロフィール",
 "Profit per sale": "販売ごとの利益",
 "Proof you can check.": "確認できる証拠。",
@@ -892,5 +892,14 @@
 "I do. I check and approve every number myself before you get anything.": "私です。すべての数字を私自身が確認・承認してからお渡しします。",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "AYAM Strategies のコンサルタント兼創業者。すべてのレポートを私自身が確認し、承認しています。お預かりしたデータはご依頼の判断のためだけに使い、書面での同意なしに公開事例にすることはありません。ご希望があれば秘密保持契約（NDA）を結びます。",
 "Your data is used only for your decision.": "お預かりしたデータは、ご依頼の判断のためだけに使います。",
-"Nothing reaches you until I have reviewed it.": "私が目を通すまで、何もお届けしません。"
+"Nothing reaches you until I have reviewed it.": "私が目を通すまで、何もお届けしません。",
+"Services": "サービス",
+"Free tools": "無料ツール",
+"Company": "会社情報",
+"About": "紹介",
+"Terms": "利用条件",
+"Menu": "メニュー",
+"Close menu": "メニューを閉じる",
+"Page not found.": "ページが見つかりません。",
+"This page does not exist or has moved. These will get you back on track:": "このページは存在しないか、移動しました。こちらからお進みください："
 }

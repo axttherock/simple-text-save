@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { pageHead } from "@/lib/site";
 import { useI18nStart } from "@/lib/i18n/use";
 import { findGuide, GUIDES } from "@/lib/decision-guides";
 import { EXAMPLES, TAG_NAME } from "@/lib/examples";
-import { SubpageCta, SubpageNav } from "@/components/subpage-nav";
+import { SiteFooter, SubpageCta, SubpageNav } from "@/components/subpage-nav";
 
 export const Route = createFileRoute("/decisions/$slug")({
   loader: ({ params }) => {
@@ -10,14 +11,10 @@ export const Route = createFileRoute("/decisions/$slug")({
     if (!guide) throw notFound();
     return guide;
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} · AYAM Strategies` },
-          { name: "description", content: loaderData.description },
-        ]
-      : [],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? pageHead({ title: `${loaderData.title} · AYAM Strategies`, description: loaderData.description, path: `/decisions/${loaderData.slug}` })
+      : {},
   component: GuidePage,
 });
 
@@ -106,6 +103,7 @@ function GuidePage() {
           </ul>
         </nav>
       </main>
+      <SiteFooter />
     </div>
   );
 }

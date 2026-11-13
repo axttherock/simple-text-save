@@ -233,7 +233,7 @@
 "Hire a sales team, or keep growing through the product alone?": "Mieten Sie ein Verkaufsteam oder wachsen Sie durch das Produkt allein?",
 "Hire a second full-time bookkeeper to take on more clients?": "Mieten Sie einen zweiten Vollzeit-Buchhalter, um mehr Kunden zu übernehmen?",
 "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.": "Die Einstellung von Vollzeit, bevor neue Arbeiten unterzeichnet werden, verursacht feste Kosten für unsichere Einnahmen. Nicht mieten hält den Besitzer als Engpass durch die geschäftigsten Monate.",
-"Home": "Zuhause",
+"Home": "Startseite",
 "Hong Kong": "Hongkong",
 "Hours a new hire saves after 3 months of training": "Stunden, die ein neuer Mieter nach 3 Monaten Training spart",
 "How I approach common decisions.": "Wie gehe ich an gemeinsame Entscheidungen heran.",
@@ -427,7 +427,7 @@
 "Prices shown for": "Preise für",
 "Pricing": "Preise",
 "Pricing change": "Preisänderung",
-"Primary": "Primär",
+"Primary": "Hauptnavigation",
 "Privacy": "Datenschutz",
 "Profit per sale": "Gewinn pro Verkauf",
 "Proof you can check.": "Beweise, die Sie überprüfen können.",
@@ -894,5 +894,14 @@
 "I do. I check and approve every number myself before you get anything.": "Ich. Ich prüfe und genehmige jede Zahl selbst, bevor Sie etwas erhalten.",
 "Consultant and founder of AYAM Strategies. Every report is personally checked and approved by me. Your data is used only for your decision and is never a public case study unless you agree in writing. An NDA can be signed on request.": "Berater und Gründer von AYAM Strategies. Jeden Bericht prüfe und genehmige ich persönlich. Ihre Daten werden nur für Ihre Entscheidung verwendet und nie ohne Ihre schriftliche Zustimmung als öffentliche Fallstudie genutzt. Eine Vertraulichkeitsvereinbarung (NDA) kann auf Wunsch unterzeichnet werden.",
 "Your data is used only for your decision.": "Ihre Daten werden nur für Ihre Entscheidung verwendet.",
-"Nothing reaches you until I have reviewed it.": "Nichts erreicht Sie, bevor ich es geprüft habe."
+"Nothing reaches you until I have reviewed it.": "Nichts erreicht Sie, bevor ich es geprüft habe.",
+"Services": "Leistungen",
+"Free tools": "Kostenlose Tools",
+"Company": "Unternehmen",
+"About": "Über mich",
+"Terms": "AGB",
+"Menu": "Menü",
+"Close menu": "Menü schließen",
+"Page not found.": "Seite nicht gefunden.",
+"This page does not exist or has moved. These will get you back on track:": "Diese Seite gibt es nicht oder sie wurde verschoben. Hier geht es weiter:"
 }

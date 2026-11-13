@@ -627,6 +627,60 @@ html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-
 .a-review-link { display: inline-block; margin-top: 6px; font: 500 13px var(--font-mono); letter-spacing: .04em; color: var(--color-ox); text-decoration: none; }
 .a-review-link:hover { text-decoration: underline; }
 
+/* ---------- Shared footer (every page) ---------- */
+.s-foot { background: var(--color-ink); color: #d9d1c2; border-top: 3px solid var(--color-ox); padding: 56px 0 28px; font-size: 15px; position: relative; }
+.s-foot a { color: #f3ede2; text-decoration: none; }
+.s-foot a:hover { text-decoration: underline; }
+.s-foot :focus-visible { outline-color: #f3ede2; }
+.s-foot-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
+.s-foot-grid nav { display: grid; gap: 10px; align-content: start; }
+.s-foot-h { margin: 0 0 6px; font: 500 12px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: #a89f8f; }
+.s-foot-brand p { margin: 10px 0 0; max-width: 34ch; line-height: 1.5; }
+.s-foot .a-logo, .s-foot .a-logo-word { color: #f3ede2; }
+.s-foot .a-logo-word small { color: #a89f8f; }
+.s-foot .a-mark { color: #d9b77a; width: 78px; height: 52px; }
+.s-foot .a-mark .a-mark-wreath { fill: #c98b93; stroke: #c98b93; }
+.s-foot-tag { font: italic 400 15px "Fraunces", Georgia, serif; color: #d9b77a; }
+.s-foot-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.s-foot-base { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgb(243 237 226 / .18); font-size: 13px; color: #a89f8f; display: grid; gap: 8px; }
+.s-foot-base p { margin: 0; max-width: 100ch; line-height: 1.5; }
+@media (max-width: 860px) { .s-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s-foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 460px) { .s-foot { padding-top: 40px; } .s-foot-grid { grid-template-columns: minmax(0, 1fr); } }
+@media print { .s-foot { display: none; } }
+
+/* ---------- Sub-page header: same mark and wordmark as the home page ---------- */
+.ob-nav .a-logo { flex: none; }
+.ob-nav-links a.ob-nav-cta { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; background: var(--color-ox); color: var(--color-paper); border-radius: 2px; }
+.ob-nav-links a.ob-nav-cta:hover { text-decoration: none; filter: brightness(1.1); }
+@media (max-width: 640px) { .ob-nav-links a.ob-nav-hide-sm { display: none; } }
+@media (max-width: 400px) { .ob-nav-links a.ob-nav-cta { padding: 0 10px; font-size: 13px; } }
+
+/* ---------- Home header: menu for phones and tablets ---------- */
+.a-menu-btn { display: none; flex: none; width: 40px; height: 40px; padding: 0; border: 1px solid var(--color-line); border-radius: 2px; background: transparent; cursor: pointer; align-items: center; justify-content: center; }
+.a-menu-icon, .a-menu-icon::before, .a-menu-icon::after { display: block; width: 18px; height: 2px; background: var(--color-ink); transition: transform .2s ease, opacity .2s ease; }
+.a-menu-icon { position: relative; }
+.a-menu-icon::before, .a-menu-icon::after { content: ""; position: absolute; left: 0; }
+.a-menu-icon::before { top: -6px; } .a-menu-icon::after { top: 6px; }
+.a-menu-icon.is-open { background: transparent; }
+.a-menu-icon.is-open::before { transform: translateY(6px) rotate(45deg); }
+.a-menu-icon.is-open::after { transform: translateY(-6px) rotate(-45deg); }
+.a-menu { display: none; }
+@media (max-width: 960px) {
+  .a-menu-btn { display: inline-flex; }
+  .a-menu:not([hidden]) { display: grid; position: absolute; left: 0; right: 0; top: 100%; background: var(--color-paper); border-bottom: 1px solid var(--color-ink); box-shadow: 0 14px 24px -16px rgb(28 26 23 / .45); padding: 6px 28px 14px; max-height: calc(100vh - 68px); overflow-y: auto; }
+  .a-menu a, .a-menu-region { display: flex; align-items: center; min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--color-line); background: none; color: var(--color-ink); font: 500 17px var(--font-sans); text-decoration: none; text-align: start; cursor: pointer; }
+  .a-menu > :last-child { border-bottom: 0; }
+  .a-menu-region { color: var(--color-ox); }
+}
+@media (max-width: 560px) { .a-head .a-region { display: none; } .a-head-in { gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { .a-menu-icon, .a-menu-icon::before, .a-menu-icon::after { transition: none; } }
+
+/* ---------- Terms and page-not-found ---------- */
+.sp-terms { margin-top: 32px; }
+.sp-terms p { margin: 0 0 10px; line-height: 1.6; }
+.sp-404 { min-height: 46vh; }
+.sp-main { padding-bottom: 80px; }
+
 /* ---------- Standalone pages: calculator, decision guides, accountants ---------- */
 .sp-main { max-width: 1120px; margin: 0 auto; }
 .sp-h1 { max-width: 20ch; }
@@ -741,3 +795,6 @@ html:is([lang^="zh"], [lang="ja"], [lang="ko"], [lang="ar"]) .a-hero h1 em { col
 .a-sources summary { cursor: pointer; text-align: center; font-weight: 600; }
 .a-sources ol { padding-inline-start: 1.4em; } .a-sources a { overflow-wrap: anywhere; }
 .a-logo-word, .a-logo-word * { font-variant-caps: normal; } .a-logo-word { text-transform: uppercase; }
+.s-foot .a-mark { display: block; -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 640px) { .a-menu:not([hidden]) { padding-inline: 20px; } }
+@media (max-width: 920px) { .ob-nav-links a.ob-nav-hide-md { display: none; } }
