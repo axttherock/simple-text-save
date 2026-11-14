@@ -824,9 +824,10 @@ html:is([lang^="zh"], [lang="ja"], [lang="ko"], [lang="ar"]) .a-hero h1 em { col
   .a-wm-box::before { animation: m-glow linear both; animation-timeline: scroll(root block); }
 }
 @keyframes m-progress { to { transform: scaleX(1); } }
-/* As you scroll, the wreath revolves and the letters come towards you. */
-@keyframes m-wreath { from { transform: rotate(-18deg); } to { transform: rotate(42deg); } }
-@keyframes m-letters { from { transform: scale(.94); } to { transform: scale(1.05); } }
+/* At the top of the page the wreath stands upright. As you scroll down it makes one full turn and the A and S
+   come forward; scrolling back up plays it in reverse, so it is upright again at the top. */
+@keyframes m-wreath { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes m-letters { from { transform: scale(1); } to { transform: scale(1.16); } }
 @keyframes m-glow { from { opacity: .5; transform: scale(.85); } to { opacity: 1; transform: scale(1.05); } }
 
 /* 4. Cards light up softly under the cursor (position set in src/lib/motion.ts). */

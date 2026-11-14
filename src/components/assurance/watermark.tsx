@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { AS_PATH, stretchArms } from "./as-mark";
 import { WREATH_LINES, WREATH_STARS } from "./wreath";
 
-// The letters breathe between 94% and 105% as you scroll (styles.css, m-letters); the arms are sized for the
+// The letters grow from 100% to 116% as you scroll (styles.css, m-letters); the arms are sized for the
 // smallest step so the curls always reach the screen edges.
-const MIN_LETTER_SCALE = 0.94;
+const MIN_LETTER_SCALE = 1;
 
 // Fixed positions (percent of the logo box) so server and browser render the same glitter.
 const SPARKS: [number, number, number, number][] = (() => {
