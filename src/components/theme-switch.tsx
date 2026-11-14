@@ -1,6 +1,7 @@
-// Light / dark toggle at the top left of every header: a small window of sky.
-// Going dark: the sun sets, the moon rises and the stars come out.
-// Going light: the moon sets, the sun rises, turns for two seconds and settles.
+// Light / dark switch at the top left of every header.
+// Light: a polished gold sun on an ivory track. Dark: a pearl moon on an obsidian track with fine stars.
+// Going dark: the sun sets, the moon rises on the other side, turns for two seconds and settles.
+// Going light: the moon sets, the sun rises, its ring of light turns for two seconds and it settles.
 // Until someone taps it, the site follows the device. A choice that matches the device is not stored,
 // so the site keeps following the device. Applied before paint by THEME_BOOT in __root.tsx.
 import { useEffect, useRef, useState } from "react";
@@ -81,24 +82,19 @@ export function ThemeSwitch() {
         onClick={toggle}
       >
         <span className="t-sky-stars" aria-hidden="true">
-          <i /><i /><i /><i /><i />
+          <i /><i /><i /><i /><i /><i />
         </span>
-        <span className="t-sky-sun" aria-hidden="true">
-          <span className="t-sky-sun-in" ref={sun}>
-            <svg viewBox="0 0 24 24">
-              <g stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" />
-              </g>
-              <circle cx="12" cy="12" r="5.2" fill="currentColor" />
-            </svg>
+        <span className="t-orb t-orb-sun" aria-hidden="true">
+          <span className="t-orb-spin">
+            <span className="t-corona" ref={sun} />
+            <span className="t-sun-core" />
           </span>
         </span>
-        <span className="t-sky-moon" aria-hidden="true">
-          <span className="t-sky-moon-in" ref={moon}>
-            <svg viewBox="0 0 24 24"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2Z" fill="currentColor" /></svg>
+        <span className="t-orb t-orb-moon" aria-hidden="true">
+          <span className="t-orb-spin" ref={moon}>
+            <span className="t-moon-core"><i /><i /><i /></span>
           </span>
         </span>
-        <span className="t-sky-hill" aria-hidden="true" />
       </button>
     </div>
   );

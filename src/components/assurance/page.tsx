@@ -8,6 +8,7 @@ import type { DecisionKind } from "@/lib/brief";
 import { RegionPicker, OPEN_REGION_EVENT } from "@/components/region-picker";
 import { getEntry, onEntry } from "@/lib/i18n/runtime";
 import { AsMark } from "@/components/assurance/as-mark";
+import { Watermark } from "@/components/assurance/watermark";
 import { OFFER_END, offerActive } from "@/lib/offer";
 import { StructuredData } from "@/components/assurance/structured-data";
 import { MysteryGift } from "@/components/assurance/mystery-gift";
@@ -111,9 +112,7 @@ export function AssurancePage() {
   return (
     <div className="a-root">
       <StructuredData faq={FAQ} />
-      <div className="a-watermark" aria-hidden="true">
-        <AsMark className="a-watermark-mark" />
-      </div>
+      <Watermark />
       <a className="a-skip" href="#main">Skip to content</a>
       <header className="a-head">
         <div className="a-wrap a-head-in">

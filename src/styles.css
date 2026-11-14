@@ -605,7 +605,7 @@ html { scrollbar-gutter: stable; }
 html[lang] .a-logo-word, html[lang] .a-tagline { font-family: "Fraunces", Georgia, serif; letter-spacing: .06em !important; }
 html[lang] .a-tagline { letter-spacing: .01em !important; }
 html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-spacing: .32em !important; }
-@media (max-width: 1180px) { .a-tagline { display: none; } }
+@media (max-width: 1340px) { .a-tagline { display: none; } }
 @media (max-width: 640px) { .a-mark { width: 60px; height: 40px; } .a-logo { gap: 7px; } .a-logo-word { font-size: 19px; } }
 /* Small phones: crop to the wreath and fade the swash ends so the header row still fits */
 @media (max-width: 460px) { .a-mark { width: 34px; height: 34px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); } .a-logo { gap: 6px; } .a-head-l { gap: 6px; } }
@@ -615,7 +615,10 @@ html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-
 /* Faint brand watermark fixed behind the page: wreath a little stronger than the letters */
 .a-root { position: relative; isolation: isolate; }
 .a-watermark { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; }
-.a-watermark-mark { width: min(86vw, 820px); height: auto; aspect-ratio: 1400 / 934; color: var(--color-brass-dark); }
+.a-wm-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.a-wm-box { position: relative; width: min(86vw, 820px); aspect-ratio: 1400 / 934; }
+.a-watermark-mark { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 934; color: var(--color-brass-dark); }
+.a-wm-sparks { display: none; }
 .a-watermark-mark .a-mark-wreath { fill: var(--color-ox); stroke: var(--color-ox); opacity: .06; }
 .a-watermark-mark .a-mark-letters { opacity: .035; }
 @media print { .a-watermark { display: none; } }
@@ -888,46 +891,68 @@ html[data-theme="dark"] .a-btn:not(.a-btn-ghost):hover { background: #6e1f2a; }
 html { transition: background-color .3s ease; }
 body, .a-head, .ob-nav { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
 
-/* ---------- Theme toggle (top left of every header): a little window of sky ---------- */
+/* ---------- Theme switch (top left of every header) ----------
+   Sized in em so one font-size scales the whole piece. */
 .t-switch { position: relative; flex: none; display: flex; }
-.t-sky { --ease: cubic-bezier(.45, .05, .25, 1); position: relative; width: 50px; height: 28px; padding: 0; overflow: hidden; isolation: isolate; border: 1px solid var(--color-line); border-radius: 999px; background: linear-gradient(180deg, #a9d6f2 0%, #e4f2fb 62%, #fbeccd 100%); cursor: pointer; }
-.t-sky::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, #0b0a1c 0%, #221d40 70%, #3a2b4a 100%); opacity: 0; }
+.t-sky { --ease: cubic-bezier(.45, .05, .25, 1); --rise: cubic-bezier(.2, .8, .25, 1.08); font-size: 30px; position: relative; width: 1.9em; height: 1em; padding: 0; overflow: hidden; isolation: isolate; cursor: pointer; border-radius: 999px;
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, #fffdf6 0%, #f4ead2 100%) padding-box, linear-gradient(145deg, #f3dc9a, #a77a2a 35%, #fbefc6 55%, #9a6e22 80%, #e2c27a) border-box;
+  box-shadow: inset 0 1px 2px rgb(110 78 24 / .28), inset 0 -1px 0 rgb(255 255 255 / .7), 0 1px 1px rgb(255 255 255 / .6), 0 4px 12px -5px rgb(110 78 24 / .5);
+  transition: box-shadow .35s ease, transform .25s ease; }
+.t-sky:hover { box-shadow: inset 0 1px 2px rgb(110 78 24 / .28), inset 0 -1px 0 rgb(255 255 255 / .7), 0 1px 1px rgb(255 255 255 / .6), 0 6px 18px -5px rgb(166 122 42 / .7); }
+.t-sky:active { transform: scale(.97); }
+.t-sky:focus-visible { outline: 2px solid #b8862b; outline-offset: 3px; }
+/* Night track: obsidian with a faint violet depth. */
+.t-sky::before { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: radial-gradient(140% 120% at 75% 0%, #262049 0%, #100e22 55%, #06050c 100%); opacity: 0; }
 .t-sky.is-dark::before { opacity: 1; }
-.t-sky:focus-visible { outline: 2px solid var(--color-ox); outline-offset: 2px; }
-.t-sky-sun, .t-sky-moon { position: absolute; z-index: 1; left: 50%; top: 50%; margin: -9px 0 0 -9px; width: 18px; height: 18px; display: block; }
-.t-sky-sun { color: #f2a93b; transform: translateY(0); }
-.t-sky-sun-in, .t-sky-moon-in, .t-sky svg { display: block; width: 100%; height: 100%; }
-.t-sky.is-dark .t-sky-sun { color: #e2572e; transform: translate(-6px, 26px); }
-.t-sky-moon { color: #f4ecd4; transform: translate(6px, 26px); }
-.t-sky-moon svg { width: 15px; height: 15px; margin: 1.5px; filter: drop-shadow(0 0 3px rgb(244 236 212 / .55)); }
-.t-sky.is-dark .t-sky-moon { transform: translateY(0); }
+.t-sky.is-dark { box-shadow: inset 0 1px 3px rgb(0 0 0 / .6), 0 1px 0 rgb(214 178 102 / .25), 0 4px 14px -5px rgb(0 0 0 / .7); }
+/* A thin line of glass light along the top edge. */
+.t-sky::after { content: ""; position: absolute; z-index: 4; left: 14%; right: 14%; top: 1px; height: 1px; border-radius: 1px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .9), transparent); opacity: .8; pointer-events: none; }
+.t-sky.is-dark::after { opacity: .25; }
+
+.t-orb { position: absolute; z-index: 2; top: .135em; width: .73em; height: .73em; display: block; }
+.t-orb-spin { position: absolute; inset: 0; display: block; border-radius: 50%; }
+/* Sun: a polished gold sphere inside a fine ring of light. Sits left; sets downward. */
+.t-orb-sun { left: .13em; transform: translateY(0); }
+.t-sun-core { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fffbe6 0%, #ffe08a 22%, #f2b33d 52%, #c97a17 82%, #9a5710 100%);
+  box-shadow: 0 0 .18em rgb(255 196 84 / .9), 0 0 .5em rgb(242 166 50 / .45), inset 0 -.04em .08em rgb(120 60 0 / .35); }
+.t-corona { position: absolute; inset: -.085em; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgb(201 140 36 / .6) 0deg 2deg, transparent 2deg 15deg);
+  -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%, #000 70%, transparent 72%); mask: radial-gradient(circle, transparent 60%, #000 62%, #000 69%, transparent 71%); }
+.t-sky.is-dark .t-orb-sun { transform: translate(.45em, 1.15em); }
+/* Moon: a pearl sphere with soft craters. Sits right; rises from below. */
+.t-orb-moon { right: .13em; transform: translate(-.45em, 1.15em); }
+.t-moon-core { position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 36% 30%, #ffffff 0%, #f4efe2 35%, #d9cfb8 75%, #b3a689 100%);
+  box-shadow: 0 0 .2em rgb(246 232 190 / .55), 0 0 .55em rgb(214 190 130 / .25), inset -.08em -.06em .12em rgb(90 78 56 / .35); }
+.t-moon-core i { position: absolute; border-radius: 50%; background: radial-gradient(circle at 40% 35%, rgb(150 136 108 / .2), rgb(150 136 108 / .06)); box-shadow: inset .01em .015em .025em rgb(80 68 48 / .18); }
+.t-moon-core i:nth-child(1) { width: 30%; height: 30%; left: 52%; top: 20%; }
+.t-moon-core i:nth-child(2) { width: 18%; height: 18%; left: 26%; top: 56%; }
+.t-moon-core i:nth-child(3) { width: 13%; height: 13%; left: 60%; top: 64%; }
+.t-sky.is-dark .t-orb-moon { transform: translate(0, 0); }
+/* Fine stars. */
 .t-sky-stars { position: absolute; inset: 0; z-index: 1; }
-.t-sky-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: 0; transform: scale(.2); }
-.t-sky-stars i:nth-child(1) { left: 8px; top: 6px; } .t-sky-stars i:nth-child(2) { left: 15px; top: 15px; width: 1.5px; height: 1.5px; }
-.t-sky-stars i:nth-child(3) { left: 36px; top: 5px; } .t-sky-stars i:nth-child(4) { left: 42px; top: 14px; width: 1.5px; height: 1.5px; }
-.t-sky-stars i:nth-child(5) { left: 27px; top: 3px; width: 1.5px; height: 1.5px; }
-.t-sky.is-dark .t-sky-stars i { opacity: .95; transform: scale(1); }
-.t-sky-hill { position: absolute; z-index: 2; left: -6px; right: -6px; bottom: -9px; height: 14px; border-radius: 50% 50% 0 0; background: #c9b48e; }
-.t-sky.is-dark .t-sky-hill { background: #191527; }
-/* Motion only after the first paint, so the page never animates the toggle on load. */
+.t-sky-stars i { position: absolute; width: .05em; height: .05em; border-radius: 50%; background: #fff8e0; box-shadow: 0 0 .1em #f6e3a8; opacity: 0; transform: scale(.2); }
+.t-sky-stars i:nth-child(1) { left: 16%; top: 26%; } .t-sky-stars i:nth-child(2) { left: 30%; top: 62%; width: .04em; height: .04em; }
+.t-sky-stars i:nth-child(3) { left: 44%; top: 20%; width: .07em; height: .07em; } .t-sky-stars i:nth-child(4) { left: 24%; top: 44%; width: .035em; height: .035em; }
+.t-sky-stars i:nth-child(5) { left: 52%; top: 70%; width: .04em; height: .04em; } .t-sky-stars i:nth-child(6) { left: 9%; top: 60%; width: .035em; height: .035em; }
+.t-sky.is-dark .t-sky-stars i { opacity: 1; transform: scale(1); }
+/* Motion only after the first paint, so nothing animates on page load. */
 .t-sky.is-ready::before { transition: opacity .9s var(--ease); }
-.t-sky.is-ready .t-sky-hill { transition: background-color .9s var(--ease); }
-/* Going dark: the sun sets first, then the moon rises and the stars come out one by one. */
-.t-sky.is-ready .t-sky-sun { transition: transform .7s var(--ease), color .7s ease; }
-.t-sky.is-ready .t-sky-moon { transition: transform .6s var(--ease); }
-.t-sky.is-ready.is-dark .t-sky-moon { transition: transform .75s cubic-bezier(.2, .8, .25, 1.15) .45s; }
+.t-sky.is-ready .t-orb { transition: transform .65s var(--ease); }
+.t-sky.is-ready.is-dark .t-orb-moon { transition: transform .8s var(--rise) .4s; }
+.t-sky.is-ready:not(.is-dark) .t-orb-sun { transition: transform .8s var(--rise) .35s; }
 .t-sky.is-ready .t-sky-stars i { transition: opacity .3s ease, transform .3s ease; }
-.t-sky.is-ready.is-dark .t-sky-stars i { transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .3, 1.6); }
-.t-sky.is-ready.is-dark .t-sky-stars i:nth-child(1) { transition-delay: .75s; } .t-sky.is-ready.is-dark .t-sky-stars i:nth-child(2) { transition-delay: .9s; }
-.t-sky.is-ready.is-dark .t-sky-stars i:nth-child(3) { transition-delay: 1.02s; } .t-sky.is-ready.is-dark .t-sky-stars i:nth-child(4) { transition-delay: 1.14s; }
-.t-sky.is-ready.is-dark .t-sky-stars i:nth-child(5) { transition-delay: 1.26s; }
-/* Going light: the moon sets, then the sun rises (it turns and settles from theme-switch.tsx). */
-.t-sky.is-ready:not(.is-dark) .t-sky-sun { transition: transform .8s cubic-bezier(.2, .8, .25, 1.1) .3s, color .8s ease .3s; }
-.t-sky.is-dark .t-sky-stars i:nth-child(odd) { animation: t-twinkle 2.6s ease-in-out 1.8s infinite; }
-@keyframes t-twinkle { 50% { opacity: .35; } }
+.t-sky.is-ready.is-dark .t-sky-stars i { transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .3, 1.6); }
+.t-sky.is-ready.is-dark .t-sky-stars i:nth-child(1) { transition-delay: .7s; } .t-sky.is-ready.is-dark .t-sky-stars i:nth-child(2) { transition-delay: .82s; }
+.t-sky.is-ready.is-dark .t-sky-stars i:nth-child(3) { transition-delay: .94s; } .t-sky.is-ready.is-dark .t-sky-stars i:nth-child(4) { transition-delay: 1.06s; }
+.t-sky.is-ready.is-dark .t-sky-stars i:nth-child(5) { transition-delay: 1.18s; } .t-sky.is-ready.is-dark .t-sky-stars i:nth-child(6) { transition-delay: 1.3s; }
+.t-sky.is-dark .t-sky-stars i:nth-child(odd) { animation: t-twinkle 3s ease-in-out 2s infinite; }
+@keyframes t-twinkle { 50% { opacity: .3; } }
 .ob-nav .t-switch { margin-inline-end: -4px; }
 .ob-nav > .a-logo { margin-inline-end: auto; }
-@media (max-width: 460px) { .t-sky { width: 44px; height: 26px; } .t-sky-stars i:nth-child(3) { left: 31px; } .t-sky-stars i:nth-child(4) { left: 37px; } }
+@media (max-width: 460px) { .t-sky { font-size: 26px; } }
 
 /* Room for the theme switch on small screens: the header button moves into the menu, extra links hide earlier. */
 .a-menu .a-menu-book { display: none; }
@@ -951,4 +976,34 @@ body, .a-head, .ob-nav { transition: background-color .3s ease, color .3s ease, 
 @keyframes a-rp-up { from { opacity: 0; transform: translateY(28px); } }
 /* "Request received" message rises in after the form is sent. */
 .a-ok { animation: m-rise .5s cubic-bezier(.2, .7, .2, 1) both; }
-@media (max-width: 360px) { .t-sky { width: 40px; height: 24px; } .t-sky-stars i:nth-child(3) { left: 27px; } .t-sky-stars i:nth-child(4) { left: 32px; } .ob-nav { gap: 10px; padding-inline: 14px; } }
+@media (max-width: 360px) { .t-sky { font-size: 23px; } .ob-nav { gap: 10px; padding-inline: 14px; } }
+
+/* ================= Gold logo in the dark theme =================
+   The background "As" turns to polished gold with a slow light sweep, and glitter twinkles around the wreath. */
+html[data-theme="dark"] .a-watermark {
+  .a-watermark-mark .a-mark-wreath, .a-watermark-mark .a-mark-letters { fill: url(#wm-gold); stroke: url(#wm-gold); }
+  .a-watermark-mark .a-mark-wreath { opacity: .46; }
+  .a-watermark-mark .a-mark-letters { opacity: .3; }
+  .a-watermark-mark { filter: drop-shadow(0 0 14px rgb(214 168 70 / .16)); }
+  .a-wm-box::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgb(201 153 58 / .14), transparent 70%); }
+  .a-wm-sparks { display: block; position: absolute; inset: 0; }
+}
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .a-watermark {
+  .a-watermark-mark .a-mark-wreath, .a-watermark-mark .a-mark-letters { fill: url(#wm-gold); stroke: url(#wm-gold); }
+  .a-watermark-mark .a-mark-wreath { opacity: .46; }
+  .a-watermark-mark .a-mark-letters { opacity: .3; }
+  .a-watermark-mark { filter: drop-shadow(0 0 14px rgb(214 168 70 / .16)); }
+  .a-wm-box::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgb(201 153 58 / .14), transparent 70%); }
+  .a-wm-sparks { display: block; position: absolute; inset: 0; }
+} }
+.a-wm-sparks i { position: absolute; opacity: 0; transform: scale(0) rotate(0deg);
+  background: radial-gradient(circle, #fffbe8 0 14%, #f3d27a 34%, rgb(214 168 80 / 0) 66%);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  animation: wm-glint 7s ease-in-out infinite; }
+.a-wm-sparks i:nth-child(3n) { animation-duration: 5.5s; }
+.a-wm-sparks i:nth-child(4n) { animation-duration: 8.5s; clip-path: circle(28%); }
+@keyframes wm-glint {
+  0%, 55%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  68% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+  80% { opacity: .6; transform: scale(.7) rotate(90deg); }
+}
