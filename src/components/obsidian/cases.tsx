@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 type Case = { label: string; q: string; diagnosis: string[]; test: string; change: string };
 
@@ -254,12 +254,49 @@ const MARKETS: { id: string; name: string; cases: Case[] }[] = [
 export function CaseStudies() {
   const [market, setMarket] = useState("us");
   const current = MARKETS.find((m) => m.id === market) ?? MARKETS[0];
+  const tabs = useRef<HTMLDivElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const prev = useRef(market);
+
+  // The dark highlight slides from the old tab to the new one.
+  useLayoutEffect(() => {
+    const place = () => {
+      const on = tabs.current?.querySelector<HTMLElement>("button.is-on");
+      if (!on || !pill.current) return;
+      pill.current.style.width = `${on.offsetWidth}px`;
+      pill.current.style.height = `${on.offsetHeight}px`;
+      pill.current.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+    };
+    place();
+    tabs.current?.classList.add("has-pill");
+    const ro = new ResizeObserver(place);
+    if (tabs.current) ro.observe(tabs.current);
+    return () => ro.disconnect();
+  }, [market]);
+
+  // The new market's cards slide in from the side you moved towards, one after another.
+  useLayoutEffect(() => {
+    if (prev.current === market || !grid.current) return;
+    const from = MARKETS.findIndex((m) => m.id === prev.current);
+    const to = MARKETS.findIndex((m) => m.id === market);
+    prev.current = market;
+    const rtl = document.documentElement.dir === "rtl";
+    const dx = (to > from ? 1 : -1) * (rtl ? -1 : 1) * 48;
+    Array.from(grid.current.children).forEach((card, k) => {
+      (card as HTMLElement).animate(
+        [{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: "none" }],
+        { duration: 480, delay: k * 55, easing: "cubic-bezier(.2, .75, .2, 1)", fill: "backwards" },
+      );
+    });
+  }, [market]);
   return (
     <section className="ob-method" id="cases">
       <p className="ob-kicker">How I approach it</p>
       <h2>How I approach common decisions.</h2>
       <p className="ob-lead ob-measure">Examples of how I would approach common decisions, not past clients. Pick your market and open a card to see what I check first, the small test, and the stop rule.</p>
-      <div className="ob-case-tabs" role="tablist" aria-label="Markets">
+      <div className="ob-case-tabs" role="tablist" aria-label="Markets" ref={tabs}>
+        <span className="ob-case-pill" ref={pill} aria-hidden="true" />
         {MARKETS.map((m) => (
           <button
             key={m.id}
@@ -273,7 +310,7 @@ export function CaseStudies() {
           </button>
         ))}
       </div>
-      <div className="ob-case-grid">
+      <div className="ob-case-grid" ref={grid} key={market}>
         {current.cases.map((c) => (
           <details key={c.label} className="ob-glass ob-case">
             <summary>

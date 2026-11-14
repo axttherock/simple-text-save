@@ -47,9 +47,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  /* Decorative, self-starting animation is off. Short transitions the visitor triggers (menus, the envelope) stay. */
-  *, *::before, *::after { animation: none !important; }
+  /* Only endless looping decoration is off. Short motion the visitor triggers (slides, menus, cards, scrolling) stays. */
+  .a-gift-hint, .t-sky-stars i { animation: none !important; }
 }
 
 /* ---------- Layout ---------- */
@@ -127,14 +126,15 @@ h3 { font-size: 22px; line-height: 1.2; margin: 0; }
 .a-ex-arrows button:focus-visible, .a-ex-dots button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 /* All slides share one grid cell, so the card is always as tall as the tallest slide: no shift on rotate, in any language. */
 .a-ex-stack { display: grid; min-width: 0; max-width: 100%; }
-.a-ex-slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; min-width: 0; max-width: 100%; overflow: hidden; }
-.a-ex-slide.is-on { visibility: visible; opacity: 1; transition: opacity .45s ease; }
+.a-ex-slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateX(40px); transition: opacity .45s ease, transform .5s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .5s; min-width: 0; max-width: 100%; overflow: hidden; }
+.a-ex-slide.is-prev { transform: translateX(-40px); }
+html[dir="rtl"] .a-ex-slide { transform: translateX(-40px); } html[dir="rtl"] .a-ex-slide.is-prev { transform: translateX(40px); }
+.a-ex-slide.is-on { visibility: visible; opacity: 1; transform: none; transition: opacity .45s ease .05s, transform .5s cubic-bezier(.2, .7, .2, 1); }
 @keyframes a-ex-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .a-ex-dots { display: flex; justify-content: center; gap: 4px; margin-top: 14px; }
 .a-ex-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; }
 .a-ex-dots button::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1px solid var(--color-ink); }
 .a-ex-dots button.is-on::after { background: var(--color-ink); }
-@media (prefers-reduced-motion: reduce) { .a-ex-slide, .a-ex-slide.is-on { transition: none; } }
 .a-ledger-note { font-size: 13px; color: var(--color-muted); margin: 10px 0 0; }
 em.t-v, em.t-e, em.t-u { font: 500 9.5px/1 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; font-style: normal; padding: 3px 6px; border: 1px solid; white-space: nowrap; flex-shrink: 0; display: inline-block; }
 .t-v { color: var(--color-green); }
@@ -484,7 +484,6 @@ em.t-v, em.t-e, em.t-u { font: 500 9.5px/1 var(--font-mono); letter-spacing: .05
 .a-cs-check { color: var(--color-ox); font-weight: 700; text-align: end; }
 .a-cs-flag { font-size: 17px; line-height: 1; }
 @media (max-width: 640px) { .a-cs-list { max-height: 60vh; } }
-@media (prefers-reduced-motion: reduce) { .a-reveal { opacity: 1; transform: none; } }
 
 /* Equal-height use-case cards */
 .ob-case-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
@@ -589,7 +588,6 @@ html { scrollbar-gutter: stable; }
 .a-rp-list button.is-on { color: var(--color-ox); background: rgb(110 31 42 / .07); }
 .a-rp-list button:focus-visible, .a-rp-x:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 1px; }
 @keyframes a-rp-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .a-rp { animation: none; } }
 @media (max-width: 1000px) { .a-rp-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .a-rp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .a-rp-list { grid-template-columns: 1fr; } .a-rp-panel { padding: 20px 16px 40px; } .a-rp-head { top: -20px; } }
@@ -807,11 +805,6 @@ html:is([lang^="zh"], [lang="ja"], [lang="ko"], [lang="ar"]) .a-hero h1 em { col
 ::view-transition-new(root) { animation: vt-in .46s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes vt-out { to { opacity: 0; transform: translateX(-36px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateX(36px); } }
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
-  @keyframes vt-out { to { opacity: 0; } }
-  @keyframes vt-in { from { opacity: 0; } }
-}
 
 /* 2. Reading-progress line under the header, and 3. the background wreath turns as the page scrolls. */
 @supports (animation-timeline: scroll()) {
@@ -895,26 +888,50 @@ html[data-theme="dark"] .a-btn:not(.a-btn-ghost):hover { background: #6e1f2a; }
 html { transition: background-color .3s ease; }
 body, .a-head, .ob-nav { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
 
-/* ---------- Theme switch (top left of every header) ---------- */
-.t-switch { position: relative; flex: none; }
-.t-switch-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-panel); color: var(--color-ink); cursor: pointer; transition: border-color .2s ease, transform .2s ease; }
-.t-switch-btn:hover { border-color: var(--color-ox); }
-.t-switch-btn svg { width: 18px; height: 18px; }
-.t-switch-menu { position: absolute; z-index: 60; inset-inline-start: 0; top: calc(100% + 8px); min-width: 190px; margin: 0; padding: 6px; list-style: none; background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 10px; box-shadow: 0 16px 32px -18px rgb(0 0 0 / .45); transition: opacity .18s ease, transform .18s ease; }
-@starting-style { .t-switch-menu { opacity: 0; transform: translateY(-6px); } }
-.t-switch-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--color-ink); font: 500 15px var(--font-sans); text-align: start; cursor: pointer; }
-.t-switch-menu button:hover { background: var(--color-paper2); }
-.t-switch-menu button[aria-checked="true"] { color: var(--color-ox); }
-.t-switch-menu button[aria-checked="true"]::after { content: "✓"; margin-inline-start: auto; }
-.t-switch-menu svg { width: 16px; height: 16px; flex: none; }
-.t-switch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* ---------- Theme toggle (top left of every header): a little window of sky ---------- */
+.t-switch { position: relative; flex: none; display: flex; }
+.t-sky { --ease: cubic-bezier(.45, .05, .25, 1); position: relative; width: 50px; height: 28px; padding: 0; overflow: hidden; isolation: isolate; border: 1px solid var(--color-line); border-radius: 999px; background: linear-gradient(180deg, #a9d6f2 0%, #e4f2fb 62%, #fbeccd 100%); cursor: pointer; }
+.t-sky::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, #0b0a1c 0%, #221d40 70%, #3a2b4a 100%); opacity: 0; }
+.t-sky.is-dark::before { opacity: 1; }
+.t-sky:focus-visible { outline: 2px solid var(--color-ox); outline-offset: 2px; }
+.t-sky-sun, .t-sky-moon { position: absolute; z-index: 1; left: 50%; top: 50%; margin: -9px 0 0 -9px; width: 18px; height: 18px; display: block; }
+.t-sky-sun { color: #f2a93b; transform: translateY(0); }
+.t-sky-sun-in, .t-sky-moon-in, .t-sky svg { display: block; width: 100%; height: 100%; }
+.t-sky.is-dark .t-sky-sun { color: #e2572e; transform: translate(-6px, 26px); }
+.t-sky-moon { color: #f4ecd4; transform: translate(6px, 26px); }
+.t-sky-moon svg { width: 15px; height: 15px; margin: 1.5px; filter: drop-shadow(0 0 3px rgb(244 236 212 / .55)); }
+.t-sky.is-dark .t-sky-moon { transform: translateY(0); }
+.t-sky-stars { position: absolute; inset: 0; z-index: 1; }
+.t-sky-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: 0; transform: scale(.2); }
+.t-sky-stars i:nth-child(1) { left: 8px; top: 6px; } .t-sky-stars i:nth-child(2) { left: 15px; top: 15px; width: 1.5px; height: 1.5px; }
+.t-sky-stars i:nth-child(3) { left: 36px; top: 5px; } .t-sky-stars i:nth-child(4) { left: 42px; top: 14px; width: 1.5px; height: 1.5px; }
+.t-sky-stars i:nth-child(5) { left: 27px; top: 3px; width: 1.5px; height: 1.5px; }
+.t-sky.is-dark .t-sky-stars i { opacity: .95; transform: scale(1); }
+.t-sky-hill { position: absolute; z-index: 2; left: -6px; right: -6px; bottom: -9px; height: 14px; border-radius: 50% 50% 0 0; background: #c9b48e; }
+.t-sky.is-dark .t-sky-hill { background: #191527; }
+/* Motion only after the first paint, so the page never animates the toggle on load. */
+.t-sky.is-ready::before { transition: opacity .9s var(--ease); }
+.t-sky.is-ready .t-sky-hill { transition: background-color .9s var(--ease); }
+/* Going dark: the sun sets first, then the moon rises and the stars come out one by one. */
+.t-sky.is-ready .t-sky-sun { transition: transform .7s var(--ease), color .7s ease; }
+.t-sky.is-ready .t-sky-moon { transition: transform .6s var(--ease); }
+.t-sky.is-ready.is-dark .t-sky-moon { transition: transform .75s cubic-bezier(.2, .8, .25, 1.15) .45s; }
+.t-sky.is-ready .t-sky-stars i { transition: opacity .3s ease, transform .3s ease; }
+.t-sky.is-ready.is-dark .t-sky-stars i { transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .3, 1.6); }
+.t-sky.is-ready.is-dark .t-sky-stars i:nth-child(1) { transition-delay: .75s; } .t-sky.is-ready.is-dark .t-sky-stars i:nth-child(2) { transition-delay: .9s; }
+.t-sky.is-ready.is-dark .t-sky-stars i:nth-child(3) { transition-delay: 1.02s; } .t-sky.is-ready.is-dark .t-sky-stars i:nth-child(4) { transition-delay: 1.14s; }
+.t-sky.is-ready.is-dark .t-sky-stars i:nth-child(5) { transition-delay: 1.26s; }
+/* Going light: the moon sets, then the sun rises (it turns and settles from theme-switch.tsx). */
+.t-sky.is-ready:not(.is-dark) .t-sky-sun { transition: transform .8s cubic-bezier(.2, .8, .25, 1.1) .3s, color .8s ease .3s; }
+.t-sky.is-dark .t-sky-stars i:nth-child(odd) { animation: t-twinkle 2.6s ease-in-out 1.8s infinite; }
+@keyframes t-twinkle { 50% { opacity: .35; } }
 .ob-nav .t-switch { margin-inline-end: -4px; }
 .ob-nav > .a-logo { margin-inline-end: auto; }
-@media (max-width: 460px) { .t-switch-btn { width: 32px; height: 32px; } .t-switch-btn svg { width: 16px; height: 16px; } }
+@media (max-width: 460px) { .t-sky { width: 44px; height: 26px; } .t-sky-stars i:nth-child(3) { left: 31px; } .t-sky-stars i:nth-child(4) { left: 37px; } }
 
 /* Room for the theme switch on small screens: the header button moves into the menu, extra links hide earlier. */
 .a-menu .a-menu-book { display: none; }
-@media (max-width: 420px) {
+@media (max-width: 500px) {
   .a-head .a-btn-sm { display: none; }
   .a-menu .a-menu-book { display: block; width: 100%; min-height: 48px; margin-top: 14px; border: 0; border-radius: 2px; background: #6e1f2a; color: #fff; font: 600 16px var(--font-sans); cursor: pointer; }
 }
@@ -922,3 +939,16 @@ body, .a-head, .ob-nav { transition: background-color .3s ease, color .3s ease, 
 @media (max-width: 720px) { .a-head .a-btn-sm .a-long { display: none; } .a-head .a-btn-sm .a-short { display: inline; } }
 @media (max-width: 800px) { .ob-nav .ob-nav-links a.ob-nav-hide-sm { display: none; } }
 @media (max-width: 1040px) { .ob-nav .ob-nav-links a.ob-nav-hide-md { display: none; } }
+
+/* ================= Slides for every click =================
+   Market tabs: a sliding highlight, and the cards slide in from the side you moved towards (cards: src/components/obsidian/cases.tsx). */
+.ob-case-tabs { position: relative; isolation: isolate; }
+.ob-case-tabs button { position: relative; transition: color .3s ease, border-color .3s ease, background-color .3s ease; }
+.ob-case-tabs.has-pill button.is-on { background: transparent; }
+.ob-case-pill { position: absolute; z-index: -1; left: 0; top: 0; border-radius: 2px; background: var(--color-ink); pointer-events: none; transition: transform .45s cubic-bezier(.2, .8, .2, 1), width .45s cubic-bezier(.2, .8, .2, 1), height .45s ease; }
+/* Region picker: the panel slides up into place. */
+.a-rp-panel { animation: a-rp-up .38s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes a-rp-up { from { opacity: 0; transform: translateY(28px); } }
+/* "Request received" message rises in after the form is sent. */
+.a-ok { animation: m-rise .5s cubic-bezier(.2, .7, .2, 1) both; }
+@media (max-width: 360px) { .t-sky { width: 40px; height: 24px; } .t-sky-stars i:nth-child(3) { left: 27px; } .t-sky-stars i:nth-child(4) { left: 32px; } .ob-nav { gap: 10px; padding-inline: 14px; } }

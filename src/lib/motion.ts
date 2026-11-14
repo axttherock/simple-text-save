@@ -48,3 +48,35 @@ export function useCountUp(selector: string) {
     return () => io.disconnect();
   }, [selector]);
 }
+
+const DETAILS = "details.a-acc, details.a-sources, details.ob-case";
+
+/** Cards, FAQ answers and "What's included" glide open and closed in every browser.
+ *  Chrome does this in CSS (interpolate-size); Safari and Firefox get the same glide from here. */
+export function useSmoothDetails() {
+  useEffect(() => {
+    if (CSS.supports?.("interpolate-size", "allow-keywords")) return;
+    const running = new WeakMap<HTMLDetailsElement, Animation>();
+    const onClick = (e: MouseEvent) => {
+      const summary = (e.target as HTMLElement | null)?.closest?.("summary");
+      const d = summary?.parentElement;
+      if (!summary || !(d instanceof HTMLDetailsElement) || !d.matches(DETAILS) || summary !== d.firstElementChild) return;
+      e.preventDefault();
+      running.get(d)?.cancel();
+      const startH = d.offsetHeight;
+      const closing = d.open;
+      if (!closing) d.open = true;
+      let endH = d.offsetHeight;
+      if (closing) { d.open = false; endH = d.offsetHeight; d.open = true; }
+      d.style.overflow = "hidden";
+      const a = d.animate([{ height: `${startH}px` }, { height: `${endH}px` }], { duration: 420, easing: "cubic-bezier(.6, 0, .2, 1)" });
+      const body = Array.from(d.children).filter((c) => c !== summary) as HTMLElement[];
+      if (!closing) body.forEach((b) => b.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "ease-out" }));
+      running.set(d, a);
+      a.onfinish = () => { if (closing) d.open = false; d.style.overflow = ""; running.delete(d); };
+      a.oncancel = () => { d.style.overflow = ""; };
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+}

@@ -66,7 +66,7 @@ function useAnchorScroll() {
 
 function useReveal() {
   useEffect(() => {
-    if (reduced() || typeof IntersectionObserver === "undefined") return;
+    if (typeof IntersectionObserver === "undefined") return;
     const nodes = Array.from(document.querySelectorAll<HTMLElement>("#main > section:not(.a-hero), #main > footer"));
     const vh = window.innerHeight;
     const pending = nodes.filter((n) => n.getBoundingClientRect().top > vh);
@@ -214,7 +214,7 @@ function ExampleCards() {
       <div className="a-ex-stack">
         {EXAMPLES.map((ex, k) => (
           <div
-            className={`a-ex-slide${k === i ? " is-on" : ""}`}
+            className={`a-ex-slide${k === i ? " is-on" : k < i ? " is-prev" : ""}`}
             key={k}
             role="group"
             aria-roledescription="slide"

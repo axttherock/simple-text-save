@@ -1,108 +1,105 @@
-// Light / dark / same-as-device switch, shown at the top left of every header.
-// The choice is saved in localStorage ("ayam_theme") and applied before paint by THEME_BOOT in __root.tsx.
+// Light / dark toggle at the top left of every header: a small window of sky.
+// Going dark: the sun sets, the moon rises and the stars come out.
+// Going light: the moon sets, the sun rises, turns for two seconds and settles.
+// Until someone taps it, the site follows the device. A choice that matches the device is not stored,
+// so the site keeps following the device. Applied before paint by THEME_BOOT in __root.tsx.
 import { useEffect, useRef, useState } from "react";
 import { t } from "@/lib/i18n/runtime";
 import { useLang } from "@/lib/i18n/use";
 
-type Mode = "light" | "dark" | "system";
 const KEY = "ayam_theme";
+const deviceDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-const Sun = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-  </svg>
-);
-const Moon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
-  </svg>
-);
-const Device = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="3" y="4" width="18" height="12" rx="2" />
-    <path d="M8 20h8M12 16v4" />
-  </svg>
-);
-
-function readMode(): Mode {
+function isDarkNow(): boolean {
   try {
     const v = localStorage.getItem(KEY);
-    return v === "light" || v === "dark" ? v : "system";
-  } catch {
-    return "system";
-  }
+    if (v === "dark") return true;
+    if (v === "light") return false;
+  } catch { /* ignore */ }
+  return deviceDark();
 }
 
-function applyMode(m: Mode) {
+function apply(dark: boolean) {
   const h = document.documentElement;
-  if (m === "system") h.removeAttribute("data-theme");
-  else h.setAttribute("data-theme", m);
+  const followsDevice = dark === deviceDark();
   try {
-    if (m === "system") localStorage.removeItem(KEY);
-    else localStorage.setItem(KEY, m);
+    if (followsDevice) localStorage.removeItem(KEY);
+    else localStorage.setItem(KEY, dark ? "dark" : "light");
   } catch { /* ignore */ }
-  const dark = m === "dark" || (m === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  if (followsDevice) h.removeAttribute("data-theme");
+  else h.setAttribute("data-theme", dark ? "dark" : "light");
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#121011" : "#ffffff");
 }
 
 export function ThemeSwitch() {
   useLang();
-  const [mode, setMode] = useState<Mode>("system");
-  const [open, setOpen] = useState(false);
-  const [sysDark, setSysDark] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
+  const [dark, setDark] = useState(false);
+  const [ready, setReady] = useState(false);
+  const sun = useRef<HTMLSpanElement>(null);
+  const moon = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    setMode(readMode());
+    setDark(isDarkNow());
+    // Let the first paint settle before transitions are switched on, so nothing animates on page load.
+    const r = requestAnimationFrame(() => requestAnimationFrame(() => setReady(true)));
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    setSysDark(mq.matches);
-    const onSys = () => { setSysDark(mq.matches); if (readMode() === "system") applyMode("system"); };
-    mq.addEventListener("change", onSys);
-    return () => mq.removeEventListener("change", onSys);
+    const onDevice = () => setDark(isDarkNow());
+    mq.addEventListener("change", onDevice);
+    return () => { cancelAnimationFrame(r); mq.removeEventListener("change", onDevice); };
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", close);
-    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", close); };
-  }, [open]);
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    apply(next);
+    // Once it is up, the sun (or the moon) turns for two seconds, then sits down into place.
+    const body = next ? moon.current : sun.current;
+    if (body) {
+      body.getAnimations().forEach((a) => a.cancel());
+      body.animate(
+        [
+          { transform: "rotate(0deg) scale(1)", offset: 0 },
+          { transform: "rotate(360deg) scale(1.12)", offset: 0.8 },
+          { transform: "rotate(360deg) scale(.92) translateY(1px)", offset: 0.9 },
+          { transform: "rotate(360deg) scale(1)", offset: 1 },
+        ],
+        { duration: 2000, delay: next ? 1000 : 450, easing: "cubic-bezier(.45, .05, .35, 1)" },
+      );
+    }
+  };
 
-  const choose = (m: Mode) => { setMode(m); applyMode(m); setOpen(false); };
-  const showsDark = mode === "dark" || (mode === "system" && sysDark);
-  const options: [Mode, string, typeof Sun][] = [
-    ["light", t("Light"), Sun],
-    ["dark", t("Dark"), Moon],
-    ["system", t("Same as device"), Device],
-  ];
-
+  const label = dark ? t("Dark") : t("Light");
   return (
-    <div className="t-switch" ref={root} data-no-i18n>
+    <div className="t-switch" data-no-i18n>
       <button
         type="button"
-        className="t-switch-btn"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-label={t("Theme")}
-        title={t("Theme")}
-        onClick={() => setOpen((o) => !o)}
+        role="switch"
+        aria-checked={dark}
+        aria-label={`${t("Theme")}: ${label}`}
+        title={`${t("Theme")}: ${label}`}
+        className={`t-sky${dark ? " is-dark" : ""}${ready ? " is-ready" : ""}`}
+        onClick={toggle}
       >
-        {showsDark ? <Moon /> : <Sun />}
+        <span className="t-sky-stars" aria-hidden="true">
+          <i /><i /><i /><i /><i />
+        </span>
+        <span className="t-sky-sun" aria-hidden="true">
+          <span className="t-sky-sun-in" ref={sun}>
+            <svg viewBox="0 0 24 24">
+              <g stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" />
+              </g>
+              <circle cx="12" cy="12" r="5.2" fill="currentColor" />
+            </svg>
+          </span>
+        </span>
+        <span className="t-sky-moon" aria-hidden="true">
+          <span className="t-sky-moon-in" ref={moon}>
+            <svg viewBox="0 0 24 24"><path d="M15.5 3.2A9 9 0 1 0 20.8 15 7.2 7.2 0 0 1 15.5 3.2Z" fill="currentColor" /></svg>
+          </span>
+        </span>
+        <span className="t-sky-hill" aria-hidden="true" />
       </button>
-      {open && (
-        <div className="t-switch-menu" role="menu" aria-label={t("Theme")}>
-          {options.map(([m, label, Icon]) => (
-            <button key={m} type="button" role="menuitemradio" aria-checked={mode === m} onClick={() => choose(m)}>
-              <Icon />
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
