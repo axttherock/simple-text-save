@@ -13,7 +13,7 @@ export const Route = createFileRoute("/for-accountants")({
     pageHead({
       title: "For accountants and bookkeepers · AYAM Strategies",
       description:
-        "A second opinion on your clients' big decisions. You keep the tax and the books; I check the decision itself and give a written go, wait, or stop.",
+        "A second brain for your clients' big decisions. You keep the tax and the books; I check the decision itself and give a written go, wait, or stop.",
       path: "/for-accountants",
     }),
 });
@@ -22,7 +22,7 @@ function clientNote() {
   const offer = offerActive() ? " " + t("Your first Decision Report is complimentary until {date}.", { date: t(OFFER_END) }) : "";
   return (
     t(
-      "Hi [name], before you sign [the lease / the loan / the new hire], it may be worth a second opinion on the decision itself. AYAM Strategies gives owners a short written go, wait, or stop, with every number labelled and a small test before the big spend. Fixed fee, agreed up front.",
+      "Hi [name], before you sign [the lease / the loan / the new hire], it may be worth having a second brain look at the decision itself. AYAM Strategies gives owners a short written go, wait, or stop, with every number labelled and a small test before the big spend. Fixed fee, agreed up front.",
     ) + `${offer} ${SITE}`
   );
 }
@@ -68,7 +68,7 @@ function AccountantsPage() {
       <SubpageNav />
       <main className="ob-method sp-main">
         <p className="ob-kicker">For accountants and bookkeepers</p>
-        <h1 className="sp-h1">A second opinion on your clients&apos; big decisions.</h1>
+        <h1 className="sp-h1">A second brain for your clients&apos; big decisions.</h1>
         <p className="ob-lead sp-lead">
           Your clients ask whether they can afford a lease, a hire or a loan. You know their books. I check the decision
           itself and write down a go, wait, or stop, so the question does not land on you alone.

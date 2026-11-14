@@ -12,6 +12,7 @@ import { OFFER_END, offerActive } from "@/lib/offer";
 import { StructuredData } from "@/components/assurance/structured-data";
 import { MysteryGift } from "@/components/assurance/mystery-gift";
 import { SiteFooter } from "@/components/subpage-nav";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { useCountUp } from "@/lib/motion";
 import { EXAMPLES, TAG_NAME } from "@/lib/examples";
 import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
@@ -117,10 +118,11 @@ export function AssurancePage() {
       <header className="a-head">
         <div className="a-wrap a-head-in">
           <div className="a-head-l">
+            <ThemeSwitch />
             <a className="a-logo" href="#top" aria-label="AYAM Strategies, home" data-no-i18n>
               <AsMark />
               <span className="a-logo-word">AYAM<small>Strategies</small></span>
-              <span className="a-tagline">It&apos;s Within You</span>
+              <span className="a-tagline">Your second brain</span>
             </a>
             <RegionPicker />
           </div>
@@ -152,6 +154,7 @@ export function AssurancePage() {
           <a href="#faq">FAQ</a>
           <Link to="/break-even">Free break-even calculator</Link>
           <Link to="/decisions">Decision guides</Link>
+          <button type="button" className="a-menu-book" onClick={goBook}>Request a private consultation</button>
           <button type="button" className="a-menu-region" onClick={() => window.dispatchEvent(new Event(OPEN_REGION_EVENT))}>
             Choose your country/region
           </button>
@@ -885,7 +888,7 @@ function About() {
 }
 
 const FAQ = [
-  ["What does AYAM do?", "Business consulting for big decisions: an independent second opinion on a big commitment before you sign it: a lease, a loan, a key hire, an expansion, a large purchase, or a pricing change. You get a written go, wait, or stop with labeled numbers."],
+  ["What does AYAM do?", "Business consulting for big decisions: an independent second brain for one big commitment before you sign it: a lease, a loan, a key hire, an expansion, a large purchase, or a pricing change. You get a written go, wait, or stop with labeled numbers."],
   ["Is this legal, tax, or financial advice?", DISCLAIMER],
   ["Do you need my books for the call?", "No. Bring the decision and any figures you already trust. Books come later, only if we agree to work."],
   ["What if the answer is stop?", "Then the review did its job. A clear stop is worth more than a polite maybe."],

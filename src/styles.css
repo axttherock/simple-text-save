@@ -626,7 +626,7 @@ html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-
 .a-review-link:hover { text-decoration: underline; }
 
 /* ---------- Shared footer (every page) ---------- */
-.s-foot { background: var(--color-ink); color: #d9d1c2; border-top: 3px solid var(--color-ox); padding: 56px 0 28px; font-size: 15px; position: relative; }
+.s-foot { background: var(--foot-bg); color: #d9d1c2; border-top: 3px solid var(--color-ox); padding: 56px 0 28px; font-size: 15px; position: relative; }
 .s-foot a { color: #f3ede2; text-decoration: none; }
 .s-foot a:hover { text-decoration: underline; }
 .s-foot :focus-visible { outline-color: #f3ede2; }
@@ -670,7 +670,7 @@ html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-
   .a-menu > :last-child { border-bottom: 0; }
   .a-menu-region { color: var(--color-ox); }
 }
-@media (max-width: 560px) { .a-head .a-region { display: none; } .a-head-in { gap: 8px; } }
+@media (max-width: 800px) { .a-head .a-region { display: none; } .a-head-in { gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .a-menu-icon, .a-menu-icon::before, .a-menu-icon::after { transition: none; } }
 
 /* ---------- Terms and page-not-found ---------- */
@@ -859,3 +859,66 @@ html:is([lang^="zh"], [lang="ja"], [lang="ko"], [lang="ar"]) .a-hero h1 em { col
 /* 8. Buttons answer a press. */
 .a-btn, .ob-cta, .ob-cta-ghost, .ob-nav-cta { transition: transform .15s ease, filter .2s ease, background-color .2s ease; }
 .a-btn:active, .ob-cta:active, .ob-cta-ghost:active, .ob-nav-cta:active { transform: scale(.97); }
+
+/* ================= Themes =================
+   Light is white. Dark follows the device unless the visitor picks one (html[data-theme], set by the theme switch). */
+:root {
+  color-scheme: light;
+  --color-paper: #ffffff; --color-panel: #f8f8f7; --color-paper2: #f1f0ee; --color-surface: #ffffff;
+  --color-line: #dcd6cc; --color-on-accent: #ffffff; --color-ink-2: #555;
+  --field-border: #8f8576; --foot-bg: #1c1a17;
+}
+html[data-theme="dark"] { color-scheme: dark;
+  --color-paper: #121011; --color-panel: #1b181a; --color-paper2: #262124; --color-surface: #1b181a;
+  --color-ink: #efe9e0; --color-ink-2: #b9b0a4; --color-muted: #b9b0a4; --color-line: #3d3539;
+  --color-ox: #e2899a; --color-accent: #8a2738; --color-on-accent: #ffffff;
+  --color-brass: #d6b27a; --color-brass-dark: #cfa96c; --color-green: #86c493;
+  --field-border: #5f565a; --foot-bg: #0b0a0b; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { color-scheme: dark;
+  --color-paper: #121011; --color-panel: #1b181a; --color-paper2: #262124; --color-surface: #1b181a;
+  --color-ink: #efe9e0; --color-ink-2: #b9b0a4; --color-muted: #b9b0a4; --color-line: #3d3539;
+  --color-ox: #e2899a; --color-accent: #8a2738; --color-on-accent: #ffffff;
+  --color-brass: #d6b27a; --color-brass-dark: #cfa96c; --color-green: #86c493;
+  --field-border: #5f565a; --foot-bg: #0b0a0b; } }
+
+/* Pieces that keep a fixed maroon-and-cream look in both themes: buttons and the envelope. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) :is(.a-btn:not(.a-btn-ghost), .ob-cta, .ob-nav-cta, .ob-nav-links a[href="#enquire"], .be-verdict:not(.is-go):not(.is-wait)) { --color-ox: #8a2738; --color-paper: #ffffff; --color-surface: #ffffff; }
+  html:not([data-theme="light"]) .a-gift { --color-ox: #6e1f2a; --color-surface: #fbf8f2; --color-ink: #1c1a17; }
+  html:not([data-theme="light"]) :is(.a-form input, .a-form textarea, .a-form select, .ob-brief input, .ob-brief textarea, .ob-brief select, .be-input input) { background: var(--color-panel); border-color: var(--field-border); color: var(--color-ink); }
+  html:not([data-theme="light"]) .a-btn:not(.a-btn-ghost):hover { background: #6e1f2a; }
+}
+html[data-theme="dark"] :is(.a-btn:not(.a-btn-ghost), .ob-cta, .ob-nav-cta, .ob-nav-links a[href="#enquire"], .be-verdict:not(.is-go):not(.is-wait)) { --color-ox: #8a2738; --color-paper: #ffffff; --color-surface: #ffffff; }
+html[data-theme="dark"] .a-gift { --color-ox: #6e1f2a; --color-surface: #fbf8f2; --color-ink: #1c1a17; }
+html[data-theme="dark"] :is(.a-form input, .a-form textarea, .a-form select, .ob-brief input, .ob-brief textarea, .ob-brief select, .be-input input) { background: var(--color-panel); border-color: var(--field-border); color: var(--color-ink); }
+html[data-theme="dark"] .a-btn:not(.a-btn-ghost):hover { background: #6e1f2a; }
+html { transition: background-color .3s ease; }
+body, .a-head, .ob-nav { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+
+/* ---------- Theme switch (top left of every header) ---------- */
+.t-switch { position: relative; flex: none; }
+.t-switch-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-panel); color: var(--color-ink); cursor: pointer; transition: border-color .2s ease, transform .2s ease; }
+.t-switch-btn:hover { border-color: var(--color-ox); }
+.t-switch-btn svg { width: 18px; height: 18px; }
+.t-switch-menu { position: absolute; z-index: 60; inset-inline-start: 0; top: calc(100% + 8px); min-width: 190px; margin: 0; padding: 6px; list-style: none; background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 10px; box-shadow: 0 16px 32px -18px rgb(0 0 0 / .45); transition: opacity .18s ease, transform .18s ease; }
+@starting-style { .t-switch-menu { opacity: 0; transform: translateY(-6px); } }
+.t-switch-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--color-ink); font: 500 15px var(--font-sans); text-align: start; cursor: pointer; }
+.t-switch-menu button:hover { background: var(--color-paper2); }
+.t-switch-menu button[aria-checked="true"] { color: var(--color-ox); }
+.t-switch-menu button[aria-checked="true"]::after { content: "✓"; margin-inline-start: auto; }
+.t-switch-menu svg { width: 16px; height: 16px; flex: none; }
+.t-switch-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ob-nav .t-switch { margin-inline-end: -4px; }
+.ob-nav > .a-logo { margin-inline-end: auto; }
+@media (max-width: 460px) { .t-switch-btn { width: 32px; height: 32px; } .t-switch-btn svg { width: 16px; height: 16px; } }
+
+/* Room for the theme switch on small screens: the header button moves into the menu, extra links hide earlier. */
+.a-menu .a-menu-book { display: none; }
+@media (max-width: 420px) {
+  .a-head .a-btn-sm { display: none; }
+  .a-menu .a-menu-book { display: block; width: 100%; min-height: 48px; margin-top: 14px; border: 0; border-radius: 2px; background: #6e1f2a; color: #fff; font: 600 16px var(--font-sans); cursor: pointer; }
+}
+@media (max-width: 760px) { .ob-nav .ob-nav-links a.ob-nav-hide-sm { display: none; } }
+@media (max-width: 720px) { .a-head .a-btn-sm .a-long { display: none; } .a-head .a-btn-sm .a-short { display: inline; } }
+@media (max-width: 800px) { .ob-nav .ob-nav-links a.ob-nav-hide-sm { display: none; } }
+@media (max-width: 1040px) { .ob-nav .ob-nav-links a.ob-nav-hide-md { display: none; } }

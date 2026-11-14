@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { AsMark } from "@/components/assurance/as-mark";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { DISCLAIMER, LINKEDIN, MAIL } from "@/lib/site";
 
 // Shared header for every page except the home page (which has its own with the region picker).
 export function SubpageNav({ ctaHref = "/#book" }: { ctaHref?: string }) {
   return (
     <header className="ob-nav">
+      <ThemeSwitch />
       <Link className="a-logo" to="/" aria-label="AYAM Strategies, home" data-no-i18n>
         <AsMark />
         <span className="a-logo-word">AYAM<small>Strategies</small></span>
@@ -33,7 +35,7 @@ export function SiteFooter() {
             <AsMark />
             <span className="a-logo-word">AYAM<small>Strategies</small></span>
           </Link>
-          <p className="s-foot-tag" data-no-i18n>It&apos;s Within You</p>
+          <p className="s-foot-tag" data-no-i18n>Your second brain</p>
           <p>Business consulting for owner-led businesses</p>
           <p className="s-foot-contact">
             <a data-no-i18n href={`mailto:${MAIL}`}>{MAIL}</a>

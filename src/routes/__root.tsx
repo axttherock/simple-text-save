@@ -35,6 +35,7 @@ function NotFoundPage() {
 
 
 // Runs before paint: hide text briefly only when a non-English language is likely, so visitors never see English flash.
+const THEME_BOOT = `(function(){try{var m=localStorage.getItem("ayam_theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-theme",m);var d=m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);if(d){var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute("content","#121011")}}catch(e){}})();`;
 const LANG_BOOT = `(function(){try{var h=document.documentElement,l=null,e=localStorage.getItem("ayam_entry");if(e&&e.indexOf("-")>0)l=e.split("-")[1];else{var q=new URLSearchParams(location.search);if(q.get("lang")||q.get("country"))l="x";else{var a=(navigator.languages||[navigator.language])[0]||"";if(!/^en/i.test(a))l="x"}}if(l&&l!=="en"){if(l==="ar")h.dir="rtl";h.classList.add("i18n-wait");setTimeout(function(){h.classList.remove("i18n-wait")},1800)}}catch(e){}})();`;
 
 function AnalyticsLoader() {
@@ -58,10 +59,10 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Business advice for small business owners. A second opinion before you commit to a lease, a loan, a key hire, or an expansion. Fixed fee, written go, wait, or stop.",
+          "Business advice for small business owners. Your second brain before you commit to a lease, a loan, a key hire, or an expansion. Fixed fee, written go, wait, or stop.",
       },
-      { name: "theme-color", content: "#F3EDE2" },
-      { name: "color-scheme", content: "light" },
+      { name: "theme-color", content: "#FFFFFF" },
+      { name: "color-scheme", content: "light dark" },
       { property: "og:site_name", content: APP_NAME },
       { property: "og:type", content: "website" },
       { property: "og:title", content: APP_NAME },
@@ -97,6 +98,7 @@ export const Route = createRootRoute({
   component: () => (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT }} />
         <HeadContent />
       </head>
