@@ -39,7 +39,7 @@ export function Watermark() {
         </defs>
       </svg>
       <div className="a-wm-box">
-        <AsMark className="a-watermark-mark" />
+        <AsMark className="a-watermark-mark" tails />
         <div className="a-wm-sparks">
           {SPARKS.map(([x, y, size, delay], k) => (
             <i key={k} style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, margin: `${-size / 2}px 0 0 ${-size / 2}px`, animationDelay: `${delay}s` }} />
