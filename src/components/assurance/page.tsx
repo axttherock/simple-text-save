@@ -27,14 +27,39 @@ function reduced() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+const NAVIGATED_EVENT = "ayam:navigated";
+let glide = 0;
+
+/** Glide the page to a position: eases in, speeds up, settles softly. Stops at once if the visitor scrolls or touches. */
+function glideTo(aim: () => number) {
+  cancelAnimationFrame(glide);
+  const start = window.scrollY, dist = aim() - start;
+  if (Math.abs(dist) < 2) return;
+  const duration = Math.min(1100, Math.max(520, 380 + Math.abs(dist) * 0.22));
+  const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const t0 = performance.now();
+  const stop = () => { cancelAnimationFrame(glide); off(); };
+  const off = () => { window.removeEventListener("wheel", stop); window.removeEventListener("touchstart", stop); window.removeEventListener("keydown", stop); };
+  window.addEventListener("wheel", stop, { passive: true });
+  window.addEventListener("touchstart", stop, { passive: true });
+  window.addEventListener("keydown", stop);
+  const step = (now: number) => {
+    const p = Math.min(1, (now - t0) / duration);
+    // Re-aim every frame, so the glide lands exactly even if the page shifts a little on the way.
+    window.scrollTo({ top: start + (aim() - start) * ease(p), behavior: "instant" });
+    if (p < 1) glide = requestAnimationFrame(step); else off();
+  };
+  glide = requestAnimationFrame(step);
+}
+
 function goTo(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   // Offset for the sticky header so the section title stays visible.
   const head = document.querySelector<HTMLElement>(".a-head");
   const offset = (head?.offsetHeight ?? 0) + 12;
-  const top = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  glideTo(() => Math.max(0, id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - offset));
+  window.dispatchEvent(new Event(NAVIGATED_EVENT)); // closes the phone menu
   history.replaceState(null, "", `#${id}`);
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
   el.focus({ preventScroll: true });
@@ -106,8 +131,10 @@ export function AssurancePage() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    const onNav = () => setMenuOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener(NAVIGATED_EVENT, onNav);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener(NAVIGATED_EVENT, onNav); };
   }, [menuOpen]);
   return (
     <div className="a-root">

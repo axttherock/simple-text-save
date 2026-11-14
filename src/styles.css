@@ -605,7 +605,7 @@ html { scrollbar-gutter: stable; }
 html[lang] .a-logo-word, html[lang] .a-tagline { font-family: "Fraunces", Georgia, serif; letter-spacing: .06em !important; }
 html[lang] .a-tagline { letter-spacing: .01em !important; }
 html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-spacing: .32em !important; }
-@media (max-width: 1340px) { .a-tagline { display: none; } }
+@media (max-width: 1520px) { .a-tagline { display: none; } }
 @media (max-width: 640px) { .a-mark { width: 60px; height: 40px; } .a-logo { gap: 7px; } .a-logo-word { font-size: 19px; } }
 /* Small phones: crop to the wreath and fade the swash ends so the header row still fits */
 @media (max-width: 460px) { .a-mark { width: 34px; height: 34px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); } .a-logo { gap: 6px; } .a-head-l { gap: 6px; } }
@@ -616,11 +616,17 @@ html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-
 .a-root { position: relative; isolation: isolate; }
 .a-watermark { position: fixed; inset: 69px 0 0; z-index: -1; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
 .a-wm-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.a-wm-box { position: relative; flex: none; width: min(100vw, calc((100vh - 69px - 24px) * 1400 / 934)); width: min(100vw, calc((100dvh - 69px - 24px) * 1400 / 934)); aspect-ratio: 1400 / 934; }
-.a-watermark-mark { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 934; color: var(--color-brass-dark); }
+.a-wm-box { position: relative; flex: none; width: min(100vw, calc((100vh - 69px - 64px) * 1400 / 934)); width: min(100vw, calc((100dvh - 69px - 64px) * 1400 / 934)); aspect-ratio: 1400 / 934; }
+/* Wreath and letters are two stacked svg layers; the graphics chip turns and zooms them (no redraw while scrolling). */
+.a-wm-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; backface-visibility: hidden; }
+.a-wm-wreath { transform-origin: 50% 49.9%; }
+.a-wm-letters { transform-origin: 50% 50.3%; }
+.a-wm-line { fill: none; stroke: var(--color-ox); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.a-wm-stars { fill: var(--color-ox); stroke: var(--color-ox); stroke-width: 6; stroke-linejoin: round; }
+.a-wm-letter { fill: var(--color-brass-dark); stroke: var(--color-brass-dark); stroke-width: 9; stroke-linejoin: round; }
 .a-wm-sparks { display: none; }
-.a-watermark-mark .a-mark-wreath { fill: var(--color-ox); stroke: var(--color-ox); } .a-watermark-mark .a-mark-wreath-g { opacity: .085; }
-.a-watermark-mark .a-mark-letters-g { opacity: .05; }
+.a-wm-wreath { opacity: .085; }
+.a-wm-letters { opacity: .05; }
 @media print { .a-watermark { display: none; } }
 
 .a-review-link { display: inline-block; margin-top: 6px; font: 500 13px var(--font-mono); letter-spacing: .04em; color: var(--color-ox); text-decoration: none; }
@@ -813,15 +819,15 @@ html:is([lang^="zh"], [lang="ja"], [lang="ko"], [lang="ar"]) .a-hero h1 em { col
 @supports (animation-timeline: scroll()) {
   .a-head::after, .ob-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--color-ox); transform-origin: 0 50%; transform: scaleX(0); animation: m-progress linear both; animation-timeline: scroll(root block); pointer-events: none; }
   html[dir="rtl"] .a-head::after, html[dir="rtl"] .ob-nav::after { transform-origin: 100% 50%; }
-  .a-wm-box { animation: m-approach linear both; animation-timeline: scroll(root block); }
-  .a-watermark-mark .a-mark-letters-g { transform-origin: 700px 470px; animation: m-letters linear both; animation-timeline: scroll(root block); }
+  .a-wm-wreath { animation: m-wreath linear both; animation-timeline: scroll(root block); }
+  .a-wm-letters { animation: m-letters linear both; animation-timeline: scroll(root block); }
   .a-wm-box::before { animation: m-glow linear both; animation-timeline: scroll(root block); }
 }
 @keyframes m-progress { to { transform: scaleX(1); } }
-/* The logo travels towards you as you read: far and small at the top, full size at the end. The letters lead slightly, for depth. */
-@keyframes m-approach { from { transform: scale(.78); } 70% { transform: scale(.97); } to { transform: scale(1); } }
-@keyframes m-letters { from { transform: scale(.9); } to { transform: scale(1); } }
-@keyframes m-glow { from { opacity: .35; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+/* As you scroll, the wreath revolves and the letters come towards you. */
+@keyframes m-wreath { from { transform: rotate(-18deg); } to { transform: rotate(42deg); } }
+@keyframes m-letters { from { transform: scale(.94); } to { transform: scale(1.05); } }
+@keyframes m-glow { from { opacity: .5; transform: scale(.85); } to { opacity: 1; transform: scale(1.05); } }
 
 /* 4. Cards light up softly under the cursor (position set in src/lib/motion.ts). */
 @media (hover: hover) and (pointer: fine) {
@@ -984,18 +990,18 @@ body, .a-head, .ob-nav { transition: background-color .3s ease, color .3s ease, 
 /* ================= Gold logo in the dark theme =================
    The background "As" turns to polished gold with a slow light sweep, and glitter twinkles around the wreath. */
 html[data-theme="dark"] .a-watermark {
-  .a-watermark-mark .a-mark-wreath, .a-watermark-mark .a-mark-letters { fill: url(#wm-gold); stroke: url(#wm-gold); }
-  .a-watermark-mark .a-mark-wreath-g { opacity: .42; }
-  .a-watermark-mark .a-mark-letters-g { opacity: .27; }
-  .a-watermark-mark { filter: drop-shadow(0 0 14px rgb(214 168 70 / .16)); }
+  .a-wm-line { stroke: url(#wm-gold); }
+  .a-wm-stars, .a-wm-letter { fill: url(#wm-gold); stroke: url(#wm-gold); }
+  .a-wm-wreath { opacity: .5; }
+  .a-wm-letters { opacity: .27; }
   .a-wm-box::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgb(201 153 58 / .14), transparent 70%); }
   .a-wm-sparks { display: block; position: absolute; inset: 0; }
 }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .a-watermark {
-  .a-watermark-mark .a-mark-wreath, .a-watermark-mark .a-mark-letters { fill: url(#wm-gold); stroke: url(#wm-gold); }
-  .a-watermark-mark .a-mark-wreath-g { opacity: .42; }
-  .a-watermark-mark .a-mark-letters-g { opacity: .27; }
-  .a-watermark-mark { filter: drop-shadow(0 0 14px rgb(214 168 70 / .16)); }
+  .a-wm-line { stroke: url(#wm-gold); }
+  .a-wm-stars, .a-wm-letter { fill: url(#wm-gold); stroke: url(#wm-gold); }
+  .a-wm-wreath { opacity: .5; }
+  .a-wm-letters { opacity: .27; }
   .a-wm-box::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgb(201 153 58 / .14), transparent 70%); }
   .a-wm-sparks { display: block; position: absolute; inset: 0; }
 } }
@@ -1015,17 +1021,14 @@ html[data-theme="dark"] .a-watermark {
 .a-mark .a-mark-join, .a-mark-join { fill: none !important; }
 
 /* Background logo: the svg may draw past its box so the swash tails reach the screen edges; the fixed layer clips them there. */
-.a-watermark-mark { overflow: visible; }
 @media (max-width: 640px) { .a-watermark { inset: 61px 0 0; } }
 /* Fixed in place: sized from the steady screen height (svh), so the address bar showing or hiding never resizes or shifts it,
    and on its own graphics layer so it doesn't lag behind the finger. */
 .a-watermark { height: calc(100vh - 69px); height: calc(100svh - 69px); bottom: auto; transform: translateZ(0); contain: strict; }
-.a-wm-box { width: min(100vw, calc((100vh - 69px - 24px) * 1400 / 934)); width: min(100vw, calc((100svh - 69px - 24px) * 1400 / 934)); }
+.a-wm-box { width: min(100vw, calc((100vh - 69px - 64px) * 1400 / 934)); width: min(100vw, calc((100svh - 69px - 64px) * 1400 / 934)); }
 @media (max-width: 640px) {
   .a-watermark { height: calc(100vh - 61px); height: calc(100svh - 61px); }
-  .a-wm-box { width: min(100vw, calc((100vh - 61px - 24px) * 1400 / 934)); width: min(100vw, calc((100svh - 61px - 24px) * 1400 / 934)); }
+  .a-wm-box { width: min(100vw, calc((100vh - 61px - 48px) * 1400 / 934)); width: min(100vw, calc((100svh - 61px - 48px) * 1400 / 934)); }
 }
 /* Phones and tablets: the logo stays completely still (no scroll zoom). */
-@media (hover: none), (max-width: 640px) {
-  .a-wm-box, .a-wm-box::before, .a-watermark-mark .a-mark-letters-g { animation: none !important; transform: none !important; }
-}
+
