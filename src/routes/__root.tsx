@@ -9,6 +9,7 @@ import { LANGS } from "@/lib/i18n/langs";
 
 import { Link } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
+import { useSpotlight } from "@/lib/motion";
 import { useI18nStart } from "@/lib/i18n/use";
 import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
 
@@ -40,6 +41,7 @@ function AnalyticsLoader() {
   useEffect(() => {
     loadAnalytics();
   }, []);
+  useSpotlight();
   return null;
 }
 

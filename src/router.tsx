@@ -8,5 +8,7 @@ export function getRouter() {
     routeTree,
     rewrite: previewPathRewrite(),
     defaultErrorComponent: AppErrorComponent,
+    // Pages slide between each other where the browser supports view transitions (see styles.css).
+    defaultViewTransition: true,
   });
 }

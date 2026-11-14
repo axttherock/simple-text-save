@@ -12,6 +12,7 @@ import { OFFER_END, offerActive } from "@/lib/offer";
 import { StructuredData } from "@/components/assurance/structured-data";
 import { MysteryGift } from "@/components/assurance/mystery-gift";
 import { SiteFooter } from "@/components/subpage-nav";
+import { useCountUp } from "@/lib/motion";
 import { EXAMPLES, TAG_NAME } from "@/lib/examples";
 import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
 
@@ -31,7 +32,7 @@ function goTo(id: string) {
   const head = document.querySelector<HTMLElement>(".a-head");
   const offset = (head?.offsetHeight ?? 0) + 12;
   const top = id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: reduced() ? "auto" : "smooth" });
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   history.replaceState(null, "", `#${id}`);
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
   el.focus({ preventScroll: true });
@@ -98,6 +99,7 @@ export function AssurancePage() {
   const { country, source } = useCountry();
   useAnchorScroll();
   useReveal();
+  useCountUp(".a-stat-row b");
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     if (!menuOpen) return;

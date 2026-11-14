@@ -48,7 +48,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Decorative, self-starting animation is off. Short transitions the visitor triggers (menus, the envelope) stay. */
+  *, *::before, *::after { animation: none !important; }
 }
 
 /* ---------- Layout ---------- */
@@ -290,9 +291,6 @@ em.t-v, em.t-e, em.t-u { font: 500 9.5px/1 var(--font-mono); letter-spacing: .05
 .a-gift:not(.is-open) .a-gift-paper { transition-delay: 0s; }
 .a-gift:not(.is-open) { transition-delay: .1s; }
 @media (max-width: 400px) { .a-gift { --env-h: 196px; } .a-gift-title { font-size: 16px; } }
-@media (prefers-reduced-motion: reduce) {
-  .a-gift, .a-gift *, .a-gift *::before { transition: none !important; animation: none !important; }
-}
 @media print { .a-gift-reveal { grid-template-rows: 1fr; } .a-gift-paper { transform: none; opacity: 1; } }
 
 .a-price-notes { margin-top: 28px; display: grid; gap: 10px; font-size: 15px; color: var(--color-muted); max-width: 80ch; }
@@ -798,3 +796,66 @@ html:is([lang^="zh"], [lang="ja"], [lang="ko"], [lang="ar"]) .a-hero h1 em { col
 .s-foot .a-mark { display: block; -webkit-mask-image: none; mask-image: none; }
 @media (max-width: 640px) { .a-menu:not([hidden]) { padding-inline: 20px; } }
 @media (max-width: 920px) { .ob-nav-links a.ob-nav-hide-md { display: none; } }
+
+/* ================= Motion layer =================
+   Browser-native effects, each behind @supports so older browsers simply skip it. */
+
+/* 1. Pages slide between each other; the header stays put. */
+@view-transition { navigation: auto; }
+.a-head, .ob-nav { view-transition-name: site-head; }
+::view-transition-old(root) { animation: vt-out .28s cubic-bezier(.4, 0, .6, 1) both; }
+::view-transition-new(root) { animation: vt-in .46s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateX(-36px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateX(36px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; } }
+}
+
+/* 2. Reading-progress line under the header, and 3. the background wreath turns as the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  .a-head::after, .ob-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--color-ox); transform-origin: 0 50%; transform: scaleX(0); animation: m-progress linear both; animation-timeline: scroll(root block); pointer-events: none; }
+  html[dir="rtl"] .a-head::after, html[dir="rtl"] .ob-nav::after { transform-origin: 100% 50%; }
+  .a-watermark-mark .a-mark-wreath { transform-box: fill-box; transform-origin: 50% 50%; animation: m-wreath linear both; animation-timeline: scroll(root block); }
+  .a-watermark-mark .a-mark-letters { transform-box: fill-box; transform-origin: 50% 50%; animation: m-letters linear both; animation-timeline: scroll(root block); }
+}
+@keyframes m-progress { to { transform: scaleX(1); } }
+@keyframes m-wreath { from { transform: rotate(-18deg); } to { transform: rotate(42deg); } }
+@keyframes m-letters { from { transform: scale(.94); } to { transform: scale(1.05); } }
+
+/* 4. Cards light up softly under the cursor (position set in src/lib/motion.ts). */
+@media (hover: hover) and (pointer: fine) {
+  .a-plan, .sp-card, .a-card, .ob-case, .a-offer, .be-result { background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(110 31 42 / var(--spot, 0)), transparent 62%); transition: --spot .35s ease, border-color .2s ease, transform .2s ease; }
+  .a-plan:hover, .sp-card:hover, .a-card:hover, .ob-case:hover, .a-offer:hover, .be-result:hover { --spot: .075; }
+}
+@property --spot { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* 5. "What's included", FAQ answers and sources open and close smoothly instead of snapping. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .a-acc::details-content, .a-sources::details-content, .ob-case::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size .42s cubic-bezier(.6, 0, .2, 1), opacity .3s ease, content-visibility .42s allow-discrete; }
+  .a-acc[open]::details-content, .a-sources[open]::details-content, .ob-case[open]::details-content { block-size: auto; opacity: 1; }
+}
+.a-acc > summary::after { transition: transform .3s ease; }
+.a-acc[open] > summary::after { transform: rotate(180deg); }
+
+/* 6. The phone menu slides down as it opens. */
+.a-menu:not([hidden]) { transition: opacity .28s ease, transform .28s cubic-bezier(.2, .7, .2, 1); }
+@starting-style { .a-menu:not([hidden]) { opacity: 0; transform: translateY(-12px); } }
+.a-menu:not([hidden]) > * { animation: m-rise .4s cubic-bezier(.2, .7, .2, 1) both; }
+.a-menu > :nth-child(2) { animation-delay: .03s; } .a-menu > :nth-child(3) { animation-delay: .06s; } .a-menu > :nth-child(4) { animation-delay: .09s; }
+.a-menu > :nth-child(5) { animation-delay: .12s; } .a-menu > :nth-child(6) { animation-delay: .15s; } .a-menu > :nth-child(7) { animation-delay: .18s; }
+
+/* 7. The hero and each sub-page title rise into place on arrival. */
+.a-hero .a-eyebrow, .a-hero h1, .a-hero .a-lede, .a-hero .a-body, .a-hero .a-actions, .a-hero .a-tease, .sp-main > .ob-kicker, .sp-main > .sp-h1, .sp-main > .sp-lead { animation: m-rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+.a-hero h1, .sp-main > .sp-h1 { animation-delay: .08s; }
+.a-hero .a-lede, .sp-main > .sp-lead { animation-delay: .16s; }
+.a-hero .a-body { animation-delay: .24s; } .a-hero .a-actions { animation-delay: .32s; } .a-hero .a-tease { animation-delay: .4s; }
+.a-hero .a-ledger { animation: m-rise .8s cubic-bezier(.2, .7, .2, 1) .2s both; }
+@keyframes m-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes m-slide-in { from { opacity: 0; transform: translateX(28px); } }
+
+/* 8. Buttons answer a press. */
+.a-btn, .ob-cta, .ob-cta-ghost, .ob-nav-cta { transition: transform .15s ease, filter .2s ease, background-color .2s ease; }
+.a-btn:active, .ob-cta:active, .ob-cta-ghost:active, .ob-nav-cta:active { transform: scale(.97); }
