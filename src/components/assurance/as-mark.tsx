@@ -9,7 +9,12 @@ const WREATH_PATH =
 export function AsMark({ className = "a-mark" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 1400 934" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <path className="a-mark-wreath" fillRule="evenodd" strokeWidth="6" strokeLinejoin="round" d={WREATH_PATH} />
+      {/* One group, so the wreath and its joins fade and turn together. */}
+      <g className="a-mark-wreath-g">
+        <path className="a-mark-wreath" fillRule="evenodd" strokeWidth="6" strokeLinejoin="round" d={WREATH_PATH} />
+        {/* The left and right stems meet under the swash; these join them so the ring stays whole when the letters are see-through. */}
+        <path className="a-mark-wreath a-mark-join" strokeWidth="10" strokeLinecap="round" d="M285 496 Q286 522 294 550 M1115 396 Q1121 422 1122 454" />
+      </g>
       <path className="a-mark-letters" fill="currentColor" fillRule="evenodd" stroke="currentColor" strokeWidth="9" strokeLinejoin="round" d={AS_PATH} />
     </svg>
   );
