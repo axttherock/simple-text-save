@@ -26,7 +26,31 @@ const SPARKS: [number, number, number, number][] = (() => {
 
 export function Watermark() {
   const box = useRef<HTMLDivElement>(null);
+  const wreath = useRef<SVGSVGElement>(null);
+  const letters = useRef<SVGSVGElement>(null);
   const [reach, setReach] = useState(0);
+
+  // Browsers without CSS scroll-linked animation (older Safari, Firefox): drive the same turn and zoom from here.
+  useEffect(() => {
+    if (CSS.supports?.("animation-timeline: scroll()")) return;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const cs = getComputedStyle(box.current!.parentElement!);
+      const l0 = parseFloat(cs.getPropertyValue("--wm-l0")) || 0, l1 = parseFloat(cs.getPropertyValue("--wm-l1")) || 0;
+      if (wreath.current) wreath.current.style.transform = `rotate(${360 * p}deg) scale(${1 - 0.1 * p})`;
+      if (letters.current) { letters.current.style.transform = `scale(${1 + 0.45 * p})`; letters.current.style.opacity = String(l0 + (l1 - l0) * p); }
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    const themeWatch = new MutationObserver(onScroll);
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); themeWatch.disconnect(); };
+  }, []);
   useEffect(() => {
     const fit = () => {
       const w = box.current?.offsetWidth;
@@ -59,11 +83,11 @@ export function Watermark() {
       </svg>
       <div className="a-wm-box" ref={box}>
         {/* Two layers, so the graphics chip can turn the wreath and zoom the letters without redrawing them. */}
-        <svg className="a-wm-layer a-wm-wreath" viewBox="0 0 1400 934" focusable="false">
+        <svg className="a-wm-layer a-wm-wreath" viewBox="0 0 1400 934" focusable="false" ref={wreath}>
           <path className="a-wm-line" d={WREATH_LINES} />
           <path className="a-wm-stars" d={WREATH_STARS} />
         </svg>
-        <svg className="a-wm-layer a-wm-letters" viewBox="0 0 1400 934" focusable="false">
+        <svg className="a-wm-layer a-wm-letters" viewBox="0 0 1400 934" focusable="false" ref={letters}>
           <path className="a-wm-letter" fillRule="evenodd" d={stretchArms(AS_PATH, reach)} />
         </svg>
         <div className="a-wm-sparks">

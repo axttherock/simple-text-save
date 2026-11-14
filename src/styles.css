@@ -625,8 +625,10 @@ html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-
 .a-wm-stars { fill: var(--color-ox); stroke: var(--color-ox); stroke-width: 6; stroke-linejoin: round; }
 .a-wm-letter { fill: var(--color-brass-dark); stroke: var(--color-brass-dark); stroke-width: 9; stroke-linejoin: round; }
 .a-wm-sparks { display: none; }
-.a-wm-wreath { opacity: .085; }
-.a-wm-letters { opacity: .05; }
+/* Strength of each layer: --wm-w wreath; letters go from --wm-l0 (top of page) to --wm-l1 (end) as they come forward. */
+.a-watermark { --wm-w: .13; --wm-l0: .09; --wm-l1: .24; }
+.a-wm-wreath { opacity: var(--wm-w); }
+.a-wm-letters { opacity: var(--wm-l0); }
 @media print { .a-watermark { display: none; } }
 
 .a-review-link { display: inline-block; margin-top: 6px; font: 500 13px var(--font-mono); letter-spacing: .04em; color: var(--color-ox); text-decoration: none; }
@@ -826,8 +828,8 @@ html:is([lang^="zh"], [lang="ja"], [lang="ko"], [lang="ar"]) .a-hero h1 em { col
 @keyframes m-progress { to { transform: scaleX(1); } }
 /* At the top of the page the wreath stands upright. As you scroll down it makes one full turn and the A and S
    come forward; scrolling back up plays it in reverse, so it is upright again at the top. */
-@keyframes m-wreath { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes m-letters { from { transform: scale(1); } to { transform: scale(1.16); } }
+@keyframes m-wreath { from { transform: rotate(0deg) scale(1); } to { transform: rotate(360deg) scale(.9); } }
+@keyframes m-letters { from { transform: scale(1); opacity: var(--wm-l0); } to { transform: scale(1.45); opacity: var(--wm-l1); } }
 @keyframes m-glow { from { opacity: .5; transform: scale(.85); } to { opacity: 1; transform: scale(1.05); } }
 
 /* 4. Cards light up softly under the cursor (position set in src/lib/motion.ts). */
@@ -989,20 +991,18 @@ body, .a-head, .ob-nav { transition: background-color .3s ease, color .3s ease, 
 @media (max-width: 360px) { .t-sky { font-size: 23px; } .ob-nav { gap: 10px; padding-inline: 14px; } }
 
 /* ================= Gold logo in the dark theme =================
-   The background "As" turns to polished gold with a slow light sweep, and glitter twinkles around the wreath. */
+   The background "As" turns to polished gold with a soft glow, and glitter twinkles around the wreath. */
 html[data-theme="dark"] .a-watermark {
+  --wm-w: .5; --wm-l0: .24; --wm-l1: .5;
   .a-wm-line { stroke: url(#wm-gold); }
   .a-wm-stars, .a-wm-letter { fill: url(#wm-gold); stroke: url(#wm-gold); }
-  .a-wm-wreath { opacity: .5; }
-  .a-wm-letters { opacity: .27; }
   .a-wm-box::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgb(201 153 58 / .14), transparent 70%); }
   .a-wm-sparks { display: block; position: absolute; inset: 0; }
 }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .a-watermark {
+  --wm-w: .5; --wm-l0: .24; --wm-l1: .5;
   .a-wm-line { stroke: url(#wm-gold); }
   .a-wm-stars, .a-wm-letter { fill: url(#wm-gold); stroke: url(#wm-gold); }
-  .a-wm-wreath { opacity: .5; }
-  .a-wm-letters { opacity: .27; }
   .a-wm-box::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgb(201 153 58 / .14), transparent 70%); }
   .a-wm-sparks { display: block; position: absolute; inset: 0; }
 } }
