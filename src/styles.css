@@ -1034,52 +1034,51 @@ html[data-theme="dark"] .a-watermark {
 /* Phones and tablets: the logo stays completely still (no scroll zoom). */
 
 
-/* ---------- Classic American front doors over the theme switch (src/components/theme-switch.tsx) ----------
-   A pair of oxblood lacquered doors with a fine wood grain, bevelled panels with gold-leaf inlay,
-   polished brass pull handles and kick plates, in a black lacquer frame edged in gold.
-   Tap: the doors swing open towards you. After a choice they swing shut by themselves. */
-.t-door { position: absolute; z-index: 5; top: -4px; left: -4px; width: calc(100% + 8px); max-width: none; height: calc(100% + 6px); padding: 2px 2px 0; cursor: pointer;
-  border: 0; border-radius: 2px 2px 0 0; perspective: 160px;
-  background: linear-gradient(180deg, #2a2023, #120d0f);
-  box-shadow: inset 0 0 0 .8px #d9b25f, 0 0 0 .8px #6b4714, 0 5px 12px -4px rgb(20 10 5 / .6), 0 1px 2px rgb(20 10 5 / .35); }
-/* Gold crown above the frame. */
-.t-door::before { content: ""; position: absolute; z-index: 2; left: -3px; right: -3px; top: -3.5px; height: 3px; border-radius: 1.5px 1.5px .5px .5px;
-  background: linear-gradient(180deg, #fff5cf 0%, #e6c26a 35%, #b8862b 70%, #7a5212 100%); box-shadow: 0 1px 1.5px rgb(30 15 5 / .5); }
-.t-door:focus-visible { outline: 2px solid #b8862b; outline-offset: 4px; }
-.t-door-inner { position: absolute; inset: 2px 2px 0; }
-.t-door-leaf { position: absolute; top: 2px; bottom: 0; width: calc(50% - 2px); overflow: hidden;
+/* ---------- Theatre curtains over the theme switch (src/components/theme-switch.tsx) ----------
+   Red velvet drapes under a scalloped velvet valance on a gold rail with gold fringe.
+   Tap: the drapes draw apart, their folds bunching as they gather to each side, held by gold rope tie-backs.
+   After a choice they draw closed again by themselves. */
+.t-curtain { position: absolute; z-index: 5; top: -9px; left: -4px; width: calc(100% + 8px); max-width: none; height: calc(100% + 11px); padding: 0; border: 0; background: none; cursor: pointer; overflow: visible;
+  filter: drop-shadow(0 3px 4px rgb(30 5 10 / .45)); }
+.t-curtain:focus-visible { outline: 2px solid #b8862b; outline-offset: 3px; }
+/* Velvet: deep folds (the repeating band), a soft sheen down each fold, darker towards the floor. */
+.t-drape { position: absolute; top: 6px; bottom: 0; width: 50%;
   background:
-    linear-gradient(112deg, rgb(255 255 255 / 0) 28%, rgb(255 236 200 / .2) 44%, rgb(255 255 255 / 0) 58%),
-    repeating-linear-gradient(90deg, rgb(0 0 0 / .07) 0 .6px, rgb(255 255 255 / 0) .6px 2.2px),
-    linear-gradient(180deg, #86202f 0%, #61131f 55%, #430c15 100%);
-  box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .5), inset .8px .8px 0 rgb(255 225 200 / .14);
-  backface-visibility: visible; transition: transform .6s cubic-bezier(.55, 0, .35, 1); }
-.t-door-l { left: 2px; transform-origin: left center; }
-.t-door-r { right: 2px; transform-origin: right center; }
-/* Gold astragal where the two doors meet. */
-.t-door-l { box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .5), inset .8px .8px 0 rgb(255 225 200 / .14), inset -.8px 0 0 #c9993a; }
-.t-door-leaf i { position: absolute; display: block; font-style: normal; }
-/* Bevelled panels with a gold-leaf inlay line. */
-.t-door-p1, .t-door-p2 { left: 18%; right: 18%; border-radius: .8px;
-  background: linear-gradient(155deg, #8e2535, #5c121d 70%);
-  box-shadow: inset 0 0 0 .7px #d4a84a, inset 1.4px 1.4px 0 rgb(255 225 200 / .1), inset -1.4px -1.4px 0 rgb(0 0 0 / .35), 0 0 0 .8px rgb(0 0 0 / .4), .6px .6px 0 .8px rgb(255 220 190 / .06); }
-.t-door-p1 { top: 10%; height: 28%; }
-.t-door-p2 { top: 46%; height: 34%; }
-/* Tall polished brass pull handles beside the meeting edge. */
-.t-door-handle { top: 30%; width: 1.8px; height: 36%; border-radius: 1px;
-  background: linear-gradient(90deg, #6b4714 0%, #f9e7a9 40%, #fffbe6 50%, #d6a842 70%, #7a5212 100%);
-  box-shadow: .6px .8px 1px rgb(0 0 0 / .55), 0 0 1.5px rgb(255 220 140 / .35); }
-.t-door-l .t-door-handle { right: 9%; } .t-door-r .t-door-handle { left: 9%; }
-/* Mirror-polished brass kick plate. */
-.t-door-leaf::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 11%;
-  background: linear-gradient(180deg, #fff3c4 0%, #e3bb5c 30%, #b8862b 65%, #7a5212 100%); box-shadow: 0 -.5px 0 rgb(0 0 0 / .4); }
-/* A gentle invitation: on hover the doors come slightly ajar. */
-@media (hover: hover) { .t-door:hover .t-door-l { transform: rotateY(-14deg); } .t-door:hover .t-door-r { transform: rotateY(14deg); } }
-/* Open: they swing out towards you and let taps through to the switch behind. */
-.t-switch.is-open .t-door { pointer-events: none; background: none; box-shadow: inset 0 0 0 .8px #d9b25f, 0 0 0 .8px #6b4714; }
-.t-switch.is-open .t-door-leaf { transition: transform .75s cubic-bezier(.2, .8, .25, 1); }
-.t-switch.is-open .t-door-l { transform: rotateY(-112deg); }
-.t-switch.is-open .t-door-r { transform: rotateY(112deg); }
-/* Room for the door frame and crown, which sit a few pixels outside the switch. */
+    linear-gradient(180deg, rgb(0 0 0 / 0) 55%, rgb(20 0 5 / .45) 100%),
+    repeating-linear-gradient(90deg, #4c0912 0%, #8f1a2b 18%, #c53a4f 30%, #9b1f31 42%, #5a0c17 62%, #3e0710 75%, #4c0912 100%);
+  background-size: 100% 100%, 9px 100%;
+  transition: clip-path .7s cubic-bezier(.55, 0, .35, 1), background-size .7s cubic-bezier(.55, 0, .35, 1); }
+.t-drape-l { left: 0; clip-path: polygon(0 0, 100% 0, 100% 60%, 100% 100%, 0 100%); }
+.t-drape-r { right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 60%); }
+/* Hem: a fine gold edge along the floor. */
+.t-drape::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: linear-gradient(90deg, #9c6d1c, #f3d58a, #b8862b); }
+/* Valance: velvet pelmet with a scalloped edge and gold fringe, on a polished gold rail. */
+.t-valance { position: absolute; z-index: 2; left: -2px; right: -2px; top: 0; height: 11px; pointer-events: none;
+  background:
+    linear-gradient(180deg, #fff3c4 0, #d9ac44 1.2px, #8a5e18 2.6px, rgb(0 0 0 / 0) 2.6px),
+    repeating-linear-gradient(90deg, #6d1020 0 2px, #a3233a 3.5px, #6d1020 6px);
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 2.4px, #000 2.6px) 0 0 / 6.5px 100% repeat-x;
+  mask: radial-gradient(circle at 50% 100%, transparent 2.4px, #000 2.6px) 0 0 / 6.5px 100% repeat-x; }
+.t-valance::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.6px;
+  background: repeating-linear-gradient(90deg, #e9c46a 0 .7px, #8a5e18 .7px 1.4px); }
+/* Gold rope tie-backs: hidden while closed, they appear at the waist of each gathered drape. */
+.t-tie { position: absolute; z-index: 1; top: 58%; width: 6px; height: 2.4px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(180deg, #fff3c4, #d9ac44 45%, #8a5e18); box-shadow: 0 .5px 1px rgb(0 0 0 / .5); transition: opacity .25s ease; }
+.t-tie::after { content: ""; position: absolute; top: 1.4px; width: 2.4px; height: 5px; border-radius: 1px 1px 2px 2px;
+  background: repeating-linear-gradient(90deg, #f3d58a 0 .5px, #a87d36 .5px 1px); }
+.t-tie-l { left: 1px; } .t-tie-l::after { right: 0; }
+.t-tie-r { right: 1px; } .t-tie-r::after { left: 0; }
+/* A gentle invitation: on hover the drapes part a little at the centre. */
+@media (hover: hover) {
+  .t-curtain:hover .t-drape-l { clip-path: polygon(0 0, 92% 0, 86% 60%, 92% 100%, 0 100%); }
+  .t-curtain:hover .t-drape-r { clip-path: polygon(8% 0, 100% 0, 100% 100%, 8% 100%, 14% 60%); }
+}
+/* Open: the drapes draw apart and gather to each side; the folds bunch up. Taps then reach the switch behind. */
+.t-switch.is-open .t-curtain { pointer-events: none; }
+.t-switch.is-open .t-drape { background-size: 100% 100%, 3.5px 100%; transition: clip-path .85s cubic-bezier(.2, .8, .25, 1), background-size .85s cubic-bezier(.2, .8, .25, 1); }
+.t-switch.is-open .t-drape-l { clip-path: polygon(0 0, 26% 0, 9% 60%, 22% 100%, 0 100%); }
+.t-switch.is-open .t-drape-r { clip-path: polygon(74% 0, 100% 0, 100% 100%, 78% 100%, 91% 60%); }
+.t-switch.is-open .t-tie { opacity: 1; transition: opacity .3s ease .45s; }
+/* Room for the curtain rail and valance, which sit a few pixels outside the switch. */
 .t-switch { margin-inline: 4px 6px; }
 @media (max-width: 400px) { .ob-nav { gap: 10px; padding-inline: 14px; } }

@@ -2,8 +2,8 @@
 // Light: a polished gold sun on an ivory track. Dark: a pearl moon on an obsidian track with fine stars.
 // Going dark: the sun sets, the moon rises on the other side, turns for two seconds and settles.
 // Going light: the moon sets, the sun rises, its ring of light turns for two seconds and it settles.
-// The switch sits behind a pair of classic American front doors: tap the doors and they swing open,
-// pick light or dark, and they shut again by themselves once the sky has changed.
+// The switch sits behind a pair of red velvet theatre curtains: tap them and they draw apart and gather to the sides,
+// pick light or dark, and they draw closed again by themselves once the sky has changed.
 // Until someone taps it, the site follows the device. A choice that matches the device is not stored,
 // so the site keeps following the device. Applied before paint by THEME_BOOT in __root.tsx.
 import { useEffect, useRef, useState } from "react";
@@ -43,12 +43,12 @@ export function ThemeSwitch() {
   const moon = useRef<HTMLSpanElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const sky = useRef<HTMLButtonElement>(null);
-  const doorBtn = useRef<HTMLButtonElement>(null);
+  const curtainBtn = useRef<HTMLButtonElement>(null);
   const shutTimer = useRef(0);
 
-  // Doors shut after a choice (once the sunset or sunrise has played), if left open unused, on Escape, or on a tap elsewhere.
+  // Curtains close after a choice (once the sunset or sunrise has played), if left open unused, on Escape, or on a tap elsewhere.
   const shutIn = (ms: number) => { window.clearTimeout(shutTimer.current); shutTimer.current = window.setTimeout(() => setOpen(false), ms); };
-  const openDoors = () => {
+  const openCurtains = () => {
     setOpen(true);
     shutIn(7000);
     window.setTimeout(() => sky.current?.focus({ preventScroll: true }), 450);
@@ -58,7 +58,7 @@ export function ThemeSwitch() {
     const away = (e: Event) => {
       if (e instanceof KeyboardEvent ? e.key === "Escape" : !root.current?.contains(e.target as Node)) {
         setOpen(false);
-        if (e instanceof KeyboardEvent) doorBtn.current?.focus({ preventScroll: true });
+        if (e instanceof KeyboardEvent) curtainBtn.current?.focus({ preventScroll: true });
       }
     };
     document.addEventListener("pointerdown", away);
@@ -82,7 +82,7 @@ export function ThemeSwitch() {
     const next = !dark;
     setDark(next);
     apply(next);
-    shutIn(1700); // let the sky change, then close the doors
+    shutIn(1700); // let the sky change, then draw the curtains
     // Once it is up, the sun (or the moon) turns for two seconds, then sits down into place.
     const body = next ? moon.current : sun.current;
     if (body) {
@@ -129,19 +129,22 @@ export function ThemeSwitch() {
           </span>
         </span>
       </button>
-      {/* The doors. A real button, so they open from the keyboard too. */}
+      {/* The curtains. A real button, so they open from the keyboard too. */}
       <button
-        ref={doorBtn}
+        ref={curtainBtn}
         type="button"
-        className="t-door"
+        className="t-curtain"
         aria-expanded={open}
         aria-label={`${t("Theme")}: ${label}`}
         title={`${t("Theme")}: ${label}`}
         tabIndex={open ? -1 : 0}
-        onClick={openDoors}
+        onClick={openCurtains}
       >
-        <span className="t-door-leaf t-door-l" aria-hidden="true"><i className="t-door-p1" /><i className="t-door-p2" /><i className="t-door-handle" /></span>
-        <span className="t-door-leaf t-door-r" aria-hidden="true"><i className="t-door-p1" /><i className="t-door-p2" /><i className="t-door-handle" /></span>
+        <span className="t-drape t-drape-l" aria-hidden="true" />
+        <span className="t-drape t-drape-r" aria-hidden="true" />
+        <span className="t-tie t-tie-l" aria-hidden="true" />
+        <span className="t-tie t-tie-r" aria-hidden="true" />
+        <span className="t-valance" aria-hidden="true" />
       </button>
     </div>
   );
