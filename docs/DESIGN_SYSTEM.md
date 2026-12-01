@@ -21,7 +21,7 @@ Light only (white). There is no dark theme and no theme toggle.
 | `--color-brass-dark` | `#7a5a2e` | Estimate label, WAIT |
 | `--color-green` | `#2f5233` | Verified label, GO |
 
-## Typography (two-family system, 1 Dec 2026)
+## Typography (superseded by Release 3 below)
 - Headlines: **Source Serif 4**, 600 for h1/h2, 500 for h3 and titles; italic 500 for emphasis (e.g. "*count.*").
 - Body, navigation, buttons, UI: **Inter**, 400 body / 500 UI; body 16.5px (17.5px from 960px), line height 1.7.
 - Labels, dates, categories: **Inter**, uppercase, letter-spacing 0.06em.
@@ -48,3 +48,11 @@ Light only (white). There is no dark theme and no theme toggle.
 - Typography depth block before the per-script rules in `src/styles.css` (line heights, tracking, spacing). Delete the block to revert.
 - `.a-reviews.is-4` four-across variant of the "What I review" cards for home sections.
 - Navigator (`.nav-*`), research exhibit (`.ex-chart*`), print rules, and header links that collapse into the menu below 1280 px.
+
+## Release 3 typography and motion (current)
+- Headlines and research titles: **Newsreader** 300 (hero, page titles) / 400 (sections, titles, editorial lines).
+- Body, navigation, buttons, forms: **Inter** 400 / 500. Card titles that are not editorial use Inter 500.
+- Numbers, dates, labels, metadata: **IBM Plex Mono** 400; labels uppercase, 11–13px, 0.06em.
+- Page width: 1,400px from 1440px screens, 1,520px from 1800px.
+- Dropdowns: always `Select` from `src/components/select.tsx`, never a native `<select>`.
+- Motion rules: one slider per page, no autoplay, reveals once, hover lift ≤ 6px, buttons never scale above 1.0 on hover, everything off under `prefers-reduced-motion`.

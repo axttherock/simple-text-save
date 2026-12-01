@@ -4,6 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { markLeadSuccess } from "@/lib/analytics";
 import { pageHead } from "@/lib/site";
 import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
+import { Select } from "@/components/select";
 import {
   CATEGORY, COUNTRIES, DESC_MAX, DESC_MIN, REVENUE, TIMELINE,
   isFreeMail, validate, type FieldErrors, type FirstLookInput,
@@ -237,36 +238,32 @@ function FirstLookPage() {
                 </label>
               </div>
               <div className="ob-form-row">
-                <label htmlFor="fl-country">Country *
-                  <select {...aria("country")} required value={data.country} onChange={set("country")}>
-                    <option value="" disabled>Choose one</option>
-                    {COUNTRIES.map((c) => <option key={c}>{c}</option>)}
-                  </select>
+                <div className="ui-field">
+                  <label htmlFor="fl-country" id="fl-country-label">Country *</label>
+                  <Select id="fl-country" labelId="fl-country-label" name="country" required value={data.country} onChange={(v) => set("country")({ target: { value: v } })}
+                    options={COUNTRIES} invalid={!!errors.country} describedBy={aria("country")["aria-describedby"]} />
                   {err("country")}
-                </label>
-                <label htmlFor="fl-revenue">Annual revenue (your currency) *
-                  <select {...aria("revenue")} required value={data.revenue} onChange={set("revenue")}>
-                    <option value="" disabled>Choose one</option>
-                    {REVENUE.map((c) => <option key={c}>{c}</option>)}
-                  </select>
+                </div>
+                <div className="ui-field">
+                  <label htmlFor="fl-revenue" id="fl-revenue-label">Annual revenue (your currency) *</label>
+                  <Select id="fl-revenue" labelId="fl-revenue-label" name="revenue" required value={data.revenue} onChange={(v) => set("revenue")({ target: { value: v } })}
+                    options={REVENUE} invalid={!!errors.revenue} describedBy={aria("revenue")["aria-describedby"]} />
                   {err("revenue")}
-                </label>
+                </div>
               </div>
               <div className="ob-form-row">
-                <label htmlFor="fl-category">Decision category *
-                  <select {...aria("category")} required value={data.category} onChange={set("category")}>
-                    <option value="" disabled>Choose one</option>
-                    {CATEGORY.map((c) => <option key={c}>{c}</option>)}
-                  </select>
+                <div className="ui-field">
+                  <label htmlFor="fl-category" id="fl-category-label">Decision category *</label>
+                  <Select id="fl-category" labelId="fl-category-label" name="category" required value={data.category} onChange={(v) => set("category")({ target: { value: v } })}
+                    options={CATEGORY} invalid={!!errors.category} describedBy={aria("category")["aria-describedby"]} />
                   {err("category")}
-                </label>
-                <label htmlFor="fl-timeline">Decision timeline *
-                  <select {...aria("timeline")} required value={data.timeline} onChange={set("timeline")}>
-                    <option value="" disabled>Choose one</option>
-                    {TIMELINE.map((c) => <option key={c}>{c}</option>)}
-                  </select>
+                </div>
+                <div className="ui-field">
+                  <label htmlFor="fl-timeline" id="fl-timeline-label">Decision timeline *</label>
+                  <Select id="fl-timeline" labelId="fl-timeline-label" name="timeline" required value={data.timeline} onChange={(v) => set("timeline")({ target: { value: v } })}
+                    options={TIMELINE} invalid={!!errors.timeline} describedBy={aria("timeline")["aria-describedby"]} />
                   {err("timeline")}
-                </label>
+                </div>
               </div>
               <label htmlFor="fl-challenge">The decision you are weighing *
                 <textarea {...aria("challenge", "fl-count")} required rows={6} minLength={DESC_MIN} maxLength={DESC_MAX}

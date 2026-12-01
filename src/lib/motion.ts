@@ -80,3 +80,104 @@ export function useSmoothDetails() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 }
+
+/**
+ * Keeps a header row on one line with nothing overlapping, in every language and at every width.
+ * If two items in the row touch, it hides items in `order` one at a time (tagline first, then the least
+ * important links) and adds `collapsedClass` to the header so the menu button appears. Re-checks on resize,
+ * when fonts load and when the language changes the text.
+ */
+export function useFitRow(headerSelector: string, rowItems: string, order: string[], collapsedClass = "is-collapsed") {
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>(headerSelector);
+    if (!header) return;
+    let frame = 0;
+    const visible = (el: Element) => (el as HTMLElement).offsetParent !== null && el.getBoundingClientRect().width > 0;
+    const crowded = () => {
+      const rects = Array.from(header.querySelectorAll(rowItems)).filter(visible).map((el) => el.getBoundingClientRect());
+      const mid = header.getBoundingClientRect().top + header.getBoundingClientRect().height / 2;
+      const row = rects.filter((r) => r.top < mid && r.bottom > mid).sort((a, b) => a.left - b.left);
+      for (let k = 1; k < row.length; k++) if (row[k].left < row[k - 1].right + 6) return true;
+      return row.length > 0 && (row[row.length - 1].right > window.innerWidth || row[0].left < 0);
+    };
+    const fit = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        header.querySelectorAll("[data-fit-hide]").forEach((el) => el.removeAttribute("data-fit-hide"));
+        let hiddenLink = false;
+        for (const sel of order) {
+          if (!crowded()) break;
+          const el = header.querySelector(sel);
+          if (!el || !visible(el)) continue;
+          el.setAttribute("data-fit-hide", "");
+          if (!/tagline/.test(sel)) hiddenLink = true;
+        }
+        header.classList.toggle(collapsedClass, hiddenLink);
+      });
+    };
+    const ro = new ResizeObserver(fit);
+    ro.observe(header);
+    const mo = new MutationObserver(fit);
+    mo.observe(header, { subtree: true, characterData: true, childList: true });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+    document.fonts?.ready.then(fit);
+    fit();
+    return () => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); };
+  }, [headerSelector, rowItems, order, collapsedClass]);
+}
+
+/** Sub-pages: sections below the fold fade up 24px once as they scroll into view. */
+export function useRevealSections() {
+  useEffect(() => {
+    if (reduced() || typeof IntersectionObserver === "undefined") return;
+    let io: IntersectionObserver | null = null;
+    const run = () => {
+      io?.disconnect();
+      const vh = window.innerHeight;
+      const nodes = Array.from(document.querySelectorAll<HTMLElement>(".sp-main > .sp-section, .sp-main > .sp-pair, .sp-main > .sp-cards, .sp-main > .sp-cta, .sp-main > .be-grid"))
+        .filter((n) => !n.classList.contains("is-in") && n.getBoundingClientRect().top > vh);
+      nodes.forEach((n) => n.classList.add("m-reveal"));
+      io = new IntersectionObserver(
+        (entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io?.unobserve(en.target); } }),
+        { rootMargin: "0px 0px -6% 0px", threshold: 0.04 },
+      );
+      nodes.forEach((n) => io!.observe(n));
+    };
+    run();
+    // Client-side navigation swaps the page content: look again after each route change.
+    const onNav = () => window.setTimeout(run, 60);
+    window.addEventListener("popstate", onNav);
+    const mo = new MutationObserver(() => onNav());
+    const main = document.querySelector("body");
+    if (main) mo.observe(main, { childList: true });
+    return () => { io?.disconnect(); mo.disconnect(); window.removeEventListener("popstate", onNav); };
+  }, []);
+}
+
+/** Hero: the panels behind the example card tilt a few degrees towards the mouse (fine pointers only). */
+export function useHeroTilt(stageSelector: string) {
+  useEffect(() => {
+    if (reduced() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const stage = document.querySelector<HTMLElement>(stageSelector);
+    const hero = stage?.closest<HTMLElement>("section");
+    if (!stage || !hero) return;
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        stage.querySelectorAll<HTMLElement>(".a-hero-panel").forEach((p, k) => {
+          const depth = k + 1;
+          p.style.setProperty("--ry", `${(x * 4 * depth).toFixed(2)}deg`);
+          p.style.setProperty("--rx", `${(-y * 3 * depth).toFixed(2)}deg`);
+        });
+      });
+    };
+    const onLeave = () => stage.querySelectorAll<HTMLElement>(".a-hero-panel").forEach((p) => { p.style.setProperty("--ry", "0deg"); p.style.setProperty("--rx", "0deg"); });
+    hero.addEventListener("pointermove", onMove, { passive: true });
+    hero.addEventListener("pointerleave", onLeave);
+    return () => { hero.removeEventListener("pointermove", onMove); hero.removeEventListener("pointerleave", onLeave); cancelAnimationFrame(frame); };
+  }, [stageSelector]);
+}

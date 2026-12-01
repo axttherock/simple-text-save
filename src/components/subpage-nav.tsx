@@ -1,9 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { AsMark } from "@/components/assurance/as-mark";
 import { DISCLAIMER, LINKEDIN, MAIL } from "@/lib/site";
+import { useFitRow } from "@/lib/motion";
+
+// Sub-page header fit check: least important links hide first, so nothing overlaps in any language.
+const SUB_ITEMS = ".a-mark, .a-logo-word, .ob-nav-links a";
+const SUB_ORDER = ['.ob-nav-links a[href="/decision-lab"]', '.ob-nav-links a[href="/insights"]', '.ob-nav-links a[href="/industries"]', '.ob-nav-links a[href="/capabilities"]', '.ob-nav-links a[href="/our-work"]', '.ob-nav-links a[href="/"]', '.ob-nav-links a[href="/decisions"]'];
 
 // Shared header for every page except the home page (which has its own with the region picker).
 export function SubpageNav({ ctaHref = "/#book" }: { ctaHref?: string }) {
+  useFitRow(".ob-nav", SUB_ITEMS, SUB_ORDER, "is-tight");
   return (
     <header className="ob-nav">
       <Link className="a-logo" to="/" aria-label="AYAM Strategies, home" data-no-i18n>

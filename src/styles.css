@@ -6,8 +6,8 @@
 
 @theme {
   --font-sans: "AYAM Hyphen", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-sans); /* labels, dates and categories now use Inter (uppercase, 0.06em) */
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif; /* major headlines and research titles only */
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace; /* numbers, dates, labels, metadata */
   --font-logo: "Fraunces", "Iowan Old Style", Georgia, serif; /* wordmark only, unchanged */
   --font-logo-label: "IBM Plex Mono", ui-monospace, monospace; /* wordmark only, unchanged */
   --color-paper: #f3ede2;
@@ -468,7 +468,7 @@ em.t-v, em.t-e, em.t-u { font: 500 9.5px/1 var(--font-mono); letter-spacing: .05
 @media (max-width: 640px) { #main > section, #main > footer, #cases, [id] { scroll-margin-top: 66px; } }
 
 /* Reveal (once) */
-.a-reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.a-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
 .a-reveal.is-in { opacity: 1; transform: none; }
 
 /* Country listbox */
@@ -560,12 +560,12 @@ html.i18n-wait body { visibility: hidden; }
 @media (max-width: 400px) { .a-cs-nav .a-cs-btn code { display: none; } .a-logo { font-size: 19px; } .a-btn-sm { padding: 0 10px; font-size: 13px; } }
 
 /* ---------- Locale fonts and right-to-left ---------- */
-html[lang="ar"] { --font-sans: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; --font-display: "IBM Plex Sans Arabic", "Source Serif 4", serif; --font-mono: var(--font-sans); }
+html[lang="ar"] { --font-sans: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; --font-display: "IBM Plex Sans Arabic", "Newsreader", serif; --font-mono: var(--font-sans); }
 html[lang="ar"] * { letter-spacing: 0 !important; }
 html[lang="ar"] .a-eyebrow, html[lang="ar"] .a-ledger-h { text-transform: none; }
-html[lang="zh"] { --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-display: "Source Serif 4", "Noto Serif SC", "Songti SC", serif; }
-html[lang="ja"] { --font-sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; --font-display: "Source Serif 4", "Noto Serif JP", "Hiragino Mincho ProN", serif; }
-html[lang="ko"] { --font-sans: "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --font-display: "Source Serif 4", "Noto Serif KR", serif; }
+html[lang="zh"] { --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-display: "Newsreader", "Noto Serif SC", "Songti SC", serif; }
+html[lang="ja"] { --font-sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; --font-display: "Newsreader", "Noto Serif JP", "Hiragino Mincho ProN", serif; }
+html[lang="ko"] { --font-sans: "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --font-display: "Newsreader", "Noto Serif KR", serif; }
 html[lang="ar"] em, html[lang="zh"] em, html[lang="ja"] em, html[lang="ko"] em { font-style: normal; }
 html[lang="ar"] .a-eyebrow, html[lang="ar"] .a-ledger-h, html[lang="ar"] .a-cs-label { letter-spacing: 0; }
 html[lang="ar"] body { line-height: 1.75; }
@@ -678,9 +678,10 @@ html[lang] .a-logo-word small { font-family: "IBM Plex Mono", monospace; letter-
 .a-menu-icon.is-open::before { transform: translateY(6px) rotate(45deg); }
 .a-menu-icon.is-open::after { transform: translateY(-6px) rotate(-45deg); }
 .a-menu { display: none; }
-/* The menu button appears below 1280px (was 960px) because the header now has six links; the menu holds them all. */
-@media (max-width: 1280px) {
-  .a-menu-btn { display: inline-flex; }
+/* The menu button shows on small screens, and whenever the header has had to hide links to fit (useFitRow in motion.ts). */
+@media (max-width: 960px) { .a-menu-btn { display: inline-flex; } }
+.a-head.is-collapsed .a-menu-btn { display: inline-flex; }
+@media all {
   .a-menu:not([hidden]) { display: grid; position: absolute; left: 0; right: 0; top: 100%; background: var(--color-paper); border-bottom: 1px solid var(--color-ink); box-shadow: 0 14px 24px -16px rgb(28 26 23 / .45); padding: 6px 28px 14px; max-height: calc(100vh - 68px); overflow-y: auto; }
   .a-menu a, .a-menu-region { display: flex; align-items: center; min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--color-line); background: none; color: var(--color-ink); font: 500 17px var(--font-sans); text-decoration: none; text-align: start; cursor: pointer; }
   .a-menu > :last-child { border-bottom: 0; }
@@ -794,61 +795,170 @@ h3 { line-height: 1.3; }
 .sp-box p, .be-reason { line-height: 1.62; }
 .a-steps p, .a-usps p, .a-acc p, .a-faq p { line-height: 1.68; }
 
-/* ---------- Typography system: Source Serif 4 + Inter (research-publication style) ----------
-   Headlines: Source Serif 4, 500–600. Body, navigation, buttons, UI: Inter 400–500.
-   Labels, dates, categories: Inter, uppercase, 0.06em. Logo wordmark keeps its own lettering.
-   Delete this block (and the font variables at the top) to revert. */
-body { font-weight: 400; font-size: 16.5px; line-height: 1.7; letter-spacing: 0; }
-@media (min-width: 960px) { body { font-size: 17.5px; } }
-h1, h2, h3 { font-weight: 600; letter-spacing: -0.012em; }
-h3 { font-weight: 500; letter-spacing: -0.005em; }
-.a-hero h1 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; }
-.ob-root h1 { font-weight: 600; letter-spacing: -0.018em; line-height: 1.1; }
-h2 { line-height: 1.15; }
-.a-hero h1 em { font-weight: 500; }
-.a-lede, .ob-lead { font-weight: 400; color: var(--color-ink); }
-.a-body, .sp-section > p, .sp-card-body { font-weight: 400; }
-.a-btn, .ob-cta, .ob-cta-ghost, .ob-nav-cta, .a-nav a, .ob-nav-links a, .a-menu a { font-weight: 500; letter-spacing: 0; }
-/* Titles that were set at 400 in the display font: one step heavier for confident hierarchy. */
-.a-sig,
-.a-ledger-t,
-.a-reviews b,
-.a-stat-row b,
-.a-offer-title,
-.a-offer-price,
-.a-price,
-.a-gift-title,
-.a-card > summary b,
-.ob-case-label,
-.a-rp-head h2,
-.sp-example-q,
-.sp-example-a,
-.sp-card-q,
-.sp-cta-h,
-.be-reason,
-.be-stats dd,
-.ex-chart-title { font-weight: 500; }
-/* Small labels, dates and categories: Inter uppercase, restrained 0.06em tracking. */
-.a-eyebrow,
-.a-ledger-h,
-.a-sig span,
-em.t-v, em.t-e, em.t-u,
-.a-table thead th,
-.a-country label,
-.a-gift-hint,
-.a-acc-h,
-#cases .ob-kicker,
-.ob-case-tag,
-.ob-case dt,
-.ob-case dd em,
-.ob-kicker,
-.a-cs-label,
-.a-report-h,
-.s-foot-h,
-.sp-box h3,
-.sp-example em,
-.be-verdict,
-.nav-dl dt { font-family: var(--font-sans); font-weight: 500; letter-spacing: .06em; }
+/* ================= Release 3: premium polish =================
+   Type: Newsreader (major headlines, research titles, editorial lines), Inter (body, navigation, buttons, forms),
+   IBM Plex Mono (numbers, dates, labels, metadata). Logo wordmark keeps its own lettering.
+   Layout: wider page on large screens. Motion: purposeful, once, and off for reduced-motion visitors. */
+
+/* ---- Typography ---- */
+body { font-weight: 400; font-size: 17px; line-height: 1.7; letter-spacing: 0; }
+@media (min-width: 960px) { body { font-size: 18px; } }
+@media (min-width: 1440px) { body { font-size: 19px; } }
+h1, h2, h3 { font-weight: 400; letter-spacing: -0.01em; }
+h2 { font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; }
+h3 { line-height: 1.25; }
+.a-hero h1 { font-weight: 300; font-size: clamp(38px, 6vw, 96px); line-height: 1.03; letter-spacing: -0.022em; }
+.a-hero h1 em { font-weight: 300; }
+.ob-root h1 { font-weight: 300; font-size: clamp(36px, 5vw, 76px); line-height: 1.06; letter-spacing: -0.02em; }
+.a-lede, .ob-lead { font-weight: 400; font-size: clamp(18px, 1.35vw, 22px); line-height: 1.6; color: var(--color-ink); }
+.a-btn, .ob-cta, .ob-cta-ghost, .ob-nav-cta, .a-nav a, .ob-nav-links a, .a-menu a { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0; }
+/* Serif stays for research and case titles and editorial statements, at a light weight. */
+.a-reviews.is-editorial b, .sp-card-q, .a-card > summary b, .sp-example-q, .sp-cta-h, .a-offer-title, .a-sig, .be-reason, .ex-chart-title, .a-gift-title, .a-cs-title { font-family: var(--font-display); font-weight: 400; }
+.a-stat-row b { font-weight: 300; }
+/* Card and list titles that are not editorial: Inter. */
+.a-reviews:not(.is-editorial) b, .ob-case-label { font-family: var(--font-sans); font-weight: 500; font-size: 19px; letter-spacing: -0.005em; }
+.a-price, .a-offer-price { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.02em; }
+/* Numbers, dates, labels and metadata: IBM Plex Mono 400, uppercase where they are labels, 0.06em. */
+.be-stats dd, .a-num, .ex-kind { font-family: var(--font-mono); font-weight: 400; font-variant-numeric: tabular-nums; }
+.a-eyebrow, .ob-kicker, #cases .ob-kicker, .a-ledger-h, .a-sig span, .a-table thead th, .a-country label, .a-acc-h, .ob-case-tag, .ob-case dt,
+.a-cs-label, .a-report-h, .s-foot-h, .sp-box h3, .nav-dl dt, .be-verdict, .a-gift-hint
+  { font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+em.t-v, em.t-e, em.t-u, .ob-case dd em, .sp-example em { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .06em; }
+
+/* ---- Layout: fill large screens ---- */
+@media (min-width: 1440px) {
+  .a-wrap, .sp-main, .ob-hero, .ob-method, .ob-close, #cases > * { max-width: 1400px; }
+  .ob-nav { padding: 0 max(20px, calc((100% - 1400px) / 2 + 28px)); }
+  .a-hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(420px, 540px); gap: 64px; padding-top: 80px; padding-bottom: 88px; }
+  .a-nav { gap: 26px; }
+  .a-nav a { font-size: 16px; }
+  .a-sec { padding: 104px 0; }
+}
+@media (min-width: 1800px) {
+  .a-wrap, .sp-main, .ob-hero, .ob-method, .ob-close, #cases > * { max-width: 1520px; }
+  .ob-nav { padding: 0 max(20px, calc((100% - 1520px) / 2 + 28px)); }
+}
+
+/* ---- Navigation: thin underline that grows from left to right ---- */
+.a-nav a, .ob-nav-links a:not(.ob-nav-pill):not(.ob-nav-cta) {
+  text-decoration: none; padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .3s cubic-bezier(.2, .7, .2, 1), color .2s ease;
+}
+.a-nav a:hover, .ob-nav-links a:not(.ob-nav-pill):not(.ob-nav-cta):hover { background-size: 100% 1px; text-decoration: none; color: var(--color-ox); }
+[dir="rtl"] .a-nav a, [dir="rtl"] .ob-nav-links a { background-position: 100% 100%; }
+
+/* ---- Buttons: smooth fill, arrow that moves 5px, no scaling ---- */
+.a-btn:not(.a-btn-sm)::after, .ob-cta::after, .ob-cta-ghost:not(.calc-print)::after {
+  content: "\2192"; display: inline-block; margin-inline-start: .6em; transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+[dir="rtl"] .a-btn:not(.a-btn-sm)::after, [dir="rtl"] .ob-cta::after, [dir="rtl"] .ob-cta-ghost:not(.calc-print)::after { content: "\2190"; }
+.a-btn:not(:disabled):hover::after, .ob-cta:hover::after, .ob-cta-ghost:hover::after { transform: translateX(5px); }
+[dir="rtl"] .a-btn:not(:disabled):hover::after, [dir="rtl"] .ob-cta:hover::after, [dir="rtl"] .ob-cta-ghost:hover::after { transform: translateX(-5px); }
+.a-btn { transition: background-color .3s ease, color .3s ease, border-color .3s ease, background-size .35s cubic-bezier(.2, .7, .2, 1); }
+.a-btn-ghost, .ob-cta-ghost { background-image: linear-gradient(var(--color-ink), var(--color-ink)); background-size: 0 100%; background-repeat: no-repeat; background-position: 0 0; transition: background-size .35s cubic-bezier(.2, .7, .2, 1), color .3s ease; }
+.a-btn-ghost:hover, .ob-cta-ghost:hover { background-color: transparent; background-size: 100% 100%; color: var(--color-paper); }
+[dir="rtl"] .a-btn-ghost, [dir="rtl"] .ob-cta-ghost { background-position: 100% 0; }
+
+/* ---- Cards: lift 5px, soft shadow, underline grows beneath the title ---- */
+.sp-card, .a-card, .ob-case, .a-cs-slide { transition: transform .32s cubic-bezier(.2, .7, .2, 1), box-shadow .32s ease, border-color .32s ease; }
+.sp-card-q, .a-card > summary b, .ob-case-label, .a-cs-title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.2, .7, .2, 1); padding-bottom: 2px; }
+@media (hover: hover) {
+  .sp-card:hover, .a-card:hover, .ob-case:hover { transform: translateY(-5px); box-shadow: 0 22px 36px -28px rgb(28 26 23 / .5); }
+  .sp-card:hover .sp-card-q, .a-card:hover > summary b, .ob-case:hover .ob-case-label, .a-cs-title a:hover { background-size: 100% 1px; }
+}
+
+/* ---- Scroll reveal: items inside a section arrive one after another (100ms apart) ---- */
+.a-reveal :is(.a-reviews, .a-steps, .a-usps, .a-stat-row) > * { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+.a-reveal.is-in :is(.a-reviews, .a-steps, .a-usps, .a-stat-row) > * { opacity: 1; transform: none; }
+.a-reveal.is-in :is(.a-reviews, .a-steps, .a-usps, .a-stat-row) > :nth-child(2) { transition-delay: .1s; }
+.a-reveal.is-in :is(.a-reviews, .a-steps, .a-usps, .a-stat-row) > :nth-child(3) { transition-delay: .2s; }
+.a-reveal.is-in :is(.a-reviews, .a-steps, .a-usps, .a-stat-row) > :nth-child(4) { transition-delay: .3s; }
+.a-reveal.is-in :is(.a-reviews, .a-steps, .a-usps, .a-stat-row) > :nth-child(5) { transition-delay: .4s; }
+.a-reveal.is-in :is(.a-reviews, .a-steps, .a-usps, .a-stat-row) > :nth-child(6) { transition-delay: .5s; }
+.a-reveal.is-in :is(.a-reviews, .a-steps, .a-usps, .a-stat-row) > :nth-child(n+7) { transition-delay: .6s; }
+/* Sub-pages: sections below the fold fade up once (useRevealSections in motion.ts). */
+.m-reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+.m-reveal.is-in { opacity: 1; transform: none; }
+
+/* ---- How it works: the line joining the steps draws itself, and each step lights up in turn ---- */
+.a-steps { position: relative; }
+.a-steps::before { content: ""; position: absolute; top: -2px; left: 0; right: 0; height: 2px; background: var(--color-ox); transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(.45, 0, .2, 1) .15s; }
+[dir="rtl"] .a-steps::before { transform-origin: right; }
+.a-reveal.is-in .a-steps::before { transform: scaleX(1); }
+.a-steps .a-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--color-line); border-radius: 50%; color: var(--color-muted); transition: color .4s ease, border-color .4s ease, background-color .4s ease; }
+.a-reveal.is-in .a-steps li .a-num { color: var(--color-paper); background: var(--color-ox); border-color: var(--color-ox); }
+.a-reveal.is-in .a-steps li:nth-child(1) .a-num { transition-delay: .3s; }
+.a-reveal.is-in .a-steps li:nth-child(2) .a-num { transition-delay: .7s; }
+.a-reveal.is-in .a-steps li:nth-child(3) .a-num { transition-delay: 1.1s; }
+.a-reveal.is-in .a-steps li:nth-child(4) .a-num { transition-delay: 1.5s; }
+
+/* ---- Research: 30 of 31 firms, drawn as 31 squares that fill in once ---- */
+.a-dots31 { display: grid; grid-template-columns: repeat(11, 8px); gap: 4px; margin: 4px 0 2px; }
+.a-dots31 i { width: 8px; height: 8px; border: 1px solid var(--color-ox); background: var(--color-ox); opacity: .15; transition: opacity .25s ease; }
+.a-dots31 i:last-child { background: transparent; }
+.a-reveal.is-in .a-dots31 i, .a-dots31.is-static i { opacity: 1; }
+.a-reveal.is-in .a-dots31 i { transition-delay: calc(var(--k) * 30ms + .3s); }
+
+/* ---- Hero: two faint layered panels behind the example card, tilting gently with the mouse ---- */
+.a-hero-stage { position: relative; perspective: 1400px; }
+.a-hero-stage > .a-ledger { position: relative; z-index: 2; }
+.a-hero-panel { position: absolute; inset: 0; z-index: 0; border: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-panel) 70%, transparent); pointer-events: none;
+  transform: translate3d(var(--px, 0), var(--py, 0), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.a-hero-panel.p1 { --px: 22px; --py: 22px; opacity: .9; }
+.a-hero-panel.p2 { --px: 44px; --py: 44px; opacity: .55; border-color: color-mix(in srgb, var(--color-line) 70%, transparent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .a-hero-panel { animation: a-panel-drift 18s ease-in-out infinite alternate; }
+  .a-hero-panel.p2 { animation-duration: 24s; }
+}
+@keyframes a-panel-drift { to { translate: -6px 4px; } }
+@media (max-width: 860px) { .a-hero-panel { display: none; } }
+/* The example card no longer rotates by itself: the dots choose the example. */
+.a-ex-arrows { display: none; }
+
+/* ---- Branded dropdown (src/components/select.tsx) ---- */
+.ui-select { position: relative; }
+.ui-select-btn { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; font: 400 16px var(--font-sans); color: var(--color-ink); text-align: start; background: #fff; border: 1px solid var(--field-border, #8f8576); border-radius: 2px; cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease; }
+.ui-select-btn:hover { border-color: var(--color-ink); }
+.ui-select-btn:focus-visible, .ui-select.is-open .ui-select-btn { outline: none; border-color: var(--color-ox); box-shadow: 0 0 0 1px var(--color-ox); }
+.ui-select-btn.is-empty { color: var(--color-muted); }
+.ui-select-chev { flex: none; width: 10px; height: 10px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s ease; }
+.ui-select.is-open .ui-select-chev { transform: translateY(2px) rotate(-135deg); }
+.ui-select-list { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px 0; list-style: none; max-height: 320px; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--color-paper); border: 1px solid var(--color-ink); border-radius: 2px; box-shadow: 0 24px 40px -28px rgb(28 26 23 / .55); animation: ui-select-in .16s ease both; }
+.ui-select-list.is-up { top: auto; bottom: calc(100% + 6px); }
+@keyframes ui-select-in { from { opacity: 0; transform: translateY(-4px); } }
+.ui-select-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px 8px 36px; position: relative; cursor: pointer; font: 400 16px/1.35 var(--font-sans); color: var(--color-ink); }
+.ui-select-opt.is-active { background: var(--color-panel); }
+.ui-select-opt[aria-selected="true"] { color: var(--color-ox); font-weight: 500; }
+.ui-select-opt[aria-selected="true"]::before { content: ""; position: absolute; inset-inline-start: 14px; top: 50%; width: 10px; height: 5px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-70%) rotate(-45deg); }
+.ui-select-opt + .ui-select-opt { border-top: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent); }
+.a-form .ui-select-btn { font-size: 16px; }
+
+/* ---- Case-study slider (home page, one slide at a time, no autoplay) ---- */
+.a-cs { margin-top: 32px; }
+.a-cs-viewport { overflow: hidden; border-top: 2px solid var(--color-ink); border-bottom: 1px solid var(--color-line); }
+.a-cs-track { display: flex; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.a-cs-slide { flex: 0 0 100%; min-width: 0; padding: 36px 0 32px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; }
+.a-cs-label { color: var(--color-ox); margin: 0 0 12px; }
+.a-cs-title { font-size: clamp(26px, 2.4vw, 38px); line-height: 1.15; margin: 0 0 14px; }
+.a-cs-title a { color: inherit; text-decoration: none; }
+.a-cs-q { margin: 0; color: var(--color-muted); }
+.a-cs-finding { margin: 0 0 16px; }
+.a-cs-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.a-cs-count { font: 400 13px var(--font-mono); letter-spacing: .06em; color: var(--color-muted); }
+.a-cs-btns { display: flex; gap: 10px; }
+.a-cs-btns button { min-height: 44px; padding: 0 18px; border: 1px solid var(--color-ink); border-radius: 2px; background: transparent; color: var(--color-ink); font: 500 15px var(--font-sans); cursor: pointer; transition: background-color .3s ease, color .3s ease; }
+.a-cs-btns button:hover:not(:disabled) { background: var(--color-ink); color: var(--color-paper); }
+.a-cs-btns button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 760px) { .a-cs-slide { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; } }
+
+/* ---- Reduced motion: no movement, content simply appears ---- */
+@media (prefers-reduced-motion: reduce) {
+  .a-reveal, .a-reveal :is(.a-reviews, .a-steps, .a-usps, .a-stat-row) > *, .m-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .a-steps::before { transform: none; transition: none; }
+  .a-cs-track, .sp-card, .a-card, .ob-case, .a-hero-panel { transition: none; animation: none; }
+}
 
 /* ===== i18n layout tokens (per script) ===== */
 :root { --lh-body: 1.6; --lh-head: 1.08; --h-scale: 1; }
@@ -1063,7 +1173,10 @@ body, .a-head, .ob-nav { transition: background-color .3s ease, color .3s ease, 
 .nav-consent input { margin-top: 4px; accent-color: var(--color-ox); }
 .nav-result .a-btn:disabled { opacity: .45; cursor: not-allowed; }
 .a-mt-sm { margin-top: 24px; }
-/* Header links collapse into the menu in steps, so long words (German, Finnish…) never collide with the country button. */
-.a-nav { min-width: 0; }
-@media (max-width: 1280px) { .a-nav a:nth-child(4), .a-nav a:nth-child(5) { display: none; } }
-@media (max-width: 1100px) { .a-nav a:nth-child(2) { display: none; } }
+/* Header items the fit check had to hide (tagline first, then the least important links). */
+.a-nav, .ob-nav-links { min-width: 0; }
+[data-fit-hide] { display: none !important; }
+/* Field wrapper for the branded dropdown (same look as the form labels around it). */
+.ui-field { display: grid; gap: 6px; font-size: 15px; font-weight: 500; min-width: 0; }
+.ui-label { line-height: 1.35; }
+.a-form-row > .ui-field { align-self: end; }

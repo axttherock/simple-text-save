@@ -9,7 +9,7 @@ import { LANGS } from "@/lib/i18n/langs";
 
 import { Link } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
-import { useSmoothDetails, useSpotlight } from "@/lib/motion";
+import { useRevealSections, useSmoothDetails, useSpotlight } from "@/lib/motion";
 import { useI18nStart } from "@/lib/i18n/use";
 import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
 
@@ -43,6 +43,7 @@ function AnalyticsLoader() {
   }, []);
   useSpotlight();
   useSmoothDetails();
+  useRevealSections();
   return null;
 }
 
@@ -88,13 +89,13 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        // Two-family system: Source Serif 4 (headlines) + Inter (body, UI, labels).
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap",
+        // Newsreader (headlines) + Inter (body, UI) + IBM Plex Mono (numbers, dates, labels).
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap",
       },
       {
-        // Logo wordmark only ("AYAM / STRATEGIES"): unchanged brand lettering, subset to its own letters.
+        // Logo lockup only ("AYAM / STRATEGIES" and the tagline "Your second brain"): unchanged lettering, subset to its letters.
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@500&text=AYMSTRAEGIymstrategi&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@500&text=AYMSTREGIayourscndbitg%20&display=swap",
       },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },

@@ -2,6 +2,8 @@ import { useI18nStart } from "@/lib/i18n/use";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { DecisionNavigator } from "@/components/decision-navigator";
+import { Select } from "@/components/select";
+import { useFitRow, useHeroTilt } from "@/lib/motion";
 import { NAVIGATOR_EVENT, NAVIGATOR_KEY } from "@/lib/navigator";
 import { PUBLISHED_CAPABILITIES } from "@/lib/capabilities";
 import { INDUSTRIES } from "@/lib/industries";
@@ -24,10 +26,6 @@ const MAIL = "ayam.analytics@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
 const DISCLAIMER =
   "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit or a formal financial review. Final decisions stay with you.";
-
-function reduced() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 const NAVIGATED_EVENT = "ayam:navigated";
 let glide = 0;
@@ -123,12 +121,18 @@ function useCountry() {
   return { country, source: "picker" };
 }
 
+// Header fit check: hide the tagline first, then the least important links, so nothing ever overlaps (all languages).
+const HEAD_ITEMS = ".a-mark, .a-logo-word, .a-tagline, .a-region, .a-nav a, .a-head .a-btn-sm, .a-menu-btn";
+const HEAD_ORDER = [".a-tagline", '.a-nav a[href="/decision-lab"]', '.a-nav a[href="/insights"]', '.a-nav a[href="/industries"]', '.a-nav a[href="/our-work"]', '.a-nav a[href="/capabilities"]'];
+
 export function AssurancePage() {
   useI18nStart();
   const { country, source } = useCountry();
   useAnchorScroll();
   useReveal();
   useCountUp(".a-stat-row b");
+  useFitRow(".a-head", HEAD_ITEMS, HEAD_ORDER);
+  useHeroTilt(".a-hero-stage");
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     if (!menuOpen) return;
@@ -221,23 +225,14 @@ export function AssurancePage() {
 
 function ExampleCards() {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
+  // No autoplay: the visitor chooses the example with the dots (or the arrow keys).
   const n = EXAMPLES.length;
-  useEffect(() => {
-    if (paused || reduced()) return;
-    const t = window.setInterval(() => setI((x) => (x + 1) % n), 7000);
-    return () => window.clearInterval(t);
-  }, [paused, n]);
   const go = (k: number) => setI(((k % n) + n) % n);
   return (
     <aside
       className="a-ledger"
       aria-roledescription="carousel"
       aria-label="Example decisions"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
         const step = document.documentElement.dir === "rtl" ? -1 : 1;
         if (e.key === "ArrowRight") { e.preventDefault(); go(i + step); }
@@ -261,7 +256,7 @@ function ExampleCards() {
             aria-label={`${k + 1} of ${n}`}
             aria-hidden={k === i ? undefined : true}
             inert={k === i ? undefined : true}
-            aria-live={k === i && paused ? "polite" : "off"}
+            aria-live={k === i ? "polite" : "off"}
           >
             <p className="a-ledger-key">
               <span><em className="t-v">Verified</em> checked</span>
@@ -324,7 +319,11 @@ function Hero({ country }: { country: CountryPrice }) {
             </p>
           )}
         </div>
-        <ExampleCards />
+        <div className="a-hero-stage">
+          <span className="a-hero-panel p2" aria-hidden="true" />
+          <span className="a-hero-panel p1" aria-hidden="true" />
+          <ExampleCards />
+        </div>
       </div>
     </section>
   );
@@ -544,8 +543,16 @@ function Why({ country }: { country: CountryPrice }) {
             {country.name && country.code !== "US" ? ` and local SME benchmarks for ${country.name}` : ""}.
           </p>
           <ul className="a-stat-row">
-            {stats.map(([n, c, us, ref]) => (
-              <li key={c}><b data-no-i18n>{n}<sup>{ref}</sup></b><span>{c}</span><em className="a-stat-us">{us}</em></li>
+            {stats.map(([n, c, us, ref], k) => (
+              <li key={c}>
+                <b data-no-i18n>{n}<sup>{ref}</sup></b>
+                {k === 0 && (
+                  <span className="a-dots31" role="img" aria-label="30 of 31 firms reviewed">
+                    {Array.from({ length: 31 }, (_, d) => <i key={d} style={{ ["--k" as string]: d }} />)}
+                  </span>
+                )}
+                <span>{c}</span><em className="a-stat-us">{us}</em>
+              </li>
             ))}
           </ul>
           <p className="a-stats-close">Every one of these is included at AYAM, up front.</p>
@@ -584,7 +591,7 @@ function HomeResearch() {
     <section className="a-sec a-sec-tight" aria-labelledby="research-h">
       <div className="a-wrap">
         <p className="a-eyebrow" id="research-h">Research and insights</p>
-        <ul className="a-reviews is-4">
+        <ul className="a-reviews is-4 is-editorial">
           {items.map((a) => (
             <li key={a.slug}>
               <b>{a.title}</b>
@@ -891,13 +898,16 @@ function Pricing({
   );
 }
 
-const SAMPLES = [
+// Case-study slider: one large slide at a time, Previous / Next, no autoplay. Names removed; not past clients.
+const SAMPLES: { label: string; q: string; finding: string; labels: [string, string][]; verdict: "GO" | "WAIT"; slug: string }[] = [
   {
     label: "A US seed-cracker brand",
     q: "Should a second production line fill, and does that reach a nine-figure sales goal?",
     finding:
       "Small packs earned about 2.7× more per ounce than the large club-store box. Same product, same oven. Filling both lines at today's mix looked like roughly double this year's sales: useful, but not the long goal on its own. The lever was price per ounce, not just more packs.",
     labels: [["Pack price gap", "Verified"], ["Two-line sales range", "Estimate"], ["Customer payment terms", "Unknown"]],
+    verdict: "GO",
+    slug: "snack-brand-second-production-line",
   },
   {
     label: "A Brazilian premium food brand",
@@ -905,12 +915,45 @@ const SAMPLES = [
     finding:
       "Year-end bonus pay in the country is large and lands heavily where the brand already sells, so gifting learns fast before Christmas, then feeds store and franchise maps. A scored shortlist of real companies came first; high-income districts at about 3× the city average ranked for stores.",
     labels: [["Bonus-pay calendar", "Verified"], ["District income multiple", "Estimate"], ["Margin per gift kit", "Unknown"]],
+    verdict: "GO",
+    slug: "premium-food-brand-growth-sequence",
+  },
+  {
+    label: "A Japanese craft-export business",
+    q: "How many custom projects can it carry at once, and on what terms?",
+    finding:
+      "Each project commits maker costs months before final payment. Workshop capacity caps the business at four standard projects, and a severe run of delays and remakes leaves a funding gap. A 75% advance, currency pass-through and shared remake liability turn the answer from wait to go.",
+    labels: [["Workshop capacity", "Estimate"], ["Stressed margin", "Estimate"], ["Remake liability terms", "Unknown"]],
+    verdict: "WAIT",
+    slug: "craft-export-project-capacity",
+  },
+  {
+    label: "A US health-insurance agency",
+    q: "Before the enrollment deadline, should scarce team hours go to renewals or to new customers?",
+    finding:
+      "At stand-in figures, calling existing members keeps about $22 per team hour against about $9 for winning new ones, and the work that cannot wait already exceeds the hours available. The call flips only if fewer than 7 in 100 called members stay because of the call.",
+    labels: [["Enrollment deadline", "Verified"], ["Net kept per team hour", "Estimate"], ["Members kept by a call", "Unknown"]],
+    verdict: "GO",
+    slug: "insurance-agency-enrollment-hours",
+  },
+  {
+    label: "A UK consumer records service",
+    q: "Launch now, or test who pays first?",
+    finding:
+      "The need is documented, but subscriptions lose money on each customer before any acquisition cost. Only a one-off dispute pack works on paper, so a 90-day pilot at two prices, sold directly and through referral partners, comes before any launch.",
+    labels: [["Ombudsman complaints", "Verified"], ["Pack break-even", "Estimate"], ["Willingness to pay", "Unknown"]],
+    verdict: "WAIT",
+    slug: "consumer-records-service-launch",
   },
 ];
 
 const TAG: Record<string, string> = { Verified: "t-v", Estimate: "t-e", Unknown: "t-u" };
 
 function Proof() {
+  const [i, setI] = useState(0);
+  const n = SAMPLES.length;
+  const rtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
+  const go = (k: number) => setI(Math.max(0, Math.min(n - 1, k)));
   return (
     <section className="a-sec a-sec-alt" id="proof" aria-labelledby="proof-h">
       <div className="a-wrap">
@@ -920,22 +963,54 @@ function Proof() {
           Sample analyses built from public data, to show the method. Names removed. These are not past clients. Every
           claim is labeled, and each ends with a short, plain answer.
         </p>
-        <div className="a-samples">
-          {SAMPLES.map((s) => (
-            <details key={s.label} className="a-acc a-card">
-              <summary>
-                <span className="a-small">Sample analysis</span>
-                <b>{s.label}</b>
-                <span>{s.q}</span>
-              </summary>
-              <p>{s.finding}</p>
-              <ul className="a-tags">
-                {s.labels.map(([n, t]) => (
-                  <li key={n}><span>{n}</span><em className={TAG[t]}>{t}</em></li>
-                ))}
-              </ul>
-            </details>
-          ))}
+        <div
+          className="a-cs"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Sample analyses"
+          onKeyDown={(e) => {
+            const step = rtl ? -1 : 1;
+            if (e.key === "ArrowRight") { e.preventDefault(); go(i + step); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); go(i - step); }
+          }}
+        >
+          <div className="a-cs-viewport">
+            <div className="a-cs-track" style={{ transform: `translateX(${(rtl ? 1 : -1) * i * 100}%)` }}>
+              {SAMPLES.map((c, k) => (
+                <article
+                  key={c.slug}
+                  className="a-cs-slide"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${k + 1} / ${n}`}
+                  aria-hidden={k === i ? undefined : true}
+                  inert={k === i ? undefined : true}
+                >
+                  <div>
+                    <p className="a-cs-label">{c.label}</p>
+                    <h3 className="a-cs-title"><Link to="/our-work/$slug" params={{ slug: c.slug }}>{c.q}</Link></h3>
+                    <p className={`be-verdict ${c.verdict === "GO" ? "is-go" : "is-wait"}`} data-no-i18n>{c.verdict}</p>
+                  </div>
+                  <div>
+                    <p className="a-cs-finding">{c.finding}</p>
+                    <ul className="a-tags">
+                      {c.labels.map(([lbl, t]) => (
+                        <li key={lbl}><span>{lbl}</span><em className={TAG[t]}>{t}</em></li>
+                      ))}
+                    </ul>
+                    <p className="a-links"><Link to="/our-work/$slug" params={{ slug: c.slug }}>Read the full analysis</Link></p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="a-cs-nav">
+            <span className="a-cs-count" aria-live="polite" data-no-i18n>{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
+            <div className="a-cs-btns">
+              <button type="button" onClick={() => go(i - 1)} disabled={i === 0}>Previous case</button>
+              <button type="button" onClick={() => go(i + 1)} disabled={i === n - 1}>Next case</button>
+            </div>
+          </div>
         </div>
         <p className="a-links">
           <Link to="/our-work">See all decision analyses</Link>
@@ -1005,8 +1080,13 @@ function Faq() {
   );
 }
 
+const SIZE_OPTIONS = ["Under 10k", "10k–50k", "50k–250k", "250k+"];
+const REVENUE_OPTIONS = ["Under 250k", "250k–1M", "1M–10M", "10M+"];
+
 function Book() {
   const formRef = useRef<HTMLFormElement>(null);
+  const [sizeSel, setSizeSel] = useState("");
+  const [revenueSel, setRevenueSel] = useState("");
   // Answers carried over from the Decision Navigator, only after the visitor ticked the consent box.
   useEffect(() => {
     const apply = () => {
@@ -1018,9 +1098,8 @@ function Book() {
         sessionStorage.removeItem(NAVIGATOR_KEY);
         const v = JSON.parse(raw) as { decision?: string; size?: string };
         const decision = form.elements.namedItem("decision") as HTMLTextAreaElement | null;
-        const size = form.elements.namedItem("decisionSize") as HTMLSelectElement | null;
         if (decision && v.decision && !decision.value) decision.value = v.decision;
-        if (size && v.size && [...size.options].some((o) => o.value === v.size)) size.value = v.size;
+        if (v.size && SIZE_OPTIONS.includes(v.size)) setSizeSel(v.size);
         decision?.focus({ preventScroll: true });
       } catch { /* ignore */ }
     };
@@ -1087,26 +1166,14 @@ function Book() {
             <textarea name="decision" required rows={3} minLength={12} placeholder="e.g. Should we sign a 10-year lease on a second site?" />
           </label>
           <div className="a-form-row">
-            <label>
-              Decision size (your currency)
-              <select name="decisionSize" required defaultValue="">
-                <option value="" disabled>Choose one</option>
-                <option>Under 10k</option>
-                <option>10k–50k</option>
-                <option>50k–250k</option>
-                <option>250k+</option>
-              </select>
-            </label>
-            <label>
-              Yearly revenue (your currency)
-              <select name="revenue" required defaultValue="">
-                <option value="" disabled>Choose one</option>
-                <option>Under 250k</option>
-                <option>250k–1M</option>
-                <option>1M–10M</option>
-                <option>10M+</option>
-              </select>
-            </label>
+            <div className="ui-field">
+              <span className="ui-label" id="book-l-size">Decision size (your currency)</span>
+              <Select labelId="book-l-size" name="decisionSize" required value={sizeSel} onChange={setSizeSel} options={SIZE_OPTIONS} />
+            </div>
+            <div className="ui-field">
+              <span className="ui-label" id="book-l-revenue">Yearly revenue (your currency)</span>
+              <Select labelId="book-l-revenue" name="revenue" required value={revenueSel} onChange={setRevenueSel} options={REVENUE_OPTIONS} />
+            </div>
           </div>
           <button type="submit" className="a-btn" disabled={busy}>{busy ? "Sending…" : "Request a private consultation"}</button>
           <p className="a-small">About 40 seconds. No slides. <Link to="/privacy">Privacy</Link>.</p>

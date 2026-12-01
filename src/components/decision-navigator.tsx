@@ -1,6 +1,7 @@
 // Home page Decision Navigator: four questions, a deterministic starting point (src/lib/navigator.ts).
 // Nothing is stored or sent unless the visitor ticks the consent box and chooses to carry the answers into the consultation form.
 import { useState } from "react";
+import { Select } from "@/components/select";
 import { Link } from "@tanstack/react-router";
 import { INDUSTRIES } from "@/lib/industries";
 import { findCapability } from "@/lib/capabilities";
@@ -44,36 +45,27 @@ export function DecisionNavigator({ onHandOff }: { onHandOff: () => void }) {
         </div>
         <div>
           <form className="a-form" onSubmit={(e) => e.preventDefault()} aria-label="Decision Navigator">
-            <label>
-              Your industry
-              <select value={industry} onChange={(e) => setIndustry(e.target.value)}>
-                <option value="" disabled>Choose one</option>
-                {INDUSTRIES.map((i) => <option key={i.slug} value={i.slug}>{i.name}</option>)}
-                <option value="other">Other</option>
-              </select>
-            </label>
-            <label>
-              The decision
-              <select value={decision} onChange={(e) => setDecision(e.target.value as DecisionId)}>
-                <option value="" disabled>Choose one</option>
-                {NAV_DECISIONS.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}
-              </select>
-            </label>
+            <div className="ui-field">
+              <span className="ui-label" id="nav-l-industry">Your industry</span>
+              <Select labelId="nav-l-industry" value={industry} onChange={setIndustry}
+                options={[...INDUSTRIES.map((i) => ({ value: i.slug, label: i.name })), { value: "other", label: "Other" }]} />
+            </div>
+            <div className="ui-field">
+              <span className="ui-label" id="nav-l-decision">The decision</span>
+              <Select labelId="nav-l-decision" value={decision} onChange={(v) => setDecision(v as DecisionId)}
+                options={NAV_DECISIONS.map((d) => ({ value: d.id, label: d.label }))} />
+            </div>
             <div className="a-form-row">
-              <label>
-                Size of the commitment (your currency)
-                <select value={size} onChange={(e) => setSize(e.target.value as SizeId)}>
-                  <option value="" disabled>Choose one</option>
-                  {NAV_SIZES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-                </select>
-              </label>
-              <label>
-                When must you decide?
-                <select value={timing} onChange={(e) => setTiming(e.target.value as TimingId)}>
-                  <option value="" disabled>Choose one</option>
-                  {NAV_TIMINGS.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
-                </select>
-              </label>
+              <div className="ui-field">
+                <span className="ui-label" id="nav-l-size">Size of the commitment (your currency)</span>
+                <Select labelId="nav-l-size" value={size} onChange={(v) => setSize(v as SizeId)}
+                  options={NAV_SIZES.map((s) => ({ value: s.id, label: s.label }))} />
+              </div>
+              <div className="ui-field">
+                <span className="ui-label" id="nav-l-timing">When must you decide?</span>
+                <Select labelId="nav-l-timing" value={timing} onChange={(v) => setTiming(v as TimingId)}
+                  options={NAV_TIMINGS.map((t) => ({ value: t.id, label: t.label }))} />
+              </div>
             </div>
           </form>
 

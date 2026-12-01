@@ -1,5 +1,13 @@
 # Changelog
 
+## Release 3: premium polish (branch `release-3/premium-polish`, owner-approved plan, not deployed)
+- **Header never overlaps:** the header checks its own fit and hides the tagline, then the least important links, showing the menu button when needed (all languages, home and sub-pages). Replaces fixed width cut-offs.
+- **Fills large screens:** page width 1,120px → 1,400px (≥1440px) and 1,520px (≥1800px); hero 64–96px, section headlines 40–56px, body 17–19px.
+- **Branded dropdowns:** `src/components/select.tsx` (WAI-ARIA select-only combobox) replaces all 10 native selects (Navigator, consultation form, First Look form).
+- **Fonts:** Newsreader 300–400 (major headlines, research titles, editorial lines), Inter 400–500 (body, UI), IBM Plex Mono 400 (numbers, dates, labels, 0.06em). Logo lockup unchanged; the tagline's Fraunces italic is loaded again.
+- **Motion:** 24px reveals with 100ms stagger (once), sub-page reveals, 5px card lift with shadow and title underline, button fill and 5px arrow, nav underline left to right, "How it works" line and step lights, 31-square chart for the 30-of-31 finding, faint layered hero panels with gentle mouse tilt. All off for reduced motion; tilt off on touch.
+- **Sliders:** hero examples no longer autoplay (dots choose); "Sample analyses" is now the single case-study slider (5 cases, Previous / Next, no autoplay). 22 new strings translated into all 19 languages.
+
 ## Typography — 1 December 2026 (owner-approved diff)
 - Two-family system: Source Serif 4 (headlines, 500–600) and Inter (body, navigation, buttons, UI, labels).
 - Labels, dates and categories: Inter uppercase, 0.06em tracking (was IBM Plex Mono at 0.12–0.24em).
