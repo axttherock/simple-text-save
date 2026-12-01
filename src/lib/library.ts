@@ -6,7 +6,7 @@ import { PUBLISHED_WORK } from "@/lib/our-work";
 import { PUBLISHED_CAPABILITIES } from "@/lib/capabilities";
 import { INDUSTRIES } from "@/lib/industries";
 
-export type LibraryKind = "Original research" | "Business brief" | "Decision playbook" | "Decision guide" | "Analysis" | "Capability" | "Industry" | "Tool";
+export type LibraryKind = "Original research" | "Business brief" | "Decision playbook" | "Decision guide" | "Case study" | "Capability" | "Industry" | "Tool";
 
 export type LibraryItem = {
   kind: LibraryKind;
@@ -36,7 +36,12 @@ export const LIBRARY: LibraryItem[] = [
     ),
   ),
   ...GUIDES.map((g) => mk({ kind: "Decision guide", title: g.q, summary: g.intro, href: `/decisions/${g.slug}`, topics: ["Decision guide"] }, g.numbers.join(" "))),
-  ...PUBLISHED_WORK.map((w) => mk({ kind: "Analysis", title: w.title, summary: w.answer, href: `/our-work/${w.slug}`, topics: [w.sector, w.region] }, `${w.question} ${w.context}`)),
+  ...PUBLISHED_WORK.map((w) =>
+    mk(
+      { kind: "Case study", title: w.title, summary: w.headline, href: `/our-work/${w.slug}`, topics: [w.industry, w.service, w.outcomeType] },
+      `${w.descriptor} ${w.profile} ${w.challenge.join(" ")} ${w.approach.map((a) => `${a.step} ${a.text}`).join(" ")}`,
+    ),
+  ),
   ...PUBLISHED_CAPABILITIES.map((c) => mk({ kind: "Capability", title: c.name, summary: c.summary, href: `/capabilities/${c.slug}`, topics: ["Capability"] }, c.questions.join(" "))),
   ...INDUSTRIES.map((i) => mk({ kind: "Industry", title: i.name, summary: i.overview, href: `/industries/${i.slug}`, topics: ["Industry"] }, i.decisions.join(" "))),
   ...TOOLS.map((t) => mk({ kind: "Tool", title: t.title, summary: t.summary, href: t.href, topics: ["Decision Lab"] })),

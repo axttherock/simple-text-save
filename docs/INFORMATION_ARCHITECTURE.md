@@ -6,7 +6,7 @@
 /capabilities             8 capabilities  → /capabilities/{strategy, growth, financial-analysis, operations, pricing, data-analytics, decision-assurance, acquisition-analysis}
 /industries               8 industries    → /industries/{healthcare-dental, professional-services, manufacturing, construction-hvac,
                                                          retail-consumer, technology-saas, logistics-distribution, hospitality}
-/our-work                 13 analyses     → /our-work/{slug}   (2 client engagements, figures withheld; 10 independent; 1 illustrative)
+/our-work                 11 case studies → /our-work/{slug}   (filter: industry, service, outcome; 2 client engagements, figures withheld; 8 independent; 1 diagnostic)
 /methodology              Evidence labels, verdicts, reversal thresholds, small tests, writing standards, sample report
 /about                    Founder profile, principles, scope
 /decision-lab             Tools → /decision-lab/{hiring, cash-runway, pricing-impact, expansion}, /break-even (also /decision-lab/break-even → 301), enrollment-hours model, /checklist

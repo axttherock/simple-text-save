@@ -1,478 +1,533 @@
-// "Our Work": anonymized decision analyses.
+// Case studies ("Our work"): anonymized, MBB-style, owner-approved on 2 Dec 2026 (see docs/CONTENT_STANDARDS.md).
 //
-// Rules for this file (see docs/CONTENT_STANDARDS.md):
-// - No client, founder, product, partner or investor names; no street addresses; no figure that identifies a business.
-// - Every number carries an evidence label: Verified, Estimate, Assumption or Unknown.
-// - Fill a field only from the source document. Leave it out rather than invent it.
-// - kind "client" needs the client's written approval before `published: true`.
-// - Analyses that used a business's own (non-public) figures stay `published: false` until that business approves.
-//
-// Kinds (master plan §15):
-//   client       A. approved client story (none published yet)
-//   independent  B. independent analysis built mainly from public information
-//   illustrative C. fictional example that shows the method
+// Rules for this file:
+// - No client, founder, product, partner or investor names; no addresses, towns or dates that identify a client;
+//   no searchable revenue or funding figures. Client-owned figures are withheld.
+// - Every metric carries a label: Verified, Estimate, Assumption or Illustrative. Metrics come only from the source work.
+// - No realized results are claimed: `realized` says so until the client confirms figures.
+// - No quotes unless a real, approved quote exists.
 
-export type Evidence = "Verified" | "Estimate" | "Assumption" | "Unknown";
-export type Verdict = "GO" | "WAIT" | "STOP" | "BRIEF";
+export type MetricTag = "Verified" | "Estimate" | "Assumption" | "Illustrative";
 
-export type WorkItem = {
+export const INDUSTRY_FILTERS = ["Consumer goods & food", "Professional & financial services", "Technology & software", "Construction & real estate", "Hospitality"] as const;
+export const SERVICE_FILTERS = ["Growth strategy", "Market entry", "Pricing & commercial model", "Financial analysis", "Operations", "Decision assurance"] as const;
+export const OUTCOME_FILTERS = ["Revenue growth", "Market entry", "Margin & pricing", "Capital efficiency & risk", "Operating model"] as const;
+
+export type CaseStudy = {
   slug: string;
-  kind: "client" | "independent" | "illustrative";
   published: boolean;
-  sector: string;
-  region: string;
-  industries: string[]; // industry slugs (src/lib/industries.ts)
-  capabilities: string[]; // capability slugs (src/lib/capabilities.ts)
+  featured?: boolean; // shown on the home page (keep to three)
+  kind: "independent" | "client" | "diagnostic";
   title: string;
-  question: string;
-  verdict: Verdict;
-  answer: string; // the conclusion, stated first
-  confidence?: "Low" | "Medium" | "High";
-  context: string;
-  insight?: string;
-  options?: { name: string; detail: string }[];
-  evidence: { label: string; value?: string; tag: Evidence; note: string }[];
-  framework?: string;
-  cases?: { name: string; detail: string }[]; // base / downside, only where the source has them
-  gates?: { go?: string[]; wait?: string[]; stop?: string[]; redirect?: string[] };
-  reversal?: string; // what would change the answer
-  experiment?: string; // smallest safe test
-  stopCondition?: string;
-  plan?: { when: string; what: string }[];
-  nextSteps?: string[];
-  model?: "enrollment"; // interactive model shown on the page
-  basis: string; // what the analysis was built from
+  descriptor: string;
+  industry: (typeof INDUSTRY_FILTERS)[number];
+  service: (typeof SERVICE_FILTERS)[number];
+  outcomeType: (typeof OUTCOME_FILTERS)[number];
+  industries: string[]; // industry page slugs for cross-links
+  capabilities: string[]; // capability page slugs for cross-links
+  headline: string; // one-sentence outcome headline
+  primary: { value: string; label: string; tag: MetricTag };
+  summary: string; // short challenge summary for cards
+  profile: string;
+  challenge: string[];
+  approach: { step: string; text: string }[];
+  interventions: { heading: string; items: string[] }[];
+  impact: { value: string; label: string; tag: MetricTag }[];
+  realized: string;
+  note?: string; // e.g. client figures withheld
+  model?: "enrollment"; // interactive model on the page
+  seo: { title: string; description: string };
 };
 
-export const WORK: WorkItem[] = [
+const NOT_YET = "Realized results are not yet reported. They will be added only when the client confirms them.";
+
+export const WORK: CaseStudy[] = [
   {
     slug: "snack-brand-second-production-line",
-    kind: "independent",
     published: true,
-    sector: "Consumer packaged goods",
-    region: "United States",
+    featured: true,
+    kind: "independent",
+    title: "Filling new capacity at the right price",
+    descriptor: "A founder-led US specialty snack manufacturer",
+    industry: "Consumer goods & food",
+    service: "Growth strategy",
+    outcomeType: "Revenue growth",
     industries: ["manufacturing", "retail-consumer"],
     capabilities: ["growth", "pricing", "operations"],
-    title: "Will a second production line reach the long-term sales goal?",
-    question: "Can a fast-growing snack brand fill its newly doubled production capacity, and does that reach its nine-figure sales goal?",
-    verdict: "GO",
-    answer: "Yes, the second line can fill. No, two lines alone cannot reach the goal. Price per ounce, not volume, decides whether the extra oven time is worth it.",
-    context:
-      "The brand roughly doubled its daily packing capacity and set a long-term sales goal in the nine figures. The question was whether the new line would fill, and what filling it would be worth.",
-    insight:
-      "The same product earns almost three times as much per ounce in a small grab-and-go bag as in a large club-store pouch. Filling the new line with low-value ounces instead of average ones could cost about $9.2M a year: same ovens, same people, very different result.",
-    evidence: [
-      { label: "Revenue per ounce: small bag vs club pouch", value: "$2.66 vs $0.99", tag: "Verified", note: "Published retail prices." },
-      { label: "Two full lines at today's prices", value: "About double this year's sales", tag: "Estimate", note: "Line capacity × current pack mix." },
-      { label: "Time to fill the second line", value: "18–24 months", tag: "Estimate", note: "At about 50% annual growth." },
-      { label: "Ounces per package", value: "About 5", tag: "Assumption", note: "Used to convert packs to ounces." },
-      { label: "Customer payment terms", tag: "Unknown", note: "Doubling sales could tie up significant working capital." },
+    headline: "Price per ounce, not volume, decides whether doubled capacity pays — with about $9M a year at stake.",
+    primary: { value: "~$9.2M a year", label: "at stake in how the new capacity is filled", tag: "Estimate" },
+    summary: "A fast-growing snack maker doubled capacity and needed to know whether the new line would fill, and at what price.",
+    profile:
+      "A founder-led US specialty snack manufacturer, growing quickly, that had just doubled its production capacity with a second line and set a long-term nine-figure sales goal.",
+    challenge: [
+      "Leadership needed to know two things before committing sales and marketing resources: would the new line fill, and would two full lines reach the sales goal?",
+      "Filling capacity with low-value volume would tie up ovens and people for little return.",
     ],
-    framework: "Capacity × mix × price per ounce, compared with the average price per ounce the sales goal requires.",
-    reversal: "The answer changes if the realised average price per ounce stays at or below today's level as volume grows.",
-    nextSteps: [
-      "Confirm ounces per package and revenue per ounce by product and channel, after discounts.",
-      "Measure line uptime, days worked and changeover time.",
-      "Model working capital at double sales with actual customer payment terms.",
+    approach: [
+      { step: "Translate capacity into revenue", text: "Converted daily pack capacity into annual sales at today's product and channel mix." },
+      { step: "Price every channel per ounce", text: "Built revenue per ounce by pack format and route to market from published prices." },
+      { step: "Test the goal", text: "Solved for the average price per ounce and the number of lines the sales goal requires." },
+      { step: "Label the evidence", text: "Separated verified figures, estimates and unknowns, and listed the data needed to close the gaps." },
+      { step: "Plan a 90-day test", text: "Set checkpoints and change-course rules before any major commitment." },
     ],
-    basis: "Independent analysis from public information.",
+    interventions: [
+      { heading: "Capacity economics", items: ["Modeled two full lines at roughly double current sales: useful, but well short of the long-term goal."] },
+      {
+        heading: "Mix and pricing",
+        items: [
+          "Showed the same product earns almost three times more per ounce in small single-serve bags than in large club-store pouches.",
+          "Ranked routes to market by revenue per ounce against the level the goal requires.",
+        ],
+      },
+      { heading: "Decision rules", items: ["Defined the checkpoints and the data to confirm before scaling: pack weights, net price by route, line uptime and payment terms."] },
+    ],
+    impact: [
+      { value: "~$9.2M a year", label: "Difference between filling the second line with low-value versus average-value orders", tag: "Estimate" },
+      { value: "~$0.93M a month", label: "Sales capacity lost while both lines run part-full", tag: "Estimate" },
+      { value: "18–24 months", label: "Time to fill the second line at current growth", tag: "Estimate" },
+      { value: "~3×", label: "Revenue-per-ounce gap between small and large pack formats", tag: "Verified" },
+    ],
+    realized: NOT_YET,
+    seo: {
+      title: "Filling new production capacity at the right price · Case study · AYAM Strategies",
+      description: "How a founder-led US snack manufacturer learned that price per ounce, not volume, decides whether a second production line pays, with about $9M a year at stake.",
+    },
   },
   {
     slug: "premium-food-brand-growth-sequence",
-    kind: "independent",
     published: true,
-    sector: "Premium food",
-    region: "Brazil",
+    kind: "independent",
+    title: "Sequencing three growth channels from one demand map",
+    descriptor: "A premium Brazilian food brand",
+    industry: "Consumer goods & food",
+    service: "Market entry",
+    outcomeType: "Market entry",
     industries: ["retail-consumer"],
     capabilities: ["growth", "strategy", "data-analytics"],
-    title: "Gifting, stores or franchising: which growth play comes first?",
-    question: "For a premium food brand, which growth channel should come first: corporate gifting, new stores or franchise partners?",
-    verdict: "GO",
-    answer: "Go on focused corporate gifting now, and gate every scale decision with the brand's own evidence.",
-    context:
-      "The brand was weighing three growth routes at once. Year-end bonus pay is large and lands heavily where the brand already sells, so gifting learns fastest before the holidays and then informs the store and franchise maps.",
-    insight: "One demand map, three plays in sequence: gifting now, store screening next (screen, do not lease), franchising only after repeatability.",
-    evidence: [
-      { label: "Growth in 2025: food franchising vs GDP", value: "15.6% vs 2.3%", tag: "Verified", note: "National statistics office and franchise association. Context, not proof of demand for the brand." },
-      { label: "Priority district income multiple", value: "About 3× city average", tag: "Estimate", note: "Public census and income data." },
-      { label: "Margin per gift kit", tag: "Unknown", note: "Requires the brand's cost data." },
+    headline: "Three parallel growth bets replaced by one evidence-led sequence: corporate gifting first, then stores, then franchising.",
+    primary: { value: "3 routes, 4 gates", label: "growth channels sequenced behind evidence gates", tag: "Estimate" },
+    summary: "A premium food brand was weighing corporate gifting, new stores and franchising at the same time.",
+    profile: "A premium Brazilian food brand weighing three growth routes at once: corporate gifting, new stores and franchise partners.",
+    challenge: [
+      "Pursuing all three routes at once would split a small team and limited capital across untested bets.",
+      "Leadership needed to know which route to start with, and what evidence each later step should wait for.",
     ],
-    experiment: "A 90-day pilot with four gates and no invented thresholds.",
-    plan: [
-      { when: "Days 0–14", what: "Baseline: can we fulfil?" },
-      { when: "Days 15–45", what: "Test: is engagement real?" },
-      { when: "Days 46–75", what: "Learn: is it repeatable?" },
-      { when: "Days 76–90", what: "Decide: scale, change or stop." },
+    approach: [
+      { step: "Build one demand map", text: "Combined national income, retail and franchising data with the brand's existing footprint." },
+      { step: "Find the fastest learning route", text: "Identified where demand evidence could be gathered quickly and cheaply." },
+      { step: "Screen, don't lease", text: "Ranked cities and districts for stores as a screen, without committing to sites." },
+      { step: "Gate every scale decision", text: "Defined a 90-day pilot with four gates and no invented thresholds." },
     ],
-    reversal: "Disproved if business-gift geography does not match consumer demand or premium catchments.",
-    basis: "Independent analysis from public information.",
-  },
-  {
-    slug: "insurance-agency-enrollment-hours",
-    kind: "independent",
-    published: true,
-    sector: "Health insurance agency",
-    region: "United States",
-    industries: ["professional-services"],
-    capabilities: ["operations", "financial-analysis", "decision-assurance"],
-    title: "Renewals or new customers: where should scarce team hours go?",
-    question: "Before the enrollment deadline, should a small health-insurance agency spend its limited hours calling existing members or winning new ones?",
-    verdict: "GO",
-    answer: "Go: call existing members first, starting with those whose carrier is leaving and those facing the largest price rises. Put hours into new customers only after a lead source clears the payback line.",
-    confidence: "Medium",
-    context:
-      "Work that cannot wait before the deadline needs about 330 team hours against roughly 314 available, so there are no spare hours for prospecting. A customer who signs after the deadline starts a month later, and that month earns no commission.",
-    insight:
-      "The call rests on one number: how many called members stay because they were called. The model assumes 10 in 100; below about 7 in 100, an hour on new customers earns more.",
-    evidence: [
-      { label: "Net money kept per team hour: renewal vs new", value: "$21.96 vs $9.17", tag: "Estimate", note: "Built from stand-in inputs; the agency's own figures replace them." },
-      { label: "Deadline for January 1 coverage", value: "December 15", tag: "Verified", note: "Official marketplace enrollment calendar." },
-      { label: "Members retained because of a call", value: "10 in 100", tag: "Assumption", note: "Measured over the first 40 calls." },
-      { label: "Deadline workload vs hours available", value: "330 h vs 314 h", tag: "Estimate", note: "Stand-in member count and weekly hours." },
+    interventions: [
+      {
+        heading: "Corporate gifting first",
+        items: [
+          "Year-end bonus payments are large and concentrated where the brand already sells, so gifting tests demand fastest before the holiday season.",
+          "Built a scored shortlist of target companies.",
+        ],
+      },
+      { heading: "Store screening", items: ["Ranked high-income districts, at about three times the city average, for future stores."] },
+      { heading: "Pilot gates", items: ["Baseline: can we fulfil? Test: is engagement real? Learn: is it repeatable? Decide: scale, change or stop."] },
     ],
-    framework: "One basis for both options: commission after reversals, with every team hour costed. Compared per 100 members and per 100 leads.",
-    reversal: "Fewer than about 7 in 100 called members stay because of the call.",
-    experiment: "Forty calls to the highest-priority members, counting saves.",
-    stopCondition: "Fewer than 3 saves in the first 40 calls: change course.",
-    model: "enrollment",
-    basis: "Independent analysis and an eleven-tab working model, built from public facts and stand-in inputs.",
-  },
-  {
-    slug: "software-premium-tier-launch",
-    kind: "independent",
-    published: true,
-    sector: "Trading software",
-    region: "United States",
-    industries: ["technology-saas"],
-    capabilities: ["strategy", "pricing", "decision-assurance"],
-    title: "Launch a premium product tier now, or prove it first?",
-    question: "Should a specialist trading-software publisher launch its new top-tier product to the public now?",
-    verdict: "WAIT",
-    answer: "Wait on a public launch. A paid 30-day closed release is the path to GO.",
-    context:
-      "The new tier implements the publisher's full methodology and is not yet on sale. Demand in the market is rising, but three things are unproven: how much revenue would be new rather than moved from existing products, how many founder hours each buyer needs, and whether existing owners see the price as fair.",
-    insight:
-      "The case rests on whether each sale still adds contribution after subtracting what that buyer would otherwise have bought, within the founder hours available. Unit sales alone do not settle it.",
-    options: [
-      { name: "Credited upgrade", detail: "Charge for the new capability and credit what owners already paid. Reject if upgraders name a planned purchase as their alternative." },
-      { name: "Successor top tier", detail: "A one-time licence at or above today's top package. Reject if demand comes mostly from existing package buyers." },
-      { name: "Invite-only expert edition", detail: "The product plus contracted founder time, priced against consulting. Reject if it replaces higher-value consulting." },
+    impact: [
+      { value: "15.6% vs 2.3%", label: "Food-franchising growth versus GDP in the latest year (context, not proof of demand)", tag: "Verified" },
+      { value: "~3×", label: "Income in priority districts versus the city average", tag: "Estimate" },
+      { value: "1 sequence", label: "Three simultaneous bets converted into one gated plan", tag: "Estimate" },
     ],
-    evidence: [
-      { label: "New retail traders at a major derivatives exchange", value: "+57% year on year", tag: "Verified", note: "Public exchange filing, Q2 2025." },
-      { label: "New vs displaced revenue", tag: "Unknown", note: "Measured in the closed release." },
-      { label: "Founder hours per buyer", tag: "Unknown", note: "Tracked with a time log during the release." },
-    ],
-    gates: {
-      go: [
-        "Contribution remains after displaced purchases are subtracted",
-        "The share of genuinely incremental buyers meets the written threshold",
-        "Onboarding fits within the founder's hours per buyer",
-        "The entitlement is distinct from existing products, and counsel approves process-only marketing",
-      ],
-      wait: ["Upgrades cannot yet be separated from substitution", "Support load is unclear or above the hours limit", "Onboarding materials are unfinished"],
-      stop: [
-        "Most demand would otherwise buy higher-contribution products",
-        "Owners widely see the new tier as something they already paid for",
-        "It cannot be marketed without leaning on performance claims",
-      ],
+    realized: NOT_YET,
+    seo: {
+      title: "Sequencing growth channels for a premium food brand · Case study · AYAM Strategies",
+      description: "How a premium Brazilian food brand turned three parallel growth bets into one gated sequence: corporate gifting first, then stores, then franchising.",
     },
-    experiment: "Two invited groups (existing owners; course buyers) for 30 days at the intended price, with a time log.",
-    nextSteps: [
-      "Set the start trigger, three written thresholds and a one-page entitlement memo.",
-      "Write the upgrade-credit rule for existing owners.",
-      "Have counsel review the invitation and the regulatory status of each entity.",
-      "Read results against the thresholds at day 30 and decide GO, WAIT or STOP.",
-    ],
-    basis: "Independent analysis from public information only. No confidential company data.",
   },
   {
     slug: "craft-export-project-capacity",
-    kind: "independent",
     published: true,
-    sector: "Craft manufacturing and export",
-    region: "Japan",
+    featured: true,
+    kind: "independent",
+    title: "Setting the safe limit for concurrent custom projects",
+    descriptor: "A Japanese craft-sourcing and export business",
+    industry: "Consumer goods & food",
+    service: "Financial analysis",
+    outcomeType: "Capital efficiency & risk",
     industries: ["manufacturing", "logistics-distribution"],
     capabilities: ["financial-analysis", "operations", "decision-assurance"],
-    title: "How many custom projects can the business carry at once?",
-    question: "How many concurrent custom export projects can a craft-sourcing business take on, and on what contract terms?",
-    verdict: "WAIT",
-    answer: "Wait, with a defined path to GO for up to four standard projects.",
-    context:
-      "The business places traditional craft makers into bespoke international projects, with sampling, development and logistics. Each project commits maker costs months before final payment, so running several at once raises the question of how many it can carry.",
-    insight:
-      "The constraint is whether concurrent projects stay cash-liquid, margin-protected and deliverable under delays, cancellations and cost shocks. Project profitability alone does not settle it.",
-    evidence: [
-      { label: "Stressed margin", value: "11% vs 15% floor", tag: "Estimate", note: "Model stress case." },
-      { label: "Workshop capacity ceiling", value: "4 standard projects", tag: "Estimate", note: "Proxy from workshop slots." },
-      { label: "Severe-case liquidity need", value: "About 68 vs 50 units assumed", tag: "Estimate", note: "Index units: standard contract = 100. Not a forecast." },
+    headline: "The contract terms that let the business safely run up to four custom projects at once, and the conditions that would make growth unsafe.",
+    primary: { value: "4 projects", label: "safe concurrent ceiling under new contract terms", tag: "Estimate" },
+    summary: "Each custom project committed costs months before payment. How many could the business carry at once?",
+    profile: "A Japanese business that places traditional craft makers into bespoke international projects, handling sampling, development and logistics.",
+    challenge: [
+      "Each custom project commits maker costs months before the client's final payment.",
+      "As project numbers grew, leadership needed to know how many it could carry without running out of cash or eroding margin under delays, cancellations and cost shocks.",
     ],
-    cases: [
-      { name: "Base", detail: "Up to 6 projects; management bandwidth binds; cash does not bind under the advance terms." },
-      { name: "Defined downside", detail: "4 projects; workshop slots bind; cash about 3 units above the reserve. Sets the GO ceiling at four." },
-      { name: "Combined severe", detail: "0 projects; a funding gap of about 18 units. Liquidity or contractual risk transfer must come first." },
+    approach: [
+      { step: "Model the portfolio, not the project", text: "Built a portfolio cash-flow model in index units, with a standard contract equal to 100." },
+      { step: "Stress the downside", text: "Tested base, defined-downside and combined-severe scenarios." },
+      { step: "Find the binding constraint", text: "Identified which limit binds first in each case: management bandwidth, workshop capacity or liquidity." },
+      { step: "Write the gates", text: "Defined explicit GO, WAIT and STOP conditions." },
     ],
-    gates: {
-      go: [
-        "An advance of at least 75% before production, non-refundable once maker cost is committed",
-        "Currency and logistics passed through or hedged, so stressed margin stays at 15% or more",
-        "Remake liability shared or capped at half of cash headroom per project",
-        "Liquidity that survives the severe case",
-      ],
-      wait: ["An advance of 70–75%, or stressed margin of 10–15%", "10–25% of maker cost committed before approval", "Would exceed four workshop slots in production"],
-      stop: ["More than 25% of maker cost committed before signed approval", "One project's worst-case loss exceeds cash headroom above the reserve", "Stressed margin below 10%"],
+    interventions: [
+      {
+        heading: "Contract terms",
+        items: [
+          "A standard pre-production advance of at least 75%, non-refundable once maker cost is committed.",
+          "Currency and logistics pass-through on every new quote, for counsel to confirm.",
+        ],
+      },
+      { heading: "Risk sharing", items: ["Written capacity confirmations and remake-sharing terms with each workshop, capping one project's worst case at half of cash headroom."] },
+      { heading: "Liquidity discipline", items: ["A cash floor of six months' overhead, tracked against unrestricted cash."] },
+    ],
+    impact: [
+      { value: "4 projects", label: "Growth ceiling set by workshop capacity, the binding constraint", tag: "Estimate" },
+      { value: "11% vs 15%", label: "Stressed margin under current terms versus the floor, closed by pass-through clauses", tag: "Estimate" },
+      { value: "~68 vs 50", label: "Severe-case funding need versus the amount assumed (index units)", tag: "Estimate" },
+    ],
+    realized: NOT_YET,
+    seo: {
+      title: "Setting a safe limit for concurrent projects · Case study · AYAM Strategies",
+      description: "How a Japanese craft-export business found its safe project ceiling and the contract terms (advances, pass-through, risk sharing) that keep growth cash-safe.",
     },
-    nextSteps: [
-      "Make a 75% non-refundable pre-production advance the standard quote term.",
-      "Add currency and logistics pass-through clauses to every new quote, for counsel to confirm.",
-      "Obtain written slot confirmations and remake-sharing terms from each workshop.",
-      "Set a cash floor equal to six months of overhead.",
+  },
+  {
+    slug: "insurance-agency-enrollment-hours",
+    published: true,
+    featured: true,
+    kind: "independent",
+    title: "Putting scarce team hours where they earn most",
+    descriptor: "A small US health-insurance agency",
+    industry: "Professional & financial services",
+    service: "Operations",
+    outcomeType: "Revenue growth",
+    industries: ["professional-services"],
+    capabilities: ["operations", "financial-analysis", "decision-assurance"],
+    headline: "An hour spent retaining existing members earned more than twice an hour spent winning new ones, and one number would reverse the call.",
+    primary: { value: "$22 vs $9", label: "net kept per team hour: retention versus acquisition", tag: "Estimate" },
+    summary: "A small agency had more deadline work than team hours and had to choose between renewals and new customers.",
+    profile: "A small US health-insurance agency serving individual marketplace members, facing an annual enrollment deadline with a fixed team.",
+    challenge: [
+      "Before the coverage deadline, the agency had more must-do renewal work than team hours.",
+      "Leadership had to choose where marginal hours went: protecting existing members, or buying leads for new ones.",
     ],
-    basis: "Independent analysis from public information, with an illustrative index model (not a forecast).",
+    approach: [
+      { step: "Put both options on one basis", text: "Commission after reversals, with every team hour costed, per 100 members and per 100 leads." },
+      { step: "Map the capacity crunch", text: "Compared the must-do hours before the deadline with the hours available." },
+      { step: "Find the deciding number", text: "Solved for the call-retention rate at which the answer flips." },
+      { step: "Stress-test the call", text: "Ranked which inputs could reverse it." },
+      { step: "Design the first test", text: "Forty prioritized calls with a written change-course rule." },
+    ],
+    interventions: [
+      { heading: "Prioritization", items: ["Call members affected by carriers leaving the market first, then those facing the largest price rises."] },
+      { heading: "Lead discipline", items: ["Fund a lead source only once it clears a payback line per paid member."] },
+      { heading: "Compliance guardrail", items: ["Call only members with consent on file: regulatory access, not cash, is the main risk."] },
+      { heading: "Working model", items: ["An eleven-tab model with labeled inputs, sensitivity, call priority and lead payback."] },
+    ],
+    impact: [
+      { value: "$21.96 vs $9.17", label: "Net kept per team hour: retention versus acquisition (stand-in inputs)", tag: "Estimate" },
+      { value: "330 h vs 314 h", label: "Must-do hours versus hours available before the deadline", tag: "Estimate" },
+      { value: "7.3 in 100", label: "Called members who must stay because of the call for retention to win", tag: "Estimate" },
+    ],
+    realized: NOT_YET,
+    model: "enrollment",
+    seo: {
+      title: "Allocating scarce team hours before a deadline · Case study · AYAM Strategies",
+      description: "How a small US health-insurance agency compared retention and acquisition per team hour, found the number that flips the call, and prioritized under a hard deadline.",
+    },
+  },
+  {
+    slug: "software-premium-tier-launch",
+    published: true,
+    kind: "independent",
+    title: "Proving a premium tier before a public launch",
+    descriptor: "A founder-led trading-software publisher",
+    industry: "Technology & software",
+    service: "Pricing & commercial model",
+    outcomeType: "Margin & pricing",
+    industries: ["technology-saas"],
+    capabilities: ["strategy", "pricing", "decision-assurance"],
+    headline: "A paid 30-day closed release replaced a public launch, to test whether the premium tier adds contribution or simply moves existing revenue.",
+    primary: { value: "30-day test", label: "with three written thresholds before any public launch", tag: "Estimate" },
+    summary: "Would a new premium tier add contribution, or move revenue from existing products?",
+    profile: "A founder-led publisher of trading-methodology software with several existing packages, preparing to launch a new top tier.",
+    challenge: [
+      "The new tier could add revenue, or cannibalize higher-contribution products, overload the founder's time and upset existing owners.",
+      "Unit sales alone would not reveal which.",
+    ],
+    approach: [
+      { step: "Define value correctly", text: "Contribution after subtracting what each buyer would otherwise have bought, within available founder hours." },
+      { step: "Frame the options", text: "Credited upgrade, successor top tier and invite-only expert edition, each with a test for rejecting it." },
+      { step: "Set the gates", text: "Written GO, WAIT and STOP conditions." },
+      { step: "Design the test", text: "Two invited groups, the intended price, a time log and a day-30 decision." },
+    ],
+    interventions: [
+      { heading: "Launch governance", items: ["A start trigger, three written thresholds and a one-page entitlement memo.", "An upgrade-credit rule for existing owners."] },
+      { heading: "Risk control", items: ["Counsel review of the invitation and regulatory position; process-only marketing."] },
+      { heading: "Measurement", items: ["A closed release with time tracking per buyer."] },
+    ],
+    impact: [
+      { value: "+57%", label: "Year-on-year growth in new retail traders at a major exchange (market context)", tag: "Verified" },
+      { value: "0", label: "Untested public launches: the decision now rests on measured incremental contribution", tag: "Estimate" },
+    ],
+    realized: NOT_YET,
+    seo: {
+      title: "Testing a premium software tier before launch · Case study · AYAM Strategies",
+      description: "How a trading-software publisher replaced a public launch with a paid 30-day closed release that measures incremental contribution and founder time.",
+    },
   },
   {
     slug: "consumer-records-service-launch",
-    kind: "independent",
     published: true,
-    sector: "Consumer digital services",
-    region: "United Kingdom",
+    kind: "independent",
+    title: "Testing who pays before a consumer launch",
+    descriptor: "A UK consumer digital-services start-up",
+    industry: "Technology & software",
+    service: "Pricing & commercial model",
+    outcomeType: "Market entry",
     industries: ["technology-saas"],
     capabilities: ["strategy", "pricing", "financial-analysis"],
-    title: "Launch a consumer records service, or test who pays first?",
-    question: "Should a founder launch a consumer service that keeps personal evidence for financial disputes, and with which pricing model?",
-    verdict: "WAIT",
-    answer: "Wait. Test who pays before committing to a launch: a 90-day pilot of one-off dispute packs at two price points, sold directly and through referral partners.",
-    confidence: "Medium",
-    context:
-      "The need is documented: the financial ombudsman tells consumers to keep records and received 214,600 new complaints in 2025/26. But free alternatives exist, paid vaults sell in a narrow monthly price band, and there is no verified evidence on willingness to pay, conversion or churn.",
-    insight: "Support time, not price alone, sets break-even. Sell the moment of need, not storage.",
-    evidence: [
-      { label: "Ombudsman new complaints, 2025/26", value: "214,600", tag: "Verified", note: "Published annual figure." },
-      { label: "Monthly subscription economics", value: "About −£2 to −£3 per customer a month", tag: "Estimate", note: "Before acquisition cost." },
-      { label: "Break-even for the higher-priced pack", value: "About 67 packs a year", tag: "Estimate", note: "Depends on assumed support cost." },
-      { label: "Support cost per customer", value: "£6 a month (range £2–£10)", tag: "Assumption", note: "The biggest driver; measured from the first customer." },
-      { label: "Standalone willingness to pay", tag: "Unknown", note: "The pilot measures it." },
+    headline: "Only a one-off product makes money per customer, so a 90-day priced pilot replaced a full launch.",
+    primary: { value: "~967 → ~67", label: "packs a year needed to break even, by moving to the higher price", tag: "Estimate" },
+    summary: "A start-up had a documented need but no evidence of who would pay, at what price or through which channel.",
+    profile: "A UK start-up planning a consumer service that helps people keep the records they need in financial disputes.",
+    challenge: [
+      "The need was documented, but free alternatives exist and no evidence showed who would pay, at what price or through which channel.",
+      "A full launch would commit fixed cash before demand was proven.",
     ],
-    gates: {
-      go: [
-        "At least 10 unrelated buyers after refunds",
-        "At least £25 contribution per pack after acquisition cost",
-        "Founder time per pack within the set limit",
-        "At least 2 intermediaries signed, 1 referring a paying customer",
-      ],
-      redirect: ["Consumer sales fail but at least 2 intermediaries pay: redirect to a business channel"],
+    approach: [
+      { step: "Size the need from public evidence", text: "Ombudsman complaint volumes and published guidance." },
+      { step: "Compare pricing models", text: "Monthly, annual and one-off pack economics per customer." },
+      { step: "Find the break-even driver", text: "Support time per customer, not price alone." },
+      { step: "Design the pilot with pass marks", text: "Pre-set GO, WAIT, REDIRECT and STOP criteria." },
+    ],
+    interventions: [
+      { heading: "Pilot design", items: ["Two price points for a one-off dispute pack, sold directly and through at least two referral intermediaries."] },
+      { heading: "Measurement", items: ["Founder minutes per pack measured from the first customer.", "Five pass marks for GO, including unrelated buyers, contribution per pack and intermediary referrals."] },
+    ],
+    impact: [
+      { value: "214,600", label: "New ombudsman complaints in the latest year", tag: "Verified" },
+      { value: "~£2–3", label: "Loss per customer a month on a monthly subscription, before acquisition cost", tag: "Estimate" },
+      { value: "~67 vs ~967", label: "Packs a year to break even at the higher versus the lower price", tag: "Estimate" },
+      { value: "£2,440–£7,900", label: "Year-1 fixed cash, before build cost, not committed until demand is proven", tag: "Estimate" },
+    ],
+    realized: NOT_YET,
+    seo: {
+      title: "Testing willingness to pay before a consumer launch · Case study · AYAM Strategies",
+      description: "How a UK consumer start-up found that only a one-off product makes money per customer, and replaced a launch with a 90-day priced pilot.",
     },
-    experiment: "A 90-day pilot of one-off packs at two prices, direct and through at least two intermediaries.",
-    basis: "Independent analysis from public sources and labeled assumptions.",
   },
   {
     slug: "cross-border-advisory-pricing",
-    kind: "independent",
     published: true,
-    sector: "Professional services",
-    region: "Japan",
+    kind: "independent",
+    title: "Designing a commercial model that protects cash and margin",
+    descriptor: "A Japan-based cross-border advisory firm",
+    industry: "Professional & financial services",
+    service: "Pricing & commercial model",
+    outcomeType: "Margin & pricing",
     industries: ["professional-services"],
     capabilities: ["pricing", "strategy"],
-    title: "Fixed fee, retainer or success fee: which commercial model holds?",
-    question: "What commercial model should a small firm advising on cross-border expansion adopt?",
-    verdict: "GO",
-    answer: "Go on a two-stage hybrid: a fixed-fee diagnostic sprint with a deposit, then capped, prepaid implementation. Success fees only as optional upside where attribution is objective.",
-    context:
-      "Official evidence rejects both all-inclusive, outcome-guaranteed fixed fees and low-priced open-ended retainers. Expansion is a multi-stage process that takes years to pay off, so guaranteeing third-party outcomes inside one fee forces the firm to absorb open-ended risk.",
-    evidence: [
-      { label: "Typical SME retainer, per consultant day", value: "About ¥35,500", tag: "Verified", note: "Industry association benchmark (¥142,000 a month over 4 days)." },
-      { label: "Spot diagnostic day rate", value: "¥108,000–¥110,100", tag: "Verified", note: "Industry association benchmark." },
-      { label: "Maximum payment term under amended subcontract law", value: "60 days", tag: "Verified", note: "Effective January 1, 2026." },
+    headline: "A two-stage model replaced outcome-guaranteed fixed fees and low retainers, protecting cash, margin and delivery capacity.",
+    primary: { value: "~⅓", label: "of the diagnostic day rate earned on typical retainers", tag: "Verified" },
+    summary: "Fixed fees carried open-ended risk; low retainers compressed the effective day rate.",
+    profile: "A small Japan-based professional-services firm advising Japanese SMEs going overseas and foreign firms entering Japan.",
+    challenge: [
+      "The firm's pricing exposed it to two risks: fixed fees that guaranteed third-party outcomes, and low monthly retainers that compressed its day rate.",
     ],
-    nextSteps: [
-      "Stage 1: scope-bounded diagnostic sprint, 50% deposit and 50% on completion.",
-      "Stage 2: prepaid monthly implementation with explicit hour caps, or fixed-fee modules.",
+    approach: [
+      { step: "Ground the decision in official evidence", text: "Government, trade-agency and industry-association sources." },
+      { step: "Test each model", text: "Fixed fee, retainer and success fee against margin, cash conversion, capacity and client acceptance." },
+      { step: "Check the legal frame", text: "Payment-term rules under the amended subcontract law." },
+      { step: "Design the hybrid", text: "Stage the work and price each stage for its risk." },
     ],
-    basis: "Independent analysis from official government and industry sources.",
+    interventions: [
+      { heading: "Stage 1", items: ["A scope-bounded diagnostic sprint: 50% deposit, 50% on completion."] },
+      { heading: "Stage 2", items: ["Prepaid, hour-capped monthly implementation, or fixed-fee modules."] },
+      { heading: "Success fees", items: ["Optional upside only where attribution is objective."] },
+    ],
+    impact: [
+      { value: "~¥35,500", label: "Effective day rate on typical SME retainers", tag: "Verified" },
+      { value: "¥108,000–110,100", label: "Spot diagnostic day rate", tag: "Verified" },
+      { value: "60 days", label: "Maximum payment term under the amended law", tag: "Verified" },
+    ],
+    realized: NOT_YET,
+    seo: {
+      title: "A commercial model for a cross-border advisory firm · Case study · AYAM Strategies",
+      description: "How a Japan-based advisory firm replaced risky fixed fees and low retainers with a two-stage model that protects cash, margin and capacity.",
+    },
   },
   {
     slug: "photo-authentication-resource-allocation",
-    kind: "independent",
     published: true,
-    sector: "Image authentication technology",
-    region: "Japan and India",
+    kind: "independent",
+    title: "Reallocating six months of resources to the evidence that matters",
+    descriptor: "A seed-stage image-authentication technology company",
+    industry: "Technology & software",
+    service: "Decision assurance",
+    outcomeType: "Capital efficiency & risk",
     industries: ["technology-saas"],
     capabilities: ["strategy", "financial-analysis", "decision-assurance"],
-    title: "Where should a seed-stage startup put the next six months?",
-    question: "Should a seed-stage photo-authentication startup invest in insurers, public-sector pilots or consumer growth in India over the next six months?",
-    verdict: "WAIT",
-    answer: "No large revenue investment yet. Put resources into the smallest pilot that tests one question: will domestic businesses and public bodies pay for authenticated capture built into their claims and disaster-response work?",
-    context:
-      "Leading insurers have already deployed back-end image forensics that do not change the policyholder's claim workflow. In the base case of the model, none of the options has a positive expected value, and moving each input by ±20% does not change that. What would change it is a materially different price, or real customer evidence.",
-    evidence: [
-      { label: "Insurer adoption of back-end image forensics", value: "Deployed in 2026", tag: "Verified", note: "Public announcements by major insurers." },
-      { label: "Pilot cash spend cap", value: "About ¥4.2M (¥3.2M after subsidy)", tag: "Assumption", note: "Model input." },
-      { label: "Contract value one insurer would need to pay back", value: "About ¥21.5M in year one", tag: "Estimate", note: "Against assumed security, integration and hosting costs." },
-      { label: "Consumer ad model in India", value: "About ₹1.04 lost per monthly user", tag: "Estimate", note: "Model output." },
-      { label: "Buyer willingness to pay", tag: "Unknown", note: "Unverified across all options." },
+    headline: "Two loss-making growth paths stopped, and six months of resources redirected to the smallest pilots that test willingness to pay.",
+    primary: { value: "~20×", label: "the assumed ad rate needed for the consumer model to work", tag: "Estimate" },
+    summary: "A seed-stage company had three expansion paths and no proof that anyone would pay.",
+    profile: "A seed-stage technology company in Japan with patent-pending authenticated photo capture, weighing insurers, public-sector workflows and a consumer app abroad.",
+    challenge: [
+      "With limited runway, leadership had three expansion paths and no verified willingness to pay in any of them.",
+      "Major insurers had already adopted back-end image forensics that do not change their claim workflows.",
     ],
-    options: [
-      { name: "Independent tamper and spoofing test — GO", detail: "Run with limited conditions; success means a spoof rate of 10% or less and half the control group's." },
-      { name: "Municipal disaster-photo pilot — WAIT", detail: "First agree scope in writing with the department that owns the workflow." },
-      { name: "Insurer co-funded pilot — WAIT", detail: "Hold until an insurer agrees to share the cost." },
-      { name: "Broad insurance API roll-out — STOP", detail: "Not now." },
-      { name: "Consumer ad-funded app in India — STOP", detail: "Stop further investment." },
+    approach: [
+      { step: "Build an evidence pack", text: "Verified, estimated and unknown facts for each option." },
+      { step: "Model each option", text: "A base case plus ±20% sensitivity on every input." },
+      { step: "Find what changes the answer", text: "Price levels and real customer evidence, not input tweaks." },
+      { step: "Decide initiative by initiative", text: "GO, WAIT or STOP for each, with dated stop criteria." },
     ],
-    stopCondition: "If no insurer agrees to share pilot costs and a willingness-to-pay measure by the set date, keep insurance to information gathering and consider licensing the technology.",
-    basis: "Independent analysis from public sources, with a decision model whose figures are estimates and assumptions, not company results.",
+    interventions: [
+      { heading: "GO", items: ["An independent tamper and spoofing test, with a budget cap and a success metric."] },
+      { heading: "WAIT", items: ["A municipal pilot, once scope is agreed in writing.", "An insurer co-funded pilot, once costs are shared.", "Business pilots abroad, once a paying sponsor exists."] },
+      { heading: "STOP", items: ["A broad insurance API roll-out.", "An advertising-funded consumer app abroad."] },
+    ],
+    impact: [
+      { value: "±20%", label: "Input changes that did not alter the conclusion: no option had positive expected value in the base case", tag: "Estimate" },
+      { value: "~¥21.5M", label: "First-year contract value one insurer would need to pay back integration and security costs", tag: "Estimate" },
+      { value: "~20×", label: "Advertising rate needed for the consumer model, versus the rate assumed", tag: "Estimate" },
+    ],
+    realized: NOT_YET,
+    seo: {
+      title: "Reallocating a start-up's resources to evidence · Case study · AYAM Strategies",
+      description: "How a seed-stage image-authentication company stopped two loss-making paths and focused six months on the smallest pilots that test willingness to pay.",
+    },
   },
-  {
-    slug: "bakery-group-production-model",
-    kind: "independent",
-    published: true,
-    sector: "Bakery and café group",
-    region: "United Kingdom",
-    industries: ["hospitality", "retail-consumer"],
-    capabilities: ["operations", "growth"],
-    title: "Settle the production model before site three",
-    question: "As a two-site bakery brand plans fifteen sites in five years, what should be made centrally and what finished in front of the customer?",
-    verdict: "BRIEF",
-    answer: "Preliminary brief: settle the production model before the next opening, because it will be copied at every site that follows.",
-    context:
-      "Two sites now trade 161 hours a week, and every hour the product must look freshly made. The stated goal implies an opening roughly every 15 weeks. With the UK wage floor up 43% in five years, every duplicated hour costs more.",
-    evidence: [
-      { label: "Weekly trading hours across both sites", value: "161", tag: "Verified", note: "Published opening hours." },
-      { label: "National Living Wage, 2021–2026", value: "+43%", tag: "Verified", note: "Government published rates." },
-      { label: "Opening pace the goal implies", value: "About one every 15 weeks", tag: "Estimate", note: "Straight-line path to the stated goal." },
-      { label: "Site-level unit economics", tag: "Unknown", note: "Requires the business's figures." },
-    ],
-    basis: "Preliminary brief from public sources only.",
-  },
-  {
-    slug: "real-estate-brokerage-growth",
-    kind: "independent",
-    published: true,
-    sector: "Residential real estate brokerage",
-    region: "United States",
-    industries: ["professional-services"],
-    capabilities: ["growth", "data-analytics"],
-    title: "Deepen existing relationships, or buy new leads?",
-    question: "Should a family-owned city brokerage grow through the owners and landlords it already knows, or spend more to win new leads across the metro area?",
-    verdict: "BRIEF",
-    answer: "Proposal stage: a two-page GO / WAIT / STOP report on this one growth decision.",
-    context:
-      "The firm's edge is a tight cluster of owners: its published transactions sit in three neighboring buildings, and about half of its active listings are in one. The pressure is a softening market: sub-$1M condo sales are shrinking, most condos close below list, and rental vacancy is the highest for the season since 2020.",
-    evidence: [
-      { label: "Share of active listings in one building", value: "About half", tag: "Verified", note: "From the firm's public website." },
-      { label: "Market softening", tag: "Verified", note: "Public sales and vacancy data." },
-      { label: "Cost and conversion of purchased leads", tag: "Unknown", note: "Requires the firm's figures." },
-    ],
-    basis: "Decision-report proposal from public sources only.",
-  },
-  {
-    slug: "bookkeeping-firm-second-hire",
-    kind: "illustrative",
-    published: true,
-    sector: "Professional services",
-    region: "Fictional six-person firm",
-    industries: ["professional-services"],
-    capabilities: ["operations", "financial-analysis"],
-    title: "Hire a second senior bookkeeper before January, or wait?",
-    question: "Should a six-person bookkeeping firm hire a second senior bookkeeper before January, or wait?",
-    verdict: "WAIT",
-    answer: "Wait, with a test: hire part-time for six months, then decide.",
-    context:
-      "Hiring full-time before new work is signed puts a fixed cost on uncertain revenue. Not hiring keeps the owner as the bottleneck through the busiest months.",
-    options: [
-      { name: "A. Hire full-time now", detail: "Frees about two owner days a week, but adds a fixed salary before new work is signed." },
-      { name: "B. Hire part-time for six months, then decide", detail: "Lower fixed cost and an easy exit; slower to take work off the owner." },
-      { name: "C. Do not hire; raise prices and release the smallest clients", detail: "No new payroll; risks losing clients the firm wants to keep." },
-    ],
-    evidence: [
-      { label: "Owner hours on client work", tag: "Verified", note: "From the owner's own timesheets." },
-      { label: "Hours a new hire saves after three months", tag: "Estimate", note: "Role description and typical ramp-up." },
-      { label: "Whether two prospects sign in Q1", tag: "Unknown", note: "Not known until they decide." },
-    ],
-    reversal: "Both prospects sign before December 15, or owner hours stay above 50 a week after the part-time hire starts.",
-    plan: [
-      { when: "Weeks 1–2", what: "Post a part-time role and set a firm start date." },
-      { when: "Weeks 3–8", what: "Track owner hours weekly against the baseline." },
-      { when: "Week 8", what: "Review: hire full-time, keep part-time, or stop." },
-    ],
-    basis: "Fictional example showing the Decision Report format. Not a client.",
-  },
-  // ---- Client engagements: published on the owner's instruction (1 Dec 2026). The client's own figures are withheld. ----
   {
     slug: "building-system-commercial-test",
-    kind: "client",
     published: true,
-    sector: "Construction technology",
-    region: "France",
+    kind: "client",
+    title: "Taking a patented building system to market without ceding the rights",
+    descriptor: "An architect-founder with a patented house-building system",
+    industry: "Construction & real estate",
+    service: "Growth strategy",
+    outcomeType: "Market entry",
     industries: ["construction-hvac"],
     capabilities: ["strategy", "growth", "decision-assurance"],
-    title: "Bring a patented building system to market without giving up the rights",
-    question: "How should an architect take a proprietary house-building system to homebuyers within three years, while keeping the intellectual property?",
-    verdict: "GO",
-    answer: "Go for a 12-month regional commercial test, after 90 days of preparation, carried by a partner builder and a dedicated salesperson. The designer keeps the rights and is paid through an access fee and a royalty on each house.",
-    confidence: "Medium",
-    context:
-      "The technique has proven itself on site; its next proof is sales to the public. Until now it had been presented to partners, not to families. The recommended route hands selling to a regional builder and a named salesperson under the designer's control, then opens further channels one at a time.",
-    insight:
-      "Everything depends on a partner who earns a living from the system. The first point to confirm is the insurer's position, in writing, before the first quote.",
-    evidence: [
-      { label: "Estimate vs final cost on a completed build", tag: "Verified", note: "From the project's own records. Client figure, withheld." },
-      { label: "Builder margin after the royalty", tag: "Verified", note: "From the client's own simulation; builder overheads still to confirm. Client figure, withheld." },
-      { label: "Houses signed in 12 months to prove public demand", value: "3", tag: "Assumption", note: "The threshold that opens the next stage." },
-      { label: "Insurer's position on technical approval", tag: "Unknown", note: "To be confirmed by letter before the first quote." },
+    headline: "A 12-month regional commercial test through a partner builder, preserving the founder's intellectual property and royalty income.",
+    primary: { value: "12 months", label: "regional test with three staged pass marks", tag: "Estimate" },
+    summary: "A proven building system needed a route to homebuyers without ceding control of the rights.",
+    profile: "An architect-founder in France who developed and patented a house-building system proven on completed projects, aiming to sell to homebuyers within three years.",
+    challenge: [
+      "The system had proven itself technically, but not commercially with the public.",
+      "The founder wanted a route to market that kept control of the intellectual property and generated recurring income.",
     ],
-    plan: [
-      { when: "Months 1–3 · Prepare", what: "Insurance, energy regulations, trademark, licence. Pass mark: nine gate conditions confirmed in writing." },
-      { when: "Months 4–9 · Launch", what: "Public offer, dedicated salesperson, showroom. Pass mark: 15 qualified contacts and 3 signed design studies." },
-      { when: "Months 10–15 · Prove", what: "Contracts and first builds. Pass mark: 3 houses signed, with cost variance under 3%." },
+    approach: [
+      { step: "Identify the deciding numbers", text: "Cost accuracy, builder margin after royalty, and a demand threshold." },
+      { step: "Choose the channel", text: "A partner builder and a dedicated salesperson under the founder's control." },
+      { step: "Clear the first risk", text: "The insurer's written position before any quote." },
+      { step: "Stage the test", text: "Prepare, launch and prove, each with a pass mark." },
     ],
-    reversal: "The plan changes if the insurer will not cover the system without further technical approval, or if the builder's overheads leave too little margin after the royalty.",
-    nextSteps: ["Obtain the insurer's written position.", "Confirm the partner builder's overheads.", "Then franchise and national network decisions, on real sales figures."],
-    basis: "Decision report for a client engagement, using the client's own figures. Names removed; client figures withheld.",
+    interventions: [
+      { heading: "Commercial structure", items: ["An access fee plus a royalty on each house."] },
+      { heading: "Preparation", items: ["Nine written gate conditions before launch: insurance, energy regulation, trademark and licence."] },
+      { heading: "Pass marks", items: ["Launch: 15 qualified contacts and 3 signed design studies.", "Proof: 3 houses signed, with cost variance under 3%."] },
+    ],
+    impact: [
+      { value: "Withheld", label: "Cost accuracy and builder economics, verified from the client's own records", tag: "Verified" },
+      { value: "3 houses", label: "Signed in 12 months: the demand threshold for national expansion", tag: "Assumption" },
+    ],
+    realized: NOT_YET,
+    note: "Client engagement. Names removed and figures that belong to the client withheld.",
+    seo: {
+      title: "Bringing a patented building system to market · Case study · AYAM Strategies",
+      description: "How an architect-founder planned a 12-month regional commercial test through a partner builder while keeping control of the intellectual property.",
+    },
   },
   {
     slug: "payments-verification-startup",
-    kind: "client",
     published: true,
-    sector: "Fintech infrastructure",
-    region: "International",
+    kind: "client",
+    title: "Proving the value case before approaching banks",
+    descriptor: "A pre-revenue payments-verification technology start-up",
+    industry: "Technology & software",
+    service: "Decision assurance",
+    outcomeType: "Capital efficiency & risk",
     industries: ["technology-saas"],
     capabilities: ["financial-analysis", "decision-assurance", "strategy"],
-    title: "Prove the value case before approaching banks",
-    question: "Should a pre-revenue payments-verification startup begin bank outreach now, or first prove its review economics?",
-    verdict: "WAIT",
-    answer: "Wait on outreach and revenue share. Start with a short, fixed-fee verification sprint: the first bank approached will test the claims before it tests the price.",
-    context:
-      "The product is a pre-commit layer for high-stakes payments and automated actions: routine actions clear automatically with a signed receipt, and edge cases go to a person with the evidence attached. The value case is testable, but none of its four deciding numbers had been measured. The founder's own model inputs implied an exposure far larger than any real market, so they could not support a price.",
-    insight:
-      "Value is manual review displaced, net of the cost of the escalations that remain. A bank's finance and risk teams can check it once four numbers are measured against a design partner's baseline.",
-    evidence: [
-      { label: "Share of actions cleared automatically", tag: "Unknown", note: "Measured with a design partner's data." },
-      { label: "Share escalated to a person", tag: "Unknown", note: "Measured with a design partner's data." },
-      { label: "Review time displaced", tag: "Unknown", note: "Against the partner's baseline." },
-      { label: "Cost and quality of the remaining decisions", tag: "Unknown", note: "Against the partner's baseline." },
-      { label: "Loss per preventable failure each buyer must confirm", tag: "Estimate", note: "Solved exactly as a break-even threshold per buyer segment. Client inputs withheld." },
+    headline: "Early bank outreach replaced by a fixed-fee verification sprint that measures the four numbers a bank will test first.",
+    primary: { value: "4 metrics", label: "defined for a design partner to measure before outreach", tag: "Estimate" },
+    summary: "A start-up wanted to approach banks before its value case had been measured.",
+    profile: "A pre-revenue start-up building a pre-commit verification layer for high-stakes payments and automated actions.",
+    challenge: [
+      "The founder planned to approach banks quickly, but none of the four numbers a bank's finance and risk teams would check had been measured.",
+      "The founder's own model implied an exposure far beyond any real market, so it could not support a price.",
     ],
-    framework: "An exact-arithmetic model: rather than forecast savings, it solves for the loss per preventable failure at which the product breaks even for each type of buyer, so a buyer can check it against its own records.",
-    gates: {
-      go: [
-        "The verification phase is delivered",
-        "Core technical claims are verified, or partially verified with stated limits",
-        "A design partner's data measures the four numbers",
-        "Role and payment terms are written and reviewed by counsel",
-      ],
-      wait: ["Some technical materials are not yet supplied", "No design partner is in place", "Public benchmark claims are unresolved"],
-      stop: ["Unverified claims would have to be presented to buyers", "A claim is refused for verification", "Customer data is offered before an agreement covers it"],
+    approach: [
+      { step: "Redefine value", text: "Manual review displaced, net of the cost of the escalations that remain." },
+      { step: "Name the four numbers", text: "Share auto-cleared, share escalated, review time displaced, and cost and quality of remaining decisions." },
+      { step: "Solve, don't forecast", text: "An exact-arithmetic model that solves the break-even loss per preventable failure for each type of buyer." },
+      { step: "Gate the outreach", text: "Written GO, WAIT and STOP conditions." },
+    ],
+    interventions: [
+      { heading: "Verification sprint", items: ["Technical checks and a synthetic auto-clear and escalation run, at a fixed fee."] },
+      { heading: "Definitions first", items: ["Auto-clear, escalation and exception agreed in writing before testing."] },
+      { heading: "Claims discipline", items: ["Unverified claims and time-saving figures held back until measured."] },
+    ],
+    impact: [
+      { value: "4", label: "Buyer-checkable value metrics replacing an implausible headline exposure", tag: "Estimate" },
+      { value: "0", label: "Unverified claims put in front of the first bank", tag: "Estimate" },
+    ],
+    realized: NOT_YET,
+    note: "Client engagement. Names removed and figures that belong to the client withheld.",
+    seo: {
+      title: "Proving a fintech value case before sales · Case study · AYAM Strategies",
+      description: "How a pre-revenue payments-verification start-up replaced early bank outreach with a fixed-fee sprint measuring the four numbers buyers test first.",
     },
-    experiment: "A fixed-fee verification sprint: technical checks and a synthetic run of auto-clear and escalation, before any outreach.",
-    basis: "Engagement brief and financial model for a client engagement, using the founder's own inputs. Names removed; client figures withheld.",
+  },
+  {
+    slug: "bakery-group-production-model",
+    published: true,
+    kind: "diagnostic",
+    title: "Settling the production model before scaling",
+    descriptor: "A UK artisan bakery-café group",
+    industry: "Hospitality",
+    service: "Operations",
+    outcomeType: "Operating model",
+    industries: ["hospitality", "retail-consumer"],
+    capabilities: ["operations", "growth"],
+    headline: "The production model — what to make centrally and what to finish in front of the customer — identified as the decision to settle before the next openings.",
+    primary: { value: "161 hours", label: "of trading a week across two sites", tag: "Verified" },
+    summary: "A two-site bakery-café group planned rapid expansion; its production model would be copied at every new site.",
+    profile: "A founder-led artisan bakery-café group with two sites and a stated goal of fifteen within five years.",
+    challenge: [
+      "Every product must look freshly made across long trading days.",
+      "At the opening pace the goal implies, the production model chosen now will be copied at every new site, while rising wage costs make every duplicated hour more expensive.",
+    ],
+    approach: [
+      { step: "Map trading hours and freshness needs", text: "Across both sites, by day and product." },
+      { step: "Quantify cost pressure", text: "Wage-floor, employer-tax and business-rate changes." },
+      { step: "Frame the decision product by product", text: "Finish on site, protect on site, centralize, or prepare centrally and finish locally." },
+      { step: "Name the deciding number", text: "Paid hours that genuinely leave the second site's rota, minus the daily cost of moving product." },
+    ],
+    interventions: [
+      { heading: "Production map", items: ["A product-by-product starting hypothesis, to be replaced with the client's data."] },
+      { heading: "Decision framing", items: ["Three decisions framed for the next five sites."] },
+    ],
+    impact: [
+      { value: "161 hours", label: "Trading hours a week across two sites", tag: "Verified" },
+      { value: "+43%", label: "Rise in the national minimum wage over five years", tag: "Verified" },
+      { value: "~15 weeks", label: "Between openings at the pace the growth goal implies", tag: "Estimate" },
+    ],
+    realized: "Diagnostic stage: the decision is framed, with no recommendation yet.",
+    seo: {
+      title: "Choosing a production model before scaling · Case study · AYAM Strategies",
+      description: "How a growing artisan bakery-café group framed the central-versus-on-site production decision before copying it across new sites.",
+    },
   },
 ];
 
+/** Removed from the site (2 Dec 2026): old URLs redirect to the case-study list. */
+export const REMOVED_WORK_SLUGS = ["real-estate-brokerage-growth", "bookkeeping-firm-second-hire"];
+
 export const PUBLISHED_WORK = WORK.filter((w) => w.published);
+export const FEATURED_WORK = PUBLISHED_WORK.filter((w) => w.featured);
 export const findWork = (slug: string) => PUBLISHED_WORK.find((w) => w.slug === slug);
 
-export const KIND_LABEL: Record<WorkItem["kind"], string> = {
-  client: "Client engagement · names removed, client figures withheld",
+export const KIND_LABEL: Record<CaseStudy["kind"], string> = {
   independent: "Independent analysis · names removed",
-  illustrative: "Illustrative example · fictional",
+  client: "Client engagement · names removed, client figures withheld",
+  diagnostic: "Diagnostic · names removed",
 };

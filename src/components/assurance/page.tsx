@@ -7,6 +7,7 @@ import { useFitRow, useHeroTilt } from "@/lib/motion";
 import { NAVIGATOR_EVENT, NAVIGATOR_KEY } from "@/lib/navigator";
 import { PUBLISHED_CAPABILITIES } from "@/lib/capabilities";
 import { INDUSTRIES } from "@/lib/industries";
+import { FEATURED_WORK } from "@/lib/our-work";
 import { PUBLISHED_ARTICLES } from "@/lib/research";
 import { relayInquiry, sendInquiry } from "@/lib/send-inquiry";
 import type { DecisionKind } from "@/lib/brief";
@@ -898,76 +899,28 @@ function Pricing({
   );
 }
 
-// Case-study slider: one large slide at a time, Previous / Next, no autoplay. Names removed; not past clients.
-const SAMPLES: { label: string; q: string; finding: string; labels: [string, string][]; verdict: "GO" | "WAIT"; slug: string }[] = [
-  {
-    label: "A US seed-cracker brand",
-    q: "Should a second production line fill, and does that reach a nine-figure sales goal?",
-    finding:
-      "Small packs earned about 2.7× more per ounce than the large club-store box. Same product, same oven. Filling both lines at today's mix looked like roughly double this year's sales: useful, but not the long goal on its own. The lever was price per ounce, not just more packs.",
-    labels: [["Pack price gap", "Verified"], ["Two-line sales range", "Estimate"], ["Customer payment terms", "Unknown"]],
-    verdict: "GO",
-    slug: "snack-brand-second-production-line",
-  },
-  {
-    label: "A Brazilian premium food brand",
-    q: "Where should corporate gifting, new stores, and franchise partners start?",
-    finding:
-      "Year-end bonus pay in the country is large and lands heavily where the brand already sells, so gifting learns fast before Christmas, then feeds store and franchise maps. A scored shortlist of real companies came first; high-income districts at about 3× the city average ranked for stores.",
-    labels: [["Bonus-pay calendar", "Verified"], ["District income multiple", "Estimate"], ["Margin per gift kit", "Unknown"]],
-    verdict: "GO",
-    slug: "premium-food-brand-growth-sequence",
-  },
-  {
-    label: "A Japanese craft-export business",
-    q: "How many custom projects can it carry at once, and on what terms?",
-    finding:
-      "Each project commits maker costs months before final payment. Workshop capacity caps the business at four standard projects, and a severe run of delays and remakes leaves a funding gap. A 75% advance, currency pass-through and shared remake liability turn the answer from wait to go.",
-    labels: [["Workshop capacity", "Estimate"], ["Stressed margin", "Estimate"], ["Remake liability terms", "Unknown"]],
-    verdict: "WAIT",
-    slug: "craft-export-project-capacity",
-  },
-  {
-    label: "A US health-insurance agency",
-    q: "Before the enrollment deadline, should scarce team hours go to renewals or to new customers?",
-    finding:
-      "At stand-in figures, calling existing members keeps about $22 per team hour against about $9 for winning new ones, and the work that cannot wait already exceeds the hours available. The call flips only if fewer than 7 in 100 called members stay because of the call.",
-    labels: [["Enrollment deadline", "Verified"], ["Net kept per team hour", "Estimate"], ["Members kept by a call", "Unknown"]],
-    verdict: "GO",
-    slug: "insurance-agency-enrollment-hours",
-  },
-  {
-    label: "A UK consumer records service",
-    q: "Launch now, or test who pays first?",
-    finding:
-      "The need is documented, but subscriptions lose money on each customer before any acquisition cost. Only a one-off dispute pack works on paper, so a 90-day pilot at two prices, sold directly and through referral partners, comes before any launch.",
-    labels: [["Ombudsman complaints", "Verified"], ["Pack break-even", "Estimate"], ["Willingness to pay", "Unknown"]],
-    verdict: "WAIT",
-    slug: "consumer-records-service-launch",
-  },
-];
-
-const TAG: Record<string, string> = { Verified: "t-v", Estimate: "t-e", Unknown: "t-u" };
+// Case-study slider: the three featured case studies, Previous / Next, no autoplay. Names removed.
+const TAG: Record<string, string> = { Verified: "t-v", Estimate: "t-e", Assumption: "t-u", Illustrative: "t-u" };
 
 function Proof() {
   const [i, setI] = useState(0);
-  const n = SAMPLES.length;
+  const n = FEATURED_WORK.length;
   const rtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
   const go = (k: number) => setI(Math.max(0, Math.min(n - 1, k)));
   return (
     <section className="a-sec a-sec-alt" id="proof" aria-labelledby="proof-h">
       <div className="a-wrap">
-        <p className="a-eyebrow">Sample analyses</p>
+        <p className="a-eyebrow">Case studies</p>
         <h2 id="proof-h">Proof you can check.</h2>
         <p className="a-body">
-          Sample analyses built from public data, to show the method. Names removed. These are not past clients. Every
-          claim is labeled, and each ends with a short, plain answer.
+          Selected case studies with names and identifying details removed. Each shows the challenge, the approach and the
+          figures behind the call, every one labeled.
         </p>
         <div
           className="a-cs"
           role="region"
           aria-roledescription="carousel"
-          aria-label="Sample analyses"
+          aria-label="Featured case studies"
           onKeyDown={(e) => {
             const step = rtl ? -1 : 1;
             if (e.key === "ArrowRight") { e.preventDefault(); go(i + step); }
@@ -976,7 +929,7 @@ function Proof() {
         >
           <div className="a-cs-viewport">
             <div className="a-cs-track" style={{ transform: `translateX(${(rtl ? 1 : -1) * i * 100}%)` }}>
-              {SAMPLES.map((c, k) => (
+              {FEATURED_WORK.map((c, k) => (
                 <article
                   key={c.slug}
                   className="a-cs-slide"
@@ -987,18 +940,22 @@ function Proof() {
                   inert={k === i ? undefined : true}
                 >
                   <div>
-                    <p className="a-cs-label">{c.label}</p>
-                    <h3 className="a-cs-title"><Link to="/our-work/$slug" params={{ slug: c.slug }}>{c.q}</Link></h3>
-                    <p className={`be-verdict ${c.verdict === "GO" ? "is-go" : "is-wait"}`} data-no-i18n>{c.verdict}</p>
+                    <p className="a-cs-label">{c.industry}</p>
+                    <h3 className="a-cs-title"><Link to="/our-work/$slug" params={{ slug: c.slug }}>{c.headline}</Link></h3>
+                    <p className="a-cs-metric">
+                      <b>{c.primary.value}</b>
+                      <span>{c.primary.label}</span>
+                      <em className={TAG[c.primary.tag]}>{c.primary.tag}</em>
+                    </p>
                   </div>
                   <div>
-                    <p className="a-cs-finding">{c.finding}</p>
-                    <ul className="a-tags">
-                      {c.labels.map(([lbl, t]) => (
-                        <li key={lbl}><span>{lbl}</span><em className={TAG[t]}>{t}</em></li>
-                      ))}
+                    <p className="a-cs-sub">{c.descriptor}</p>
+                    <p className="a-cs-finding">{c.summary}</p>
+                    <ul className="cs-tags">
+                      <li>{c.service}</li>
+                      <li>{c.outcomeType}</li>
                     </ul>
-                    <p className="a-links"><Link to="/our-work/$slug" params={{ slug: c.slug }}>Read the full analysis</Link></p>
+                    <p className="a-links"><Link to="/our-work/$slug" params={{ slug: c.slug }}>Read case study</Link></p>
                   </div>
                 </article>
               ))}
@@ -1013,7 +970,7 @@ function Proof() {
           </div>
         </div>
         <p className="a-links">
-          <Link to="/our-work">See all decision analyses</Link>
+          <Link to="/our-work">See all case studies</Link>
           <Link to="/methodology">How the method works</Link>
         </p>
       </div>

@@ -56,3 +56,10 @@ Light only (white). There is no dark theme and no theme toggle.
 - Page width: 1,400px from 1440px screens, 1,520px from 1800px.
 - Dropdowns: always `Select` from `src/components/select.tsx`, never a native `<select>`.
 - Motion rules: one slider per page, no autoplay, reveals once, hover lift ≤ 6px, buttons never scale above 1.0 on hover, everything off under `prefers-reduced-motion`.
+
+## Release 4 case studies (existing tokens only)
+- Tags: `.cs-tags` (industry chip in oxblood, service and outcome in muted).
+- Headline metric: `.cs-hero-metric` (case page) and `.a-cs-metric` (home slider): Newsreader number in oxblood, label, evidence tag.
+- Approach: `.cs-steps` numbered rows; interventions: `.cs-int` grid of `.sp-box` panels; impact: `.cs-metrics` on the evidence-row style.
+- Realized-results note: `.cs-realized` (brass rule, italic). Filters: `.cs-filters` with `Select`, `.cs-clear`, `.cs-count`.
+- Cards: `WorkCard` = `.sp-card.cs-card` with `.cs-card-ind` and `.cs-card-metric`.

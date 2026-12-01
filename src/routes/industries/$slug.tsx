@@ -77,7 +77,7 @@ function IndustryPage() {
 
         {work.length > 0 && (
           <section className="sp-section">
-            <h2>Published analyses in this sector</h2>
+            <h2>Case studies in this sector</h2>
             <ul className="sp-cards">{work.map((w) => <li key={w.slug}><WorkCard w={w} /></li>)}</ul>
           </section>
         )}

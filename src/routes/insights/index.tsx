@@ -17,7 +17,7 @@ export const Route = createFileRoute("/insights/")({
     }),
 });
 
-const KINDS: LibraryKind[] = ["Original research", "Business brief", "Decision playbook", "Decision guide", "Analysis"];
+const KINDS: LibraryKind[] = ["Original research", "Business brief", "Decision playbook", "Decision guide", "Case study"];
 const PAGE = 9;
 
 function Insights() {

@@ -24,7 +24,7 @@ function CapabilityPage() {
   useI18nStart();
   const c = Route.useLoaderData();
   const guides = c.guides.map(findGuide).filter((g) => g !== undefined);
-  const work = PUBLISHED_WORK.filter((w) => w.kind !== "illustrative" && w.capabilities.includes(c.slug)).slice(0, 3);
+  const work = PUBLISHED_WORK.filter((w) => w.capabilities.includes(c.slug)).slice(0, 3);
   const others = PUBLISHED_CAPABILITIES.filter((o) => o.slug !== c.slug);
 
   return (
@@ -94,7 +94,7 @@ function CapabilityPage() {
 
         {work.length > 0 && (
           <section className="sp-section">
-            <h2>Related analyses</h2>
+            <h2>Related case studies</h2>
             <ul className="sp-cards">{work.map((w) => <li key={w.slug}><WorkCard w={w} /></li>)}</ul>
           </section>
         )}

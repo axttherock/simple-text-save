@@ -1,5 +1,14 @@
 # Changelog
 
+## Release 4: case studies (branch `release-4/case-studies`, owner-approved content, not deployed)
+- **11 anonymized case studies** in consulting format: client profile, challenge, approach (4–5 steps), key interventions, labeled impact metrics, realized-results note, CTA "Discuss a similar challenge". No names, places, dates or quotes; client figures withheld on the two client engagements; the bakery case is marked as a diagnostic.
+- **Removed:** the Boston brokerage proposal and the fictional bookkeeping example. Their old URLs redirect (301) to `/our-work` and are gone from the sitemap.
+- **Case studies page** (`/our-work`): filterable grid by Industry, Service and Outcome type (branded dropdowns, clear button, live count). Cards show industry, title, outcome headline, primary metric and "Read case study".
+- **Per-case SEO** title and meta description from the data file.
+- **Home page:** the case slider now shows the three featured cases (snack manufacturer, craft export, insurance agency) with outcome headline, industry, primary metric, challenge summary and "Read case study". 25 new strings translated into all 19 languages.
+- Search and research library list cases as "Case study"; industry and capability pages link to related case studies.
+- Files: `src/lib/our-work.ts`, `src/routes/our-work/index.tsx`, `src/routes/our-work/$slug.tsx`, `src/components/consulting-ui.tsx`, `src/components/assurance/page.tsx`, `src/lib/library.ts`, `src/routes/insights/index.tsx`, `src/routes/industries/$slug.tsx`, `src/routes/capabilities/$slug.tsx`, `src/styles.css` (Release 4 block), `src/lib/i18n/dict/*.json`, `public/sitemap.xml`.
+
 ## Release 3: premium polish (branch `release-3/premium-polish`, owner-approved plan, not deployed)
 - **Header never overlaps:** the header checks its own fit and hides the tagline, then the least important links, showing the menu button when needed (all languages, home and sub-pages). Replaces fixed width cut-offs.
 - **Fills large screens:** page width 1,120px → 1,400px (≥1440px) and 1,520px (≥1800px); hero 64–96px, section headlines 40–56px, body 17–19px.

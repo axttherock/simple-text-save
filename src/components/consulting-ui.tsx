@@ -2,7 +2,7 @@
 // They reuse existing classes only (ob-*, sp-*, be-*), so these pages look like the decision guides and calculator.
 import { Link } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
-import type { Verdict, WorkItem } from "@/lib/our-work";
+import type { CaseStudy } from "@/lib/our-work";
 
 export type Crumb = { label: string; to?: string };
 
@@ -35,36 +35,34 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-const VERDICT_CLASS: Record<Verdict, string> = { GO: "is-go", WAIT: "is-wait", STOP: "", BRIEF: "is-brief" };
-
-export function VerdictBadge({ verdict }: { verdict: Verdict }) {
-  return <p className={`be-verdict ${VERDICT_CLASS[verdict]}`} data-no-i18n>{verdict}</p>;
-}
-
-/** Card for lists of analyses, in the decision-guide card style. */
-export function WorkCard({ w }: { w: WorkItem }) {
+/** Card for case-study lists: industry, title, outcome headline, primary metric, link. */
+export function WorkCard({ w }: { w: CaseStudy }) {
   return (
-    <Link className="ob-glass sp-card" to="/our-work/$slug" params={{ slug: w.slug }}>
-      <VerdictBadge verdict={w.verdict} />
+    <Link className="ob-glass sp-card cs-card" to="/our-work/$slug" params={{ slug: w.slug }}>
+      <span className="cs-card-ind">{w.industry}</span>
       <span className="sp-card-q">{w.title}</span>
-      <span className="sp-card-body">{w.answer}</span>
-      <span className="ex-kind">{w.sector} · {w.region}</span>
-      <span className="sp-card-more">Read the analysis →</span>
+      <span className="sp-card-body">{w.headline}</span>
+      <span className="cs-card-metric">
+        <b data-no-i18n>{w.primary.value}</b>
+        <span>{w.primary.label}</span>
+        <em data-tag={w.primary.tag}>{w.primary.tag}</em>
+      </span>
+      <span className="sp-card-more">Read case study →</span>
     </Link>
   );
 }
 
-export function EvidenceRows({ rows }: { rows: WorkItem["evidence"] }) {
+/** Labeled impact metrics in the evidence-row style. */
+export function MetricRows({ rows }: { rows: CaseStudy["impact"] }) {
   return (
-    <div className="ob-glass sp-example">
+    <div className="ob-glass sp-example cs-metrics">
       <dl>
         {rows.map((r) => (
           <div key={r.label} className="sp-example-row">
-            <dt>{r.label}</dt>
+            <dt data-no-i18n>{r.value}</dt>
             <dd>
-              {r.value && <span data-no-i18n>{r.value} </span>}
+              <span className="cs-metric-label">{r.label}</span>
               <em data-tag={r.tag}>{r.tag}</em>
-              <small>{r.note}</small>
             </dd>
           </div>
         ))}
@@ -72,4 +70,3 @@ export function EvidenceRows({ rows }: { rows: WorkItem["evidence"] }) {
     </div>
   );
 }
-
