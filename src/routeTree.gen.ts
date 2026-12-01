@@ -10,22 +10,44 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BreakEvenRouteImport } from './routes/break-even'
 import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as FirstLookRouteImport } from './routes/first-look'
 import { Route as ForAccountantsRouteImport } from './routes/for-accountants'
+import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as ApiFirstLookRouteImport } from './routes/api/first-look'
 import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiLangRouteImport } from './routes/api/lang'
+import { Route as CapabilitiesIndexRouteImport } from './routes/capabilities/index'
+import { Route as CapabilitiesSlugRouteImport } from './routes/capabilities/$slug'
+import { Route as DecisionLabIndexRouteImport } from './routes/decision-lab/index'
+import { Route as DecisionLabBreakEvenRouteImport } from './routes/decision-lab/break-even'
+import { Route as DecisionLabCashRunwayRouteImport } from './routes/decision-lab/cash-runway'
+import { Route as DecisionLabExpansionRouteImport } from './routes/decision-lab/expansion'
+import { Route as DecisionLabHiringRouteImport } from './routes/decision-lab/hiring'
+import { Route as DecisionLabPricingImpactRouteImport } from './routes/decision-lab/pricing-impact'
 import { Route as DecisionsIndexRouteImport } from './routes/decisions/index'
 import { Route as DecisionsSlugRouteImport } from './routes/decisions/$slug'
+import { Route as IndustriesIndexRouteImport } from './routes/industries/index'
+import { Route as IndustriesSlugRouteImport } from './routes/industries/$slug'
+import { Route as InsightsIndexRouteImport } from './routes/insights/index'
+import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
+import { Route as OurWorkIndexRouteImport } from './routes/our-work/index'
+import { Route as OurWorkSlugRouteImport } from './routes/our-work/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BreakEvenRoute = BreakEvenRouteImport.update({
@@ -48,9 +70,19 @@ const ForAccountantsRoute = ForAccountantsRouteImport.update({
   path: '/for-accountants',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -78,6 +110,47 @@ const ApiLangRoute = ApiLangRouteImport.update({
   path: '/api/lang',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CapabilitiesIndexRoute = CapabilitiesIndexRouteImport.update({
+  id: '/capabilities/',
+  path: '/capabilities/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CapabilitiesSlugRoute = CapabilitiesSlugRouteImport.update({
+  id: '/capabilities/$slug',
+  path: '/capabilities/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionLabIndexRoute = DecisionLabIndexRouteImport.update({
+  id: '/decision-lab/',
+  path: '/decision-lab/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionLabBreakEvenRoute = DecisionLabBreakEvenRouteImport.update({
+  id: '/decision-lab/break-even',
+  path: '/decision-lab/break-even',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionLabCashRunwayRoute = DecisionLabCashRunwayRouteImport.update({
+  id: '/decision-lab/cash-runway',
+  path: '/decision-lab/cash-runway',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionLabExpansionRoute = DecisionLabExpansionRouteImport.update({
+  id: '/decision-lab/expansion',
+  path: '/decision-lab/expansion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionLabHiringRoute = DecisionLabHiringRouteImport.update({
+  id: '/decision-lab/hiring',
+  path: '/decision-lab/hiring',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionLabPricingImpactRoute =
+  DecisionLabPricingImpactRouteImport.update({
+    id: '/decision-lab/pricing-impact',
+    path: '/decision-lab/pricing-impact',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DecisionsIndexRoute = DecisionsIndexRouteImport.update({
   id: '/decisions/',
   path: '/decisions/',
@@ -88,115 +161,264 @@ const DecisionsSlugRoute = DecisionsSlugRouteImport.update({
   path: '/decisions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
+  id: '/industries/',
+  path: '/industries/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesSlugRoute = IndustriesSlugRouteImport.update({
+  id: '/industries/$slug',
+  path: '/industries/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsIndexRoute = InsightsIndexRouteImport.update({
+  id: '/insights/',
+  path: '/insights/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: '/insights/$slug',
+  path: '/insights/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurWorkIndexRoute = OurWorkIndexRouteImport.update({
+  id: '/our-work/',
+  path: '/our-work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurWorkSlugRoute = OurWorkSlugRouteImport.update({
+  id: '/our-work/$slug',
+  path: '/our-work/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/break-even': typeof BreakEvenRoute
   '/checklist': typeof ChecklistRoute
   '/first-look': typeof FirstLookRoute
   '/for-accountants': typeof ForAccountantsRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lang': typeof ApiLangRoute
+  '/capabilities/$slug': typeof CapabilitiesSlugRoute
+  '/decision-lab/break-even': typeof DecisionLabBreakEvenRoute
+  '/decision-lab/cash-runway': typeof DecisionLabCashRunwayRoute
+  '/decision-lab/expansion': typeof DecisionLabExpansionRoute
+  '/decision-lab/hiring': typeof DecisionLabHiringRoute
+  '/decision-lab/pricing-impact': typeof DecisionLabPricingImpactRoute
   '/decisions/$slug': typeof DecisionsSlugRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
+  '/insights/$slug': typeof InsightsSlugRoute
+  '/our-work/$slug': typeof OurWorkSlugRoute
+  '/capabilities/': typeof CapabilitiesIndexRoute
+  '/decision-lab/': typeof DecisionLabIndexRoute
   '/decisions/': typeof DecisionsIndexRoute
+  '/industries/': typeof IndustriesIndexRoute
+  '/insights/': typeof InsightsIndexRoute
+  '/our-work/': typeof OurWorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/break-even': typeof BreakEvenRoute
   '/checklist': typeof ChecklistRoute
   '/first-look': typeof FirstLookRoute
   '/for-accountants': typeof ForAccountantsRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lang': typeof ApiLangRoute
+  '/capabilities/$slug': typeof CapabilitiesSlugRoute
+  '/decision-lab/break-even': typeof DecisionLabBreakEvenRoute
+  '/decision-lab/cash-runway': typeof DecisionLabCashRunwayRoute
+  '/decision-lab/expansion': typeof DecisionLabExpansionRoute
+  '/decision-lab/hiring': typeof DecisionLabHiringRoute
+  '/decision-lab/pricing-impact': typeof DecisionLabPricingImpactRoute
   '/decisions/$slug': typeof DecisionsSlugRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
+  '/insights/$slug': typeof InsightsSlugRoute
+  '/our-work/$slug': typeof OurWorkSlugRoute
+  '/capabilities': typeof CapabilitiesIndexRoute
+  '/decision-lab': typeof DecisionLabIndexRoute
   '/decisions': typeof DecisionsIndexRoute
+  '/industries': typeof IndustriesIndexRoute
+  '/insights': typeof InsightsIndexRoute
+  '/our-work': typeof OurWorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/break-even': typeof BreakEvenRoute
   '/checklist': typeof ChecklistRoute
   '/first-look': typeof FirstLookRoute
   '/for-accountants': typeof ForAccountantsRoute
+  '/methodology': typeof MethodologyRoute
   '/privacy': typeof PrivacyRoute
+  '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
   '/api/first-look': typeof ApiFirstLookRoute
   '/api/geo': typeof ApiGeoRoute
   '/api/lang': typeof ApiLangRoute
+  '/capabilities/$slug': typeof CapabilitiesSlugRoute
+  '/decision-lab/break-even': typeof DecisionLabBreakEvenRoute
+  '/decision-lab/cash-runway': typeof DecisionLabCashRunwayRoute
+  '/decision-lab/expansion': typeof DecisionLabExpansionRoute
+  '/decision-lab/hiring': typeof DecisionLabHiringRoute
+  '/decision-lab/pricing-impact': typeof DecisionLabPricingImpactRoute
   '/decisions/$slug': typeof DecisionsSlugRoute
+  '/industries/$slug': typeof IndustriesSlugRoute
+  '/insights/$slug': typeof InsightsSlugRoute
+  '/our-work/$slug': typeof OurWorkSlugRoute
+  '/capabilities/': typeof CapabilitiesIndexRoute
+  '/decision-lab/': typeof DecisionLabIndexRoute
   '/decisions/': typeof DecisionsIndexRoute
+  '/industries/': typeof IndustriesIndexRoute
+  '/insights/': typeof InsightsIndexRoute
+  '/our-work/': typeof OurWorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/break-even'
     | '/checklist'
     | '/first-look'
     | '/for-accountants'
+    | '/methodology'
     | '/privacy'
+    | '/search'
     | '/terms'
     | '/thank-you'
     | '/api/first-look'
     | '/api/geo'
     | '/api/lang'
+    | '/capabilities/$slug'
+    | '/decision-lab/break-even'
+    | '/decision-lab/cash-runway'
+    | '/decision-lab/expansion'
+    | '/decision-lab/hiring'
+    | '/decision-lab/pricing-impact'
     | '/decisions/$slug'
+    | '/industries/$slug'
+    | '/insights/$slug'
+    | '/our-work/$slug'
+    | '/capabilities/'
+    | '/decision-lab/'
     | '/decisions/'
+    | '/industries/'
+    | '/insights/'
+    | '/our-work/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/break-even'
     | '/checklist'
     | '/first-look'
     | '/for-accountants'
+    | '/methodology'
     | '/privacy'
+    | '/search'
     | '/terms'
     | '/thank-you'
     | '/api/first-look'
     | '/api/geo'
     | '/api/lang'
+    | '/capabilities/$slug'
+    | '/decision-lab/break-even'
+    | '/decision-lab/cash-runway'
+    | '/decision-lab/expansion'
+    | '/decision-lab/hiring'
+    | '/decision-lab/pricing-impact'
     | '/decisions/$slug'
+    | '/industries/$slug'
+    | '/insights/$slug'
+    | '/our-work/$slug'
+    | '/capabilities'
+    | '/decision-lab'
     | '/decisions'
+    | '/industries'
+    | '/insights'
+    | '/our-work'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/break-even'
     | '/checklist'
     | '/first-look'
     | '/for-accountants'
+    | '/methodology'
     | '/privacy'
+    | '/search'
     | '/terms'
     | '/thank-you'
     | '/api/first-look'
     | '/api/geo'
     | '/api/lang'
+    | '/capabilities/$slug'
+    | '/decision-lab/break-even'
+    | '/decision-lab/cash-runway'
+    | '/decision-lab/expansion'
+    | '/decision-lab/hiring'
+    | '/decision-lab/pricing-impact'
     | '/decisions/$slug'
+    | '/industries/$slug'
+    | '/insights/$slug'
+    | '/our-work/$slug'
+    | '/capabilities/'
+    | '/decision-lab/'
     | '/decisions/'
+    | '/industries/'
+    | '/insights/'
+    | '/our-work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   BreakEvenRoute: typeof BreakEvenRoute
   ChecklistRoute: typeof ChecklistRoute
   FirstLookRoute: typeof FirstLookRoute
   ForAccountantsRoute: typeof ForAccountantsRoute
+  MethodologyRoute: typeof MethodologyRoute
   PrivacyRoute: typeof PrivacyRoute
+  SearchRoute: typeof SearchRoute
   TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
   ApiFirstLookRoute: typeof ApiFirstLookRoute
   ApiGeoRoute: typeof ApiGeoRoute
   ApiLangRoute: typeof ApiLangRoute
+  CapabilitiesSlugRoute: typeof CapabilitiesSlugRoute
+  DecisionLabBreakEvenRoute: typeof DecisionLabBreakEvenRoute
+  DecisionLabCashRunwayRoute: typeof DecisionLabCashRunwayRoute
+  DecisionLabExpansionRoute: typeof DecisionLabExpansionRoute
+  DecisionLabHiringRoute: typeof DecisionLabHiringRoute
+  DecisionLabPricingImpactRoute: typeof DecisionLabPricingImpactRoute
   DecisionsSlugRoute: typeof DecisionsSlugRoute
+  IndustriesSlugRoute: typeof IndustriesSlugRoute
+  InsightsSlugRoute: typeof InsightsSlugRoute
+  OurWorkSlugRoute: typeof OurWorkSlugRoute
+  CapabilitiesIndexRoute: typeof CapabilitiesIndexRoute
+  DecisionLabIndexRoute: typeof DecisionLabIndexRoute
   DecisionsIndexRoute: typeof DecisionsIndexRoute
+  IndustriesIndexRoute: typeof IndustriesIndexRoute
+  InsightsIndexRoute: typeof InsightsIndexRoute
+  OurWorkIndexRoute: typeof OurWorkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -206,6 +428,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/break-even': {
@@ -236,11 +465,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForAccountantsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -278,6 +521,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiLangRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/capabilities/': {
+      id: '/capabilities/'
+      path: '/capabilities'
+      fullPath: '/capabilities/'
+      preLoaderRoute: typeof CapabilitiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/capabilities/$slug': {
+      id: '/capabilities/$slug'
+      path: '/capabilities/$slug'
+      fullPath: '/capabilities/$slug'
+      preLoaderRoute: typeof CapabilitiesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision-lab/': {
+      id: '/decision-lab/'
+      path: '/decision-lab'
+      fullPath: '/decision-lab/'
+      preLoaderRoute: typeof DecisionLabIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision-lab/break-even': {
+      id: '/decision-lab/break-even'
+      path: '/decision-lab/break-even'
+      fullPath: '/decision-lab/break-even'
+      preLoaderRoute: typeof DecisionLabBreakEvenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision-lab/cash-runway': {
+      id: '/decision-lab/cash-runway'
+      path: '/decision-lab/cash-runway'
+      fullPath: '/decision-lab/cash-runway'
+      preLoaderRoute: typeof DecisionLabCashRunwayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision-lab/expansion': {
+      id: '/decision-lab/expansion'
+      path: '/decision-lab/expansion'
+      fullPath: '/decision-lab/expansion'
+      preLoaderRoute: typeof DecisionLabExpansionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision-lab/hiring': {
+      id: '/decision-lab/hiring'
+      path: '/decision-lab/hiring'
+      fullPath: '/decision-lab/hiring'
+      preLoaderRoute: typeof DecisionLabHiringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decision-lab/pricing-impact': {
+      id: '/decision-lab/pricing-impact'
+      path: '/decision-lab/pricing-impact'
+      fullPath: '/decision-lab/pricing-impact'
+      preLoaderRoute: typeof DecisionLabPricingImpactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/decisions/': {
       id: '/decisions/'
       path: '/decisions'
@@ -292,23 +591,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DecisionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/': {
+      id: '/industries/'
+      path: '/industries'
+      fullPath: '/industries/'
+      preLoaderRoute: typeof IndustriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/$slug': {
+      id: '/industries/$slug'
+      path: '/industries/$slug'
+      fullPath: '/industries/$slug'
+      preLoaderRoute: typeof IndustriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/': {
+      id: '/insights/'
+      path: '/insights'
+      fullPath: '/insights/'
+      preLoaderRoute: typeof InsightsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights/$slug': {
+      id: '/insights/$slug'
+      path: '/insights/$slug'
+      fullPath: '/insights/$slug'
+      preLoaderRoute: typeof InsightsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-work/': {
+      id: '/our-work/'
+      path: '/our-work'
+      fullPath: '/our-work/'
+      preLoaderRoute: typeof OurWorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-work/$slug': {
+      id: '/our-work/$slug'
+      path: '/our-work/$slug'
+      fullPath: '/our-work/$slug'
+      preLoaderRoute: typeof OurWorkSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   BreakEvenRoute: BreakEvenRoute,
   ChecklistRoute: ChecklistRoute,
   FirstLookRoute: FirstLookRoute,
   ForAccountantsRoute: ForAccountantsRoute,
+  MethodologyRoute: MethodologyRoute,
   PrivacyRoute: PrivacyRoute,
+  SearchRoute: SearchRoute,
   TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,
   ApiFirstLookRoute: ApiFirstLookRoute,
   ApiGeoRoute: ApiGeoRoute,
   ApiLangRoute: ApiLangRoute,
+  CapabilitiesSlugRoute: CapabilitiesSlugRoute,
+  DecisionLabBreakEvenRoute: DecisionLabBreakEvenRoute,
+  DecisionLabCashRunwayRoute: DecisionLabCashRunwayRoute,
+  DecisionLabExpansionRoute: DecisionLabExpansionRoute,
+  DecisionLabHiringRoute: DecisionLabHiringRoute,
+  DecisionLabPricingImpactRoute: DecisionLabPricingImpactRoute,
   DecisionsSlugRoute: DecisionsSlugRoute,
+  IndustriesSlugRoute: IndustriesSlugRoute,
+  InsightsSlugRoute: InsightsSlugRoute,
+  OurWorkSlugRoute: OurWorkSlugRoute,
+  CapabilitiesIndexRoute: CapabilitiesIndexRoute,
+  DecisionLabIndexRoute: DecisionLabIndexRoute,
   DecisionsIndexRoute: DecisionsIndexRoute,
+  IndustriesIndexRoute: IndustriesIndexRoute,
+  InsightsIndexRoute: InsightsIndexRoute,
+  OurWorkIndexRoute: OurWorkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -29,7 +29,7 @@ function ThankYouPage() {
         </ol>
         <div className="ob-glass" style={{ padding: 24, marginTop: 28, maxWidth: 640 }}>
           <p style={{ marginTop: 0 }}>While you wait, see the format of a written view: <a href="/AYAM-Sample-Decision-Report.pdf" target="_blank" rel="noopener">sample report (PDF)</a>.</p>
-          <p style={{ marginBottom: 0 }}>Nothing arrived after a working day? Check your spam folder, or write to me: <a href="mailto:axtsam30@gmail.com">axtsam30@gmail.com</a>.</p>
+          <p style={{ marginBottom: 0 }}>Nothing arrived after a working day? Check your spam folder, or write to me: <a href="mailto:ayam.analytics@gmail.com">ayam.analytics@gmail.com</a>.</p>
         </div>
         <p style={{ marginTop: 28 }}><Link to="/">Back to AYAM Strategies</Link></p>
       </main>

@@ -1,0 +1,50 @@
+# Design system (existing — do not redesign)
+
+Source of truth: `src/styles.css`. Release 1 added **no new colours, fonts or radii**; only six utility lines at the end of the file, built from existing tokens.
+
+## Brand assets (never modify)
+- Logo: `src/components/assurance/as-mark.tsx` (inline SVG "AS" monogram with laurel wreath).
+- Background watermark: `src/components/assurance/watermark.tsx`, `src/components/assurance/wreath.ts`.
+- Files: `public/brand/as-monogram.svg`, `public/favicon.svg`, `public/ayam-logo.png`, `public/og.jpg`.
+
+## Theme
+Light only (white). There is no dark theme and no theme toggle.
+
+| Token | Value | Use |
+|---|---|---|
+| `--color-paper` | `#ffffff` | Page background |
+| `--color-panel` | `#f8f8f7` | Panels, cards (`.ob-glass`) |
+| `--color-ink` | `#1c1a17` | Text |
+| `--color-muted` | `#4f483f` | Secondary text |
+| `--color-line` | `#dcd6cc` | Rules and borders |
+| `--color-ox` | `#6e1f2a` | Oxblood accent, buttons, kickers |
+| `--color-brass-dark` | `#7a5a2e` | Estimate label, WAIT |
+| `--color-green` | `#2f5233` | Verified label, GO |
+
+## Typography (two-family system, 1 Dec 2026)
+- Headlines: **Source Serif 4**, 600 for h1/h2, 500 for h3 and titles; italic 500 for emphasis (e.g. "*count.*").
+- Body, navigation, buttons, UI: **Inter**, 400 body / 500 UI; body 16.5px (17.5px from 960px), line height 1.7.
+- Labels, dates, categories: **Inter**, uppercase, letter-spacing 0.06em.
+- Logo wordmark ("AYAM / STRATEGIES") keeps Fraunces 600 and IBM Plex Mono, loaded only for its own letters.
+- The hyphen character comes from the visitor's Helvetica/Arial ("AYAM Hyphen" face) because Inter's hyphen is nearly en-dash width.
+- Arabic, Chinese, Japanese and Korean use their script fonts (IBM Plex Sans Arabic, Noto) for non-Latin text.
+
+## Shape and motion
+- Corner radius 2px. No drop shadows on cards. No gradients on content.
+- Motion is limited to existing reveal and slide effects; `prefers-reduced-motion` is respected.
+
+## Component classes to reuse
+- Page shell: `.ob-root`, `SubpageNav`, `.ob-method.sp-main`, `SiteFooter`.
+- Headings: `.ob-kicker`, `.sp-h1`, `.ob-lead.sp-lead`.
+- Sections: `.sp-section`, `.sp-pair` + `.ob-glass.sp-box`, `.sp-list`, `.sp-num`, `.sp-links`.
+- Cards: `.sp-cards` > `.ob-glass.sp-card` (`.sp-card-q`, `.sp-card-body`, `.sp-card-more`).
+- Evidence rows: `.sp-example` > `.sp-example-row`, with `em[data-tag="Verified|Estimate|Assumption|Unknown"]`.
+- Verdicts: `.be-verdict` + `.is-go` / `.is-wait` / (default = STOP) / `.is-brief`.
+- Calculators: `.be-grid`, `.be-form`, `.be-field`, `.be-input`, `.be-result`, `.be-stats`, `.be-stop`.
+- Tables: `.a-table` (wrap in `.ex-scroll` on narrow screens).
+- Calls to action: `SubpageCta`, `.ob-cta`, `.ob-cta-ghost`.
+
+## Release 2 additions (existing tokens only)
+- Typography depth block before the per-script rules in `src/styles.css` (line heights, tracking, spacing). Delete the block to revert.
+- `.a-reviews.is-4` four-across variant of the "What I review" cards for home sections.
+- Navigator (`.nav-*`), research exhibit (`.ex-chart*`), print rules, and header links that collapse into the menu below 1280 px.

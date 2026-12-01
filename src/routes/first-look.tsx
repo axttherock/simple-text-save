@@ -124,15 +124,15 @@ function FirstLookPage() {
         }
         setStatus(
           /activat/i.test(fp?.message ?? "")
-            ? "The enquiry inbox is still being set up. Please email axtsam30@gmail.com directly for now."
-            : "Your enquiry did not send. Please try again, or email axtsam30@gmail.com directly.",
+            ? "The enquiry inbox is still being set up. Please email ayam.analytics@gmail.com directly for now."
+            : "Your enquiry did not send. Please try again, or email ayam.analytics@gmail.com directly.",
         );
         return;
       }
       if (p?.errors) setErrors(p.errors);
       setStatus(p?.message || "Something went wrong. Please try again.");
     } catch {
-      setStatus("Network problem. Please try again, or email axtsam30@gmail.com.");
+      setStatus("Network problem. Please try again, or email ayam.analytics@gmail.com.");
     } finally {
       setBusy(false);
     }

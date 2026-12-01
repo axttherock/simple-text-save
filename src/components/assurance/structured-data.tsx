@@ -26,7 +26,7 @@ export function StructuredData({ faq }: { faq: string[][] }) {
       image: `${SITE}/og.jpg`,
       description:
         "Business consulting for owner-led businesses: an independent, fixed-fee second brain for a lease, loan, key hire, expansion, big purchase or pricing change, with a written go, wait, or stop.",
-      email: "axtsam30@gmail.com",
+      email: "ayam.analytics@gmail.com",
       slogan: "Your second brain",
       areaServed: "Worldwide",
       knowsAbout: ["Business decision analysis", "Small business strategy", "Feasibility review", "Expansion planning", "Pricing decisions"],

@@ -7,7 +7,7 @@ import { MIN_FILL_MS, normalizeUrl, validate, isFreeMail, type FirstLookInput } 
  * Optional hook: set LEADS_WEBHOOK_URL (Vercel env var) to also POST each lead as JSON to a store you control
  * (Google Sheets Apps Script, Airtable/Zapier/Make webhook, a CRM). Best effort; never blocks delivery.
  */
-const INBOX = "axtsam30@gmail.com";
+const INBOX = "ayam.analytics@gmail.com";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });

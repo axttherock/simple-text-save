@@ -1,8 +1,11 @@
 import { useI18nStart } from "@/lib/i18n/use";
-import { SampleReport } from "./sample-report";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { CaseStudies } from "@/components/obsidian/cases";
+import { DecisionNavigator } from "@/components/decision-navigator";
+import { NAVIGATOR_EVENT, NAVIGATOR_KEY } from "@/lib/navigator";
+import { PUBLISHED_CAPABILITIES } from "@/lib/capabilities";
+import { INDUSTRIES } from "@/lib/industries";
+import { PUBLISHED_ARTICLES } from "@/lib/research";
 import { relayInquiry, sendInquiry } from "@/lib/send-inquiry";
 import type { DecisionKind } from "@/lib/brief";
 import { RegionPicker, OPEN_REGION_EVENT } from "@/components/region-picker";
@@ -13,12 +16,11 @@ import { OFFER_END, offerActive } from "@/lib/offer";
 import { StructuredData } from "@/components/assurance/structured-data";
 import { MysteryGift } from "@/components/assurance/mystery-gift";
 import { SiteFooter } from "@/components/subpage-nav";
-import { ThemeSwitch } from "@/components/theme-switch";
 import { useCountUp } from "@/lib/motion";
 import { EXAMPLES, TAG_NAME } from "@/lib/examples";
 import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
 
-const MAIL = "axtsam30@gmail.com";
+const MAIL = "ayam.analytics@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
 const DISCLAIMER =
   "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit or a formal financial review. Final decisions stay with you.";
@@ -144,7 +146,6 @@ export function AssurancePage() {
       <header className="a-head">
         <div className="a-wrap a-head-in">
           <div className="a-head-l">
-            <ThemeSwitch />
             <a className="a-logo" href="#top" aria-label="AYAM Strategies, home" data-no-i18n>
               <AsMark />
               <span className="a-logo-word">AYAM<small>Strategies</small></span>
@@ -153,10 +154,12 @@ export function AssurancePage() {
             <RegionPicker />
           </div>
           <nav className="a-nav" aria-label="Primary">
-            <a href="#how">How it works</a>
+            <Link to="/capabilities">Capabilities</Link>
+            <Link to="/industries">Industries</Link>
+            <Link to="/our-work">Our work</Link>
+            <Link to="/insights">Insights</Link>
+            <Link to="/decision-lab">Decision Lab</Link>
             <a href="#pricing">Pricing</a>
-            <a href="#sample-report">Sample report</a>
-            <a href="#faq">FAQ</a>
           </nav>
           <button type="button" className="a-btn a-btn-sm" onClick={goBook}>
             <span className="a-long">Request a private consultation</span>
@@ -174,10 +177,18 @@ export function AssurancePage() {
           </button>
         </div>
         <nav id="a-menu" className="a-menu" aria-label="Menu" hidden={!menuOpen} onClick={() => setMenuOpen(false)}>
+          <a href="#navigator">Explore your decision</a>
           <a href="#how">How it works</a>
           <a href="#pricing">Pricing</a>
-          <a href="#sample-report">Sample report</a>
           <a href="#faq">FAQ</a>
+          <Link to="/insights">Insights</Link>
+          <Link to="/search">Search</Link>
+          <Link to="/capabilities">Capabilities</Link>
+          <Link to="/industries">Industries</Link>
+          <Link to="/our-work">Our work</Link>
+          <Link to="/decision-lab">Decision Lab</Link>
+          <Link to="/methodology">Methodology</Link>
+          <Link to="/about">About</Link>
           <Link to="/break-even">Free break-even calculator</Link>
           <Link to="/decisions">Decision guides</Link>
           <button type="button" className="a-menu-book" onClick={goBook}>Request a private consultation</button>
@@ -187,15 +198,18 @@ export function AssurancePage() {
         </nav>
       </header>
       <main id="main">
+        {/* Order per the master plan (§7): hero, research, navigator, capabilities, industries, tools, method,
+            sample analyses, independence and fees, founder, questions, consultation. */}
         <Hero country={country} />
-        <Reviews />
-        <WhoChecks />
-        <Why country={country} />
+        <HomeResearch />
+        <DecisionNavigator onHandOff={goBook} />
+        <HomeCapabilities />
+        <HomeIndustries />
+        <HomeTools />
         <How />
-        <Pricing country={country} source={source} />
         <Proof />
-        <SampleReport />
-        <CaseStudies />
+        <Why country={country} />
+        <Pricing country={country} source={source} />
         <About />
         <Faq />
         <Book />
@@ -287,12 +301,12 @@ function Hero({ country }: { country: CountryPrice }) {
         <div>
           <p className="a-eyebrow">Business consulting for owner-led businesses</p>
           <h1>
-            Grow your business with{" "}
-            <em>clear advice.</em>
+            Make your next business decision{" "}
+            <em>count.</em>
           </h1>
           <p className="a-lede">
-            I&apos;m a business consultant. Before you spend on a lease, a loan, a key hire or a new location, I check
-            the numbers and tell you in writing whether to go, wait or stop.
+            Independent, evidence-led consulting for business owners making consequential decisions about growth,
+            investment and operations.
           </p>
           <p className="a-body">
             For a fixed fee, by a date we agree up front, you get a written go, wait, or stop. Every number is labeled
@@ -301,8 +315,8 @@ function Hero({ country }: { country: CountryPrice }) {
             commissions. I come back at 90 days to score the call with you.
           </p>
           <div className="a-actions">
-            <button type="button" className="a-btn" onClick={goBook}>Request a private consultation</button>
-            <a className="a-btn a-btn-ghost" href="#pricing">See fixed prices</a>
+            <a className="a-btn" href="#navigator">Explore your decision</a>
+            <button type="button" className="a-btn a-btn-ghost" onClick={goBook}>Request a private consultation</button>
           </div>
           {offerActive() && (
             <p className="a-tease">
@@ -317,60 +331,6 @@ function Hero({ country }: { country: CountryPrice }) {
 }
 
 // Third item: the decision guide for that topic, or "" for the break-even calculator.
-const REVIEWS = [
-  ["Lease", "Rent, term, and fit-out against the sales the site must make.", "should-i-sign-this-lease"],
-  ["Loan", "Whether the business can carry the payments in a slow month.", "should-i-take-a-business-loan"],
-  ["Key hire", "The revenue a hire must bring in, and by when.", "should-i-hire-full-time"],
-  ["Expansion", "A second site, a new line, or a new market, tested small first.", "should-i-open-a-second-location"],
-  ["Big purchase", "Equipment or software, and how fast it pays back.", ""],
-  ["Pricing change", "What happens to volume and margin if you raise or cut prices.", "should-i-raise-my-prices"],
-];
-
-function Reviews() {
-  return (
-    <section className="a-sec a-sec-tight" aria-labelledby="reviews-h">
-      <div className="a-wrap">
-        <p className="a-eyebrow" id="reviews-h">What I review</p>
-        <ul className="a-reviews">
-          {REVIEWS.map(([t, d, slug]) => (
-            <li key={t}>
-              <b>{t}</b>
-              <span>{d}</span>
-              {slug ? (
-                <Link className="a-review-link" to="/decisions/$slug" params={{ slug }}>Read the guide →</Link>
-              ) : (
-                <Link className="a-review-link" to="/break-even">Try the calculator →</Link>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-function WhoChecks() {
-  return (
-    <section className="a-sec" aria-labelledby="who-h">
-      <div className="a-wrap a-split">
-        <div>
-          <p className="a-eyebrow">Who checks what</p>
-          <h2 id="who-h">Your business consultant for big decisions.</h2>
-        </div>
-        <table className="a-table">
-          <thead>
-            <tr><th scope="col">Who</th><th scope="col">What they check</th></tr>
-          </thead>
-          <tbody>
-                        <tr><th scope="row">Your accountant</th><td>Tax, the books, and how the deal is recorded.</td></tr>
-            <tr className="is-us"><th scope="row">AYAM</th><td>Whether the decision itself makes sense: the numbers, the risks, a small test, and a written stop rule.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}
-
 type StatRow = [string, string, string, number];
 type StatSource = { text: string; url?: string; domain?: string };
 
@@ -617,6 +577,97 @@ function Why({ country }: { country: CountryPrice }) {
   );
 }
 
+// ---------- Home sections added in Release 2 (they reuse the "What I review" card style) ----------
+function HomeResearch() {
+  const items = PUBLISHED_ARTICLES.slice(0, 4);
+  return (
+    <section className="a-sec a-sec-tight" aria-labelledby="research-h">
+      <div className="a-wrap">
+        <p className="a-eyebrow" id="research-h">Research and insights</p>
+        <ul className="a-reviews is-4">
+          {items.map((a) => (
+            <li key={a.slug}>
+              <b>{a.title}</b>
+              <span>{a.type}</span>
+              <Link className="a-review-link" to="/insights/$slug" params={{ slug: a.slug }}>Read →</Link>
+            </li>
+          ))}
+        </ul>
+        <p className="a-links a-sec-more"><Link to="/insights">All research</Link></p>
+      </div>
+    </section>
+  );
+}
+
+function HomeCapabilities() {
+  return (
+    <section className="a-sec" aria-labelledby="caps-h">
+      <div className="a-wrap">
+        <p className="a-eyebrow">Capabilities</p>
+        <h2 id="caps-h">What I analyse.</h2>
+        <p className="a-body">One method for every commitment: labeled evidence, a base and a downside case, and a written go, wait or stop.</p>
+        <ul className="a-reviews is-4 a-mt-sm">
+          {PUBLISHED_CAPABILITIES.map((c) => (
+            <li key={c.slug}>
+              <b>{c.name}</b>
+              <span>{c.summary}</span>
+              <Link className="a-review-link" to="/capabilities/$slug" params={{ slug: c.slug }}>See the approach →</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function HomeIndustries() {
+  return (
+    <section className="a-sec a-sec-alt" aria-labelledby="ind-h">
+      <div className="a-wrap">
+        <p className="a-eyebrow">Industries</p>
+        <h2 id="ind-h">The decisions owners face, sector by sector.</h2>
+        <ul className="a-reviews is-4 a-mt-sm">
+          {INDUSTRIES.map((i) => (
+            <li key={i.slug}>
+              <b>{i.name}</b>
+              <Link className="a-review-link" to="/industries/$slug" params={{ slug: i.slug }}>See the decisions →</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const TOOLS: [string, string, string][] = [
+  ["Break-even calculator", "The month it pays for itself, and the cash it needs.", "/break-even"],
+  ["Hiring feasibility", "What a hire costs, and the gross profit it must add.", "/decision-lab/hiring"],
+  ["Cash runway", "Months until cash falls below your safety floor.", "/decision-lab/cash-runway"],
+  ["Pricing impact", "The most volume you can lose before a price rise stops paying.", "/decision-lab/pricing-impact"],
+];
+
+function HomeTools() {
+  return (
+    <section className="a-sec" aria-labelledby="tools-h">
+      <div className="a-wrap">
+        <p className="a-eyebrow">Decision Lab</p>
+        <h2 id="tools-h">Check the numbers yourself.</h2>
+        <p className="a-body">Free tools that run in your browser. Nothing you type leaves the page.</p>
+        <ul className="a-reviews is-4 a-mt-sm">
+          {TOOLS.map(([t, d, href]) => (
+            <li key={href}>
+              <b>{t}</b>
+              <span>{d}</span>
+              <a className="a-review-link" href={href}>Open the tool →</a>
+            </li>
+          ))}
+        </ul>
+        <p className="a-links a-sec-more"><Link to="/decision-lab">All tools</Link></p>
+      </div>
+    </section>
+  );
+}
+
 const STEPS = [
   ["01", "Frame one decision", "Name the commitment you are about to sign. Your fee and delivery date are set in writing."],
   ["02", "Label every number", "Each figure is marked Verified, Estimate, or Unknown. If we don't know a number, we say so."],
@@ -638,6 +689,7 @@ function How() {
         <p className="a-links">
           <a href="/AYAM-Sample-Decision-Report.pdf" target="_blank" rel="noopener">Sample Decision Report (PDF)</a>
           <a href="/AYAM-Sample-Decision-Plan.pdf" target="_blank" rel="noopener">Sample Decision Plan (PDF)</a>
+          <Link to="/methodology">The full method</Link>
         </p>
       </div>
     </section>
@@ -885,6 +937,10 @@ function Proof() {
             </details>
           ))}
         </div>
+        <p className="a-links">
+          <Link to="/our-work">See all decision analyses</Link>
+          <Link to="/methodology">How the method works</Link>
+        </p>
       </div>
     </section>
   );
@@ -905,6 +961,7 @@ function About() {
           </p>
           <p className="a-links">
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+            <Link to="/about">More about AYAM</Link>
             <Link to="/privacy">How I handle your data</Link>
           </p>
         </div>
@@ -949,6 +1006,28 @@ function Faq() {
 }
 
 function Book() {
+  const formRef = useRef<HTMLFormElement>(null);
+  // Answers carried over from the Decision Navigator, only after the visitor ticked the consent box.
+  useEffect(() => {
+    const apply = () => {
+      const form = formRef.current;
+      if (!form) return;
+      try {
+        const raw = sessionStorage.getItem(NAVIGATOR_KEY);
+        if (!raw) return;
+        sessionStorage.removeItem(NAVIGATOR_KEY);
+        const v = JSON.parse(raw) as { decision?: string; size?: string };
+        const decision = form.elements.namedItem("decision") as HTMLTextAreaElement | null;
+        const size = form.elements.namedItem("decisionSize") as HTMLSelectElement | null;
+        if (decision && v.decision && !decision.value) decision.value = v.decision;
+        if (size && v.size && [...size.options].some((o) => o.value === v.size)) size.value = v.size;
+        decision?.focus({ preventScroll: true });
+      } catch { /* ignore */ }
+    };
+    apply();
+    window.addEventListener(NAVIGATOR_EVENT, apply);
+    return () => window.removeEventListener(NAVIGATOR_EVENT, apply);
+  }, []);
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -999,7 +1078,7 @@ function Book() {
             <li><span className="a-num">3</span> If a review would help, you get a written scope and a fixed fee. If not, I say so.</li>
           </ol>
         </div>
-        <form className="a-form" onSubmit={onSubmit} noValidate>
+        <form className="a-form" onSubmit={onSubmit} noValidate ref={formRef}>
           <input className="a-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <label>Name<input name="name" required autoComplete="name" /></label>
           <label>Work email<input name="email" type="email" required autoComplete="email" /></label>

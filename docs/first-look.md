@@ -4,11 +4,11 @@ Pages: `/first-look` (landing + enquiry form), `/thank-you` (noindex). Endpoint:
 
 ## Where enquiries go
 1. Browser sends the form to `/api/first-look`: honeypot, minimum 4 s time-to-submit, full server-side validation and sanitizing (`src/lib/first-look.ts`).
-2. Server returns the cleaned payload; the browser relays it to FormSubmit's AJAX endpoint for **axtsam30@gmail.com** (same inbox as the #book form) with subject `New First Look enquiry — {company}`.
+2. Server returns the cleaned payload; the browser relays it to FormSubmit's AJAX endpoint for **ayam.analytics@gmail.com** (same inbox as the #book form) with subject `New First Look enquiry — {company}`.
    (FormSubmit's Cloudflare check blocks server-to-server calls from Vercel, so the relay must come from the browser.)
 3. Only a confirmed FormSubmit success sets the conversion flag and redirects to `/thank-you`.
 
-**Store of record: the inbox.** FormSubmit needs a one-time activation: click "Activate Form" in the FormSubmit email sent to axtsam30@gmail.com.
+**Store of record: the inbox.** FormSubmit needs a one-time activation: click "Activate Form" in the FormSubmit email sent to ayam.analytics@gmail.com.
 
 Optional second store: set Vercel env var `LEADS_WEBHOOK_URL` (e.g. a Google Sheets Apps Script web app, Zapier/Make/Airtable webhook). Each valid lead is POSTed there as JSON (best effort).
 

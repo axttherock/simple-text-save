@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { buildBrief, isKind, type DecisionKind } from "@/lib/brief";
 
-const INBOX = "axtsam30@gmail.com";
+const INBOX = "ayam.analytics@gmail.com";
 
 export type InquiryInput = {
   name: string;
