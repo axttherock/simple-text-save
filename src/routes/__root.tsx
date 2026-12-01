@@ -90,7 +90,7 @@ export const Route = createRootRoute({
       {
         rel: "stylesheet",
         // Newsreader (headlines) + Inter (body, UI) + IBM Plex Mono (numbers, dates, labels).
-        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap",
       },
       {
         // Logo lockup only ("AYAM / STRATEGIES" and the tagline "Your second brain"): unchanged lettering, subset to its letters.
