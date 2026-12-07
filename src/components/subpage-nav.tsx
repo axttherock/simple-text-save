@@ -3,6 +3,7 @@ import { AsMark } from "@/components/assurance/as-mark";
 import { DISCLAIMER, LINKEDIN, MAIL, X_URL } from "@/lib/site";
 import { LinkedInIcon, XIcon } from "@/components/social-icons";
 import { useFitRow } from "@/lib/motion";
+import { Watermark } from "@/components/assurance/watermark";
 
 // Sub-page header fit check: least important links hide first, so nothing overlaps in any language.
 const SUB_ITEMS = ".a-mark, .a-logo-word, .ob-nav-links a";
@@ -12,6 +13,9 @@ const SUB_ORDER = ['.ob-nav-links a[href="/decision-lab"]', '.ob-nav-links a[hre
 export function SubpageNav({ ctaHref = "/#book" }: { ctaHref?: string }) {
   useFitRow(".ob-nav", SUB_ITEMS, SUB_ORDER, "is-tight");
   return (
+    <>
+    {/* Same turning laurel logo behind the page as on the home page. */}
+    <Watermark />
     <header className="ob-nav">
       <Link className="a-logo" to="/" aria-label="AYAM Strategies, home" data-no-i18n>
         <AsMark />
@@ -25,12 +29,10 @@ export function SubpageNav({ ctaHref = "/#book" }: { ctaHref?: string }) {
         <Link to="/insights" className="ob-nav-hide-md">Insights</Link>
         <Link to="/decision-lab" className="ob-nav-hide-md">Decision Lab</Link>
         <Link to="/decisions" className="ob-nav-pill ob-nav-hide-sm">Guides</Link>
-        <a href={ctaHref} className="ob-nav-cta">
-          <span className="a-long">Request a private consultation</span>
-          <span className="a-short">Request a consultation</span>
-        </a>
+        <a href={ctaHref} className="ob-nav-cta">Private consultation</a>
       </nav>
     </header>
+    </>
   );
 }
 

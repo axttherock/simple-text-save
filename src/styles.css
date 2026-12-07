@@ -394,7 +394,7 @@ em.t-v, em.t-e, em.t-u { font: 500 9.5px/1 var(--font-mono); letter-spacing: .05
 #cases .ob-lead { color: var(--color-muted); margin-top: 12px; max-width: 62ch; }
 
 /* ---------- Other pages (privacy, first look, thank you, checklist) ---------- */
-.ob-root { min-height: 100vh; background: var(--color-paper); color: var(--color-ink); }
+.ob-root { min-height: 100vh; background: var(--color-paper); color: var(--color-ink); position: relative; isolation: isolate; }
 .ob-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 max(20px, calc((100% - 1120px) / 2 + 28px)); background: var(--color-paper); border-bottom: 1px solid var(--color-ink); }
 .ob-mark { flex: none; }
 .ob-mark img { height: 36px; width: auto; filter: brightness(0); }
@@ -1237,3 +1237,6 @@ em[data-tag="Assumption"], em[data-tag="Illustrative"] { color: var(--color-mute
 .soc-inline svg { flex: none; }
 .sp-links .soc-inline { width: fit-content; }
 @media (prefers-reduced-motion: reduce) { .soc-links a { transition: none; } }
+/* Home-page watermark behind every sub-page, starting under the 64px sub-page header. */
+.ob-root .a-watermark { inset-block-start: 64px; }
+@media (max-width: 640px) { .ob-root .a-watermark { inset-block-start: 60px; } }

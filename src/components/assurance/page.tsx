@@ -168,10 +168,7 @@ export function AssurancePage() {
             <Link to="/decision-lab">Decision Lab</Link>
             <a href="#pricing">Pricing</a>
           </nav>
-          <button type="button" className="a-btn a-btn-sm" onClick={goBook}>
-            <span className="a-long">Request a private consultation</span>
-            <span className="a-short">Request a consultation</span>
-          </button>
+          <button type="button" className="a-btn a-btn-sm" onClick={goBook}>Private consultation</button>
           <button
             type="button"
             className="a-menu-btn"
