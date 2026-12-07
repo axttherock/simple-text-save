@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { DISCLAIMER, LINKEDIN, pageHead } from "@/lib/site";
+import { DISCLAIMER, LINKEDIN, X_URL, pageHead } from "@/lib/site";
+import { LinkedInIcon, XIcon } from "@/components/social-icons";
 import { useI18nStart } from "@/lib/i18n/use";
 import { SiteFooter, SubpageCta, SubpageNav } from "@/components/subpage-nav";
 import { Breadcrumbs } from "@/components/consulting-ui";
@@ -45,7 +46,8 @@ function About() {
               on request.
             </p>
             <p className="sp-links">
-              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+              <a className="soc-inline" href={LINKEDIN} target="_blank" rel="noopener noreferrer"><LinkedInIcon /><span>LinkedIn profile</span></a>
+              <a className="soc-inline" href={X_URL} target="_blank" rel="noopener noreferrer"><XIcon /><span data-no-i18n>@AyamStrategies</span></a>
             </p>
           </div>
         </section>

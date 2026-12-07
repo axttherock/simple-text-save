@@ -19,6 +19,8 @@ import { OFFER_END, offerActive } from "@/lib/offer";
 import { StructuredData } from "@/components/assurance/structured-data";
 import { MysteryGift } from "@/components/assurance/mystery-gift";
 import { SiteFooter } from "@/components/subpage-nav";
+import { LinkedInIcon, XIcon } from "@/components/social-icons";
+import { X_URL } from "@/lib/site";
 import { useCountUp } from "@/lib/motion";
 import { EXAMPLES, TAG_NAME } from "@/lib/examples";
 import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
@@ -992,7 +994,8 @@ function About() {
             signed on request.
           </p>
           <p className="a-links">
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
+            <a className="soc-inline" href={LINKEDIN} target="_blank" rel="noopener noreferrer"><LinkedInIcon /><span>LinkedIn profile</span></a>
+            <a className="soc-inline" href={X_URL} target="_blank" rel="noopener noreferrer"><XIcon /><span data-no-i18n>@AyamStrategies</span></a>
             <Link to="/about">More about AYAM</Link>
             <Link to="/privacy">How I handle your data</Link>
           </p>

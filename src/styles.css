@@ -1228,3 +1228,12 @@ em[data-tag="Assumption"], em[data-tag="Illustrative"] { color: var(--color-mute
 .cs-metrics em { margin-inline-start: 0; }
 .sp-lead + .sp-small { margin-top: 14px; }
 @media (max-width: 600px) { .cs-metrics .sp-example-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+/* Social profile links: LinkedIn and X marks, single colour. */
+.soc-links { display: flex; gap: 10px; margin: 16px 0 0; }
+.s-foot-brand .soc-links { margin-top: 16px; }
+.soc-links a { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgb(243 237 226 / .35); border-radius: 2px; color: #f3ede2; transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+.soc-links a:hover { background: #f3ede2; color: var(--foot-bg); border-color: #f3ede2; text-decoration: none; }
+.soc-inline { display: inline-flex; align-items: center; gap: 8px; }
+.soc-inline svg { flex: none; }
+.sp-links .soc-inline { width: fit-content; }
+@media (prefers-reduced-motion: reduce) { .soc-links a { transition: none; } }

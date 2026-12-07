@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { AsMark } from "@/components/assurance/as-mark";
-import { DISCLAIMER, LINKEDIN, MAIL } from "@/lib/site";
+import { DISCLAIMER, LINKEDIN, MAIL, X_URL } from "@/lib/site";
+import { LinkedInIcon, XIcon } from "@/components/social-icons";
 import { useFitRow } from "@/lib/motion";
 
 // Sub-page header fit check: least important links hide first, so nothing overlaps in any language.
@@ -47,7 +48,10 @@ export function SiteFooter() {
           <p>Business consulting for owner-led businesses</p>
           <p className="s-foot-contact">
             <a data-no-i18n href={`mailto:${MAIL}`}>{MAIL}</a>
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+          <p className="soc-links">
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><LinkedInIcon /></a>
+            <a href={X_URL} target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><XIcon /></a>
           </p>
         </div>
         <nav aria-label="Services">

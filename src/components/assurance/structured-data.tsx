@@ -36,7 +36,7 @@ export function StructuredData({ faq }: { faq: string[][] }) {
         jobTitle: "Consultant and founder",
         sameAs: ["https://www.linkedin.com/in/akshatsinghchauhan"],
       },
-      sameAs: ["https://www.linkedin.com/in/akshatsinghchauhan"],
+      sameAs: ["https://www.linkedin.com/in/akshatsinghchauhan", "https://x.com/AyamStrategies"],
       makesOffer: plans.map(([name, price, description]) => ({
         "@type": "Offer",
         name,
