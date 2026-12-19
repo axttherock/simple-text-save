@@ -58,7 +58,7 @@ const STEPS = [
   ["Share the decision", "Use the form below. A few minutes. No documents needed yet."],
   ["I review it", "I read what you sent and the public evidence. I reply within one working day to say whether a First Look fits."],
   ["Your First Look", "A short written view: the question, what decides it, assumptions labeled Verified, Estimate or Unknown, a small test, and a point to change course."],
-  ["Talk it through", "Request a private consultation to walk through it together and decide the next step. If the answer is to wait or stop, I say so."],
+  ["Decide the next step", "Reply in writing with any questions. If a Diagnostic or Review would help, you get the terms in writing. If the answer is to wait or stop, I say so."],
 ];
 
 const EMPTY: FirstLookInput = { name: "", email: "", company: "", website: "", country: "", revenue: "", category: "", timeline: "", challenge: "" };

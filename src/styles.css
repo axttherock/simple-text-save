@@ -1240,3 +1240,17 @@ em[data-tag="Assumption"], em[data-tag="Illustrative"] { color: var(--color-mute
 /* Home-page watermark behind every sub-page, starting under the 64px sub-page header. */
 .ob-root .a-watermark { inset-block-start: 64px; }
 @media (max-width: 640px) { .ob-root .a-watermark { inset-block-start: 60px; } }
+/* Decision Diagnostic: written entry offer above the three plans (existing tokens only). */
+.a-tease a { color: var(--color-ox); font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; }
+.a-tease a:hover { border-bottom-width: 2px; }
+.a-diag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px 48px; margin: 0 0 32px; padding: 28px 28px 30px; background: var(--color-panel); border: 1px solid var(--color-ox); box-shadow: 6px 6px 0 var(--color-paper2); scroll-margin-top: 96px; }
+.a-diag h3 { font: 400 clamp(26px, 2.6vw, 34px)/1.15 var(--font-display); margin: 0; }
+.a-diag .a-price { margin: 12px 0 8px; }
+.a-diag-body p { margin: 0 0 12px; }
+.a-diag-credit { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; color: var(--color-muted); }
+.a-diag-credit b { color: var(--color-ink); font: 400 15px var(--font-mono); margin-inline-start: 6px; }
+.a-diag-start b { color: var(--color-ink); }
+.a-diag .a-btn { margin-top: 4px; }
+.a-promises:has(> div:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+@media (max-width: 960px) { .a-promises:has(> div:nth-child(3)) { grid-template-columns: 1fr; } .a-promises > div + div { border-top: 1px solid var(--color-line); } }
+@media (max-width: 760px) { .a-diag { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; } }

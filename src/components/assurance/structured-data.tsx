@@ -9,6 +9,7 @@ export function StructuredData({ faq }: { faq: string[][] }) {
   const us = findCountry("US");
   const plans: [string, string, string][] = us
     ? [
+        ["Decision Diagnostic", us.diagnostic ?? "", "Five business days, entirely in writing: a 2-page go, wait, or stop, credited toward a full Review within 60 days."],
         ["Review", us.review, "One decision, checked on paper: the numbers, the risks, and a clear go, wait, or stop."],
         ["Review + Test", us.reviewTest, "Everything in Review, plus one small test before the big spend."],
         ["Assured Rollout", us.rollout, "Everything in Review + Test, plus a staged rollout written out step by step."],

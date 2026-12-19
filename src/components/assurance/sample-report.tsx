@@ -1,4 +1,3 @@
-import { offerActive } from "@/lib/offer";
 
 const OPTIONS: [string, string][] = [
   ["A. Hire a full-time senior bookkeeper now", "Frees about two owner days a week, but adds a fixed salary before the new client work is signed."],
@@ -61,9 +60,6 @@ export function SampleReport() {
             </ol>
           </div>
         </article>
-        {offerActive() && (
-          <p className="a-small">Through Dec 31: list up to three decisions and I answer one, complimentary, in a report like this.</p>
-        )}
       </div>
     </section>
   );

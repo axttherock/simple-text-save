@@ -45,7 +45,7 @@ function Methodology() {
         <section className="sp-section">
           <h2>Five stages</h2>
           <ol className="sp-list sp-num">
-            <li><b>Diagnose.</b> <span>At a private consultation you describe the decision. I name the number that decides it, and say if a review would not help.</span></li>
+            <li><b>Diagnose.</b> <span>In five short written questions you describe the decision. I name the number that decides it, and say if a review would not help.</span></li>
             <li><b>Frame.</b> <span>One decision, the realistic options, a fixed fee and a delivery date, agreed in writing before work starts.</span></li>
             <li><b>Analyse.</b> <span>Every figure is labeled and checked against its source. A base case, a downside case and the strongest case against.</span></li>
             <li><b>Decide.</b> <span>A written GO, WAIT or STOP, with gates, a reversal threshold and, where the answer is "not yet", a small test with its own budget.</span></li>

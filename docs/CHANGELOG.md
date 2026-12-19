@@ -1,5 +1,13 @@
 # Changelog
 
+## Decision Diagnostic offer (branch `diagnostic-offer`, owner-approved)
+- **Complimentary report removed:** hero line, "Introductory offer" block, sample-report note, accountant client note and terms section 6. `src/lib/offer.ts` and the `anchor` prices are deleted.
+- **Decision Diagnostic** ($950 US / £750 UK; other countries see US$950 invoiced in USD) is the entry offer: hero line linking to `#diagnostic`, and a "Start here" card above the three plans. The fee is credited toward a full Review within 60 days.
+- **No calls before payment:** scoping call, first consultation and confirm-a-time steps replaced with five written triage questions, written Q&A and a 90-day written scorecard. An optional results call after work starts. New "In writing" promise: no sales calls, no slide decks.
+- **UK pricing:** Review £3,200, dental Review £3,600. US unchanged.
+- **Payment copy:** bank transfer against a signed engagement letter and invoice; bank details only inside that signed process (homepage notes and terms section 4).
+- 26 new homepage strings translated into all 19 languages; obsolete offer and call strings removed from the dictionaries.
+
 ## Release 4: case studies (branch `release-4/case-studies`, owner-approved content, not deployed)
 - **11 anonymized case studies** in consulting format: client profile, challenge, approach (4–5 steps), key interventions, labeled impact metrics, realized-results note, CTA "Discuss a similar challenge". No names, places, dates or quotes; client figures withheld on the two client engagements; the bakery case is marked as a diagnostic.
 - **Removed:** the Boston brokerage proposal and the fictional bookkeeping example. Their old URLs redirect (301) to `/our-work` and are gone from the sitemap.

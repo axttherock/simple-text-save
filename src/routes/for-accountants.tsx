@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18nStart, useLang } from "@/lib/i18n/use";
 import { t } from "@/lib/i18n/runtime";
-import { OFFER_END, offerActive } from "@/lib/offer";
 import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
 
 import { MAIL, SITE, pageHead } from "@/lib/site";
@@ -19,11 +18,10 @@ export const Route = createFileRoute("/for-accountants")({
 });
 
 function clientNote() {
-  const offer = offerActive() ? " " + t("Your first Decision Report is complimentary until {date}.", { date: t(OFFER_END) }) : "";
   return (
     t(
       "Hi [name], before you sign [the lease / the loan / the new hire], it may be worth having a second brain look at the decision itself. AYAM Strategies gives owners a short written go, wait, or stop, with every number labelled and a small test before the big spend. Fixed fee, agreed up front.",
-    ) + `${offer} ${SITE}`
+    ) + ` ${SITE}`
   );
 }
 

@@ -15,7 +15,6 @@ import { RegionPicker, OPEN_REGION_EVENT } from "@/components/region-picker";
 import { getEntry, onEntry } from "@/lib/i18n/runtime";
 import { AsMark } from "@/components/assurance/as-mark";
 import { Watermark } from "@/components/assurance/watermark";
-import { OFFER_END, offerActive } from "@/lib/offer";
 import { StructuredData } from "@/components/assurance/structured-data";
 import { MysteryGift } from "@/components/assurance/mystery-gift";
 import { SiteFooter } from "@/components/subpage-nav";
@@ -23,7 +22,7 @@ import { LinkedInIcon, XIcon } from "@/components/social-icons";
 import { X_URL } from "@/lib/site";
 import { useCountUp } from "@/lib/motion";
 import { EXAMPLES, TAG_NAME } from "@/lib/examples";
-import { COUNTRIES, DEFAULT_COUNTRY, findCountry, type CountryPrice } from "@/lib/country-pricing";
+import { COUNTRIES, DEFAULT_COUNTRY, DIAGNOSTIC_FALLBACK, findCountry, type CountryPrice } from "@/lib/country-pricing";
 
 const MAIL = "ayam.analytics@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
@@ -204,7 +203,7 @@ export function AssurancePage() {
       <main id="main">
         {/* Order per the master plan (§7): hero, research, navigator, capabilities, industries, tools, method,
             sample analyses, independence and fees, founder, questions, consultation. */}
-        <Hero country={country} />
+        <Hero />
         <HomeResearch />
         <DecisionNavigator onHandOff={goBook} />
         <HomeCapabilities />
@@ -289,7 +288,7 @@ function ExampleCards() {
   );
 }
 
-function Hero({ country }: { country: CountryPrice }) {
+function Hero() {
   return (
     <section className="a-hero" id="top">
       <div className="a-wrap a-hero-grid">
@@ -307,17 +306,15 @@ function Hero({ country }: { country: CountryPrice }) {
             For a fixed fee, by a date we agree up front, you get a written go, wait, or stop. Every number is labeled
             Verified, Estimate, or Unknown. You also get the conditions that would prove the call wrong, and a small test
             if the answer is &ldquo;not yet.&rdquo; I&apos;m paid the same whatever the answer, and I take no
-            commissions. I come back at 90 days to score the call with you.
+            commissions. At 90 days, I score the decision with you in writing.
           </p>
           <div className="a-actions">
             <a className="a-btn" href="#navigator">Explore your decision</a>
             <button type="button" className="a-btn a-btn-ghost" onClick={goBook}>Request a private consultation</button>
           </div>
-          {offerActive() && (
-            <p className="a-tease">
-              {`Through ${OFFER_END}: your first Decision Report`} <s>{country.anchor}</s> <strong>complimentary</strong>.
-            </p>
-          )}
+          <p className="a-tease">
+            <a href="#diagnostic">Decision Diagnostic — $950 (UK £750), credited toward a full Review. Everything before payment is in writing.</a>
+          </p>
         </div>
         <div className="a-hero-stage">
           <span className="a-hero-panel p2" aria-hidden="true" />
@@ -726,13 +723,13 @@ const PLANS: Plan[] = [
     time: "Usually about 3 weeks, on a date set in writing.",
     terms: "50% to start, 50% when the report is delivered.",
     gets: [
-      "A scoping call to frame your one decision",
+      "Five written triage questions to frame your one decision",
       "Every number labeled Verified, Estimate, or Unknown",
       "A base case and a downside case",
       "The case against: the strongest reasons not to go ahead",
       "A 2-3 page go, wait, or stop report plus the Excel model",
-      "A results call and two rounds of review",
-      "A 90-day follow-up call to score the decision",
+      "Two rounds of written Q&A on the report (a results call if you prefer, once we start)",
+      "A 90-day written scorecard",
       "Reviewed and approved by me",
     ],
     gaps: [
@@ -742,7 +739,7 @@ const PLANS: Plan[] = [
       ["One exact price.", "Most firms show a range or a starting price. Here, one fixed fee with no hourly billing."],
     ],
     provide: "The decision you are weighing and the figures you already trust. Full books are not needed.",
-    receive: "A 2-3 page Decision Report, personally reviewed by me, the Excel model, a results call, and a 90-day follow-up.",
+    receive: "A 2-3 page Decision Report, personally reviewed by me, the Excel model, written Q&A, and a 90-day written scorecard.",
     excludes: "Running the test, implementation, lender packages, and legal, tax, or accounting advice.",
   },
   {
@@ -775,7 +772,7 @@ const PLANS: Plan[] = [
     name: "Assured Rollout",
     key: "rollout",
     body: "Everything in Review + Test, plus a staged rollout written out step by step.",
-    time: "Timeline agreed on the first consultation.",
+    time: "Timeline agreed in writing before work starts.",
     terms: "40% to start, 30% at the midpoint review, 30% when the final plan is delivered.",
     gets: [
       "Everything in Review + Test",
@@ -797,6 +794,43 @@ const PLANS: Plan[] = [
   },
 ];
 
+// Written entry offer above the three plans. US and UK have local prices; elsewhere the US fee, invoiced in USD.
+function Diagnostic({ country }: { country: CountryPrice }) {
+  const local = Boolean(country.diagnostic);
+  const price = country.diagnostic ?? DIAGNOSTIC_FALLBACK.price;
+  const currency = local ? country.currency : DIAGNOSTIC_FALLBACK.currency;
+  return (
+    <article className="a-diag" id="diagnostic" aria-labelledby="diag-h">
+      <div className="a-diag-head">
+        <p className="a-eyebrow">Start here</p>
+        <h3 id="diag-h">Decision Diagnostic</h3>
+        <p className="a-price">
+          <span data-no-i18n>{price}</span>
+          <small>{currency}</small>
+        </p>
+        <p className="a-small">Five business days, entirely in writing.</p>
+      </div>
+      <div className="a-diag-body">
+        <p>
+          A 2-page go, wait, or stop with every number labeled Verified, Estimate, or Unknown, the downside case, and the
+          point at which to stop. Three business days of written Q&amp;A included.
+        </p>
+        <p>The fee is credited toward a full Review if you proceed within 60 days.</p>
+        <ul className="a-diag-credit">
+          <li><span>Review</span> <b data-no-i18n>{country.review}</b></li>
+          {country.dental && <li><span>Dental and healthcare practices</span> <b data-no-i18n>{country.dental}</b></li>}
+        </ul>
+        <p className="a-diag-start">
+          <b>Start by answering five short questions in writing.</b>{" "}
+          <span>If your decision is under $100k (£80k) or more than 90 days away, I&apos;ll tell you not to buy.</span>
+        </p>
+        <button type="button" className="a-btn" onClick={goBook}>Start with five written questions</button>
+        {!local && <p className="a-small">Invoiced in USD.</p>}
+      </div>
+    </article>
+  );
+}
+
 function Pricing({
   country,
   source,
@@ -807,23 +841,6 @@ function Pricing({
   return (
     <section className="a-sec" id="pricing" aria-labelledby="pricing-h">
       <div className="a-wrap">
-        {offerActive() && (
-          <div className="a-offer" id="offer">
-            <p className="a-eyebrow">Introductory offer · through {OFFER_END}</p>
-            <p className="a-offer-title">Your first Decision Report</p>
-            <p className="a-offer-price">
-              <s>{country.anchor}</s> <strong>Complimentary</strong>
-            </p>
-            <p className="a-body">
-              For a limited time, your first Decision Report is complimentary. One decision, your numbers, and a clear go,
-              wait, or stop. No card needed.
-            </p>
-            <p className="a-small">A shorter version of the Review plan below: one decision, a brief written answer.</p>
-            <button type="button" className="a-btn" onClick={goBook}>Request a private consultation</button>
-            <p className="a-small">One complimentary report per business. Paid engagements are optional afterward.</p>
-          </div>
-        )}
-
         <div className="a-price-head">
           <div>
             <p className="a-eyebrow">Fixed fees · agreed up front</p>
@@ -840,6 +857,8 @@ function Pricing({
             </p>
           </div>
         </div>
+
+        <Diagnostic country={country} />
 
         <div className="a-plans">
           {PLANS.map((plan) => (
@@ -878,9 +897,10 @@ function Pricing({
           {country.dental && (
             <p><b>Dental and healthcare practices:</b> <span>Review</span> <span data-no-i18n>{country.dental}</span>. <span>Review + Test and Assured Rollout stay at the standard fees above.</span></p>
           )}
-          <p><b>What affects the fee:</b> Fees are fixed for owner-led businesses. Larger enterprises or projects needing extensive data analysis are quoted separately after the first consultation, before any work begins.</p>
+          <p><b>What affects the fee:</b> Fees are fixed for owner-led businesses. Larger enterprises or projects needing extensive data analysis are quoted separately in writing, before any work begins.</p>
+          <p><b>Diagnostic credit:</b> The Diagnostic fee counts toward a full Review if you proceed within 60 days.</p>
           <p><b>Upgrade credit:</b> Your Review fee counts toward Review + Test if you upgrade within 60 days.</p>
-          <p><b>How you pay:</b> Bank transfer, PayPal, or card, invoiced in the currency shown. Nothing is due until we agree on the scope up front.</p>
+          <p><b>How you pay:</b> Payment by bank transfer against a signed engagement letter and invoice. Before any payment you receive the engagement terms, invoice, and business documents, and bank details are shared only inside that signed process — never in a cold email. Full refund if you cancel before work starts.</p>
         </div>
 
         <div className="a-promises">
@@ -891,6 +911,10 @@ function Pricing({
           <div>
             <h3>My promise</h3>
             <p>If you don&apos;t get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge. Full refund if you cancel before work starts.</p>
+          </div>
+          <div>
+            <h3>In writing</h3>
+            <p>No sales calls. No slide decks. A written decision you can forward to your partner or lender. Once we start, we can talk through the report on a call if you prefer, or keep it in writing.</p>
           </div>
         </div>
       </div>
@@ -1005,13 +1029,13 @@ function About() {
 const FAQ = [
   ["What does AYAM do?", "Business consulting for big decisions: an independent second brain for one big commitment before you sign it: a lease, a loan, a key hire, an expansion, a large purchase, or a pricing change. You get a written go, wait, or stop with labeled numbers."],
   ["Is this legal, tax, or financial advice?", DISCLAIMER],
-  ["Do you need my books for the call?", "No. Bring the decision and any figures you already trust. Books come later, only if we agree to work."],
+  ["Do you need my books to start?", "No. Answer the five written questions with the decision and any figures you already trust. Books come later, only if we agree to work."],
   ["What if the answer is stop?", "Then the review did its job. A clear stop is worth more than a polite maybe."],
   ["Can I get a refund?", "Yes. Full refund if you cancel before work starts. After that, if you don't get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge."],
   ["What is not included?", "Running the test, implementation, lender packages, and legal, tax, or accounting advice. The cost of the test itself is yours. Each plan lists what is left out."],
   ["When will I get my report?", "The delivery date is agreed up front, before work starts. For the Review plan, that is usually about 3 weeks out."],
   ["Do you earn anything from the options you recommend?", "No. My fee is fixed before work starts and is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors."],
-  ["What happens after the decision?", "Every plan includes a 90-day follow-up to score the call. With Review + Test, we check in every two weeks during the test. With Assured Rollout, we check in monthly during the rollout. All of it is part of the fixed fee, with no retainer."],
+  ["What happens after the decision?", "Every plan includes a 90-day written scorecard. With Review + Test, we check in every two weeks during the test. With Assured Rollout, we check in monthly during the rollout. All of it is part of the fixed fee, with no retainer."],
   ["Which currency will I pay in?", "The currency shown for your country in the pricing section. Pick your country from the list if it was not detected correctly."],
   ["Who checks the numbers?", "I do. I check and approve every number myself before you get anything."],
 ];
@@ -1095,7 +1119,7 @@ function Book() {
       setError(message);
       if (/activat|did not send|Write directly/i.test(message)) {
         const body = [`Name: ${name}`, `Email: ${email}`, `Decision: ${decision}`, `Size of the decision: ${decisionSize}`, `Company yearly revenue: ${revenue}`].join("\n");
-        window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision call")}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision")}&body=${encodeURIComponent(body)}`;
       }
     } finally {
       setBusy(false);
@@ -1109,8 +1133,8 @@ function Book() {
           <p className="a-eyebrow">Request a private consultation</p>
           <h2>Tell me the decision. I&apos;ll tell you which number decides it.</h2>
           <ol className="a-after">
-            <li><span className="a-num">1</span> I reply within one working day to confirm a time.</li>
-            <li><span className="a-num">2</span> At the consultation, you describe the decision and I name the number that decides it.</li>
+            <li><span className="a-num">1</span> I reply within one working day with five short written questions.</li>
+            <li><span className="a-num">2</span> From your answers, I name the number that decides it, or tell you not to buy.</li>
             <li><span className="a-num">3</span> If a review would help, you get a written scope and a fixed fee. If not, I say so.</li>
           </ol>
         </div>
@@ -1134,7 +1158,7 @@ function Book() {
           </div>
           <button type="submit" className="a-btn" disabled={busy}>{busy ? "Sending…" : "Request a private consultation"}</button>
           <p className="a-small">About 40 seconds. No slides. <Link to="/privacy">Privacy</Link>.</p>
-          <p className="a-form-alt"><span>Prefer email? Send up to three decisions, one line each:</span> <a data-no-i18n href={`mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision call")}&body=${encodeURIComponent("Up to three decisions I am weighing:\n1.\n2.\n3.")}`}>{MAIL}</a></p>
+          <p className="a-form-alt"><span>Prefer email? Send up to three decisions, one line each:</span> <a data-no-i18n href={`mailto:${MAIL}?subject=${encodeURIComponent("Consultation request: a decision")}&body=${encodeURIComponent("Up to three decisions I am weighing:\n1.\n2.\n3.")}`}>{MAIL}</a></p>
           {error && <p className="a-small a-error" role="alert">{error}</p>}
           {sent && <p className="a-small a-ok" role="status">Request received. I will write back to confirm a time. If nothing arrives, email {MAIL}.</p>}
         </form>

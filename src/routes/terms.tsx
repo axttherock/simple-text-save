@@ -16,7 +16,7 @@ export const Route = createFileRoute("/terms")({
 // Each section restates a commitment already made on the home page or the Privacy page; the written scope governs.
 const SECTIONS: [string, string[]][] = [
   ["1. Who you are dealing with", [
-    "AYAM Strategies is run by Akshat Singh Chauhan. These terms apply when you request a consultation, receive a complimentary report, or commission paid work.",
+    "AYAM Strategies is run by Akshat Singh Chauhan. These terms apply when you request a consultation or commission paid work.",
   ]],
   ["2. Scope is agreed in writing first", [
     "Before any paid work starts, you receive a written scope with the decision being reviewed, what you will receive, the delivery date and the fixed fee. Work starts only after you accept it. If the written scope and this page differ, the written scope applies.",
@@ -28,14 +28,15 @@ const SECTIONS: [string, string[]][] = [
   ]],
   ["4. Payment", [
     "Review: 50% to start, 50% when the report is delivered. Review + Test: 50% to start, 50% when the test plan is delivered. Assured Rollout: 40% to start, 30% at the midpoint review, 30% when the final plan is delivered.",
-    "Payment is by bank transfer, PayPal or card. Nothing is due until the scope is agreed.",
+    "Payment is by bank transfer against a signed engagement letter and invoice. Before any payment you receive the engagement terms, invoice, and business documents, and bank details are shared only inside that signed process — never in a cold email.",
   ]],
   ["5. Refunds and my promise", [
     "You get a full refund if you cancel before work starts.",
     "If you do not get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge.",
   ]],
-  ["6. Complimentary first report", [
-    "When the introductory offer is running, one complimentary report is available per business. It is a shorter version of the Review plan. Paid engagements afterward are optional.",
+  ["6. Decision Diagnostic", [
+    "The Decision Diagnostic is a written entry engagement: five business days, a 2-page go, wait, or stop, and three business days of written Q&A. Its fee is credited toward a full Review if you proceed within 60 days.",
+    "Everything before payment happens in writing. No call is required at any stage; once work starts, a call to talk through the report is optional.",
   ]],
   ["7. What you provide", [
     "You provide the decision you are weighing and the figures you already trust. The analysis depends on the information you share. Every number in the report is labeled Verified, Estimate, or Unknown, so you can see what rests on your data and what does not.",
