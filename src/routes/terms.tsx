@@ -23,7 +23,7 @@ const SECTIONS: [string, string[]][] = [
   ]],
   ["3. Fees", [
     "Fees are fixed and agreed up front. There is no hourly billing. The fee is the same whether the answer is go, wait, or stop.",
-    "Prices on the site are shown for your country and are invoiced in the currency shown. Larger enterprises, or projects needing extensive data analysis, are quoted separately before any work begins.",
+    "Prices on the site are shown for your country and are invoiced in the currency shown. AYAM adds no VAT or other tax on top: the fee shown is the fee you pay. Larger enterprises, or projects needing extensive data analysis, are quoted separately before any work begins.",
     "I take no commissions or referral fees from lenders, landlords or vendors.",
   ]],
   ["4. Payment", [

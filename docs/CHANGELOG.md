@@ -1,5 +1,10 @@
 # Changelog
 
+## Tax wording (branch `vat-wording`, owner-approved)
+- **UK:** "Prices invoiced in GBP. AYAM is not UK VAT-registered, so no UK VAT is added — the fee you see is the fee you pay."
+- **All other countries:** "Fixed fee, invoiced in {currency}. AYAM adds no tax on top — the fee you see is the fee you pay." Replaces every "exclude VAT", "plus GST/SST" and "taxes as applicable" note. Terms section 3 says the same.
+- Translated into all 19 languages; the old tax notes are removed from the dictionaries.
+
 ## McKinsey-style fonts and no page counts (branch `remove-page-counts`, owner-approved)
 - **Fonts:** Georgia for headlines (substitute for McKinsey's Bower), Arial for body, buttons and bold uppercase labels (substitute for McKinsey Sans). Inter, Newsreader and IBM Plex Mono are no longer downloaded; the logo wordmark keeps Fraunces and IBM Plex Mono.
 - **Hero label** "Business consulting for owner-led businesses" is now large bold caps (17–24px), balanced so it never breaks at "owner-".
