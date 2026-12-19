@@ -35,7 +35,7 @@ const SECTIONS: [string, string[]][] = [
     "If you do not get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge.",
   ]],
   ["6. Decision Diagnostic", [
-    "The Decision Diagnostic is a written entry engagement: five business days, a 2-page go, wait, or stop, and three business days of written Q&A. Its fee is credited toward a full Review if you proceed within 60 days.",
+    "The Decision Diagnostic is a written entry engagement: five business days, a written go, wait, or stop, and three business days of written Q&A. Its fee is credited toward a full Review if you proceed within 60 days.",
     "Everything before payment happens in writing. No call is required at any stage; once work starts, a call to talk through the report is optional.",
   ]],
   ["7. What you provide", [

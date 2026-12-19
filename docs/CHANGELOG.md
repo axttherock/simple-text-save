@@ -1,5 +1,10 @@
 # Changelog
 
+## McKinsey-style fonts and no page counts (branch `remove-page-counts`, owner-approved)
+- **Fonts:** Georgia for headlines (substitute for McKinsey's Bower), Arial for body, buttons and bold uppercase labels (substitute for McKinsey Sans). Inter, Newsreader and IBM Plex Mono are no longer downloaded; the logo wordmark keeps Fraunces and IBM Plex Mono.
+- **Hero label** "Business consulting for owner-led businesses" is now large bold caps (17–24px), balanced so it never breaks at "owner-".
+- **No page counts:** "2-3 page", "2-page", "one-page" and "read in ten minutes" removed from the plans, Diagnostic card, stats, capabilities, terms and structured data; 10 strings retranslated into all 19 languages.
+
 ## Decision Diagnostic offer (branch `diagnostic-offer`, owner-approved)
 - **Complimentary report removed:** hero line, "Introductory offer" block, sample-report note, accountant client note and terms section 6. `src/lib/offer.ts` and the `anchor` prices are deleted.
 - **Decision Diagnostic** ($950 US / £750 UK; other countries see US$950 invoiced in USD) is the entry offer: hero line linking to `#diagnostic`, and a "Start here" card above the three plans. The fee is credited toward a full Review within 60 days.

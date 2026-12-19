@@ -50,9 +50,10 @@ Light only (white). There is no dark theme and no theme toggle.
 - Navigator (`.nav-*`), research exhibit (`.ex-chart*`), print rules, and header links that collapse into the menu below 1280 px.
 
 ## Release 3 typography and motion (current)
-- Headlines and research titles: **Newsreader** 300 (hero, page titles) / 400 (sections, titles, editorial lines).
-- Body, navigation, buttons, forms: **Inter** 400 / 500. Card titles that are not editorial use Inter 500.
-- Numbers, dates, labels, metadata: **IBM Plex Mono** 400; labels uppercase, 11–13px, 0.06em.
+- Headlines and research titles: **Georgia** (system font; substitute for McKinsey's Bower), regular weight.
+- Body, navigation, buttons, forms: **Arial** (system font; substitute for McKinsey Sans) 400 / 500. Card titles that are not editorial use Arial.
+- Numbers, dates, labels, metadata: **Arial**; labels bold uppercase, 11–13px, 0.06em. Homepage hero label `.a-kicker-lg`: Arial 700, 17–24px, 0.1em, balanced wrap (never breaks at "owner-")
+- No web fonts are downloaded for text; only the logo wordmark loads Fraunces and IBM Plex Mono for its own letters.
 - Page width: 1,400px from 1440px screens, 1,520px from 1800px.
 - Dropdowns: always `Select` from `src/components/select.tsx`, never a native `<select>`.
 - Motion rules: one slider per page, no autoplay, reveals once, hover lift ≤ 6px, buttons never scale above 1.0 on hover, everything off under `prefers-reduced-motion`.

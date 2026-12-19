@@ -2,12 +2,11 @@
 
 /* Inter draws its hyphen almost as wide as an en dash ("evidence - led"). This one-character face takes only the
    hyphen (U+002D) from the visitor's installed Helvetica or Arial; nothing is downloaded, and Inter is used if neither exists. */
-@font-face { font-family: "AYAM Hyphen"; src: local("Helvetica Neue"), local("HelveticaNeue"), local("Helvetica"), local("Arial"), local("ArialMT"); unicode-range: U+2D; font-weight: 100 900; }
 
 @theme {
-  --font-sans: "AYAM Hyphen", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif; /* major headlines and research titles only */
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace; /* numbers, dates, labels, metadata */
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif; /* McKinsey Sans substitute: body, navigation, buttons */
+  --font-display: Georgia, "Times New Roman", serif; /* Bower substitute: headlines and research titles */
+  --font-mono: Arial, "Helvetica Neue", Helvetica, sans-serif; /* labels, numbers, dates, metadata (bold caps, no typewriter face) */
   --font-logo: "Fraunces", "Iowan Old Style", Georgia, serif; /* wordmark only, unchanged */
   --font-logo-label: "IBM Plex Mono", ui-monospace, monospace; /* wordmark only, unchanged */
   --color-paper: #f3ede2;
@@ -560,12 +559,12 @@ html.i18n-wait body { visibility: hidden; }
 @media (max-width: 400px) { .a-cs-nav .a-cs-btn code { display: none; } .a-logo { font-size: 19px; } .a-btn-sm { padding: 0 10px; font-size: 13px; } }
 
 /* ---------- Locale fonts and right-to-left ---------- */
-html[lang="ar"] { --font-sans: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif; --font-display: "IBM Plex Sans Arabic", "Newsreader", serif; --font-mono: var(--font-sans); }
+html[lang="ar"] { --font-sans: "IBM Plex Sans Arabic", Arial, system-ui, sans-serif; --font-display: "IBM Plex Sans Arabic", Georgia, serif; --font-mono: var(--font-sans); }
 html[lang="ar"] * { letter-spacing: 0 !important; }
 html[lang="ar"] .a-eyebrow, html[lang="ar"] .a-ledger-h { text-transform: none; }
-html[lang="zh"] { --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-display: "Newsreader", "Noto Serif SC", "Songti SC", serif; }
-html[lang="ja"] { --font-sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; --font-display: "Newsreader", "Noto Serif JP", "Hiragino Mincho ProN", serif; }
-html[lang="ko"] { --font-sans: "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --font-display: "Newsreader", "Noto Serif KR", serif; }
+html[lang="zh"] { --font-sans: Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-display: Georgia, "Noto Serif SC", "Songti SC", serif; }
+html[lang="ja"] { --font-sans: Arial, "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; --font-display: Georgia, "Noto Serif JP", "Hiragino Mincho ProN", serif; }
+html[lang="ko"] { --font-sans: Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --font-display: Georgia, "Noto Serif KR", serif; }
 html[lang="ar"] em, html[lang="zh"] em, html[lang="ja"] em, html[lang="ko"] em { font-style: normal; }
 html[lang="ar"] .a-eyebrow, html[lang="ar"] .a-ledger-h, html[lang="ar"] .a-cs-label { letter-spacing: 0; }
 html[lang="ar"] body { line-height: 1.75; }
@@ -796,8 +795,8 @@ h3 { line-height: 1.3; }
 .a-steps p, .a-usps p, .a-acc p, .a-faq p { line-height: 1.68; }
 
 /* ================= Release 3: premium polish =================
-   Type: Newsreader (major headlines, research titles, editorial lines), Inter (body, navigation, buttons, forms),
-   IBM Plex Mono (numbers, dates, labels, metadata). Logo wordmark keeps its own lettering.
+   Type (McKinsey-style system fonts): Georgia for headlines, research titles and editorial lines (Bower substitute);
+   Arial for body, navigation, buttons, forms, and bold uppercase labels (McKinsey Sans substitute). Logo wordmark keeps its own lettering.
    Layout: wider page on large screens. Motion: purposeful, once, and off for reduced-motion visitors. */
 
 /* ---- Typography ---- */
@@ -815,14 +814,14 @@ h3 { line-height: 1.25; }
 /* Serif stays for research and case titles and editorial statements, at a light weight. */
 .a-reviews.is-editorial b, .sp-card-q, .a-card > summary b, .sp-example-q, .sp-cta-h, .a-offer-title, .a-sig, .be-reason, .ex-chart-title, .a-gift-title, .a-cs-title { font-family: var(--font-display); font-weight: 400; }
 .a-stat-row b { font-weight: 300; }
-/* Card and list titles that are not editorial: Inter. */
+/* Card and list titles that are not editorial: Arial. */
 .a-reviews:not(.is-editorial) b, .ob-case-label { font-family: var(--font-sans); font-weight: 500; font-size: 19px; letter-spacing: -0.005em; }
 .a-price, .a-offer-price { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.02em; }
-/* Numbers, dates, labels and metadata: IBM Plex Mono 400, uppercase where they are labels, 0.06em. */
+/* Numbers, dates, labels and metadata: Arial, labels bold uppercase at 0.06em. */
 .be-stats dd, .a-num, .ex-kind { font-family: var(--font-mono); font-weight: 400; font-variant-numeric: tabular-nums; }
 .a-eyebrow, .ob-kicker, #cases .ob-kicker, .a-ledger-h, .a-sig span, .a-table thead th, .a-country label, .a-acc-h, .ob-case-tag, .ob-case dt,
 .a-cs-label, .a-report-h, .s-foot-h, .sp-box h3, .nav-dl dt, .be-verdict, .a-gift-hint
-  { font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  { font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 em.t-v, em.t-e, em.t-u, .ob-case dd em, .sp-example em { font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: .06em; }
 
 /* ---- Layout: fill large screens ---- */
@@ -1254,3 +1253,7 @@ em[data-tag="Assumption"], em[data-tag="Illustrative"] { color: var(--color-mute
 .a-promises:has(> div:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
 @media (max-width: 960px) { .a-promises:has(> div:nth-child(3)) { grid-template-columns: 1fr; } .a-promises > div + div { border-top: 1px solid var(--color-line); } }
 @media (max-width: 760px) { .a-diag { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; } }
+
+/* Homepage hero label ("Business consulting for owner-led businesses"): large bold caps. */
+.a-eyebrow.a-kicker-lg { font: 700 clamp(17px, 1.8vw, 24px)/1.3 var(--font-sans); letter-spacing: .1em; margin-bottom: 18px; text-wrap: balance; }
+html[lang="ar"] .a-eyebrow.a-kicker-lg { letter-spacing: 0; }

@@ -293,7 +293,7 @@ function Hero() {
     <section className="a-hero" id="top">
       <div className="a-wrap a-hero-grid">
         <div>
-          <p className="a-eyebrow">Business consulting for owner-led businesses</p>
+          <p className="a-eyebrow a-kicker-lg">Business consulting for owner-led businesses</p>
           <h1>
             Make your next business decision{" "}
             <em>count.</em>
@@ -349,7 +349,7 @@ function getRegionalMarketStats(country: CountryPrice): {
   const stat3: StatRow = [
     "22%",
     "Small business owners surveyed who said consultants’ advice was too complicated to act on",
-    "AYAM: a 2-3 page report in plain words that ends with go, wait, or stop.",
+    "AYAM: a report in plain words that ends with go, wait, or stop.",
     3,
   ];
   const source3: StatSource = {
@@ -523,7 +523,7 @@ const USPS = [
   ["One exact price", "One fixed fee per plan, agreed up front. No ranges, no hourly billing."],
   ["The same fee whatever the answer", "The fee is fixed before work starts. I take no commissions or referral fees from lenders, landlords, or vendors."],
   ["Help after the decision, without a retainer", "Check-ins during the test and the rollout are part of the fixed fee."],
-  ["A short answer in plain English", "The Review report is 2-3 pages and ends with go, wait, or stop."],
+  ["A short answer in plain English", "The Review report is written in plain words and ends with go, wait, or stop."],
 ];
 
 function Why({ country }: { country: CountryPrice }) {
@@ -727,19 +727,19 @@ const PLANS: Plan[] = [
       "Every number labeled Verified, Estimate, or Unknown",
       "A base case and a downside case",
       "The case against: the strongest reasons not to go ahead",
-      "A 2-3 page go, wait, or stop report plus the Excel model",
+      "A written go, wait, or stop report plus the Excel model",
       "Two rounds of written Q&A on the report (a results call if you prefer, once we start)",
       "A 90-day written scorecard",
       "Reviewed and approved by me",
     ],
     gaps: [
       ["Every number is labeled.", "Most firms hand you projections without saying which numbers are solid."],
-      ["A short answer in plain English.", "Most firms deliver a long report or slide deck. You get 2-3 pages you can read in ten minutes."],
+      ["A short answer in plain English.", "Most firms deliver a long report or slide deck. You get a plain-English answer you can act on."],
       ["A set delivery date.", "Most firms say the timeline is custom. Here, the date is set in writing before work starts."],
       ["One exact price.", "Most firms show a range or a starting price. Here, one fixed fee with no hourly billing."],
     ],
     provide: "The decision you are weighing and the figures you already trust. Full books are not needed.",
-    receive: "A 2-3 page Decision Report, personally reviewed by me, the Excel model, written Q&A, and a 90-day written scorecard.",
+    receive: "A Decision Report, personally reviewed by me, the Excel model, written Q&A, and a 90-day written scorecard.",
     excludes: "Running the test, implementation, lender packages, and legal, tax, or accounting advice.",
   },
   {
@@ -777,19 +777,19 @@ const PLANS: Plan[] = [
     gets: [
       "Everything in Review + Test",
       "A staged rollout with a threshold for each stage",
-      "A one-page summary for lenders or partners",
+      "A summary for lenders or partners",
       "Up to three scenarios",
       "Monthly check-ins during the rollout",
-      "A one-page Decision Plan: what we agreed, the numbers that matter, and when to stop",
+      "A Decision Plan: what we agreed, the numbers that matter, and when to stop",
     ],
     gaps: [
       ["A summary for your lender, included.", "Most firms leave this out or charge extra for it."],
       ["A threshold for each stage.", "You commit money one stage at a time, only after the previous stage hits its number."],
       ["Monthly check-ins during rollout.", "Most firms leave after the report or move you onto a retainer. Here, they are part of the fixed fee."],
-      ["A one-page Decision Plan.", "It records what we agreed, the numbers that matter, and when to stop. I review and approve it myself."],
+      ["A written Decision Plan.", "It records what we agreed, the numbers that matter, and when to stop. I review and approve it myself."],
     ],
     provide: "Your figures and test results at each stage of the rollout.",
-    receive: "A staged rollout plan with thresholds, a summary page for lenders or partners, and a one-page Decision Plan.",
+    receive: "A staged rollout plan with thresholds, a summary for lenders or partners, and a Decision Plan.",
     excludes: "Running the test, implementation, raising money, promising results, and legal or tax advice. Multi-site or heavy-data projects are quoted separately.",
   },
 ];
@@ -812,7 +812,7 @@ function Diagnostic({ country }: { country: CountryPrice }) {
       </div>
       <div className="a-diag-body">
         <p>
-          A 2-page go, wait, or stop with every number labeled Verified, Estimate, or Unknown, the downside case, and the
+          A written go, wait, or stop with every number labeled Verified, Estimate, or Unknown, the downside case, and the
           point at which to stop. Three business days of written Q&amp;A included.
         </p>
         <p>The fee is credited toward a full Review if you proceed within 60 days.</p>
