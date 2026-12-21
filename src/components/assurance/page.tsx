@@ -203,7 +203,7 @@ export function AssurancePage() {
       <main id="main">
         {/* Order per the master plan (§7): hero, research, navigator, capabilities, industries, tools, method,
             sample analyses, independence and fees, founder, questions, consultation. */}
-        <Hero />
+        <Hero country={country} />
         <HomeResearch />
         <DecisionNavigator onHandOff={goBook} />
         <HomeCapabilities />
@@ -288,7 +288,9 @@ function ExampleCards() {
   );
 }
 
-function Hero() {
+function Hero({ country }: { country: CountryPrice }) {
+  // US and UK keep the shared line; other countries with a local Diagnostic fee see their own price.
+  const localDiag = country.code !== "US" && country.code !== "GB" ? country.diagnostic : undefined;
   return (
     <section className="a-hero" id="top">
       <div className="a-wrap a-hero-grid">
@@ -313,7 +315,13 @@ function Hero() {
             <button type="button" className="a-btn a-btn-ghost" onClick={goBook}>Request a private consultation</button>
           </div>
           <p className="a-tease">
-            <a href="#diagnostic">Decision Diagnostic — $950 (UK £750), credited toward a full Review. Everything before payment is in writing.</a>
+            {localDiag ? (
+              <a href="#diagnostic">
+                <span>Decision Diagnostic —</span> <span data-no-i18n>{localDiag}</span><span>, credited toward a full Review. Everything before payment is in writing.</span>
+              </a>
+            ) : (
+              <a href="#diagnostic">Decision Diagnostic — $950 (UK £750), credited toward a full Review. Everything before payment is in writing.</a>
+            )}
           </p>
         </div>
         <div className="a-hero-stage">

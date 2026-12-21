@@ -1,5 +1,13 @@
 # Changelog
 
+## Local Diagnostic and dental prices (branch `local-diagnostic-prices`, owner-approved)
+- **EU (DE, AT, NL, BE, IE, FR, IT, ES, PT, FI) and new Luxembourg:** Diagnostic €850, dental Review €4,300. Standard Reviews unchanged (Ireland and Luxembourg €3,800).
+- **Luxembourg** added to the country selector in French, German and English, priced the same as Germany.
+- **Switzerland:** Diagnostic CHF 850, dental Review CHF 4,200; standard Review stays CHF 4,500 (local market rate).
+- **Japan:** Diagnostic ¥145,000, dental ¥675,000. **Singapore:** Diagnostic S$1,250, dental S$5,400.
+- **Hero line** shows the visitor's local Diagnostic price outside the US and UK; US and UK unchanged.
+- Fixed poor translations of the dental note ("Dental and healthcare practices:" and "Review + Test and Assured Rollout stay at the standard fees above.") in all languages.
+
 ## Tax wording (branch `vat-wording`, owner-approved)
 - **UK:** "Prices invoiced in GBP. AYAM is not UK VAT-registered, so no UK VAT is added — the fee you see is the fee you pay."
 - **All other countries:** "Fixed fee, invoiced in {currency}. AYAM adds no tax on top — the fee you see is the fee you pay." Replaces every "exclude VAT", "plus GST/SST" and "taxes as applicable" note. Terms section 3 says the same.
