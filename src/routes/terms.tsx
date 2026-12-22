@@ -32,7 +32,8 @@ const SECTIONS: [string, string[]][] = [
   ]],
   ["5. Refunds and my promise", [
     "You get a full refund if you cancel before work starts.",
-    "If you do not get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge.",
+    "If I miss the delivery date agreed in writing, you get a full refund and the report is still yours.",
+    "If the report does not give a clear go, wait, or stop, I revise it once. If the verdict is still unclear after that revision, I refund your fee.",
   ]],
   ["6. Decision Diagnostic", [
     "The Decision Diagnostic is a written entry engagement: five business days, a written go, wait, or stop, and three business days of written Q&A. Its fee is credited toward a full Review if you proceed within 60 days.",
@@ -77,7 +78,7 @@ function TermsPage() {
           <p>
             Questions about these terms: <a href={`mailto:${MAIL}`}>{MAIL}</a>. See also the <Link to="/privacy">Privacy notice</Link>.
           </p>
-          <p className="sp-small">Last updated: 13 November 2026.</p>
+          <p className="sp-small">Last updated: 23 December 2026.</p>
         </section>
       </main>
       <SiteFooter />

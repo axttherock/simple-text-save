@@ -16,7 +16,6 @@ import { getEntry, onEntry } from "@/lib/i18n/runtime";
 import { AsMark } from "@/components/assurance/as-mark";
 import { Watermark } from "@/components/assurance/watermark";
 import { StructuredData } from "@/components/assurance/structured-data";
-import { MysteryGift } from "@/components/assurance/mystery-gift";
 import { SiteFooter } from "@/components/subpage-nav";
 import { LinkedInIcon, XIcon } from "@/components/social-icons";
 import { X_URL } from "@/lib/site";
@@ -731,7 +730,7 @@ const PLANS: Plan[] = [
     time: "Usually about 3 weeks, on a date set in writing.",
     terms: "50% to start, 50% when the report is delivered.",
     gets: [
-      "Five written triage questions to frame your one decision",
+      "Six written triage questions to frame your one decision",
       "Every number labeled Verified, Estimate, or Unknown",
       "A base case and a downside case",
       "The case against: the strongest reasons not to go ahead",
@@ -829,10 +828,10 @@ function Diagnostic({ country }: { country: CountryPrice }) {
           {country.dental && <li><span>Dental and healthcare practices</span> <b data-no-i18n>{country.dental}</b></li>}
         </ul>
         <p className="a-diag-start">
-          <b>Start by answering five short questions in writing.</b>{" "}
-          <span>If your decision is under $100k (£80k) or more than 90 days away, I&apos;ll tell you not to buy.</span>
+          <b>Start by answering six short questions in writing.</b>{" "}
+          <span>The decision should be worth at least $50,000 (£40,000). Under that, I will tell you not to buy. The same goes for decisions more than 90 days away.</span>
         </p>
-        <button type="button" className="a-btn" onClick={goBook}>Start with five written questions</button>
+        <button type="button" className="a-btn" onClick={goBook}>Start with six written questions</button>
         {!local && <p className="a-small">Invoiced in USD.</p>}
       </div>
     </article>
@@ -895,7 +894,6 @@ function Pricing({
                   <dt>Not included</dt><dd>{plan.excludes}</dd>
                 </dl>
               </details>
-              {plan.id === "I" && <MysteryGift />}
             </article>
           ))}
         </div>
@@ -918,7 +916,7 @@ function Pricing({
           </div>
           <div>
             <h3>My promise</h3>
-            <p>If you don&apos;t get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge. Full refund if you cancel before work starts.</p>
+            <p>If I miss the delivery date we agreed in writing, you get a full refund and the report is still yours. If the verdict is not a clear go, wait, or stop, I revise it once. If it is still unclear, I refund your fee. Full refund if you cancel before work starts.</p>
           </div>
           <div>
             <h3>In writing</h3>
@@ -1037,9 +1035,9 @@ function About() {
 const FAQ = [
   ["What does AYAM do?", "Business consulting for big decisions: an independent second brain for one big commitment before you sign it: a lease, a loan, a key hire, an expansion, a large purchase, or a pricing change. You get a written go, wait, or stop with labeled numbers."],
   ["Is this legal, tax, or financial advice?", DISCLAIMER],
-  ["Do you need my books to start?", "No. Answer the five written questions with the decision and any figures you already trust. Books come later, only if we agree to work."],
+  ["Do you need my books to start?", "No. Answer the six written questions with the decision and any figures you already trust. Books come later, only if we agree to work."],
   ["What if the answer is stop?", "Then the review did its job. A clear stop is worth more than a polite maybe."],
-  ["Can I get a refund?", "Yes. Full refund if you cancel before work starts. After that, if you don't get a clear go, wait, or stop with the numbers behind it, I keep working at no extra charge."],
+  ["Can I get a refund?", "Yes. Full refund if you cancel before work starts. If I miss the agreed delivery date, you get a full refund and the report is still yours. If the verdict is unclear, I revise it once, and if it is still unclear, I refund your fee."],
   ["What is not included?", "Running the test, implementation, lender packages, and legal, tax, or accounting advice. The cost of the test itself is yours. Each plan lists what is left out."],
   ["When will I get my report?", "The delivery date is agreed up front, before work starts. For the Review plan, that is usually about 3 weeks out."],
   ["Do you earn anything from the options you recommend?", "No. My fee is fixed before work starts and is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors."],
@@ -1141,7 +1139,7 @@ function Book() {
           <p className="a-eyebrow">Request a private consultation</p>
           <h2>Tell me the decision. I&apos;ll tell you which number decides it.</h2>
           <ol className="a-after">
-            <li><span className="a-num">1</span> I reply within one working day with five short written questions.</li>
+            <li><span className="a-num">1</span> I reply within one working day with six short written questions.</li>
             <li><span className="a-num">2</span> From your answers, I name the number that decides it, or tell you not to buy.</li>
             <li><span className="a-num">3</span> If a review would help, you get a written scope and a fixed fee. If not, I say so.</li>
           </ol>

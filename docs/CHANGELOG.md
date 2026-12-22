@@ -1,5 +1,14 @@
 # Changelog
 
+## Final price list, guarantee and wording (branch `final-price-list`, owner-approved)
+- **Euro countries:** Diagnostic €900, standard Review €3,750 (dental €4,300 unchanged). **Switzerland:** Review CHF 3,500. **Japan:** Diagnostic ¥150,000, Review ¥650,000. **Singapore:** Review S$5,200.
+- **Diagnostic / standard Review:** Canada C$1,350 / C$5,750, Australia A$1,450 / A$6,200, New Zealand NZ$1,750 / NZ$7,500, UAE AED 3,500 / AED 14,700. US and UK unchanged. Review + Test and Assured Rollout unchanged everywhere.
+- **"Why this price" notes** rewritten where the new prices made them untrue.
+- **Six written questions** (was five). **Decision floor** $50,000 / £40,000 (was $100k / £80k).
+- **Guarantee:** missed delivery date = full refund and the report is still the client's; unclear verdict = one revision, then refund. Replaces "I keep working at no extra charge" (homepage, FAQ, terms section 5).
+- **Removed** the lifetime-use privilege envelope under Review (`mystery-gift.tsx` and its styles).
+- Changed text translated into all 19 languages.
+
 ## Local Diagnostic and dental prices (branch `local-diagnostic-prices`, owner-approved)
 - **EU (DE, AT, NL, BE, IE, FR, IT, ES, PT, FI) and new Luxembourg:** Diagnostic €850, dental Review €4,300. Standard Reviews unchanged (Ireland and Luxembourg €3,800).
 - **Luxembourg** added to the country selector in French, German and English, priced the same as Germany.
