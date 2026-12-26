@@ -1,5 +1,8 @@
 # Changelog
 
+## Softer lettering (branch `softer-type`)
+- Newsreader uses its softer, sturdier drawings (optical size 18 for headings, 12 for reading text) instead of the sharp large-size one. Large headlines are spaced slightly wider. Same fonts, sizes, colours and layout; logo unchanged.
+
 ## Newsreader and Source Sans 3, shorter disclaimer (branch `newsreader-source-sans`)
 - **Fonts:** Newsreader for headings and reading text with optical sizes on; Source Sans 3 for navigation, buttons, forms, tables, labels and numbers. Replaces Georgia and Arial. Logo lettering, colours and layout unchanged.
 - **Scripts:** Arabic, Chinese, Japanese and Korean keep their own fonts for non-Latin text.

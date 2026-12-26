@@ -757,9 +757,9 @@ body { font-weight: 400; font-size: 17px; line-height: 1.7; letter-spacing: 0; }
 h1, h2, h3 { font-weight: 400; letter-spacing: -0.01em; }
 h2 { font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; }
 h3 { line-height: 1.25; }
-.a-hero h1 { font-weight: 400; font-size: clamp(38px, 6vw, 96px); line-height: 1.03; letter-spacing: -0.022em; }
+.a-hero h1 { font-weight: 400; font-size: clamp(38px, 6vw, 96px); line-height: 1.03; letter-spacing: -0.016em; }
 .a-hero h1 em { font-weight: 400; }
-.ob-root h1 { font-weight: 400; font-size: clamp(36px, 5vw, 76px); line-height: 1.06; letter-spacing: -0.02em; }
+.ob-root h1 { font-weight: 400; font-size: clamp(36px, 5vw, 76px); line-height: 1.06; letter-spacing: -0.014em; }
 .a-lede, .ob-lead { font-weight: 400; font-size: clamp(18px, 1.35vw, 22px); line-height: 1.6; color: var(--color-ink); }
 .a-btn, .ob-cta, .ob-cta-ghost, .ob-nav-cta, .a-nav a, .ob-nav-links a, .a-menu a { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0; }
 /* Serif stays for research and case titles and editorial statements, at a light weight. */
@@ -1217,10 +1217,13 @@ html[lang="ar"] .a-eyebrow.a-kicker-lg { letter-spacing: 0; }
 @media (max-width: 640px) { .a-contact-in { justify-content: space-between; gap: 2px 8px; padding-inline: 16px; font-size: 13px; } }
 
 /* ---------- Reading and interface faces ----------
-   Both faces are set to the same lowercase height, so text keeps the size it had. Newsreader picks its drawing by size. */
-body { font-optical-sizing: auto; font-size-adjust: .5; }
+   Both faces are set to the same lowercase height, so text keeps the size it had. Newsreader's own large-size
+   drawing has hairline strokes that look sharp on screen, so its softer, sturdier drawings are set by hand here
+   (lower opsz = softer). To go back to automatic, delete the three font-variation-settings lines. */
+body { font-optical-sizing: auto; font-size-adjust: .5; font-variation-settings: "opsz" 12; }
+h1, h2, h3, .a-reviews.is-editorial b, .sp-card-q, .a-card > summary b, .sp-example-q, .sp-cta-h, .a-offer-title, .ex-chart-title, .a-cs-title { font-variation-settings: "opsz" 18; }
 html:is([lang="ar"], [lang|="zh"], [lang="ja"], [lang="ko"]) body { font-size-adjust: none; }
-.a-logo, .a-logo *, .a-tagline, .s-foot-tag { font-size-adjust: none; }
+.a-logo, .a-logo *, .a-tagline, .s-foot-tag { font-size-adjust: none; font-variation-settings: normal; }
 /* Interface text and tables that would otherwise inherit the reading face. */
 button, input, select, textarea, label, table, nav, .ui-label, .ui-field, .a-contact, .a-country, .a-diag-credit, .a-tease, .a-links, .sp-links, .s-foot-contact { font-family: var(--font-sans); }
 /* Large figures. */

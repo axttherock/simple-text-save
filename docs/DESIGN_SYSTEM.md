@@ -50,7 +50,7 @@ Light only (white). There is no dark theme and no theme toggle.
 - Navigator (`.nav-*`), research exhibit (`.ex-chart*`), print rules, and header links that collapse into the menu below 1280 px.
 
 ## Release 3 typography and motion (current)
-- Headings and reading text: **Newsreader** (Google Fonts, optical sizes 6 to 72), 400; bold 700.
+- Headings and reading text: **Newsreader** (Google Fonts), 400; bold 700. Optical size set by hand for a softer look: 18 for headings, 12 for reading text.
 - Navigation, buttons, forms, tables, labels and numbers: **Source Sans 3** (Google Fonts) 400 / 500 / 700.
 - Numbers, dates, labels, metadata: **Source Sans 3**; labels bold uppercase, 11–13px, 0.06em. Homepage hero label `.a-kicker-lg`: Source Sans 3 700, 17–24px, 0.1em, balanced wrap (never breaks at "owner-")
 - Both text faces load from Google Fonts. The logo wordmark still loads Fraunces and IBM Plex Mono for its own letters only.
