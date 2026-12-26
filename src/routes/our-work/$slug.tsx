@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { pageHead } from "@/lib/site";
+import { CASES_LABEL, pageHead } from "@/lib/site";
 import { useI18nStart } from "@/lib/i18n/use";
-import { findWork, KIND_LABEL, PUBLISHED_WORK, REMOVED_WORK_SLUGS } from "@/lib/our-work";
+import { findWork, PUBLISHED_WORK, REMOVED_WORK_SLUGS } from "@/lib/our-work";
 import { findCapability } from "@/lib/capabilities";
 import { findIndustry } from "@/lib/industries";
 import { SiteFooter, SubpageNav } from "@/components/subpage-nav";
@@ -43,7 +43,7 @@ function CasePage() {
         </ul>
         <h1 className="sp-h1">{w.title}</h1>
         <p className="ob-lead sp-lead">{w.headline}</p>
-        <p className="ex-kind">{KIND_LABEL[w.kind]}</p>
+        <p className="ex-kind" data-no-i18n>{CASES_LABEL}</p>
 
         <div className="cs-hero-metric">
           <b data-no-i18n>{w.primary.value}</b>

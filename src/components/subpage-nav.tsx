@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { AsMark } from "@/components/assurance/as-mark";
-import { DISCLAIMER, LINKEDIN, MAIL, X_URL } from "@/lib/site";
+import { CONTACT_LINE, DISCLAIMER, LINKEDIN, MAIL, PAYMENT_LINE, PROOF_LINE, X_URL } from "@/lib/site";
 import { LinkedInIcon, XIcon } from "@/components/social-icons";
 import { useFitRow } from "@/lib/motion";
 import { Watermark } from "@/components/assurance/watermark";
@@ -9,6 +9,18 @@ import { Watermark } from "@/components/assurance/watermark";
 const SUB_ITEMS = ".a-mark, .a-logo-word, .ob-nav-links a";
 const SUB_ORDER = ['.ob-nav-links a[href="/decision-lab"]', '.ob-nav-links a[href="/insights"]', '.ob-nav-links a[href="/industries"]', '.ob-nav-links a[href="/capabilities"]', '.ob-nav-links a[href="/our-work"]', '.ob-nav-links a[href="/"]', '.ob-nav-links a[href="/decisions"]'];
 
+// Contact route above the header on every page. It scrolls away; the header below stays as it was.
+export function ContactStrip() {
+  return (
+    <div className="a-contact">
+      <div className="a-wrap a-contact-in">
+        <a href="/#book">{CONTACT_LINE}</a>
+        <a data-no-i18n href={`mailto:${MAIL}`}>{MAIL}</a>
+      </div>
+    </div>
+  );
+}
+
 // Shared header for every page except the home page (which has its own with the region picker).
 export function SubpageNav({ ctaHref = "/#book" }: { ctaHref?: string }) {
   useFitRow(".ob-nav", SUB_ITEMS, SUB_ORDER, "is-tight");
@@ -16,6 +28,7 @@ export function SubpageNav({ ctaHref = "/#book" }: { ctaHref?: string }) {
     <>
     {/* Same turning laurel logo behind the page as on the home page. */}
     <Watermark />
+    <ContactStrip />
     <header className="ob-nav">
       <Link className="a-logo" to="/" aria-label="AYAM Strategies, home" data-no-i18n>
         <AsMark />
@@ -49,6 +62,7 @@ export function SiteFooter() {
           <p className="s-foot-tag" data-no-i18n>Your second brain</p>
           <p>Business consulting for owner-led businesses</p>
           <p className="s-foot-contact">
+            <a href="/#book">{CONTACT_LINE}</a>
             <a data-no-i18n href={`mailto:${MAIL}`}>{MAIL}</a>
           </p>
           <p className="soc-links">
@@ -85,6 +99,8 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="a-wrap s-foot-base">
+        <p>{PAYMENT_LINE}</p>
+        <p data-no-i18n>{PROOF_LINE}</p>
         <p>{DISCLAIMER}</p>
         <p data-no-i18n>© {new Date().getFullYear()} AYAM Strategies</p>
       </div>

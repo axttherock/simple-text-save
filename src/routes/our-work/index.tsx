@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/lib/site";
+import { CASES_LABEL, pageHead } from "@/lib/site";
 import { useI18nStart } from "@/lib/i18n/use";
 import { INDUSTRY_FILTERS, OUTCOME_FILTERS, PUBLISHED_WORK, SERVICE_FILTERS, type CaseStudy } from "@/lib/our-work";
 import { SiteFooter, SubpageCta, SubpageNav } from "@/components/subpage-nav";
@@ -48,8 +48,8 @@ function OurWork() {
           client profile, the challenge, our approach and the impact, with every figure labeled.
         </p>
         <p className="sp-small">
-          Names and identifying details are removed. Client figures are withheld where they belong to the client. Realized
-          results are added only when a client confirms them.
+          <span data-no-i18n>{CASES_LABEL}</span>{" "}
+          <span>Client figures are withheld where they belong to the client. Realized results are not yet reported.</span>
         </p>
 
         <div className="cs-filters" role="group" aria-label="Filter case studies">

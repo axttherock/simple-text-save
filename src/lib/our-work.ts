@@ -4,7 +4,7 @@
 // - No client, founder, product, partner or investor names; no addresses, towns or dates that identify a client;
 //   no searchable revenue or funding figures. Client-owned figures are withheld.
 // - Every metric carries a label: Verified, Estimate, Assumption or Illustrative. Metrics come only from the source work.
-// - No realized results are claimed: `realized` says so until the client confirms figures.
+// - No realized results are claimed: `realized` says so. Never claim that an owner confirmed results.
 // - No quotes unless a real, approved quote exists.
 
 export type MetricTag = "Verified" | "Estimate" | "Assumption" | "Illustrative";
@@ -39,7 +39,7 @@ export type CaseStudy = {
   seo: { title: string; description: string };
 };
 
-const NOT_YET = "Realized results are not yet reported. They will be added only when the client confirms them.";
+const NOT_YET = "Realized results are not yet reported.";
 
 export const WORK: CaseStudy[] = [
   {
@@ -430,7 +430,7 @@ export const WORK: CaseStudy[] = [
       { value: "3 houses", label: "Signed in 12 months: the demand threshold for national expansion", tag: "Assumption" },
     ],
     realized: NOT_YET,
-    note: "Client engagement. Names removed and figures that belong to the client withheld.",
+    note: "Names removed. Figures that belong to the client are withheld.",
     seo: {
       title: "Bringing a patented building system to market · Case study · AYAM Strategies",
       description: "How an architect-founder planned a 12-month regional commercial test through a partner builder while keeping control of the intellectual property.",
@@ -471,7 +471,7 @@ export const WORK: CaseStudy[] = [
       { value: "0", label: "Unverified claims put in front of the first bank", tag: "Estimate" },
     ],
     realized: NOT_YET,
-    note: "Client engagement. Names removed and figures that belong to the client withheld.",
+    note: "Names removed. Figures that belong to the client are withheld.",
     seo: {
       title: "Proving a fintech value case before sales · Case study · AYAM Strategies",
       description: "How a pre-revenue payments-verification start-up replaced early bank outreach with a fixed-fee sprint measuring the four numbers buyers test first.",
@@ -525,9 +525,3 @@ export const REMOVED_WORK_SLUGS = ["real-estate-brokerage-growth", "bookkeeping-
 export const PUBLISHED_WORK = WORK.filter((w) => w.published);
 export const FEATURED_WORK = PUBLISHED_WORK.filter((w) => w.featured);
 export const findWork = (slug: string) => PUBLISHED_WORK.find((w) => w.slug === slug);
-
-export const KIND_LABEL: Record<CaseStudy["kind"], string> = {
-  independent: "Independent analysis · names removed",
-  client: "Client engagement · names removed, client figures withheld",
-  diagnostic: "Diagnostic · names removed",
-};

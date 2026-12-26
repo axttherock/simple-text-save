@@ -1,5 +1,14 @@
 # Changelog
 
+## Proof line, three questions, payment line and footer proof (branch `proof-line-and-payment-copy`)
+- **Proof line** under the hero intro and in the Diagnostic panel: no sales call, evidence in writing.
+- **Up to three questions** (was six) in pricing, FAQ, booking steps, methodology and thank-you. The triage line has no number. The six check-ins are unchanged.
+- **Case studies** are labelled "These cases come from complimentary engagements. Names removed." on the homepage, the list and every case page. Wording about clients confirming results removed.
+- **Payment line** (bank transfer, no card) in pricing, a new FAQ entry and the footer. No bank account numbers.
+- **Footer proof line** with proprietor and Udyam number. GSTIN to be added only when supplied.
+- **Contact route** (strip above the header, and in the footer) on every page.
+- New homepage text translated into all 19 languages. Prices unchanged.
+
 ## Final price list, guarantee and wording (branch `final-price-list`, owner-approved)
 - **Euro countries:** Diagnostic €900, standard Review €3,750 (dental €4,300 unchanged). **Switzerland:** Review CHF 3,500. **Japan:** Diagnostic ¥150,000, Review ¥650,000. **Singapore:** Review S$5,200.
 - **Diagnostic / standard Review:** Canada C$1,350 / C$5,750, Australia A$1,450 / A$6,200, New Zealand NZ$1,750 / NZ$7,500, UAE AED 3,500 / AED 14,700. US and UK unchanged. Review + Test and Assured Rollout unchanged everywhere.

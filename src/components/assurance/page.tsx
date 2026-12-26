@@ -18,7 +18,8 @@ import { Watermark } from "@/components/assurance/watermark";
 import { StructuredData } from "@/components/assurance/structured-data";
 import { SiteFooter } from "@/components/subpage-nav";
 import { LinkedInIcon, XIcon } from "@/components/social-icons";
-import { X_URL } from "@/lib/site";
+import { CASES_LABEL, CONTACT_LINE, PAYMENT_LINE, X_URL } from "@/lib/site";
+import { ContactStrip } from "@/components/subpage-nav";
 import { useCountUp } from "@/lib/motion";
 import { EXAMPLES, TAG_NAME } from "@/lib/examples";
 import { COUNTRIES, DEFAULT_COUNTRY, DIAGNOSTIC_FALLBACK, findCountry, type CountryPrice } from "@/lib/country-pricing";
@@ -148,6 +149,7 @@ export function AssurancePage() {
       <StructuredData faq={FAQ} />
       <Watermark />
       <a className="a-skip" href="#main">Skip to content</a>
+      <ContactStrip />
       <header className="a-head">
         <div className="a-wrap a-head-in">
           <div className="a-head-l">
@@ -308,6 +310,10 @@ function Hero({ country }: { country: CountryPrice }) {
             Verified, Estimate, or Unknown. You also get the conditions that would prove the call wrong, and a small test
             if the answer is &ldquo;not yet.&rdquo; I&apos;m paid the same whatever the answer, and I take no
             commissions. At 90 days, I score the decision with you in writing.
+          </p>
+          <p className="a-body">
+            No sales call. No deck. Evidence in writing, numbers labelled, downside case, clear go ahead, wait, stop. You
+            read, check, decide in your own time.
           </p>
           <div className="a-actions">
             <a className="a-btn" href="#navigator">Explore your decision</a>
@@ -730,7 +736,7 @@ const PLANS: Plan[] = [
     time: "Usually about 3 weeks, on a date set in writing.",
     terms: "50% to start, 50% when the report is delivered.",
     gets: [
-      "Six written triage questions to frame your one decision",
+      "Written triage questions to frame your one decision",
       "Every number labeled Verified, Estimate, or Unknown",
       "A base case and a downside case",
       "The case against: the strongest reasons not to go ahead",
@@ -827,11 +833,12 @@ function Diagnostic({ country }: { country: CountryPrice }) {
           <li><span>Review</span> <b data-no-i18n>{country.review}</b></li>
           {country.dental && <li><span>Dental and healthcare practices</span> <b data-no-i18n>{country.dental}</b></li>}
         </ul>
+        <p>No sales call. Evidence in writing. You read, check, decide in your own time.</p>
         <p className="a-diag-start">
-          <b>Start by answering six short questions in writing.</b>{" "}
+          <b>Start by answering up to three short questions in writing.</b>{" "}
           <span>The decision should be worth at least $50,000 (£40,000). Under that, I will tell you not to buy. The same goes for decisions more than 90 days away.</span>
         </p>
-        <button type="button" className="a-btn" onClick={goBook}>Start with six written questions</button>
+        <button type="button" className="a-btn" onClick={goBook}>{CONTACT_LINE}</button>
         {!local && <p className="a-small">Invoiced in USD.</p>}
       </div>
     </article>
@@ -906,7 +913,7 @@ function Pricing({
           <p><b>What affects the fee:</b> Fees are fixed for owner-led businesses. Larger enterprises or projects needing extensive data analysis are quoted separately in writing, before any work begins.</p>
           <p><b>Diagnostic credit:</b> The Diagnostic fee counts toward a full Review if you proceed within 60 days.</p>
           <p><b>Upgrade credit:</b> Your Review fee counts toward Review + Test if you upgrade within 60 days.</p>
-          <p><b>How you pay:</b> Payment by bank transfer against a signed engagement letter and invoice. Before any payment you receive the engagement terms, invoice, and business documents, and bank details are shared only inside that signed process — never in a cold email. Full refund if you cancel before work starts.</p>
+          <p><b>How you pay:</b> <span>{PAYMENT_LINE}</span> <span>Before any payment you receive the engagement terms, invoice, and business documents. Bank details are never sent in a cold email. Full refund if you cancel before work starts.</span></p>
         </div>
 
         <div className="a-promises">
@@ -942,8 +949,8 @@ function Proof() {
         <p className="a-eyebrow">Case studies</p>
         <h2 id="proof-h">Proof you can check.</h2>
         <p className="a-body">
-          Selected case studies with names and identifying details removed. Each shows the challenge, the approach and the
-          figures behind the call, every one labeled.
+          <span>{CASES_LABEL}</span>{" "}
+          <span>Each shows the challenge, the approach and the figures behind the call, every one labeled.</span>
         </p>
         <div
           className="a-cs"
@@ -1035,13 +1042,14 @@ function About() {
 const FAQ = [
   ["What does AYAM do?", "Business consulting for big decisions: an independent second brain for one big commitment before you sign it: a lease, a loan, a key hire, an expansion, a large purchase, or a pricing change. You get a written go, wait, or stop with labeled numbers."],
   ["Is this legal, tax, or financial advice?", DISCLAIMER],
-  ["Do you need my books to start?", "No. Answer the six written questions with the decision and any figures you already trust. Books come later, only if we agree to work."],
+  ["Do you need my books to start?", "No. Answer up to three written questions with the decision and any figures you already trust. Books come later, only if we agree to work."],
   ["What if the answer is stop?", "Then the review did its job. A clear stop is worth more than a polite maybe."],
   ["Can I get a refund?", "Yes. Full refund if you cancel before work starts. If I miss the agreed delivery date, you get a full refund and the report is still yours. If the verdict is unclear, I revise it once, and if it is still unclear, I refund your fee."],
   ["What is not included?", "Running the test, implementation, lender packages, and legal, tax, or accounting advice. The cost of the test itself is yours. Each plan lists what is left out."],
   ["When will I get my report?", "The delivery date is agreed up front, before work starts. For the Review plan, that is usually about 3 weeks out."],
   ["Do you earn anything from the options you recommend?", "No. My fee is fixed before work starts and is the same whether the answer is go, wait, or stop. I take no commissions or referral fees from lenders, landlords, or vendors."],
   ["What happens after the decision?", "Every plan includes a 90-day written scorecard. With Review + Test, we check in every two weeks during the test. With Assured Rollout, we check in monthly during the rollout. All of it is part of the fixed fee, with no retainer."],
+  ["How do I pay?", PAYMENT_LINE],
   ["Which currency will I pay in?", "The currency shown for your country in the pricing section. Pick your country from the list if it was not detected correctly."],
   ["Who checks the numbers?", "I do. I check and approve every number myself before you get anything."],
 ];
@@ -1139,7 +1147,7 @@ function Book() {
           <p className="a-eyebrow">Request a private consultation</p>
           <h2>Tell me the decision. I&apos;ll tell you which number decides it.</h2>
           <ol className="a-after">
-            <li><span className="a-num">1</span> I reply within one working day with six short written questions.</li>
+            <li><span className="a-num">1</span> I reply within one working day with up to three short written questions.</li>
             <li><span className="a-num">2</span> From your answers, I name the number that decides it, or tell you not to buy.</li>
             <li><span className="a-num">3</span> If a review would help, you get a written scope and a fixed fee. If not, I say so.</li>
           </ol>

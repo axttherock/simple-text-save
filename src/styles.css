@@ -1207,3 +1207,10 @@ em[data-tag="Assumption"], em[data-tag="Illustrative"] { color: var(--color-mute
 /* Homepage hero label ("Business consulting for owner-led businesses"): large bold caps. */
 .a-eyebrow.a-kicker-lg { font: 700 clamp(17px, 1.8vw, 24px)/1.3 var(--font-sans); letter-spacing: .1em; margin-bottom: 18px; text-wrap: balance; }
 html[lang="ar"] .a-eyebrow.a-kicker-lg { letter-spacing: 0; }
+
+/* Contact route above the header, on every page. Existing tokens only. */
+.a-contact { border-bottom: 1px solid var(--color-line); background: var(--color-paper); position: relative; }
+.a-contact-in { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 20px; padding-top: 6px; padding-bottom: 6px; font-size: 14px; line-height: 1.5; }
+.a-contact a { color: var(--color-ox); text-decoration: none; }
+.a-contact a:hover { text-decoration: underline; }
+@media (max-width: 640px) { .a-contact-in { justify-content: space-between; gap: 2px 8px; padding-inline: 16px; font-size: 13px; } }
