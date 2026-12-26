@@ -1,12 +1,10 @@
 @import "tailwindcss";
 
-/* Inter draws its hyphen almost as wide as an en dash ("evidence - led"). This one-character face takes only the
-   hyphen (U+002D) from the visitor's installed Helvetica or Arial; nothing is downloaded, and Inter is used if neither exists. */
-
 @theme {
-  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif; /* McKinsey Sans substitute: body, navigation, buttons */
-  --font-display: Georgia, "Times New Roman", serif; /* Bower substitute: headlines and research titles */
-  --font-mono: Arial, "Helvetica Neue", Helvetica, sans-serif; /* labels, numbers, dates, metadata (bold caps, no typewriter face) */
+  --font-sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; /* interface: navigation, buttons, forms, tables */
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif; /* headings */
+  --font-text: "Newsreader", Georgia, "Times New Roman", serif; /* body and reading text */
+  --font-mono: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; /* labels, numbers, dates, metadata (no typewriter face) */
   --font-logo: "Fraunces", "Iowan Old Style", Georgia, serif; /* wordmark only, unchanged */
   --font-logo-label: "IBM Plex Mono", ui-monospace, monospace; /* wordmark only, unchanged */
   --color-paper: #f3ede2;
@@ -37,7 +35,7 @@
     margin: 0;
     background: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-text);
     font-size: 17px;
     line-height: 1.6;
     font-variant-numeric: tabular-nums;
@@ -512,9 +510,12 @@ html.i18n-wait body { visibility: hidden; }
 html[lang="ar"] { --font-sans: "IBM Plex Sans Arabic", Arial, system-ui, sans-serif; --font-display: "IBM Plex Sans Arabic", Georgia, serif; --font-mono: var(--font-sans); }
 html[lang="ar"] * { letter-spacing: 0 !important; }
 html[lang="ar"] .a-eyebrow, html[lang="ar"] .a-ledger-h { text-transform: none; }
-html[lang="zh"] { --font-sans: Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-display: Georgia, "Noto Serif SC", "Songti SC", serif; }
-html[lang="ja"] { --font-sans: Arial, "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; --font-display: Georgia, "Noto Serif JP", "Hiragino Mincho ProN", serif; }
-html[lang="ko"] { --font-sans: Arial, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --font-display: Georgia, "Noto Serif KR", serif; }
+html[lang="zh"], html[lang="zh-Hans"] { --font-sans: "Source Sans 3", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; --font-mono: var(--font-sans); --font-display: "Newsreader", "Noto Serif SC", "Songti SC", serif; }
+html[lang="zh-Hant"] { --font-sans: "Source Sans 3", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; --font-mono: var(--font-sans); --font-display: "Newsreader", "Noto Serif TC", "Songti TC", serif; }
+html[lang="ja"] { --font-sans: "Source Sans 3", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; --font-mono: var(--font-sans); --font-display: "Newsreader", "Noto Serif JP", "Hiragino Mincho ProN", serif; }
+html[lang="ko"] { --font-sans: "Source Sans 3", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --font-mono: var(--font-sans); --font-display: "Newsreader", "Noto Serif KR", serif; }
+/* These scripts read better in a sans at body size. */
+html:is([lang="ar"], [lang|="zh"], [lang="ja"], [lang="ko"]) { --font-text: var(--font-sans); }
 html[lang="ar"] em, html[lang="zh"] em, html[lang="ja"] em, html[lang="ko"] em { font-style: normal; }
 html[lang="ar"] .a-eyebrow, html[lang="ar"] .a-ledger-h, html[lang="ar"] .a-cs-label { letter-spacing: 0; }
 html[lang="ar"] body { line-height: 1.75; }
@@ -745,8 +746,8 @@ h3 { line-height: 1.3; }
 .a-steps p, .a-usps p, .a-acc p, .a-faq p { line-height: 1.68; }
 
 /* ================= Release 3: premium polish =================
-   Type (McKinsey-style system fonts): Georgia for headlines, research titles and editorial lines (Bower substitute);
-   Arial for body, navigation, buttons, forms, and bold uppercase labels (McKinsey Sans substitute). Logo wordmark keeps its own lettering.
+   Type: Newsreader for headings and reading text, with its optical sizes on; Source Sans 3 for navigation, buttons,
+   forms, tables, labels and numbers. Logo wordmark keeps its own lettering.
    Layout: wider page on large screens. Motion: purposeful, once, and off for reduced-motion visitors. */
 
 /* ---- Typography ---- */
@@ -756,18 +757,18 @@ body { font-weight: 400; font-size: 17px; line-height: 1.7; letter-spacing: 0; }
 h1, h2, h3 { font-weight: 400; letter-spacing: -0.01em; }
 h2 { font-size: clamp(32px, 3.4vw, 56px); line-height: 1.1; }
 h3 { line-height: 1.25; }
-.a-hero h1 { font-weight: 300; font-size: clamp(38px, 6vw, 96px); line-height: 1.03; letter-spacing: -0.022em; }
-.a-hero h1 em { font-weight: 300; }
-.ob-root h1 { font-weight: 300; font-size: clamp(36px, 5vw, 76px); line-height: 1.06; letter-spacing: -0.02em; }
+.a-hero h1 { font-weight: 400; font-size: clamp(38px, 6vw, 96px); line-height: 1.03; letter-spacing: -0.022em; }
+.a-hero h1 em { font-weight: 400; }
+.ob-root h1 { font-weight: 400; font-size: clamp(36px, 5vw, 76px); line-height: 1.06; letter-spacing: -0.02em; }
 .a-lede, .ob-lead { font-weight: 400; font-size: clamp(18px, 1.35vw, 22px); line-height: 1.6; color: var(--color-ink); }
 .a-btn, .ob-cta, .ob-cta-ghost, .ob-nav-cta, .a-nav a, .ob-nav-links a, .a-menu a { font-family: var(--font-sans); font-weight: 500; letter-spacing: 0; }
 /* Serif stays for research and case titles and editorial statements, at a light weight. */
 .a-reviews.is-editorial b, .sp-card-q, .a-card > summary b, .sp-example-q, .sp-cta-h, .a-offer-title, .a-sig, .be-reason, .ex-chart-title, .a-cs-title { font-family: var(--font-display); font-weight: 400; }
 .a-stat-row b { font-weight: 300; }
-/* Card and list titles that are not editorial: Arial. */
+/* Card and list titles that are not editorial: Source Sans 3. */
 .a-reviews:not(.is-editorial) b, .ob-case-label { font-family: var(--font-sans); font-weight: 500; font-size: 19px; letter-spacing: -0.005em; }
 .a-price, .a-offer-price { font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.02em; }
-/* Numbers, dates, labels and metadata: Arial, labels bold uppercase at 0.06em. */
+/* Numbers, dates, labels and metadata: Source Sans 3, labels bold uppercase at 0.06em. */
 .be-stats dd, .a-num, .ex-kind { font-family: var(--font-mono); font-weight: 400; font-variant-numeric: tabular-nums; }
 .a-eyebrow, .ob-kicker, #cases .ob-kicker, .a-ledger-h, .a-sig span, .a-table thead th, .a-country label, .a-acc-h, .ob-case-tag, .ob-case dt,
 .a-cs-label, .a-report-h, .s-foot-h, .sp-box h3, .nav-dl dt, .be-verdict
@@ -1214,3 +1215,13 @@ html[lang="ar"] .a-eyebrow.a-kicker-lg { letter-spacing: 0; }
 .a-contact a { color: var(--color-ox); text-decoration: none; }
 .a-contact a:hover { text-decoration: underline; }
 @media (max-width: 640px) { .a-contact-in { justify-content: space-between; gap: 2px 8px; padding-inline: 16px; font-size: 13px; } }
+
+/* ---------- Reading and interface faces ----------
+   Both faces are set to the same lowercase height, so text keeps the size it had. Newsreader picks its drawing by size. */
+body { font-optical-sizing: auto; font-size-adjust: .5; }
+html:is([lang="ar"], [lang|="zh"], [lang="ja"], [lang="ko"]) body { font-size-adjust: none; }
+.a-logo, .a-logo *, .a-tagline, .s-foot-tag { font-size-adjust: none; }
+/* Interface text and tables that would otherwise inherit the reading face. */
+button, input, select, textarea, label, table, nav, .ui-label, .ui-field, .a-contact, .a-country, .a-diag-credit, .a-tease, .a-links, .sp-links, .s-foot-contact { font-family: var(--font-sans); }
+/* Large figures. */
+.a-stat-row b, .cs-hero-metric b, .a-cs-metric b, .cs-card-metric b, .cs-metrics dt { font-family: var(--font-mono); }

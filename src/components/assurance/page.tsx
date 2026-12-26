@@ -27,7 +27,7 @@ import { COUNTRIES, DEFAULT_COUNTRY, DIAGNOSTIC_FALLBACK, findCountry, type Coun
 const MAIL = "ayam.analytics@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/akshatsinghchauhan";
 const DISCLAIMER =
-  "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit or a formal financial review. Final decisions stay with you.";
+  "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit. Final decisions stay with you.";
 
 const NAVIGATED_EVENT = "ayam:navigated";
 let glide = 0;

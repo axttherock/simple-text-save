@@ -1,5 +1,10 @@
 # Changelog
 
+## Newsreader and Source Sans 3, shorter disclaimer (branch `newsreader-source-sans`)
+- **Fonts:** Newsreader for headings and reading text with optical sizes on; Source Sans 3 for navigation, buttons, forms, tables, labels and numbers. Replaces Georgia and Arial. Logo lettering, colours and layout unchanged.
+- **Scripts:** Arabic, Chinese, Japanese and Korean keep their own fonts for non-Latin text.
+- **Disclaimer:** "or a formal financial review" removed. Its translations are rewritten in all 19 languages.
+
 ## Proof line, three questions, payment line and footer proof (branch `proof-line-and-payment-copy`)
 - **Proof line** under the hero intro and in the Diagnostic panel: no sales call, evidence in writing.
 - **Up to three questions** (was six) in pricing, FAQ, booking steps, methodology and thank-you. The triage line has no number. The six check-ins are unchanged.

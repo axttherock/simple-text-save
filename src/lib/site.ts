@@ -12,7 +12,7 @@ export const CONTACT_LINE = "Start with up to three questions";
 export const PROOF_LINE = `AYAM Strategies is a proprietorship of Akshat Singh Chauhan, MBA. Udyam UDYAM-DL-09-0057647. Contact ${MAIL}.`;
 export const CASES_LABEL = "These cases come from complimentary engagements. Names removed.";
 export const DISCLAIMER =
-  "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit or a formal financial review. Final decisions stay with you.";
+  "AYAM Strategies provides business decision analysis only. It is not legal, tax, accounting, or investment advice, and it is not an audit. Final decisions stay with you.";
 
 export function pageHead({ title, description, path, noindex }: { title: string; description: string; path: string; noindex?: boolean }) {
   const url = `${SITE}${path}`;
