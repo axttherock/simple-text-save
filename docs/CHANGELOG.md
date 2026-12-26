@@ -5,7 +5,7 @@
 - **Up to three questions** (was six) in pricing, FAQ, booking steps, methodology and thank-you. The triage line has no number. The six check-ins are unchanged.
 - **Case studies** are labelled "These cases come from complimentary engagements. Names removed." on the homepage, the list and every case page. Wording about clients confirming results removed.
 - **Payment line** (bank transfer, no card) in pricing, a new FAQ entry and the footer. No bank account numbers.
-- **Footer proof line** with proprietor and Udyam number. GSTIN to be added only when supplied.
+- **Footer proof line** with proprietor and Udyam number (UDYAM-DL-09-0057647, official hyphenated form). GSTIN to be added only when supplied.
 - **Contact route** (strip above the header, and in the footer) on every page.
 - New homepage text translated into all 19 languages. Prices unchanged.
 
