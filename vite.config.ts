@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
@@ -6,6 +6,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { nitro } from "nitro/vite";
+import type { Nitro } from "nitro/types";
 // @ts-expect-error JS plugin alongside the TS vite config
 import { grokPwaPlugin } from "./scripts/grok-pwa-plugin.mjs";
 // @ts-expect-error JS plugin alongside the TS vite config
@@ -142,6 +143,30 @@ function authPopupPlugin(): Plugin {
   };
 }
 
+type VercelRoute = { src?: string; handle?: string; headers?: Record<string, string>; continue?: boolean };
+
+/**
+ * Keep build files for a year only when they exist. The generated Vercel routes put "immutable" on every /assets/*
+ * address, 404s included, so a visitor who loaded the page while a deploy was switching over kept a "not found" for a
+ * year and saw the error page until they cleared their cache. The "hit" phase runs only when a file was found.
+ */
+function cacheFoundAssetsOnly(nitro: Nitro) {
+  nitro.hooks.hook("compiled", () => {
+    const file = join(nitro.options.output.dir, "config.json");
+    const config = JSON.parse(readFileSync(file, "utf8")) as { routes: VercelRoute[] };
+    const isAssetCache = (r: VercelRoute) =>
+      Boolean(r.src?.startsWith("/assets/")) && /immutable/.test(r.headers?.["cache-control"] ?? "");
+    const rules = config.routes.filter(isAssetCache);
+    if (rules.length === 0) throw new Error("No /assets/ cache rule found in the Vercel routes; check cacheFoundAssetsOnly.");
+    config.routes = [
+      ...config.routes.filter((r) => !isAssetCache(r)),
+      { handle: "hit" },
+      ...rules.map((r) => ({ ...r, continue: true })),
+    ];
+    writeFileSync(file, JSON.stringify(config, null, 2));
+  });
+}
+
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
@@ -175,6 +200,7 @@ export default defineConfig(({ command, isPreview }) => ({
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            modules: [cacheFoundAssetsOnly],
           }),
         ]
       : []),

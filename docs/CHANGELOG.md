@@ -1,5 +1,10 @@
 # Changelog
 
+## Missing files during a deploy (branch `missing-file-recovery`)
+- **Cause:** the generated Vercel routes marked every `/assets/*` address as "keep for a year", 404s included. A visitor loading the page while a deploy switched over kept the 404 and saw the error page until they cleared their cache.
+- **Hosting rule:** the one-year rule now applies only to files that exist (`cacheFoundAssetsOnly` in `vite.config.ts`).
+- **Error page:** when a page file is missing, it fetches the files fresh and reloads by itself, up to three times. It is also light and readable now; its heading was dark on black for visitors using dark mode.
+
 ## Softer lettering (branch `softer-type`)
 - Newsreader uses its softer, sturdier drawings (optical size 18 for headings, 12 for reading text) instead of the sharp large-size one. Large headlines are spaced slightly wider. Same fonts, sizes, colours and layout; logo unchanged.
 
