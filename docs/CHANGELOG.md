@@ -1,5 +1,11 @@
 # Changelog
 
+## Navy, charcoal and off white (branch `navy-palette`)
+- **Colour:** navy replaces maroon for headings, links, buttons and labels; text is charcoal; the page is off white with white cards; the footer is deep navy. A muted red stays only for form errors, "stop" and negative chart bars.
+- **Logo:** unchanged. Its maroon and gold are now fixed separately from the palette. The large background print keeps its drawing in a much fainter navy.
+- **Type:** Newsreader for headings and card titles, Source Sans 3 for all reading text.
+- **White space:** more room between and inside sections (block at the end of `src/styles.css`). Order, columns and copy unchanged.
+
 ## Missing files during a deploy (branch `missing-file-recovery`)
 - **Cause:** the generated Vercel routes marked every `/assets/*` address as "keep for a year", 404s included. A visitor loading the page while a deploy switched over kept the 404 and saw the error page until they cleared their cache.
 - **Hosting rule:** the one-year rule now applies only to files that exist (`cacheFoundAssetsOnly` in `vite.config.ts`).

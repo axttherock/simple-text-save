@@ -12,12 +12,15 @@ Light only (white). There is no dark theme and no theme toggle.
 
 | Token | Value | Use |
 |---|---|---|
-| `--color-paper` | `#ffffff` | Page background |
-| `--color-panel` | `#f8f8f7` | Panels, cards (`.ob-glass`) |
-| `--color-ink` | `#1c1a17` | Text |
-| `--color-muted` | `#4f483f` | Secondary text |
-| `--color-line` | `#dcd6cc` | Rules and borders |
-| `--color-ox` | `#6e1f2a` | Oxblood accent, buttons, kickers |
+| `--color-paper` | `#faf9f6` | Page background |
+| `--color-panel` | `#ffffff` | Panels, cards (`.ob-glass`) |
+| `--color-ink` | `#262b33` | Charcoal text |
+| `--color-muted` | `#4a515c` | Secondary text |
+| `--color-line` | `#dcdad3` | Rules and borders |
+| `--color-heading` | `#14233b` | Deep navy headings |
+| `--color-accent` | `#1c3354` | Navy links, buttons, kickers |
+| `--color-alert` | `#7c2b30` | Only form errors, STOP and negative chart bars |
+| `--logo-*` | original maroon and gold | Logo only; not tied to the palette |
 | `--color-brass-dark` | `#7a5a2e` | Estimate label, WAIT |
 | `--color-green` | `#2f5233` | Verified label, GO |
 
@@ -50,7 +53,7 @@ Light only (white). There is no dark theme and no theme toggle.
 - Navigator (`.nav-*`), research exhibit (`.ex-chart*`), print rules, and header links that collapse into the menu below 1280 px.
 
 ## Release 3 typography and motion (current)
-- Headings and reading text: **Newsreader** (Google Fonts), 400; bold 700. Optical size set by hand for a softer look: 18 for headings, 12 for reading text.
+- Headings and card titles: **Newsreader** (Google Fonts), 400, optical size 18 for a softer look. Reading text, verdicts and answers: **Source Sans 3**.
 - Navigation, buttons, forms, tables, labels and numbers: **Source Sans 3** (Google Fonts) 400 / 500 / 700.
 - Numbers, dates, labels, metadata: **Source Sans 3**; labels bold uppercase, 11–13px, 0.06em. Homepage hero label `.a-kicker-lg`: Source Sans 3 700, 17–24px, 0.1em, balanced wrap (never breaks at "owner-")
 - Both text faces load from Google Fonts. The logo wordmark still loads Fraunces and IBM Plex Mono for its own letters only.
@@ -60,7 +63,7 @@ Light only (white). There is no dark theme and no theme toggle.
 
 ## Release 4 case studies (existing tokens only)
 - Tags: `.cs-tags` (industry chip in oxblood, service and outcome in muted).
-- Headline metric: `.cs-hero-metric` (case page) and `.a-cs-metric` (home slider): Newsreader number in oxblood, label, evidence tag.
+- Headline metric: `.cs-hero-metric` (case page) and `.a-cs-metric` (home slider): number in navy, label, evidence tag.
 - Approach: `.cs-steps` numbered rows; interventions: `.cs-int` grid of `.sp-box` panels; impact: `.cs-metrics` on the evidence-row style.
 - Realized-results note: `.cs-realized` (brass rule, italic). Filters: `.cs-filters` with `Select`, `.cs-clear`, `.cs-count`.
 - Cards: `WorkCard` = `.sp-card.cs-card` with `.cs-card-ind` and `.cs-card-metric`.

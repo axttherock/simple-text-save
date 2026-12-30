@@ -62,7 +62,7 @@ export const Route = createRootRoute({
         content:
           "Business advice for small business owners. Your second brain before you commit to a lease, a loan, a key hire, or an expansion. Fixed fee, written go, wait, or stop.",
       },
-      { name: "theme-color", content: "#FFFFFF" },
+      { name: "theme-color", content: "#FAF9F6" },
       { name: "color-scheme", content: "light" },
       { property: "og:site_name", content: APP_NAME },
       { property: "og:type", content: "website" },

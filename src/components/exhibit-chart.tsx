@@ -84,7 +84,7 @@ export function ExhibitChart({ exhibit, number }: { exhibit: Exhibit; number?: n
              >
                 {/* larger invisible hit target */}
                 <rect x={pad.left + band * i} y={pad.top} width={band} height={innerH} fill="transparent" />
-                <path d={barPath(x, d.value)} fill={d.value < 0 ? "var(--color-ox)" : "var(--color-ink)"} opacity={active === null || isActive ? 1 : 0.55} />
+                <path d={barPath(x, d.value)} fill={d.value < 0 ? "var(--color-alert)" : "var(--color-ink)"} opacity={active === null || isActive ? 1 : 0.55} />
                 {(showAllLabels || isActive) && (
                   <text
                     x={x + barW / 2}
@@ -106,8 +106,8 @@ export function ExhibitChart({ exhibit, number }: { exhibit: Exhibit; number?: n
 
           {reference && (
             <g aria-hidden="true">
-              <line x1={pad.left} x2={W - pad.right} y1={y(reference.value)} y2={y(reference.value)} stroke="var(--color-ox)" strokeWidth={2} strokeDasharray="6 5" />
-              <text x={W - pad.right} y={y(reference.value) - 7} textAnchor="end" fontSize="12.5" fontWeight="600" fill="var(--color-ox)">
+              <line x1={pad.left} x2={W - pad.right} y1={y(reference.value)} y2={y(reference.value)} stroke="var(--color-accent)" strokeWidth={2} strokeDasharray="6 5" />
+              <text x={W - pad.right} y={y(reference.value) - 7} textAnchor="end" fontSize="12.5" fontWeight="600" fill="var(--color-accent)">
                 {reference.label}
               </text>
             </g>
